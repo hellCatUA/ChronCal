@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">KashCal</string>
+    <string name="app_name">ChronCal</string>
 
     <!-- ==================== Widget ==================== -->
     <string name="widget_name">Dienas kārtība</string>
@@ -171,7 +171,7 @@
     <string name="settings_theme_light_desc">Vienmēr gaišs</string>
     <string name="settings_theme_dark_desc">Vienmēr tumšs</string>
     <string name="settings_accent_color">Akcenta krāsa</string>
-    <string name="settings_accent_color_brand">KashCal zilganzaļš</string>
+    <string name="settings_accent_color_brand">ChronCal zilganzaļš</string>
     <string name="settings_accent_color_dynamic">Automātiski</string>
     <string name="settings_accent_color_dynamic_desc">Seko savas ierīces Material You krāsām</string>
     <string name="settings_widgets_section">Logrīki</string>
@@ -185,11 +185,8 @@
     <string name="settings_widget_theme_follow_app_desc">Sekot lietotnes gaišajam vai tumšajam izskatam</string>
     <string name="settings_app_icon">Lietotnes ikona</string>
     <string name="app_icon_default">Noklusējums</string>
-    <string name="app_icon_supporter">Atbalstītājs</string>
-    <string name="app_icon_supporter_calendar">Atbalstītājs, ar nosaukumu Kalendārs</string>
     <string name="app_icon_todays_date">Šodienas datums</string>
     <string name="app_icon_label_calendar">Kalendārs</string>
-    <string name="app_icon_support_cta">Atbalstīt KashCal</string>
     <string name="app_icon_switch_note">Ikonas maiņa var restartēt lietotni. Paziņojumos vienmēr tiek izmantota noklusējuma ikona un nosaukums.</string>
     <string name="settings_time_format">Laika formāts</string>
     <string name="settings_start_week_on">Nedēļa sākas</string>
@@ -219,7 +216,7 @@
     <string name="debug_report_item_exits">Kāpēc lietotne nesen aizvērās</string>
     <string name="debug_report_item_exits_detail">Avārijas, uzkāršanās, atmiņas trūkums</string>
     <string name="debug_report_item_log">Lietotnes žurnāls</string>
-    <string name="debug_report_item_log_detail">Paša KashCal ziņojumi, arī informācija par avārijām</string>
+    <string name="debug_report_item_log_detail">Paša ChronCal ziņojumi, arī informācija par avārijām</string>
     <string name="debug_report_item_sync_detail">Nesenās sinhronizācijas, līdz 48 stundām senas</string>
     <string name="debug_report_item_pending">Nenosūtītās izmaiņas</string>
     <string name="debug_report_item_pending_detail">Izmaiņas, kas vēl nav nosūtītas uz tavu serveri</string>
@@ -232,14 +229,14 @@
 
     <!-- ==================== App Lock (Privacy) ==================== -->
     <string name="app_lock_label">Lietotnes bloķēšana</string>
-    <string name="settings_app_lock_info">Pieprasīt ierīces autentifikāciju, lai atvērtu KashCal.</string>
+    <string name="settings_app_lock_info">Pieprasīt ierīces autentifikāciju, lai atvērtu ChronCal.</string>
     <string name="app_lock_veil_locked">Bloķēts</string>
     <string name="app_lock_veil_unlock">Atbloķēt</string>
     <string name="app_lock_veil_footnote">Pirksta nospiedums, seja vai ekrāna bloķēšana</string>
     <string name="app_lock_prompt_title">Atbloķējiet, lai redzētu savus notikumus</string>
     <string name="app_lock_enroll_message">Sistēmas iestatījumos iestatiet pirksta nospiedumu, seju vai ekrāna bloķēšanu, lai izmantotu lietotnes bloķēšanu.</string>
     <string name="app_lock_unsupported_message">Šī ierīce nevar izmantot lietotnes bloķēšanu.</string>
-    <string name="app_lock_enabled_message">Lietotnes bloķēšana ir ieslēgta. KashCal lūgs jums autentificēties nākamajā atvēršanas reizē.</string>
+    <string name="app_lock_enabled_message">Lietotnes bloķēšana ir ieslēgta. ChronCal lūgs jums autentificēties nākamajā atvēršanas reizē.</string>
     <string name="app_lock_disable_prompt_title">Atbloķējiet, lai izslēgtu lietotnes bloķēšanu</string>
 
     <!-- ==================== Backup &amp; Restore Settings ==================== -->
@@ -248,15 +245,15 @@
     <string name="restore_settings_label">Atjaunot iestatījumus</string>
     <string name="restore_settings_subtitle">No JSON dublējuma faila</string>
     <string name="restore_confirm_title">Atjaunot dublējumu?</string>
-    <string name="restore_confirm_from">KashCal %1$s dublējums, %2$s</string>
+    <string name="restore_confirm_from">ChronCal %1$s dublējums, %2$s</string>
     <string name="restore_confirm_message_prefs_only">Jūsu iestatījumi tiks importēti.</string>
     <string name="action_restore">Atjaunot</string>
     <string name="restore_success_title">Atjaunošana pabeigta</string>
     <string name="restore_success_message_prefs_only">Iestatījumi importēti.</string>
     <string name="restore_success_device_calendars_note">Izvēlies ierīces kalendārus no jauna, ja izmanto šo funkciju.</string>
     <string name="restore_error_title">Atjaunošana neizdevās</string>
-    <string name="restore_error_version_too_new">Šis dublējums izveidots ar jaunāku KashCal versiju. Atjaunini KashCal un mēģini vēlreiz.</string>
-    <string name="restore_error_malformed_json">Šis fails nav derīgs KashCal dublējums.</string>
+    <string name="restore_error_version_too_new">Šis dublējums izveidots ar jaunāku ChronCal versiju. Atjaunini ChronCal un mēģini vēlreiz.</string>
+    <string name="restore_error_malformed_json">Šis fails nav derīgs ChronCal dublējums.</string>
     <string name="restore_error_invalid_value">Dublējuma failā ir nederīgi dati, un to nevar atjaunot.</string>
     <string name="restore_error_apply_failure">Dublējuma piemērošanas laikā radās kļūda. Izmaiņas netika saglabātas.</string>
     <string name="backup_error_build_failed">Dublēšana neizdevās</string>
@@ -338,7 +335,7 @@
     <string name="status_failed_to_parse">⚠ %1$d neizdevās parsēt</string>
     <string name="status_built_with_love">Veidots ar mīlestību</string>
     <string name="status_in_austin">Austin</string>
-    <string name="status_version">KashCal v%1$s</string>
+    <string name="status_version">ChronCal v%1$s</string>
 
     <!-- ==================== Success Messages ==================== -->
     <string name="success_sync_complete">Sinhronizācija pabeigta</string>
@@ -377,16 +374,16 @@
     <string name="caldav_error_no_calendars">Šajā serverī kalendāri nav atrasti.</string>
     <string name="caldav_error_unexpected">Negaidīta kļūda. Mēģiniet vēlreiz.</string>
     <string name="caldav_error_with_lan_hint">%1$s\n\nJa šis ir serveris tavā lokālajā tīklā, atļauj piekļuvi lokālajam tīklam, lai izveidotu savienojumu.</string>
-    <string name="caldav_error_connection_refused_insecure">Serveris pāradresēja savienojumu uz vietu, kur KashCal neseko (uz nešifrētu adresi vai pāradresāciju cilpu), tāpēc KashCal apstājās, pirms nosūtīja tavu paroli. Pārbaudi servera adresi.</string>
+    <string name="caldav_error_connection_refused_insecure">Serveris pāradresēja savienojumu uz vietu, kur ChronCal neseko (uz nešifrētu adresi vai pāradresāciju cilpu), tāpēc ChronCal apstājās, pirms nosūtīja tavu paroli. Pārbaudi servera adresi.</string>
     <string name="caldav_error_sign_in_again_mismatch">Šis ir cits konts. Pieraksties ar lietotājvārdu un serveri, ko izmanto šis konts.</string>
     <string name="local_network_banner_title">Nepieciešama piekļuve lokālajam tīklam</string>
-    <string name="local_network_banner_body">Šķiet, ka šis serveris ir tavā lokālajā tīklā. Atļauj piekļuvi lokālajam tīklam, lai KashCal varētu ar to izveidot savienojumu.</string>
+    <string name="local_network_banner_body">Šķiet, ka šis serveris ir tavā lokālajā tīklā. Atļauj piekļuvi lokālajam tīklam, lai ChronCal varētu ar to izveidot savienojumu.</string>
     <string name="local_network_banner_allow">Atļaut piekļuvi</string>
     <string name="local_network_banner_dismiss">Ne tagad</string>
     <string name="hub_app_permissions">Lietotnes atļaujas</string>
     <string name="status_allowed">Atļauts</string>
     <string name="permission_name_notifications">Paziņojumi</string>
-    <string name="permission_why_notifications">Lai KashCal var atgādināt tev par notikumiem. Bez tā atgādinājumi paliks klusi.</string>
+    <string name="permission_why_notifications">Lai ChronCal var atgādināt tev par notikumiem. Bez tā atgādinājumi paliks klusi.</string>
     <string name="permission_name_contacts">Kontakti</string>
     <string name="permission_why_contacts">Iesaka viesus, kad notikumam pievieno cilvēkus, un rāda kontaktu dzimšanas dienas. Tavi kontakti paliek tavā ierīcē.</string>
     <string name="permission_name_calendars">Kalendāri</string>
@@ -413,9 +410,9 @@
     <string name="error_migration_title">Atjaunināšanas kļūda</string>
     <string name="error_migration_failed">Neizdevās atjaunināt lietotnes datus. Lūdzu, pārinstalējiet lietotni.</string>
     <string name="error_permission_notification_title">Iespējot paziņojumus?</string>
-    <string name="error_permission_notification">KashCal nepieciešama paziņojumu atļauja, lai atgādinātu par gaidāmajiem notikumiem.</string>
+    <string name="error_permission_notification">ChronCal nepieciešama paziņojumu atļauja, lai atgādinātu par gaidāmajiem notikumiem.</string>
     <string name="error_permission_alarm_title">Iespējot precīzus modinātājus?</string>
-    <string name="error_permission_alarm">KashCal nepieciešama precīzu modinātāju atļauja precīziem atgādinājumiem.</string>
+    <string name="error_permission_alarm">ChronCal nepieciešama precīzu modinātāju atļauja precīziem atgādinājumiem.</string>
     <string name="error_permission_storage">Krātuves atļauja nepieciešama importēšanai/eksportēšanai.</string>
     <string name="error_device_calendar_title">Kalendāra kļūda</string>
     <string name="error_device_calendar_write_failed">Neizdevās saglabāt ierīces kalendārā. Lūdzu, mēģiniet vēlreiz.</string>
@@ -450,7 +447,7 @@
     <string name="cd_time_entry_keyboard">Ievadīt precīzu laiku</string>
     <string name="time_entry_dialog_title">Ievadīt laiku</string>
     <string name="time_entry_tap_to_edit">Pieskarieties, lai rediģētu</string>
-    <string name="cd_version_info">KashCal versija %1$s</string>
+    <string name="cd_version_info">ChronCal versija %1$s</string>
     <string name="cd_about_setting">Par %1$s</string>
     <string name="cd_color_slider">Krāsu slīdnis, pašlaik %1$s</string>
     <string name="cd_color_slider_state">%1$s, %2$d grādi</string>
@@ -530,7 +527,7 @@
     <string name="help_app_password_step_5">5. Noklikšķiniet Ģenerēt un kopējiet šeit</string>
 
     <!-- ==================== Notification Permission Dialog ==================== -->
-    <string name="dialog_notification_permission_message">KashCal nepieciešama paziņojumu atļauja, lai atgādinātu par gaidāmajiem notikumiem.</string>
+    <string name="dialog_notification_permission_message">ChronCal nepieciešama paziņojumu atļauja, lai atgādinātu par gaidāmajiem notikumiem.</string>
     <string name="dialog_notification_permission_settings_hint">Vēlāk to var mainīt iestatījumos.</string>
 
     <!-- ==================== Accounts Screen ==================== -->
@@ -617,7 +614,7 @@
     <string name="account_detail_discover_calendars">Atklāt jaunus kalendārus</string>
     <string name="account_detail_change_password">Mainīt paroli</string>
     <string name="account_detail_sign_in_again">Pierakstīties vēlreiz</string>
-    <string name="account_detail_sign_in_again_subtitle">KashCal vairs nav šī konta paroles. Pieraksties, lai atkal sinhronizētu. Tavi kalendāri un notikumi saglabāsies.</string>
+    <string name="account_detail_sign_in_again_subtitle">ChronCal vairs nav šī konta paroles. Pieraksties, lai atkal sinhronizētu. Tavi kalendāri un notikumi saglabāsies.</string>
     <string name="account_detail_sign_out">Izrakstīties</string>
     <string name="account_detail_never_synced">Nekad nav sinhronizēts</string>
     <string name="account_detail_last_success">Pēdējā veiksmīgā: %1$s</string>
@@ -635,8 +632,8 @@
     <string name="change_password_label_default">Parole</string>
 
     <!-- ==================== System Account ==================== -->
-    <string name="kashcal_account_label">KashCal</string>
-    <string name="kashcal_contacts_account_label">KashCal Kontakti</string>
+    <string name="kashcal_account_label">ChronCal</string>
+    <string name="kashcal_contacts_account_label">ChronCal Kontakti</string>
 
     <!-- ==================== Settings Screen ==================== -->
     <string name="settings_device_calendars">Ierīces kalendāri</string>
@@ -682,7 +679,7 @@
     <string name="calendar_backup_folder">Mape</string>
     <string name="calendar_backup_change">Mainīt</string>
     <string name="calendar_backup_frequency">Biežums</string>
-    <string name="calendar_backup_frequency_info">Dublēšana var kavēties: Android aiztur fona darbības, kad tālrunis netiek lietots vai KashCal ilgi nav atvērts.</string>
+    <string name="calendar_backup_frequency_info">Dublēšana var kavēties: Android aiztur fona darbības, kad tālrunis netiek lietots vai ChronCal ilgi nav atvērts.</string>
     <string name="calendar_backup_copies">Glabājamās kopijas</string>
     <string name="calendar_backup_copies_explained">Katrā dublēšanā iepriekšējais fails tiek saglabāts kā kopija ar datumu. Ja kopiju ir vairāk par šo skaitu, vecākās tiek dzēstas. Jaunākajam failam vienmēr ir kalendāra nosaukums.</string>
     <string name="calendar_backup_copies_fewer">Glabāt mazāk kopiju</string>
@@ -709,18 +706,18 @@
     </plurals>
     <string name="calendar_backup_now">Dublēt tagad</string>
     <string name="calendar_backup_running">Notiek dublēšana…</string>
-    <string name="calendar_backup_footer_overwrites">KashCal katrā dublēšanā pārraksta šos failus, tāpēc citās lietotnēs veiktās izmaiņas nesaglabājas. Lai atjaunotu kalendāru, izmanto “Importēt notikumus no faila”.</string>
+    <string name="calendar_backup_footer_overwrites">ChronCal katrā dublēšanā pārraksta šos failus, tāpēc citās lietotnēs veiktās izmaiņas nesaglabājas. Lai atjaunotu kalendāru, izmanto “Importēt notikumus no faila”.</string>
     <string name="calendar_backup_off_files_stay">Esošie faili paliek šeit: %1$s.</string>
     <string name="calendar_backup_folder_unreachable">Nav piekļuves: %1$s. Iespējams, mape ir pārvietota, izdzēsta vai atvienota.</string>
     <string name="calendar_backup_error_unsupported">Nevar saglabāt failus: %1$s. Izvēlies citu mapi.</string>
     <string name="calendar_backup_choose_again">Izvēlēties vēlreiz</string>
-    <string name="calendar_backup_pick_refused">KashCal nevar izmantot šo mapi. Izvēlies citu.</string>
-    <string name="calendar_backup_pick_cannot_create">KashCal nevar izveidot failus šajā mapē. Izvēlies citu.</string>
+    <string name="calendar_backup_pick_refused">ChronCal nevar izmantot šo mapi. Izvēlies citu.</string>
+    <string name="calendar_backup_pick_cannot_create">ChronCal nevar izveidot failus šajā mapē. Izvēlies citu.</string>
     <string name="calendar_backup_failed_title">Kalendāra dublēšana neizdevās</string>
     <string name="calendar_backup_folder_unnamed">dublējumu mape</string>
     <string name="calendar_backup_alert_unreachable">Nav piekļuves: %1$s. Pieskaries, lai izvēlētos vēlreiz.</string>
     <string name="calendar_backup_alert_unsupported">Nevar saglabāt failus: %1$s. Pieskaries, lai izvēlētos citu mapi.</string>
-    <string name="calendar_backup_alert_file_retry">Neizdevās saglabāt %1$s. KashCal mēģinās vēlreiz nākamajā dublēšanā.</string>
+    <string name="calendar_backup_alert_file_retry">Neizdevās saglabāt %1$s. ChronCal mēģinās vēlreiz nākamajā dublēšanā.</string>
     <string name="calendar_backup_every_hour">Katru stundu</string>
     <string name="calendar_backup_every_day">Katru dienu</string>
     <plurals name="calendar_backup_every_hours">
@@ -738,12 +735,12 @@
     <string name="calendar_backup_interval_too_short">Izvēlies vismaz 1 stundu.</string>
     <string name="calendar_backup_interval_too_long">Izvēlies ne vairāk kā 30 dienas.</string>
     <plurals name="calendar_backup_alert_files_retry">
-        <item quantity="zero">Neizdevās saglabāt %d kalendārus. KashCal mēģinās vēlreiz nākamajā dublēšanā.</item>
-        <item quantity="one">Neizdevās saglabāt %d kalendāru. KashCal mēģinās vēlreiz nākamajā dublēšanā.</item>
-        <item quantity="other">Neizdevās saglabāt %d kalendārus. KashCal mēģinās vēlreiz nākamajā dublēšanā.</item>
+        <item quantity="zero">Neizdevās saglabāt %d kalendārus. ChronCal mēģinās vēlreiz nākamajā dublēšanā.</item>
+        <item quantity="one">Neizdevās saglabāt %d kalendāru. ChronCal mēģinās vēlreiz nākamajā dublēšanā.</item>
+        <item quantity="other">Neizdevās saglabāt %d kalendārus. ChronCal mēģinās vēlreiz nākamajā dublēšanā.</item>
     </plurals>
-    <string name="calendar_backup_notifications_app_off">KashCal paziņojumi ir izslēgti, tāpēc lietotne nevarēs tev paziņot, ja dublēšana neizdosies.</string>
-    <string name="calendar_backup_notifications_channel_off">Dublēšanas paziņojumi ir izslēgti, tāpēc KashCal nevarēs tev paziņot, ja dublēšana neizdosies.</string>
+    <string name="calendar_backup_notifications_app_off">ChronCal paziņojumi ir izslēgti, tāpēc lietotne nevarēs tev paziņot, ja dublēšana neizdosies.</string>
+    <string name="calendar_backup_notifications_channel_off">Dublēšanas paziņojumi ir izslēgti, tāpēc ChronCal nevarēs tev paziņot, ja dublēšana neizdosies.</string>
     <string name="calendar_backup_open_settings">Atvērt iestatījumus</string>
     <string name="calendar_backup_not_now">Ne tagad</string>
     <plurals name="calendar_backup_row_calendars_failed">
@@ -782,7 +779,7 @@
     <string name="cd_calendar_notifications_device_info">Par ierīces kalendāru paziņojumiem</string>
     <string name="cd_device_calendar_notifications">Ierīces kalendāru paziņojumi</string>
     <string name="calendar_notifications_hidden">Slēpts</string>
-    <string name="calendar_notifications_app_off">KashCal paziņojumi ir izslēgti sistēmas iestatījumos, tāpēc neviens kalendārs nevar tev paziņot.</string>
+    <string name="calendar_notifications_app_off">ChronCal paziņojumi ir izslēgti sistēmas iestatījumos, tāpēc neviens kalendārs nevar tev paziņot.</string>
     <string name="calendar_notifications_reminders_off">Notikumu atgādinājumi ir izslēgti sistēmas iestatījumos, tāpēc atgādinājumi netiks rādīti.</string>
     <string name="cd_notifications_off">paziņojumi izslēgti</string>
     <string name="settings_not_set">Nav iestatīts</string>
@@ -862,7 +859,7 @@
     <string name="device_calendars_intro">No Google, Outlook un citām sinhronizācijas lietotnēm šajā ierīcē.</string>
     <string name="device_calendars_show_switch">Iespējot</string>
     <string name="cd_device_calendars_switch">Iespējot ierīces kalendārus</string>
-    <string name="device_calendars_access_off">KashCal piekļuve kalendāram ir izslēgta.</string>
+    <string name="device_calendars_access_off">ChronCal piekļuve kalendāram ir izslēgta.</string>
     <string name="device_calendars_pick_hint">Izvēlies, kurus kalendārus rādīt.</string>
     <string name="device_calendars_empty">Kalendāri netika atrasti.</string>
     <string name="device_calendars_local">Lokāls</string>
@@ -1695,7 +1692,7 @@
     <string name="share_availability_block_separator">", "</string>
     <string name="share_availability_time_range">%1$s – %2$s</string>
     <string name="share_availability_empty">Izvēlētajā diapazonā nav brīvu vismaz stundas garu bloku.</string>
-    <string name="share_from_kashcal_footer">Kopīgots no KashCal</string>
+    <string name="share_from_kashcal_footer">Kopīgots no ChronCal</string>
     <string name="share_availability_chooser_title">Kopīgot pieejamību</string>
     <string name="share_availability_share_failed">Nav lietotnes kopīgošanai</string>
     <string name="share_availability_window_section">Logs</string>
@@ -1711,7 +1708,7 @@
     <string name="share_as_card_chip_standard">Standarta</string>
     <string name="share_as_card_chip_celebration">Svētku</string>
     <string name="share_as_card_send">Sūtīt</string>
-    <string name="share_as_card_attribution">Veidots ar KashCal</string>
+    <string name="share_as_card_attribution">Veidots ar ChronCal</string>
     <string name="share_as_card_all_day">Visu dienu</string>
     <string name="share_as_card_chooser_title">Kopīgot notikumu</string>
     <string name="share_as_card_share_failed">Neizdevās kopīgot kartīti</string>

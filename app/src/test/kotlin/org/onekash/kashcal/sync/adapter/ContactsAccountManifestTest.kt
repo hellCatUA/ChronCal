@@ -12,9 +12,9 @@ import java.io.File
 
 /**
  * Verifies the manifest and resource wiring that makes a per-login contacts account appear in
- * Android as its own source, independent of the singleton "KashCal" calendar account.
+ * Android as its own source, independent of the singleton "ChronCal" calendar account.
  *
- * Contacts need a dedicated account type (`org.onekash.kashcal.contacts`) with its own
+ * Contacts need a dedicated account type ([KashCalContactsAuthenticator.ACCOUNT_TYPE]) with its own
  * authenticator and sync adapter so an email-named account per login doesn't collide with the
  * calendar type. Without the registered type Android would purge any RawContacts written under
  * it, and without `WRITE_CONTACTS` the sync adapter couldn't write them.
@@ -37,8 +37,8 @@ class ContactsAccountManifestTest {
         ApplicationProvider.getApplicationContext<android.content.Context>().packageName
 
     private companion object {
-        const val CONTACTS_ACCOUNT_TYPE = "org.onekash.kashcal.contacts"
-        const val CALENDAR_ACCOUNT_TYPE = "org.onekash.kashcal"
+        const val CONTACTS_ACCOUNT_TYPE = "com.hellcatua.chroncal.contacts"
+        const val CALENDAR_ACCOUNT_TYPE = "com.hellcatua.chroncal"
         const val CONTACTS_AUTHORITY = "com.android.contacts"
 
         fun resXmlRoot(): File {

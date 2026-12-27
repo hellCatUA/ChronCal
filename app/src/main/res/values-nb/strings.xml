@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">KashCal</string>
+    <string name="app_name">ChronCal</string>
 
     <!-- ==================== Widget ==================== -->
     <string name="widget_name">Dagens hendelser</string>
@@ -171,7 +171,7 @@
     <string name="settings_theme_light_desc">Alltid lyst</string>
     <string name="settings_theme_dark_desc">Alltid mørkt</string>
     <string name="settings_accent_color">Aksentfarge</string>
-    <string name="settings_accent_color_brand">KashCal Turkis</string>
+    <string name="settings_accent_color_brand">ChronCal Turkis</string>
     <string name="settings_accent_color_dynamic">Automatisk</string>
     <string name="settings_accent_color_dynamic_desc">Følg enhetens Material You-farger</string>
     <string name="settings_widgets_section">Widgets</string>
@@ -185,11 +185,8 @@
     <string name="settings_widget_theme_follow_app_desc">Følg appens lyse eller mørke utseende</string>
     <string name="settings_app_icon">App-ikon</string>
     <string name="app_icon_default">Standard</string>
-    <string name="app_icon_supporter">Støttespiller</string>
-    <string name="app_icon_supporter_calendar">Støttespiller, kalt Kalender</string>
     <string name="app_icon_todays_date">Dagens dato</string>
     <string name="app_icon_label_calendar">Kalender</string>
-    <string name="app_icon_support_cta">Støtt KashCal</string>
     <string name="app_icon_switch_note">Å endre ikonet kan starte appen på nytt. Varsler bruker alltid standardikonet og standardnavnet.</string>
     <string name="settings_time_format">Tidsformat</string>
     <string name="settings_start_week_on">Uken starter på</string>
@@ -219,7 +216,7 @@
     <string name="debug_report_item_exits">Hvorfor appen nylig ble lukket</string>
     <string name="debug_report_item_exits_detail">Krasj, frysing, lite minne</string>
     <string name="debug_report_item_log">Applogg</string>
-    <string name="debug_report_item_log_detail">KashCals egne meldinger, inkludert krasjdetaljer</string>
+    <string name="debug_report_item_log_detail">ChronCals egne meldinger, inkludert krasjdetaljer</string>
     <string name="debug_report_item_sync_detail">Nylige synkroniseringer, opptil 48 timer tilbake</string>
     <string name="debug_report_item_pending">Ventende endringer</string>
     <string name="debug_report_item_pending_detail">Endringer som ikke er sendt til serveren din ennå</string>
@@ -232,14 +229,14 @@
 
     <!-- ==================== App Lock (Privacy) ==================== -->
     <string name="app_lock_label">Applås</string>
-    <string name="settings_app_lock_info">Krever enhetsautentisering for å åpne KashCal.</string>
+    <string name="settings_app_lock_info">Krever enhetsautentisering for å åpne ChronCal.</string>
     <string name="app_lock_veil_locked">Låst</string>
     <string name="app_lock_veil_unlock">Lås opp</string>
     <string name="app_lock_veil_footnote">Fingeravtrykk, ansikt eller skjermlås</string>
     <string name="app_lock_prompt_title">Lås opp for å se hendelsene dine</string>
     <string name="app_lock_enroll_message">Sett opp fingeravtrykk, ansikt eller skjermlås i systeminnstillingene for å bruke Applås.</string>
     <string name="app_lock_unsupported_message">Denne enheten kan ikke bruke Applås.</string>
-    <string name="app_lock_enabled_message">Applås er på. KashCal ber deg om å autentisere neste gang du åpner appen.</string>
+    <string name="app_lock_enabled_message">Applås er på. ChronCal ber deg om å autentisere neste gang du åpner appen.</string>
     <string name="app_lock_disable_prompt_title">Lås opp for å slå av Applås</string>
 
     <!-- ==================== Backup &amp; Restore Settings ==================== -->
@@ -248,15 +245,15 @@
     <string name="restore_settings_label">Gjenopprett innstillinger</string>
     <string name="restore_settings_subtitle">Fra en JSON-sikkerhetskopi</string>
     <string name="restore_confirm_title">Gjenopprette sikkerhetskopi?</string>
-    <string name="restore_confirm_from">Sikkerhetskopi fra KashCal %1$s, %2$s</string>
+    <string name="restore_confirm_from">Sikkerhetskopi fra ChronCal %1$s, %2$s</string>
     <string name="restore_confirm_message_prefs_only">Innstillingene dine importeres.</string>
     <string name="action_restore">Gjenopprett</string>
     <string name="restore_success_title">Gjenoppretting fullført</string>
     <string name="restore_success_message_prefs_only">Innstillinger importert.</string>
     <string name="restore_success_device_calendars_note">Velg enhetskalenderne dine på nytt hvis du bruker den funksjonen.</string>
     <string name="restore_error_title">Gjenoppretting mislyktes</string>
-    <string name="restore_error_version_too_new">Denne sikkerhetskopien ble laget med en nyere versjon av KashCal. Oppdater KashCal og prøv igjen.</string>
-    <string name="restore_error_malformed_json">Denne filen er ikke en gyldig KashCal-sikkerhetskopi.</string>
+    <string name="restore_error_version_too_new">Denne sikkerhetskopien ble laget med en nyere versjon av ChronCal. Oppdater ChronCal og prøv igjen.</string>
+    <string name="restore_error_malformed_json">Denne filen er ikke en gyldig ChronCal-sikkerhetskopi.</string>
     <string name="restore_error_invalid_value">Sikkerhetskopien inneholder ugyldige data og kan ikke gjenopprettes.</string>
     <string name="restore_error_apply_failure">Noe gikk galt under gjenopprettingen. Ingen endringer ble lagret.</string>
     <string name="backup_error_build_failed">Sikkerhetskopieringen mislyktes</string>
@@ -337,7 +334,7 @@
     <string name="status_failed_to_parse">⚠ %1$d kunne ikke tolkes</string>
     <string name="status_built_with_love">Laget med kjærlighet</string>
     <string name="status_in_austin">i Austin</string>
-    <string name="status_version">KashCal v%1$s</string>
+    <string name="status_version">ChronCal v%1$s</string>
 
     <!-- ==================== Success Messages ==================== -->
     <string name="success_sync_complete">Synkronisering fullført</string>
@@ -376,16 +373,16 @@
     <string name="caldav_error_no_calendars">Ingen kalendere funnet på denne serveren.</string>
     <string name="caldav_error_unexpected">Uventet feil. Prøv igjen.</string>
     <string name="caldav_error_with_lan_hint">%1$s\n\nHvis dette er en server på det lokale nettverket ditt, må du tillate tilgang til lokalt nettverk for å koble til.</string>
-    <string name="caldav_error_connection_refused_insecure">Serveren videresendte tilkoblingen til et sted KashCal ikke følger (en ukryptert adresse eller en omdirigeringssløyfe), så KashCal stoppet før passordet ditt ble sendt. Sjekk serveradressen.</string>
+    <string name="caldav_error_connection_refused_insecure">Serveren videresendte tilkoblingen til et sted ChronCal ikke følger (en ukryptert adresse eller en omdirigeringssløyfe), så ChronCal stoppet før passordet ditt ble sendt. Sjekk serveradressen.</string>
     <string name="caldav_error_sign_in_again_mismatch">Dette er en annen konto. Logg inn med brukernavnet og serveren denne kontoen bruker.</string>
     <string name="local_network_banner_title">Tilgang til lokalt nettverk kreves</string>
-    <string name="local_network_banner_body">Denne serveren ser ut til å være på det lokale nettverket ditt. Tillat tilgang til lokalt nettverk så KashCal kan koble til den.</string>
+    <string name="local_network_banner_body">Denne serveren ser ut til å være på det lokale nettverket ditt. Tillat tilgang til lokalt nettverk så ChronCal kan koble til den.</string>
     <string name="local_network_banner_allow">Tillat tilgang</string>
     <string name="local_network_banner_dismiss">Ikke nå</string>
     <string name="hub_app_permissions">App-tillatelser</string>
     <string name="status_allowed">Tillatt</string>
     <string name="permission_name_notifications">Varsler</string>
-    <string name="permission_why_notifications">Så KashCal kan minne deg på hendelsene dine. Uten den forblir påminnelser tause.</string>
+    <string name="permission_why_notifications">Så ChronCal kan minne deg på hendelsene dine. Uten den forblir påminnelser tause.</string>
     <string name="permission_name_contacts">Kontakter</string>
     <string name="permission_why_contacts">Foreslår gjester mens du legger til personer i en hendelse, og viser kontakters bursdager. Kontaktene dine forblir på enheten din.</string>
     <string name="permission_name_calendars">Kalendere</string>
@@ -412,9 +409,9 @@
     <string name="error_migration_title">Oppdateringsfeil</string>
     <string name="error_migration_failed">Oppdatering av appdata mislyktes. Installer appen på nytt.</string>
     <string name="error_permission_notification_title">Aktiver varsler?</string>
-    <string name="error_permission_notification">KashCal trenger varslingstillatelse for å minne deg på kommende hendelser.</string>
+    <string name="error_permission_notification">ChronCal trenger varslingstillatelse for å minne deg på kommende hendelser.</string>
     <string name="error_permission_alarm_title">Aktiver eksakte alarmer?</string>
-    <string name="error_permission_alarm">KashCal trenger tillatelse for eksakte alarmer for presise påminnelser.</string>
+    <string name="error_permission_alarm">ChronCal trenger tillatelse for eksakte alarmer for presise påminnelser.</string>
     <string name="error_permission_storage">Lagringstillatelse kreves for import/eksport.</string>
     <string name="error_device_calendar_title">Kalenderfeil</string>
     <string name="error_device_calendar_write_failed">Kunne ikke lagre til enhetskalender. Prøv igjen.</string>
@@ -449,7 +446,7 @@
     <string name="cd_time_entry_keyboard">Angi nøyaktig tid</string>
     <string name="time_entry_dialog_title">Angi tid</string>
     <string name="time_entry_tap_to_edit">Trykk for å redigere</string>
-    <string name="cd_version_info">KashCal versjon %1$s</string>
+    <string name="cd_version_info">ChronCal versjon %1$s</string>
     <string name="cd_about_setting">Om %1$s</string>
     <string name="cd_color_slider">Fargeskyder, nå %1$s</string>
     <string name="cd_color_slider_state">%1$s, %2$d grader</string>
@@ -528,7 +525,7 @@
     <string name="help_app_password_step_5">5. Klikk Generer og kopier hit</string>
 
     <!-- ==================== Notification Permission Dialog ==================== -->
-    <string name="dialog_notification_permission_message">KashCal trenger varslingstillatelse for å minne deg på kommende hendelser.</string>
+    <string name="dialog_notification_permission_message">ChronCal trenger varslingstillatelse for å minne deg på kommende hendelser.</string>
     <string name="dialog_notification_permission_settings_hint">Du kan endre dette senere i Innstillinger.</string>
 
     <!-- ==================== Accounts Screen ==================== -->
@@ -615,7 +612,7 @@
     <string name="account_detail_discover_calendars">Oppdag nye kalendere</string>
     <string name="account_detail_change_password">Endre passord</string>
     <string name="account_detail_sign_in_again">Logg inn igjen</string>
-    <string name="account_detail_sign_in_again_subtitle">KashCal har ikke lenger passordet til denne kontoen. Logg inn for å synkronisere igjen. Kalenderne og hendelsene dine beholdes.</string>
+    <string name="account_detail_sign_in_again_subtitle">ChronCal har ikke lenger passordet til denne kontoen. Logg inn for å synkronisere igjen. Kalenderne og hendelsene dine beholdes.</string>
     <string name="account_detail_sign_out">Logg ut</string>
     <string name="account_detail_never_synced">Aldri synkronisert</string>
     <string name="account_detail_last_success">Sist vellykket: %1$s</string>
@@ -633,8 +630,8 @@
     <string name="change_password_label_default">Passord</string>
 
     <!-- ==================== System Account ==================== -->
-    <string name="kashcal_account_label">KashCal</string>
-    <string name="kashcal_contacts_account_label">KashCal Kontakter</string>
+    <string name="kashcal_account_label">ChronCal</string>
+    <string name="kashcal_contacts_account_label">ChronCal Kontakter</string>
 
     <!-- ==================== Settings Screen ==================== -->
     <string name="settings_device_calendars">Enhetskalendere</string>
@@ -678,7 +675,7 @@
     <string name="calendar_backup_folder">Mappe</string>
     <string name="calendar_backup_change">Endre</string>
     <string name="calendar_backup_frequency">Hyppighet</string>
-    <string name="calendar_backup_frequency_info">Sikkerhetskopier kan bli forsinket: Android holder tilbake bakgrunnsarbeid når telefonen er inaktiv, eller når KashCal ikke har vært åpnet på en stund.</string>
+    <string name="calendar_backup_frequency_info">Sikkerhetskopier kan bli forsinket: Android holder tilbake bakgrunnsarbeid når telefonen er inaktiv, eller når ChronCal ikke har vært åpnet på en stund.</string>
     <string name="calendar_backup_copies">Kopier som beholdes</string>
     <string name="calendar_backup_copies_explained">Hver sikkerhetskopi beholder den forrige filen som en datert kopi. Når det er flere enn dette antallet, slettes de eldste. Den nyeste filen har alltid kalenderens navn.</string>
     <string name="calendar_backup_copies_fewer">Behold færre kopier</string>
@@ -702,18 +699,18 @@
     </plurals>
     <string name="calendar_backup_now">Sikkerhetskopier nå</string>
     <string name="calendar_backup_running">Sikkerhetskopierer…</string>
-    <string name="calendar_backup_footer_overwrites">KashCal overskriver disse filene ved hver sikkerhetskopiering, så endringer gjort i andre apper blir ikke bevart. Bruk «Importer hendelser fra fil» for å gjenopprette en kalender.</string>
+    <string name="calendar_backup_footer_overwrites">ChronCal overskriver disse filene ved hver sikkerhetskopiering, så endringer gjort i andre apper blir ikke bevart. Bruk «Importer hendelser fra fil» for å gjenopprette en kalender.</string>
     <string name="calendar_backup_off_files_stay">Eksisterende filer blir liggende i %1$s.</string>
     <string name="calendar_backup_folder_unreachable">Får ikke tilgang til %1$s. Den kan ha blitt flyttet, slettet eller koblet fra.</string>
     <string name="calendar_backup_error_unsupported">Kan ikke lagre filer i %1$s. Velg en annen mappe.</string>
     <string name="calendar_backup_choose_again">Velg på nytt</string>
-    <string name="calendar_backup_pick_refused">KashCal kan ikke bruke den mappen. Velg en annen.</string>
-    <string name="calendar_backup_pick_cannot_create">KashCal kan ikke opprette filer i den mappen. Velg en annen.</string>
+    <string name="calendar_backup_pick_refused">ChronCal kan ikke bruke den mappen. Velg en annen.</string>
+    <string name="calendar_backup_pick_cannot_create">ChronCal kan ikke opprette filer i den mappen. Velg en annen.</string>
     <string name="calendar_backup_failed_title">Sikkerhetskopiering av kalendere mislyktes</string>
     <string name="calendar_backup_folder_unnamed">sikkerhetskopimappen</string>
     <string name="calendar_backup_alert_unreachable">Får ikke tilgang til %1$s. Trykk for å velge mappen på nytt.</string>
     <string name="calendar_backup_alert_unsupported">Kan ikke lagre filer i %1$s. Trykk for å velge en annen mappe.</string>
-    <string name="calendar_backup_alert_file_retry">Kunne ikke lagre %1$s. KashCal prøver igjen ved neste sikkerhetskopiering.</string>
+    <string name="calendar_backup_alert_file_retry">Kunne ikke lagre %1$s. ChronCal prøver igjen ved neste sikkerhetskopiering.</string>
     <string name="calendar_backup_every_hour">Hver time</string>
     <string name="calendar_backup_every_day">Hver dag</string>
     <plurals name="calendar_backup_every_hours">
@@ -729,11 +726,11 @@
     <string name="calendar_backup_interval_too_short">Velg minst 1 time.</string>
     <string name="calendar_backup_interval_too_long">Velg 30 dager eller mindre.</string>
     <plurals name="calendar_backup_alert_files_retry">
-        <item quantity="one">Kunne ikke lagre %d kalender. KashCal prøver igjen ved neste sikkerhetskopiering.</item>
-        <item quantity="other">Kunne ikke lagre %d kalendere. KashCal prøver igjen ved neste sikkerhetskopiering.</item>
+        <item quantity="one">Kunne ikke lagre %d kalender. ChronCal prøver igjen ved neste sikkerhetskopiering.</item>
+        <item quantity="other">Kunne ikke lagre %d kalendere. ChronCal prøver igjen ved neste sikkerhetskopiering.</item>
     </plurals>
-    <string name="calendar_backup_notifications_app_off">Varsler er slått av for KashCal, så KashCal kan ikke varsle deg hvis en sikkerhetskopiering mislykkes.</string>
-    <string name="calendar_backup_notifications_channel_off">Varsler om sikkerhetskopiering er slått av, så KashCal kan ikke varsle deg hvis en sikkerhetskopiering mislykkes.</string>
+    <string name="calendar_backup_notifications_app_off">Varsler er slått av for ChronCal, så ChronCal kan ikke varsle deg hvis en sikkerhetskopiering mislykkes.</string>
+    <string name="calendar_backup_notifications_channel_off">Varsler om sikkerhetskopiering er slått av, så ChronCal kan ikke varsle deg hvis en sikkerhetskopiering mislykkes.</string>
     <string name="calendar_backup_open_settings">Åpne innstillinger</string>
     <string name="calendar_backup_not_now">Ikke nå</string>
     <plurals name="calendar_backup_row_calendars_failed">
@@ -770,7 +767,7 @@
     <string name="cd_calendar_notifications_device_info">Om varsler fra enhetskalendere</string>
     <string name="cd_device_calendar_notifications">Varsler fra enhetskalendere</string>
     <string name="calendar_notifications_hidden">Skjult</string>
-    <string name="calendar_notifications_app_off">Varsler for KashCal er slått av i systeminnstillingene, så ingen kalender kan varsle deg.</string>
+    <string name="calendar_notifications_app_off">Varsler for ChronCal er slått av i systeminnstillingene, så ingen kalender kan varsle deg.</string>
     <string name="calendar_notifications_reminders_off">Hendelsespåminnelser er slått av i systeminnstillingene, så ingen påminnelser kan vises.</string>
     <string name="cd_notifications_off">varsler av</string>
     <string name="settings_not_set">Ikke satt</string>
@@ -850,7 +847,7 @@
     <string name="device_calendars_intro">Fra Google, Outlook og andre synkroniseringsapper på denne enheten.</string>
     <string name="device_calendars_show_switch">Aktiver</string>
     <string name="cd_device_calendars_switch">Aktiver enhetskalendere</string>
-    <string name="device_calendars_access_off">Kalendertilgang er slått av for KashCal.</string>
+    <string name="device_calendars_access_off">Kalendertilgang er slått av for ChronCal.</string>
     <string name="device_calendars_pick_hint">Velg kalendere som skal vises.</string>
     <string name="device_calendars_empty">Fant ingen kalendere.</string>
     <string name="device_calendars_local">Lokal</string>
@@ -1612,7 +1609,7 @@
     <string name="share_availability_block_separator">", "</string>
     <string name="share_availability_time_range">%1$s – %2$s</string>
     <string name="share_availability_empty">Ingen ledige blokker på minst én time i det valgte intervallet.</string>
-    <string name="share_from_kashcal_footer">Delt fra KashCal</string>
+    <string name="share_from_kashcal_footer">Delt fra ChronCal</string>
     <string name="share_availability_chooser_title">Del tilgjengelighet</string>
     <string name="share_availability_share_failed">Ingen app tilgjengelig for deling</string>
     <string name="share_availability_window_section">Periode</string>
@@ -1627,7 +1624,7 @@
     <string name="share_as_card_chip_standard">Standard</string>
     <string name="share_as_card_chip_celebration">Feiring</string>
     <string name="share_as_card_send">Send</string>
-    <string name="share_as_card_attribution">Laget med KashCal</string>
+    <string name="share_as_card_attribution">Laget med ChronCal</string>
     <string name="share_as_card_all_day">Hele dagen</string>
     <string name="share_as_card_chooser_title">Del hendelse</string>
     <string name="share_as_card_share_failed">Kunne ikke dele kortet</string>

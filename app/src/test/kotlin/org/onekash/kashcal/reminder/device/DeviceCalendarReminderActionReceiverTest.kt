@@ -72,7 +72,7 @@ class DeviceCalendarReminderActionReceiverTest {
     @Test
     fun `snooze action constant matches notification manager`() {
         assertEquals(
-            "org.onekash.kashcal.DEVICE_SNOOZE_REMINDER",
+            "com.hellcatua.chroncal.DEVICE_SNOOZE_REMINDER",
             DeviceCalendarReminderNotificationManager.ACTION_DEVICE_SNOOZE
         )
     }
@@ -80,7 +80,7 @@ class DeviceCalendarReminderActionReceiverTest {
     @Test
     fun `dismiss action constant matches notification manager`() {
         assertEquals(
-            "org.onekash.kashcal.DEVICE_DISMISS_REMINDER",
+            "com.hellcatua.chroncal.DEVICE_DISMISS_REMINDER",
             DeviceCalendarReminderNotificationManager.ACTION_DEVICE_DISMISS
         )
     }

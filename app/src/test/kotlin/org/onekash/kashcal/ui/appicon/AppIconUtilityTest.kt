@@ -18,7 +18,7 @@ import kotlin.concurrent.thread
 /**
  * Tests [AppIconUtility]'s component state against Robolectric's PackageManager, at API 32 (one
  * call per component) and API 34 (one batch): fresh-install detection, switching between the
- * static presets and the date icon, keeping exactly one alias enabled, the date refresh, and the
+ * default and the date icon, keeping exactly one alias enabled, the date refresh, and the
  * lock that serializes switches.
  */
 @RunWith(RobolectricTestRunner::class)
@@ -30,7 +30,8 @@ class AppIconUtilityTest {
     private val oct7 = LocalDate.of(2026, 10, 7)
     private val oct8 = LocalDate.of(2026, 10, 8)
 
-    private fun component(suffix: String) = ComponentName(context, context.packageName + suffix)
+    // Spelled out instead of asking LauncherAliases, so a wrong name there fails here.
+    private fun component(suffix: String) = ComponentName(context, "org.onekash.kashcal$suffix")
 
     private fun stateOf(suffix: String): Int = pm.getComponentEnabledSetting(component(suffix))
 
@@ -81,11 +82,12 @@ class AppIconUtilityTest {
     }
 
     @Test
-    fun `switching to a supporter icon makes it the active preset`() {
+    fun `switching from the date icon back to DEFAULT makes it the active preset`() {
         val utility = AppIconUtility(context)
-        utility.setAppIcon(AppIconPreset.SUPPORTER, oct7)
-        assertEquals(AppIconPreset.SUPPORTER, utility.currentPreset())
-        assertEquals(listOf(".MainActivitySupporter"), enabledAliases())
+        utility.setAppIcon(AppIconPreset.TODAYS_DATE, oct7)
+        utility.setAppIcon(AppIconPreset.DEFAULT, oct7)
+        assertEquals(AppIconPreset.DEFAULT, utility.currentPreset())
+        assertEquals(listOf(DEFAULT_ALIAS), enabledAliases())
     }
 
     @Test
@@ -158,12 +160,12 @@ class AppIconUtilityTest {
     @Test
     fun `on API 31 and 32 the target is enabled before any alias is disabled`() {
         val writer = RecordingWriter(realWriter())
-        AppIconUtility(context, writer, sdkInt = 32).setAppIcon(AppIconPreset.SUPPORTER, oct7)
+        AppIconUtility(context, writer, sdkInt = 32).setAppIcon(AppIconPreset.TODAYS_DATE, oct7)
 
         assertEquals(0, writer.batches.size)
         assertEquals(LauncherAliases.ALL.size, writer.singles.size)
         assertEquals(
-            component(".MainActivitySupporter") to PackageManager.COMPONENT_ENABLED_STATE_ENABLED,
+            component(".MainActivityDay7") to PackageManager.COMPONENT_ENABLED_STATE_ENABLED,
             writer.singles.first(),
         )
         assertTrue(
@@ -192,10 +194,11 @@ class AppIconUtilityTest {
         utility.refreshDateIcon(oct8)
         assertEquals(0, writer.writeCount)
 
-        AppIconUtility(context).setAppIcon(AppIconPreset.SUPPORTER, oct7)
+        // DEFAULT picked by hand: explicitly enabled, every other alias explicitly disabled.
+        AppIconUtility(context).setAppIcon(AppIconPreset.DEFAULT, oct7)
         utility.refreshDateIcon(oct8)
         assertEquals(0, writer.writeCount)
-        assertEquals(listOf(".MainActivitySupporter"), enabledAliases())
+        assertEquals(listOf(DEFAULT_ALIAS), enabledAliases())
     }
 
     @Test
@@ -266,9 +269,9 @@ class AppIconUtilityTest {
         AppIconUtility(context).refreshDateIcon(oct8)
         assertEquals(listOf(DEFAULT_ALIAS), enabledAliases())
 
-        enableOnly(".MainActivitySupporter", ".MainActivityDay8")
+        enableOnly(DEFAULT_ALIAS, ".MainActivityDay8")
         AppIconUtility(context).refreshDateIcon(oct8)
-        assertEquals(listOf(".MainActivitySupporter"), enabledAliases())
+        assertEquals(listOf(DEFAULT_ALIAS), enabledAliases())
     }
 
     @Test
@@ -288,7 +291,7 @@ class AppIconUtilityTest {
             val writer = RecordingWriter(realWriter(), beforeWrite = { Thread.sleep(1) })
             val a = AppIconUtility(context, writer, sdkInt = 32)
             val b = AppIconUtility(context, writer, sdkInt = 32)
-            val t1 = thread { a.setAppIcon(AppIconPreset.SUPPORTER, oct7) }
+            val t1 = thread { a.setAppIcon(AppIconPreset.DEFAULT, oct7) }
             val t2 = thread { b.setAppIcon(AppIconPreset.TODAYS_DATE, oct8) }
             t1.join(10_000)
             t2.join(10_000)

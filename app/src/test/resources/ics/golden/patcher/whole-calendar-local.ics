@@ -1,6 +1,6 @@
 BEGIN:VCALENDAR
 VERSION:2.0
-PRODID:-//KashCal//KashCal 2.0//EN
+PRODID:-//ChronCal//ChronCal 2.0//EN
 CALSCALE:GREGORIAN
 X-WR-CALNAME:Golden calendar
 VTIMEZONE America/New_York

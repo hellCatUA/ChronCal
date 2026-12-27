@@ -22,7 +22,15 @@ object ExternalLinks {
     const val ONEKASH_LABS = "https://onekash.org/"
     const val KASHPASS = "https://kashpass.onekash.org/"
     const val KASHCAKE = "https://kashcake.onekash.org/"
-    const val SOURCE = "https://github.com/KashCal/KashCal"
+    const val SOURCE = "https://github.com/hellCatUA/ChronCal"
+
+    /**
+     * Whether to show what the maker of KashCal offers: the KashCal Booking waitlist, the other
+     * OneKash Labs apps and the donation prompts outside About. ChronCal is built from KashCal but
+     * isn't theirs, so they are off. The code behind the flag stays as KashCal has it, which keeps
+     * merging KashCal's updates easy.
+     */
+    const val SHOW_KASHCAL_OFFERS = false
 
     /**
      * Opens [url] in an external handler, or logs and returns false when none exists. Adds

@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">KashCal</string>
+    <string name="app_name">ChronCal</string>
 
     <!-- ==================== Widget ==================== -->
     <string name="widget_name">ယနေ့ အစီအစဉ်</string>
@@ -171,7 +171,7 @@
     <string name="settings_theme_light_desc">အမြဲ အလင်း</string>
     <string name="settings_theme_dark_desc">အမြဲ အမှောင်</string>
     <string name="settings_accent_color">အသားပေးအရောင်</string>
-    <string name="settings_accent_color_brand">KashCal စိမ်းပြာရောင်</string>
+    <string name="settings_accent_color_brand">ChronCal စိမ်းပြာရောင်</string>
     <string name="settings_accent_color_dynamic">အလိုအလျောက်</string>
     <string name="settings_accent_color_dynamic_desc">သင့်စက်ပစ္စည်း၏ Material You အရောင်များကို လိုက်နာပါ</string>
     <string name="settings_widgets_section">ဝိဂျက်များ</string>
@@ -185,11 +185,8 @@
     <string name="settings_widget_theme_follow_app_desc">အက်ပ်၏ အလင်း သို့မဟုတ် အမှောင် အသွင်အပြင်နှင့် ကိုက်ညီအောင်ပြုပါ</string>
     <string name="settings_app_icon">အက်ပ် အိုင်ကွန်</string>
     <string name="app_icon_default">မူရင်း</string>
-    <string name="app_icon_supporter">ပံ့ပိုးသူ</string>
-    <string name="app_icon_supporter_calendar">ပံ့ပိုးသူ၊ ပြက္ခဒိန်ဟု အမည်တပ်ထားသည်</string>
     <string name="app_icon_todays_date">ယနေ့ ရက်စွဲ</string>
     <string name="app_icon_label_calendar">ပြက္ခဒိန်</string>
-    <string name="app_icon_support_cta">KashCal ကို ပံ့ပိုးပါ</string>
     <string name="app_icon_switch_note">အိုင်ကွန်ပြောင်းလဲခြင်းသည် အက်ပ်ကို ပြန်စတင်စေနိုင်သည်။ အကြောင်းကြားချက်များသည် မူရင်း အိုင်ကွန်နှင့် အမည်ကို အမြဲ အသုံးပြုသည်။</string>
     <string name="settings_time_format">အချိန်ပုံစံ</string>
     <string name="settings_start_week_on">အပတ်စ ရက်</string>
@@ -219,7 +216,7 @@
     <string name="debug_report_item_exits">အက်ပ် မကြာသေးမီက ပိတ်သွားရသည့် အကြောင်းရင်း</string>
     <string name="debug_report_item_exits_detail">ပျက်ကျမှု၊ တုံ့ပြန်မှုရပ်ခြင်း၊ မမ်မိုရီနည်းခြင်း</string>
     <string name="debug_report_item_log">အက်ပ်မှတ်တမ်း</string>
-    <string name="debug_report_item_log_detail">ပျက်ကျမှု အသေးစိတ်များ အပါအဝင် KashCal ၏ ကိုယ်ပိုင် မက်ဆေ့ချ်များ</string>
+    <string name="debug_report_item_log_detail">ပျက်ကျမှု အသေးစိတ်များ အပါအဝင် ChronCal ၏ ကိုယ်ပိုင် မက်ဆေ့ချ်များ</string>
     <string name="debug_report_item_sync_detail">မကြာသေးမီက ချိန်ကိုက်မှုများ၊ ၄၈ နာရီ အထိ</string>
     <string name="debug_report_item_pending">စောင့်ဆိုင်းနေသော ပြောင်းလဲမှုများ</string>
     <string name="debug_report_item_pending_detail">သင့်ဆာဗာသို့ မပို့ရသေးသော ပြင်ဆင်မှုများ</string>
@@ -232,14 +229,14 @@
 
     <!-- ==================== App Lock (Privacy) ==================== -->
     <string name="app_lock_label">အက်ပ်လော့ခ်</string>
-    <string name="settings_app_lock_info">KashCal ကို ဖွင့်ရန် စက်ပစ္စည်း အထောက်အထားစိစစ်ခြင်း လိုအပ်သည်။</string>
+    <string name="settings_app_lock_info">ChronCal ကို ဖွင့်ရန် စက်ပစ္စည်း အထောက်အထားစိစစ်ခြင်း လိုအပ်သည်။</string>
     <string name="app_lock_veil_locked">လော့ခ်ချထားသည်</string>
     <string name="app_lock_veil_unlock">လော့ခ်ဖွင့်ရန်</string>
     <string name="app_lock_veil_footnote">လက်ဗွေ၊ မျက်နှာ သို့မဟုတ် မျက်နှာပြင်လော့ခ်</string>
     <string name="app_lock_prompt_title">သင့်အစီအစဉ်များကို ကြည့်ရန် လော့ခ်ဖွင့်ပါ</string>
     <string name="app_lock_enroll_message">အက်ပ်လော့ခ်ကို သုံးရန် စနစ်ဆက်တင်များတွင် လက်ဗွေ၊ မျက်နှာ သို့မဟုတ် မျက်နှာပြင်လော့ခ် တစ်ခု သတ်မှတ်ပါ။</string>
     <string name="app_lock_unsupported_message">ဤစက်ပစ္စည်းသည် အက်ပ်လော့ခ်ကို သုံးမရပါ။</string>
-    <string name="app_lock_enabled_message">အက်ပ်လော့ခ် ဖွင့်ထားသည်။ နောက်တစ်ကြိမ် ဖွင့်သည့်အခါ KashCal က သင့်အား အထောက်အထားစိစစ်ရန် တောင်းဆိုပါမည်။</string>
+    <string name="app_lock_enabled_message">အက်ပ်လော့ခ် ဖွင့်ထားသည်။ နောက်တစ်ကြိမ် ဖွင့်သည့်အခါ ChronCal က သင့်အား အထောက်အထားစိစစ်ရန် တောင်းဆိုပါမည်။</string>
     <string name="app_lock_disable_prompt_title">အက်ပ်လော့ခ်ကို ပိတ်ရန် လော့ခ်ဖွင့်ပါ</string>
 
     <!-- ==================== Backup &amp; Restore Settings ==================== -->
@@ -248,15 +245,15 @@
     <string name="restore_settings_label">ဆက်တင်များ ပြန်ယူပါ</string>
     <string name="restore_settings_subtitle">JSON အရန်ကူးဖိုင်မှ</string>
     <string name="restore_confirm_title">အရန်ဖိုင် ပြန်ယူမလား?</string>
-    <string name="restore_confirm_from">KashCal %1$s, %2$s မှ အရန်ဖိုင်</string>
+    <string name="restore_confirm_from">ChronCal %1$s, %2$s မှ အရန်ဖိုင်</string>
     <string name="restore_confirm_message_prefs_only">သင့်ရှေးချယ်မှုများကို တင်သွင်းပါမည်။</string>
     <string name="action_restore">ပြန်ယူ</string>
     <string name="restore_success_title">ပြန်ယူခြင်း ပြီးဆုံးပါပြီ</string>
     <string name="restore_success_message_prefs_only">ရှေးချယ်မှုများ တင်သွင်းပြီးပါပြီ။</string>
     <string name="restore_success_device_calendars_note">ယင်းအင်္ဂါရပ်ကို အသုံးပြုပါက သင့်စက်၏ ပြက္ခဒိန်များကို ပြန်ရွေးပါ။</string>
     <string name="restore_error_title">ပြန်ယူခြင်း မအောင်မြင်ပါ</string>
-    <string name="restore_error_version_too_new">ဤအရန်ဖိုင်ကို KashCal ဗားရှင်းအသစ်ဖြင့် ပြုလုပ်ထားပါသည်။ KashCal ကို အပ်ဒိတ်လုပ်ပြီး ထပ်ကြိုးစားပါ။</string>
-    <string name="restore_error_malformed_json">ဤဖိုင်သည် မှန်ကန်သော KashCal အရန်ဖိုင် မဟုတ်ပါ။</string>
+    <string name="restore_error_version_too_new">ဤအရန်ဖိုင်ကို ChronCal ဗားရှင်းအသစ်ဖြင့် ပြုလုပ်ထားပါသည်။ ChronCal ကို အပ်ဒိတ်လုပ်ပြီး ထပ်ကြိုးစားပါ။</string>
+    <string name="restore_error_malformed_json">ဤဖိုင်သည် မှန်ကန်သော ChronCal အရန်ဖိုင် မဟုတ်ပါ။</string>
     <string name="restore_error_invalid_value">ဤအရန်ဖိုင်တွင် မမှန်ကန်သော ဒေတာ ပါဝင်နေပြီး ပြန်ယူ၍မရပါ။</string>
     <string name="restore_error_apply_failure">အရန်ဖိုင် အသုံးချနေစဉ် တစ်စုံတစ်ရာ မှားယွင်းခဲ့သည်။ အပြောင်းအလဲများ မသိမ်းဆည်းခဲ့ပါ။</string>
     <string name="backup_error_build_failed">အရန်ကူးယူခြင်း မအောင်မြင်ပါ</string>
@@ -336,7 +333,7 @@
     <string name="status_failed_to_parse">⚠ %1$d ခု ခွဲခြမ်းစိတ်ဖြာ မအောင်မြင်ပါ</string>
     <string name="status_built_with_love">ချစ်ခြင်းဖြင့် တည်ဆောက်</string>
     <string name="status_in_austin">Austin တွင်</string>
-    <string name="status_version">KashCal v%1$s</string>
+    <string name="status_version">ChronCal v%1$s</string>
 
     <!-- ==================== Success Messages ==================== -->
     <string name="success_sync_complete">ချိန်ကိုက် ပြီးပါပြီ</string>
@@ -375,16 +372,16 @@
     <string name="caldav_error_no_calendars">ဤဆာဗာတွင် ပြက္ခဒိန်များ မတွေ့ရှိပါ။</string>
     <string name="caldav_error_unexpected">မမျှော်လင့်သော အမှားတစ်ခု။ ထပ်စမ်းကြည့်ပါ။</string>
     <string name="caldav_error_with_lan_hint">%1$s\n\nဤသည်မှာ သင့်ဒေသတွင်း ကွန်ရက်ရှိ ဆာဗာဖြစ်ပါက ချိတ်ဆက်ရန် ဒေသတွင်း ကွန်ရက်သုံးခွင့်ကို ခွင့်ပြုပါ။</string>
-    <string name="caldav_error_connection_refused_insecure">ဆာဗာက ချိတ်ဆက်မှုကို KashCal မလိုက်သည့်နေရာ (ကုဒ်မပြောင်းထားသော လိပ်စာ သို့မဟုတ် လမ်းကြောင်းလွှဲ ပတ်လည်) သို့ လွှဲလိုက်သဖြင့် သင့်စကားဝှက်ကို မပို့မီ KashCal ရပ်လိုက်ပါသည်။ ဆာဗာလိပ်စာကို စစ်ဆေးပါ။</string>
+    <string name="caldav_error_connection_refused_insecure">ဆာဗာက ချိတ်ဆက်မှုကို ChronCal မလိုက်သည့်နေရာ (ကုဒ်မပြောင်းထားသော လိပ်စာ သို့မဟုတ် လမ်းကြောင်းလွှဲ ပတ်လည်) သို့ လွှဲလိုက်သဖြင့် သင့်စကားဝှက်ကို မပို့မီ ChronCal ရပ်လိုက်ပါသည်။ ဆာဗာလိပ်စာကို စစ်ဆေးပါ။</string>
     <string name="caldav_error_sign_in_again_mismatch">ဤအကောင့်သည် မတူညီသော အကောင့်ဖြစ်သည်။ ဤအကောင့်အသုံးပြုသော အသုံးပြုသူအမည်နှင့် ဆာဗာဖြင့် ဝင်ရောက်ပါ။</string>
     <string name="local_network_banner_title">ဒေသတွင်း ကွန်ရက်သုံးခွင့် လိုအပ်သည်</string>
-    <string name="local_network_banner_body">ဤဆာဗာသည် သင့်ဒေသတွင်း ကွန်ရက်ပေါ်တွင် ရှိပုံရသည်။ KashCal က ၎င်းသို့ ချိတ်ဆက်နိုင်ရန် ဒေသတွင်း ကွန်ရက်သုံးခွင့်ကို ခွင့်ပြုပါ။</string>
+    <string name="local_network_banner_body">ဤဆာဗာသည် သင့်ဒေသတွင်း ကွန်ရက်ပေါ်တွင် ရှိပုံရသည်။ ChronCal က ၎င်းသို့ ချိတ်ဆက်နိုင်ရန် ဒေသတွင်း ကွန်ရက်သုံးခွင့်ကို ခွင့်ပြုပါ။</string>
     <string name="local_network_banner_allow">သုံးခွင့်ပြု</string>
     <string name="local_network_banner_dismiss">ယခုမလို</string>
     <string name="hub_app_permissions">အက်ပ် ခွင့်ပြုချက်များ</string>
     <string name="status_allowed">ခွင့်ပြုထားသည်</string>
     <string name="permission_name_notifications">အသိပေးချက်များ</string>
-    <string name="permission_why_notifications">KashCal က သင့်ပွဲများအကြောင်း သတိပေးနိုင်ရန်။ ၎င်းမပါဘဲ သတိပေးချက်များ တိတ်ဆိတ်နေမည်။</string>
+    <string name="permission_why_notifications">ChronCal က သင့်ပွဲများအကြောင်း သတိပေးနိုင်ရန်။ ၎င်းမပါဘဲ သတိပေးချက်များ တိတ်ဆိတ်နေမည်။</string>
     <string name="permission_name_contacts">အဆက်အသွယ်များ</string>
     <string name="permission_why_contacts">ပွဲတစ်ခုသို့ လူများ ထည့်သွင်းသောအခါ ဧည့်သည်များ အကြံပြုပြီး အဆက်အသွယ် မွေးနေ့များ ပြသသည်။ သင့်အဆက်အသွယ်များ သင့်စက်ပစ္စည်းတွင်သာ ရှိနေမည်။</string>
     <string name="permission_name_calendars">ပြက္ခဒိန်များ</string>
@@ -411,9 +408,9 @@
     <string name="error_migration_title">အပ်ဒိတ် အမှား</string>
     <string name="error_migration_failed">အက်ပ်ဒေတာ အပ်ဒိတ်လုပ်ရန် မအောင်မြင်ပါ။ အက်ပ်ကို ပြန်လည်ထည့်သွင်းပါ။</string>
     <string name="error_permission_notification_title">အကြောင်းကြားချက်များ ဖွင့်မလား?</string>
-    <string name="error_permission_notification">KashCal သည် လာမည့်ပွဲများအကြောင်း သတိပေးရန် အကြောင်းကြားခွင့် လိုအပ်ပါသည်။</string>
+    <string name="error_permission_notification">ChronCal သည် လာမည့်ပွဲများအကြောင်း သတိပေးရန် အကြောင်းကြားခွင့် လိုအပ်ပါသည်။</string>
     <string name="error_permission_alarm_title">တိကျသော နှိုးစက် ဖွင့်မလား?</string>
-    <string name="error_permission_alarm">KashCal သည် တိကျသော သတိပေးချက်များအတွက် တိကျသော နှိုးစက်ခွင့်ပြုချက် လိုအပ်ပါသည်။</string>
+    <string name="error_permission_alarm">ChronCal သည် တိကျသော သတိပေးချက်များအတွက် တိကျသော နှိုးစက်ခွင့်ပြုချက် လိုအပ်ပါသည်။</string>
     <string name="error_permission_storage">တင်သွင်း/ထုတ်ယူအတွက် သိုလှောင်ခွင့် လိုအပ်ပါသည်။</string>
     <string name="error_device_calendar_title">ပြက္ခဒိန် အမှား</string>
     <string name="error_device_calendar_write_failed">စက်ပြက္ခဒိန်သို့ သိမ်း၍ မရပါ။ ထပ်ကြိုးစားပါ။</string>
@@ -448,7 +445,7 @@
     <string name="cd_time_entry_keyboard">အချိန်အတိအကျ ထည့်ပါ</string>
     <string name="time_entry_dialog_title">အချိန် ထည့်ပါ</string>
     <string name="time_entry_tap_to_edit">ပြင်ရန် တို့ပါ</string>
-    <string name="cd_version_info">KashCal ဗားရှင်း %1$s</string>
+    <string name="cd_version_info">ChronCal ဗားရှင်း %1$s</string>
     <string name="cd_about_setting">%1$s အကြောင်း</string>
     <string name="cd_color_slider">အရောင်ဆလိုက်ဒါ၊ လက်ရှိ %1$s</string>
     <string name="cd_color_slider_state">%1$s, %2$d ဒီဂရီ</string>
@@ -528,7 +525,7 @@
     <string name="help_app_password_step_5">5. Generate ကို နှိပ်ပြီး ဤနေရာသို့ ကူးယူပါ</string>
 
     <!-- ==================== Notification Permission Dialog ==================== -->
-    <string name="dialog_notification_permission_message">KashCal သည် လာမည့်ပွဲများအကြောင်း သတိပေးရန် အကြောင်းကြားခွင့် လိုအပ်ပါသည်။</string>
+    <string name="dialog_notification_permission_message">ChronCal သည် လာမည့်ပွဲများအကြောင်း သတိပေးရန် အကြောင်းကြားခွင့် လိုအပ်ပါသည်။</string>
     <string name="dialog_notification_permission_settings_hint">ဆက်တင်များတွင် နောက်မှ ပြောင်းလဲနိုင်ပါသည်။</string>
 
     <!-- ==================== Accounts Screen ==================== -->
@@ -615,7 +612,7 @@
     <string name="account_detail_discover_calendars">ပြက္ခဒိန်အသစ်များ ရှာဖွေ</string>
     <string name="account_detail_change_password">စကားဝှက် ပြောင်း</string>
     <string name="account_detail_sign_in_again">ပြန်လည် ဝင်ရောက်</string>
-    <string name="account_detail_sign_in_again_subtitle">KashCal တွင် ဤအကောင့်၏ စကားဝှက် မရှိတော့ပါ။ ပြန်လည် ချိန်ကိုက်ရန် ဝင်ရောက်ပါ။ သင့်ပြက္ခဒိန်များနှင့် ပွဲများ ဆက်ရှိနေပါမည်။</string>
+    <string name="account_detail_sign_in_again_subtitle">ChronCal တွင် ဤအကောင့်၏ စကားဝှက် မရှိတော့ပါ။ ပြန်လည် ချိန်ကိုက်ရန် ဝင်ရောက်ပါ။ သင့်ပြက္ခဒိန်များနှင့် ပွဲများ ဆက်ရှိနေပါမည်။</string>
     <string name="account_detail_sign_out">ထွက်</string>
     <string name="account_detail_never_synced">ချိန်ကိုက်ဖူးခြင်း မရှိ</string>
     <string name="account_detail_last_success">နောက်ဆုံး အောင်မြင်မှု: %1$s</string>
@@ -633,8 +630,8 @@
     <string name="change_password_label_default">စကားဝှက်</string>
 
     <!-- ==================== System Account ==================== -->
-    <string name="kashcal_account_label">KashCal</string>
-    <string name="kashcal_contacts_account_label">KashCal အဆက်အသွယ်များ</string>
+    <string name="kashcal_account_label">ChronCal</string>
+    <string name="kashcal_contacts_account_label">ChronCal အဆက်အသွယ်များ</string>
 
     <!-- ==================== Settings Screen ==================== -->
     <string name="settings_device_calendars">စက် ပြက္ခဒိန်များ</string>
@@ -676,7 +673,7 @@
     <string name="calendar_backup_folder">ဖိုင်တွဲ</string>
     <string name="calendar_backup_change">ပြောင်း</string>
     <string name="calendar_backup_frequency">အကြိမ်ရေ</string>
-    <string name="calendar_backup_frequency_info">အရန်ကူးခြင်းများ နောက်ကျနိုင်သည်။ ဖုန်းကို အသုံးမပြုဘဲ ထားချိန် သို့မဟုတ် KashCal ကို အတော်ကြာ မဖွင့်ရသေးချိန်တွင် Android သည် နောက်ခံလုပ်ငန်းများကို ဆိုင်းငံ့ထားသည်။</string>
+    <string name="calendar_backup_frequency_info">အရန်ကူးခြင်းများ နောက်ကျနိုင်သည်။ ဖုန်းကို အသုံးမပြုဘဲ ထားချိန် သို့မဟုတ် ChronCal ကို အတော်ကြာ မဖွင့်ရသေးချိန်တွင် Android သည် နောက်ခံလုပ်ငန်းများကို ဆိုင်းငံ့ထားသည်။</string>
     <string name="calendar_backup_copies">ထားရှိမည့် မိတ္တူများ</string>
     <string name="calendar_backup_copies_explained">အရန်ကူးခြင်းတိုင်းတွင် ယခင်ဖိုင်ကို ရက်စွဲပါ မိတ္တူအဖြစ် ထားရှိသည်။ ဤအရေအတွက်ထက် ပိုလာပါက အဟောင်းဆုံးများကို ဖျက်သည်။ အသစ်ဆုံးဖိုင်တွင် ပြက္ခဒိန်၏ အမည် အမြဲရှိသည်။</string>
     <string name="calendar_backup_copies_fewer">မိတ္တူ လျှော့ထား</string>
@@ -697,18 +694,18 @@
     </plurals>
     <string name="calendar_backup_now">ယခု အရန်ကူး</string>
     <string name="calendar_backup_running">အရန်ကူးနေသည်…</string>
-    <string name="calendar_backup_footer_overwrites">KashCal သည် အရန်ကူးတိုင်း ဤဖိုင်များကို ထပ်ရေးသောကြောင့် အခြားအက်ပ်များတွင် ပြုလုပ်သော ပြောင်းလဲမှုများ မတည်မြဲပါ။ ပြက္ခဒိန်ကို ပြန်ယူရန် ဖိုင်မှ ပွဲများ တင်သွင်း ကို သုံးပါ။</string>
+    <string name="calendar_backup_footer_overwrites">ChronCal သည် အရန်ကူးတိုင်း ဤဖိုင်များကို ထပ်ရေးသောကြောင့် အခြားအက်ပ်များတွင် ပြုလုပ်သော ပြောင်းလဲမှုများ မတည်မြဲပါ။ ပြက္ခဒိန်ကို ပြန်ယူရန် ဖိုင်မှ ပွဲများ တင်သွင်း ကို သုံးပါ။</string>
     <string name="calendar_backup_off_files_stay">ရှိပြီးသားဖိုင်များ %1$s တွင် ဆက်ရှိနေမည်။</string>
     <string name="calendar_backup_folder_unreachable">%1$s ကို ချိတ်ဆက်၍မရပါ။ ၎င်းကို ရွှေ့ထား၊ ဖျက်ထား သို့မဟုတ် ချိတ်ဆက်မှု ဖြုတ်ထားနိုင်သည်။</string>
     <string name="calendar_backup_error_unsupported">%1$s တွင် ဖိုင်များ သိမ်း၍မရပါ။ အခြားဖိုင်တွဲ ရွေးပါ။</string>
     <string name="calendar_backup_choose_again">ပြန်ရွေး</string>
-    <string name="calendar_backup_pick_refused">KashCal သည် ထိုဖိုင်တွဲကို သုံး၍မရပါ။ အခြားတစ်ခု ရွေးပါ။</string>
-    <string name="calendar_backup_pick_cannot_create">KashCal သည် ထိုဖိုင်တွဲတွင် ဖိုင်များ ဖန်တီး၍မရပါ။ အခြားတစ်ခု ရွေးပါ။</string>
+    <string name="calendar_backup_pick_refused">ChronCal သည် ထိုဖိုင်တွဲကို သုံး၍မရပါ။ အခြားတစ်ခု ရွေးပါ။</string>
+    <string name="calendar_backup_pick_cannot_create">ChronCal သည် ထိုဖိုင်တွဲတွင် ဖိုင်များ ဖန်တီး၍မရပါ။ အခြားတစ်ခု ရွေးပါ။</string>
     <string name="calendar_backup_failed_title">ပြက္ခဒိန် အရန်ကူးခြင်း မအောင်မြင်ပါ</string>
     <string name="calendar_backup_folder_unnamed">အရန်ကူးဖိုင်တွဲ</string>
     <string name="calendar_backup_alert_unreachable">%1$s ကို ချိတ်ဆက်၍မရပါ။ ပြန်ရွေးရန် တို့ပါ။</string>
     <string name="calendar_backup_alert_unsupported">%1$s တွင် ဖိုင်များ သိမ်း၍မရပါ။ အခြားဖိုင်တွဲ ရွေးရန် တို့ပါ။</string>
-    <string name="calendar_backup_alert_file_retry">%1$s ကို သိမ်း၍မရပါ။ KashCal သည် နောက်တစ်ကြိမ် အရန်ကူးချိန်တွင် ထပ်ကြိုးစားပါမည်။</string>
+    <string name="calendar_backup_alert_file_retry">%1$s ကို သိမ်း၍မရပါ။ ChronCal သည် နောက်တစ်ကြိမ် အရန်ကူးချိန်တွင် ထပ်ကြိုးစားပါမည်။</string>
     <string name="calendar_backup_every_hour">နာရီတိုင်း</string>
     <string name="calendar_backup_every_day">နေ့တိုင်း</string>
     <plurals name="calendar_backup_every_hours">
@@ -722,10 +719,10 @@
     <string name="calendar_backup_interval_too_short">အနည်းဆုံး 1 နာရီ ရွေးပါ။</string>
     <string name="calendar_backup_interval_too_long">ရက် 30 သို့မဟုတ် ထို့ထက်နည်းအောင် ရွေးပါ။</string>
     <plurals name="calendar_backup_alert_files_retry">
-        <item quantity="other">ပြက္ခဒိန် %d ခုကို သိမ်း၍မရပါ။ KashCal သည် နောက်တစ်ကြိမ် အရန်ကူးချိန်တွင် ထပ်ကြိုးစားပါမည်။</item>
+        <item quantity="other">ပြက္ခဒိန် %d ခုကို သိမ်း၍မရပါ။ ChronCal သည် နောက်တစ်ကြိမ် အရန်ကူးချိန်တွင် ထပ်ကြိုးစားပါမည်။</item>
     </plurals>
-    <string name="calendar_backup_notifications_app_off">KashCal အတွက် အကြောင်းကြားချက်များ ပိတ်ထားသဖြင့် အရန်ကူးခြင်း မအောင်မြင်ပါက သင့်ကို အကြောင်းမကြားနိုင်ပါ။</string>
-    <string name="calendar_backup_notifications_channel_off">အရန်ကူးခြင်း အကြောင်းကြားချက်များ ပိတ်ထားသဖြင့် အရန်ကူးခြင်း မအောင်မြင်ပါက KashCal က သင့်ကို အကြောင်းမကြားနိုင်ပါ။</string>
+    <string name="calendar_backup_notifications_app_off">ChronCal အတွက် အကြောင်းကြားချက်များ ပိတ်ထားသဖြင့် အရန်ကူးခြင်း မအောင်မြင်ပါက သင့်ကို အကြောင်းမကြားနိုင်ပါ။</string>
+    <string name="calendar_backup_notifications_channel_off">အရန်ကူးခြင်း အကြောင်းကြားချက်များ ပိတ်ထားသဖြင့် အရန်ကူးခြင်း မအောင်မြင်ပါက ChronCal က သင့်ကို အကြောင်းမကြားနိုင်ပါ။</string>
     <string name="calendar_backup_open_settings">ဆက်တင်များ ဖွင့်</string>
     <string name="calendar_backup_not_now">ယခုမလို</string>
     <plurals name="calendar_backup_row_calendars_failed">
@@ -760,7 +757,7 @@
     <string name="cd_calendar_notifications_device_info">စက် ပြက္ခဒိန် အကြောင်းကြားချက်များအကြောင်း</string>
     <string name="cd_device_calendar_notifications">စက် ပြက္ခဒိန် အကြောင်းကြားချက်များ</string>
     <string name="calendar_notifications_hidden">ဖျောက်ထားသည်</string>
-    <string name="calendar_notifications_app_off">စနစ်ဆက်တင်များတွင် KashCal အတွက် အကြောင်းကြားချက်များ ပိတ်ထားသဖြင့် မည်သည့် ပြက္ခဒိန်ကမျှ သင့်ကို အကြောင်းကြားနိုင်မည် မဟုတ်ပါ။</string>
+    <string name="calendar_notifications_app_off">စနစ်ဆက်တင်များတွင် ChronCal အတွက် အကြောင်းကြားချက်များ ပိတ်ထားသဖြင့် မည်သည့် ပြက္ခဒိန်ကမျှ သင့်ကို အကြောင်းကြားနိုင်မည် မဟုတ်ပါ။</string>
     <string name="calendar_notifications_reminders_off">စနစ်ဆက်တင်များတွင် ပွဲသတိပေးချက်များ ပိတ်ထားသဖြင့် မည်သည့် သတိပေးချက်မျှ ပြသနိုင်မည် မဟုတ်ပါ။</string>
     <string name="cd_notifications_off">အကြောင်းကြားချက် ပိတ်ထား</string>
     <string name="settings_not_set">မသတ်မှတ်ရ</string>
@@ -840,7 +837,7 @@
     <string name="device_calendars_intro">ဤစက်ပေါ်ရှိ Google၊ Outlook နှင့် အခြား ချိန်ကိုက်အက်ပ်များမှ။</string>
     <string name="device_calendars_show_switch">ဖွင့်</string>
     <string name="cd_device_calendars_switch">စက် ပြက္ခဒိန်များကို ဖွင့်</string>
-    <string name="device_calendars_access_off">KashCal အတွက် ပြက္ခဒိန် ဝင်ရောက်ခွင့် ပိတ်ထားသည်။</string>
+    <string name="device_calendars_access_off">ChronCal အတွက် ပြက္ခဒိန် ဝင်ရောက်ခွင့် ပိတ်ထားသည်။</string>
     <string name="device_calendars_pick_hint">ပြရန် ပြက္ခဒိန်များ ရွေးပါ။</string>
     <string name="device_calendars_empty">ပြက္ခဒိန် မတွေ့ပါ။</string>
     <string name="device_calendars_local">ဒေသဆိုင်ရာ</string>
@@ -1532,7 +1529,7 @@
     <string name="share_availability_block_separator">", "</string>
     <string name="share_availability_time_range">%1$s – %2$s</string>
     <string name="share_availability_empty">ရွေးချယ်ထားသော အပိုင်းအခြားတွင် အနည်းဆုံး တစ်နာရီ အားလပ်သော အပိုင်းများ မရှိပါ။</string>
-    <string name="share_from_kashcal_footer">KashCal မှ မျှဝေထားသည်</string>
+    <string name="share_from_kashcal_footer">ChronCal မှ မျှဝေထားသည်</string>
     <string name="share_availability_chooser_title">လုပ်ဆောင်နိုင်မှု မျှဝေရန်</string>
     <string name="share_availability_share_failed">မျှဝေရန် အက်ပ် မရှိပါ</string>
     <string name="share_availability_window_section">ကာလ</string>
@@ -1546,7 +1543,7 @@
     <string name="share_as_card_chip_standard">စံ</string>
     <string name="share_as_card_chip_celebration">ပွဲတော်</string>
     <string name="share_as_card_send">ပို့ရန်</string>
-    <string name="share_as_card_attribution">KashCal ဖြင့် ပြုလုပ်ထားသည်</string>
+    <string name="share_as_card_attribution">ChronCal ဖြင့် ပြုလုပ်ထားသည်</string>
     <string name="share_as_card_all_day">တစ်နေကုန်</string>
     <string name="share_as_card_chooser_title">ပွဲကို မျှဝေရန်</string>
     <string name="share_as_card_share_failed">ကတ်ကို မျှဝေ၍ မရပါ</string>

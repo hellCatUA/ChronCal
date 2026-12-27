@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">KashCal</string>
+    <string name="app_name">ChronCal</string>
 
     <!-- ==================== Widget ==================== -->
     <string name="widget_name">Dienos darbotvarkė</string>
@@ -171,7 +171,7 @@
     <string name="settings_theme_light_desc">Visada šviesi</string>
     <string name="settings_theme_dark_desc">Visada tamsi</string>
     <string name="settings_accent_color">Akcento spalva</string>
-    <string name="settings_accent_color_brand">KashCal žalsvai mėlyna</string>
+    <string name="settings_accent_color_brand">ChronCal žalsvai mėlyna</string>
     <string name="settings_accent_color_dynamic">Automatiškai</string>
     <string name="settings_accent_color_dynamic_desc">Sekti įrenginio Material You spalvas</string>
     <string name="settings_widgets_section">Valdikliai</string>
@@ -185,11 +185,8 @@
     <string name="settings_widget_theme_follow_app_desc">Sekti programėlės šviesią arba tamsią išvaizdą</string>
     <string name="settings_app_icon">Programėlės piktograma</string>
     <string name="app_icon_default">Numatytoji</string>
-    <string name="app_icon_supporter">Rėmėjas</string>
-    <string name="app_icon_supporter_calendar">Rėmėjas, pavadinimu Kalendorius</string>
     <string name="app_icon_todays_date">Šiandienos data</string>
     <string name="app_icon_label_calendar">Kalendorius</string>
-    <string name="app_icon_support_cta">Paremti KashCal</string>
     <string name="app_icon_switch_note">Piktogramos keitimas gali paleisti programėlę iš naujo. Pranešimuose visada naudojama numatytoji piktograma ir pavadinimas.</string>
     <string name="settings_time_format">Laiko formatas</string>
     <string name="settings_start_week_on">Savaitės pradžia</string>
@@ -219,7 +216,7 @@
     <string name="debug_report_item_exits">Kodėl programa neseniai užsidarė</string>
     <string name="debug_report_item_exits_detail">Strigtys, užstrigimai, atminties trūkumas</string>
     <string name="debug_report_item_log">Programos žurnalas</string>
-    <string name="debug_report_item_log_detail">Paties KashCal pranešimai, įskaitant strigčių informaciją</string>
+    <string name="debug_report_item_log_detail">Paties ChronCal pranešimai, įskaitant strigčių informaciją</string>
     <string name="debug_report_item_sync_detail">Naujausi sinchronizavimai, iki 48 valandų atgal</string>
     <string name="debug_report_item_pending">Laukiantys pakeitimai</string>
     <string name="debug_report_item_pending_detail">Pakeitimai, dar neišsiųsti į tavo serverį</string>
@@ -232,14 +229,14 @@
 
     <!-- ==================== App Lock (Privacy) ==================== -->
     <string name="app_lock_label">Programos užraktas</string>
-    <string name="settings_app_lock_info">Reikalauti įrenginio tapatybės nustatymo, kad būtų atidaryta KashCal.</string>
+    <string name="settings_app_lock_info">Reikalauti įrenginio tapatybės nustatymo, kad būtų atidaryta ChronCal.</string>
     <string name="app_lock_veil_locked">Užrakinta</string>
     <string name="app_lock_veil_unlock">Atrakinti</string>
     <string name="app_lock_veil_footnote">Piršto antspaudas, veidas arba ekrano užraktas</string>
     <string name="app_lock_prompt_title">Atrakinkite, kad matytumėte savo įvykius</string>
     <string name="app_lock_enroll_message">Sistemos nustatymuose nustatykite piršto antspaudą, veidą arba ekrano užraktą, kad galėtumėte naudoti programos užraktą.</string>
     <string name="app_lock_unsupported_message">Šis įrenginys negali naudoti programos užrakto.</string>
-    <string name="app_lock_enabled_message">Programos užraktas įjungtas. Kitą kartą atidarius KashCal paprašys patvirtinti tapatybę.</string>
+    <string name="app_lock_enabled_message">Programos užraktas įjungtas. Kitą kartą atidarius ChronCal paprašys patvirtinti tapatybę.</string>
     <string name="app_lock_disable_prompt_title">Atrakinkite, kad išjungtumėte programos užraktą</string>
 
     <!-- ==================== Backup &amp; Restore Settings ==================== -->
@@ -248,15 +245,15 @@
     <string name="restore_settings_label">Atkurti nustatymus</string>
     <string name="restore_settings_subtitle">Iš JSON atsarginės kopijos failo</string>
     <string name="restore_confirm_title">Atkurti atsarginę kopiją?</string>
-    <string name="restore_confirm_from">KashCal atsarginė kopija %1$s, %2$s</string>
+    <string name="restore_confirm_from">ChronCal atsarginė kopija %1$s, %2$s</string>
     <string name="restore_confirm_message_prefs_only">Jūsų nuostatos bus importuotos.</string>
     <string name="action_restore">Atkurti</string>
     <string name="restore_success_title">Atkūrimas baigtas</string>
     <string name="restore_success_message_prefs_only">Nuostatos importuotos.</string>
     <string name="restore_success_device_calendars_note">Pasirink įrenginio kalendorius iš naujo, jei naudojiesi šia funkcija.</string>
     <string name="restore_error_title">Atkurti nepavyko</string>
-    <string name="restore_error_version_too_new">Ši atsarginė kopija sukurta naujesne KashCal versija. Atnaujink KashCal ir bandyk dar kartą.</string>
-    <string name="restore_error_malformed_json">Šis failas nėra tinkama KashCal atsarginė kopija.</string>
+    <string name="restore_error_version_too_new">Ši atsarginė kopija sukurta naujesne ChronCal versija. Atnaujink ChronCal ir bandyk dar kartą.</string>
+    <string name="restore_error_malformed_json">Šis failas nėra tinkama ChronCal atsarginė kopija.</string>
     <string name="restore_error_invalid_value">Atsarginės kopijos faile yra netinkamų duomenų, jo atkurti negalima.</string>
     <string name="restore_error_apply_failure">Taikant atsarginę kopiją įvyko klaida. Jokie pakeitimai neišsaugoti.</string>
     <string name="backup_error_build_failed">Nepavyko sukurti atsarginės kopijos</string>
@@ -339,7 +336,7 @@
     <string name="status_failed_to_parse">⚠ Nepavyko apdoroti: %1$d</string>
     <string name="status_built_with_love">Sukurta su meile</string>
     <string name="status_in_austin">Austin mieste</string>
-    <string name="status_version">KashCal v%1$s</string>
+    <string name="status_version">ChronCal v%1$s</string>
 
     <!-- ==================== Success Messages ==================== -->
     <string name="success_sync_complete">Sinchronizavimas baigtas</string>
@@ -378,16 +375,16 @@
     <string name="caldav_error_no_calendars">Šiame serveryje kalendorių nerasta.</string>
     <string name="caldav_error_unexpected">Netikėta klaida. Bandykite dar kartą.</string>
     <string name="caldav_error_with_lan_hint">%1$s\n\nJei tai serveris tavo vietiniame tinkle, leisk prieigą prie vietinio tinklo, kad galėtum prisijungti.</string>
-    <string name="caldav_error_connection_refused_insecure">Serveris nukreipė ryšį ten, kur KashCal neseka (į nešifruotą adresą arba peradresavimų ciklą), todėl KashCal sustojo prieš išsiųsdama tavo slaptažodį. Patikrink serverio adresą.</string>
+    <string name="caldav_error_connection_refused_insecure">Serveris nukreipė ryšį ten, kur ChronCal neseka (į nešifruotą adresą arba peradresavimų ciklą), todėl ChronCal sustojo prieš išsiųsdama tavo slaptažodį. Patikrink serverio adresą.</string>
     <string name="caldav_error_sign_in_again_mismatch">Tai kita paskyra. Prisijunk naudotojo vardu ir serveriu, kuriuos naudoja ši paskyra.</string>
     <string name="local_network_banner_title">Reikia vietinio tinklo prieigos</string>
-    <string name="local_network_banner_body">Panašu, kad šis serveris yra tavo vietiniame tinkle. Leisk prieigą prie vietinio tinklo, kad KashCal galėtų prie jo prisijungti.</string>
+    <string name="local_network_banner_body">Panašu, kad šis serveris yra tavo vietiniame tinkle. Leisk prieigą prie vietinio tinklo, kad ChronCal galėtų prie jo prisijungti.</string>
     <string name="local_network_banner_allow">Leisti prieigą</string>
     <string name="local_network_banner_dismiss">Ne dabar</string>
     <string name="hub_app_permissions">Programos leidimai</string>
     <string name="status_allowed">Leista</string>
     <string name="permission_name_notifications">Pranešimai</string>
-    <string name="permission_why_notifications">Kad KashCal galėtų priminti tau apie įvykius. Be to priminimai liks tylūs.</string>
+    <string name="permission_why_notifications">Kad ChronCal galėtų priminti tau apie įvykius. Be to priminimai liks tylūs.</string>
     <string name="permission_name_contacts">Kontaktai</string>
     <string name="permission_why_contacts">Siūlo svečius, kai prie įvykio pridedi žmonių, ir rodo kontaktų gimtadienius. Tavo kontaktai lieka tavo įrenginyje.</string>
     <string name="permission_name_calendars">Kalendoriai</string>
@@ -414,9 +411,9 @@
     <string name="error_migration_title">Atnaujinimo klaida</string>
     <string name="error_migration_failed">Nepavyko atnaujinti duomenų. Įdiekite programą iš naujo.</string>
     <string name="error_permission_notification_title">Įjungti pranešimus?</string>
-    <string name="error_permission_notification">KashCal reikia pranešimų leidimo, kad galėtų priminti apie įvykius.</string>
+    <string name="error_permission_notification">ChronCal reikia pranešimų leidimo, kad galėtų priminti apie įvykius.</string>
     <string name="error_permission_alarm_title">Leisti tikslius signalus?</string>
-    <string name="error_permission_alarm">KashCal reikia tikslių signalų leidimo tiksliems priminimams.</string>
+    <string name="error_permission_alarm">ChronCal reikia tikslių signalų leidimo tiksliems priminimams.</string>
     <string name="error_permission_storage">Importavimui/eksportavimui reikalingas saugyklos leidimas.</string>
     <string name="error_device_calendar_title">Kalendoriaus klaida</string>
     <string name="error_device_calendar_write_failed">Nepavyko išsaugoti į įrenginio kalendorių. Bandykite dar kartą.</string>
@@ -451,7 +448,7 @@
     <string name="cd_time_entry_keyboard">Įvesti tikslų laiką</string>
     <string name="time_entry_dialog_title">Įvesti laiką</string>
     <string name="time_entry_tap_to_edit">Bakstelėkite, kad redaguotumėte</string>
-    <string name="cd_version_info">KashCal versija %1$s</string>
+    <string name="cd_version_info">ChronCal versija %1$s</string>
     <string name="cd_about_setting">Apie %1$s</string>
     <string name="cd_color_slider">Spalvos slankiklis, dabartinė %1$s</string>
     <string name="cd_color_slider_state">%1$s, %2$d laipsniai</string>
@@ -531,7 +528,7 @@
     <string name="help_app_password_step_5">5. Spauskite „Generuoti" ir nukopijuokite čia</string>
 
     <!-- ==================== Notification Permission Dialog ==================== -->
-    <string name="dialog_notification_permission_message">KashCal reikia pranešimų leidimo, kad primintų apie įvykius.</string>
+    <string name="dialog_notification_permission_message">ChronCal reikia pranešimų leidimo, kad primintų apie įvykius.</string>
     <string name="dialog_notification_permission_settings_hint">Tai galėsite pakeisti vėliau nustatymuose.</string>
 
     <!-- ==================== Accounts Screen ==================== -->
@@ -618,7 +615,7 @@
     <string name="account_detail_discover_calendars">Rasti naujus kalendorius</string>
     <string name="account_detail_change_password">Keisti slaptažodį</string>
     <string name="account_detail_sign_in_again">Prisijungti iš naujo</string>
-    <string name="account_detail_sign_in_again_subtitle">KashCal nebeturi šios paskyros slaptažodžio. Prisijunk, kad vėl sinchronizuotum. Tavo kalendoriai ir įvykiai išliks.</string>
+    <string name="account_detail_sign_in_again_subtitle">ChronCal nebeturi šios paskyros slaptažodžio. Prisijunk, kad vėl sinchronizuotum. Tavo kalendoriai ir įvykiai išliks.</string>
     <string name="account_detail_sign_out">Atsijungti</string>
     <string name="account_detail_never_synced">Nesinchronizuota</string>
     <string name="account_detail_last_success">Paskutinis sinchronizavimas: %1$s</string>
@@ -636,8 +633,8 @@
     <string name="change_password_label_default">Slaptažodis</string>
 
     <!-- ==================== System Account ==================== -->
-    <string name="kashcal_account_label">KashCal</string>
-    <string name="kashcal_contacts_account_label">KashCal Kontaktai</string>
+    <string name="kashcal_account_label">ChronCal</string>
+    <string name="kashcal_contacts_account_label">ChronCal Kontaktai</string>
 
     <!-- ==================== Settings Screen ==================== -->
     <string name="settings_device_calendars">Įrenginio kalendoriai</string>
@@ -685,7 +682,7 @@
     <string name="calendar_backup_folder">Aplankas</string>
     <string name="calendar_backup_change">Keisti</string>
     <string name="calendar_backup_frequency">Dažnumas</string>
-    <string name="calendar_backup_frequency_info">Atsarginės kopijos gali vėluoti: Android sulaiko foninį darbą, kai telefonas nenaudojamas arba KashCal ilgai nebuvo atidaryta.</string>
+    <string name="calendar_backup_frequency_info">Atsarginės kopijos gali vėluoti: Android sulaiko foninį darbą, kai telefonas nenaudojamas arba ChronCal ilgai nebuvo atidaryta.</string>
     <string name="calendar_backup_copies">Kiek kopijų laikyti</string>
     <string name="calendar_backup_copies_explained">Kuriant kiekvieną atsarginę kopiją, ankstesnis failas išlaikomas kaip kopija su data. Kai kopijų daugiau nei šis skaičius, seniausios ištrinamos. Naujausias failas visada pavadintas kalendoriaus vardu.</string>
     <string name="calendar_backup_copies_fewer">Laikyti mažiau kopijų</string>
@@ -715,18 +712,18 @@
     </plurals>
     <string name="calendar_backup_now">Kurti kopiją dabar</string>
     <string name="calendar_backup_running">Kuriama atsarginė kopija…</string>
-    <string name="calendar_backup_footer_overwrites">KashCal perrašo šiuos failus kiekvieno atsarginio kopijavimo metu, todėl kitose programose atlikti pakeitimai neišlieka. Kad atkurtum kalendorių, naudok „Importuoti įvykius iš failo“.</string>
+    <string name="calendar_backup_footer_overwrites">ChronCal perrašo šiuos failus kiekvieno atsarginio kopijavimo metu, todėl kitose programose atlikti pakeitimai neišlieka. Kad atkurtum kalendorių, naudok „Importuoti įvykius iš failo“.</string>
     <string name="calendar_backup_off_files_stay">Esami failai lieka čia: %1$s.</string>
     <string name="calendar_backup_folder_unreachable">Nepasiekiama: %1$s. Galbūt aplankas perkeltas, ištrintas arba atjungtas.</string>
     <string name="calendar_backup_error_unsupported">Negalima įrašyti failų: %1$s. Pasirink kitą aplanką.</string>
     <string name="calendar_backup_choose_again">Pasirinkti iš naujo</string>
-    <string name="calendar_backup_pick_refused">KashCal negali naudoti šio aplanko. Pasirink kitą.</string>
-    <string name="calendar_backup_pick_cannot_create">KashCal negali kurti failų šiame aplanke. Pasirink kitą.</string>
+    <string name="calendar_backup_pick_refused">ChronCal negali naudoti šio aplanko. Pasirink kitą.</string>
+    <string name="calendar_backup_pick_cannot_create">ChronCal negali kurti failų šiame aplanke. Pasirink kitą.</string>
     <string name="calendar_backup_failed_title">Nepavyko sukurti kalendoriaus atsarginės kopijos</string>
     <string name="calendar_backup_folder_unnamed">atsarginių kopijų aplankas</string>
     <string name="calendar_backup_alert_unreachable">Nepasiekiama: %1$s. Bakstelėk, kad pasirinktum iš naujo.</string>
     <string name="calendar_backup_alert_unsupported">Negalima įrašyti failų: %1$s. Bakstelėk, kad pasirinktum kitą aplanką.</string>
-    <string name="calendar_backup_alert_file_retry">Nepavyko išsaugoti %1$s. KashCal bandys dar kartą kito atsarginio kopijavimo metu.</string>
+    <string name="calendar_backup_alert_file_retry">Nepavyko išsaugoti %1$s. ChronCal bandys dar kartą kito atsarginio kopijavimo metu.</string>
     <string name="calendar_backup_every_hour">Kas valandą</string>
     <string name="calendar_backup_every_day">Kasdien</string>
     <plurals name="calendar_backup_every_hours">
@@ -746,13 +743,13 @@
     <string name="calendar_backup_interval_too_short">Pasirink bent 1 valandą.</string>
     <string name="calendar_backup_interval_too_long">Pasirink ne daugiau kaip 30 dienų.</string>
     <plurals name="calendar_backup_alert_files_retry">
-        <item quantity="one">Nepavyko išsaugoti %d kalendoriaus. KashCal bandys dar kartą kito atsarginio kopijavimo metu.</item>
-        <item quantity="few">Nepavyko išsaugoti %d kalendorių. KashCal bandys dar kartą kito atsarginio kopijavimo metu.</item>
-        <item quantity="many">Nepavyko išsaugoti %d kalendoriaus. KashCal bandys dar kartą kito atsarginio kopijavimo metu.</item>
-        <item quantity="other">Nepavyko išsaugoti %d kalendorių. KashCal bandys dar kartą kito atsarginio kopijavimo metu.</item>
+        <item quantity="one">Nepavyko išsaugoti %d kalendoriaus. ChronCal bandys dar kartą kito atsarginio kopijavimo metu.</item>
+        <item quantity="few">Nepavyko išsaugoti %d kalendorių. ChronCal bandys dar kartą kito atsarginio kopijavimo metu.</item>
+        <item quantity="many">Nepavyko išsaugoti %d kalendoriaus. ChronCal bandys dar kartą kito atsarginio kopijavimo metu.</item>
+        <item quantity="other">Nepavyko išsaugoti %d kalendorių. ChronCal bandys dar kartą kito atsarginio kopijavimo metu.</item>
     </plurals>
-    <string name="calendar_backup_notifications_app_off">KashCal pranešimai išjungti, todėl programa negalės tau pranešti, jei nepavyks sukurti atsarginės kopijos.</string>
-    <string name="calendar_backup_notifications_channel_off">Atsarginių kopijų pranešimai išjungti, todėl KashCal negalės tau pranešti, jei nepavyks sukurti atsarginės kopijos.</string>
+    <string name="calendar_backup_notifications_app_off">ChronCal pranešimai išjungti, todėl programa negalės tau pranešti, jei nepavyks sukurti atsarginės kopijos.</string>
+    <string name="calendar_backup_notifications_channel_off">Atsarginių kopijų pranešimai išjungti, todėl ChronCal negalės tau pranešti, jei nepavyks sukurti atsarginės kopijos.</string>
     <string name="calendar_backup_open_settings">Atidaryti nustatymus</string>
     <string name="calendar_backup_not_now">Ne dabar</string>
     <plurals name="calendar_backup_row_calendars_failed">
@@ -793,7 +790,7 @@
     <string name="cd_calendar_notifications_device_info">Apie įrenginio kalendorių pranešimus</string>
     <string name="cd_device_calendar_notifications">Įrenginio kalendorių pranešimai</string>
     <string name="calendar_notifications_hidden">Paslėptas</string>
-    <string name="calendar_notifications_app_off">KashCal pranešimai išjungti sistemos nustatymuose, todėl joks kalendorius negali tau pranešti.</string>
+    <string name="calendar_notifications_app_off">ChronCal pranešimai išjungti sistemos nustatymuose, todėl joks kalendorius negali tau pranešti.</string>
     <string name="calendar_notifications_reminders_off">Įvykių priminimai išjungti sistemos nustatymuose, todėl priminimai nebus rodomi.</string>
     <string name="cd_notifications_off">pranešimai išjungti</string>
     <string name="settings_not_set">Nenustatyta</string>
@@ -873,7 +870,7 @@
     <string name="device_calendars_intro">Iš Google, Outlook ir kitų sinchronizavimo programų šiame įrenginyje.</string>
     <string name="device_calendars_show_switch">Įjungti</string>
     <string name="cd_device_calendars_switch">Įjungti įrenginio kalendorius</string>
-    <string name="device_calendars_access_off">KashCal prieiga prie kalendoriaus išjungta.</string>
+    <string name="device_calendars_access_off">ChronCal prieiga prie kalendoriaus išjungta.</string>
     <string name="device_calendars_pick_hint">Pasirink, kuriuos kalendorius rodyti.</string>
     <string name="device_calendars_empty">Kalendorių nerasta.</string>
     <string name="device_calendars_local">Vietinis</string>
@@ -1777,7 +1774,7 @@
     <string name="share_availability_block_separator">", "</string>
     <string name="share_availability_time_range">%1$s – %2$s</string>
     <string name="share_availability_empty">Pasirinktame intervale nėra laisvų bent valandos blokų.</string>
-    <string name="share_from_kashcal_footer">Bendrinama iš KashCal</string>
+    <string name="share_from_kashcal_footer">Bendrinama iš ChronCal</string>
     <string name="share_availability_chooser_title">Bendrinti pasiekiamumą</string>
     <string name="share_availability_share_failed">Nėra programėlės, kuria galima dalintis</string>
     <string name="share_availability_window_section">Langas</string>
@@ -1794,7 +1791,7 @@
     <string name="share_as_card_chip_standard">Įprastas</string>
     <string name="share_as_card_chip_celebration">Šventinis</string>
     <string name="share_as_card_send">Siųsti</string>
-    <string name="share_as_card_attribution">Sukurta su KashCal</string>
+    <string name="share_as_card_attribution">Sukurta su ChronCal</string>
     <string name="share_as_card_all_day">Visa diena</string>
     <string name="share_as_card_chooser_title">Bendrinti įvykį</string>
     <string name="share_as_card_share_failed">Nepavyko bendrinti kortelės</string>

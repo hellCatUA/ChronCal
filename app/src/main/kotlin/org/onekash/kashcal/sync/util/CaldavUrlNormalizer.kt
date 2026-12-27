@@ -4,8 +4,8 @@ package org.onekash.kashcal.sync.util
  * Canonicalizes CalDAV resource URLs for comparison only, so two URLs for the same resource that
  * differ in percent-encoding compare equal.
  *
- * KashCal builds a resource URL from its generated UID, which contains an '@'
- * (`<uuid>@kashcal.onekash.org`), and stores that literal-'@' URL as the event's `caldav_url`. Some
+ * ChronCal builds a resource URL from its generated UID, which contains an '@'
+ * (`<uuid>@com.hellcatua.chroncal`), and stores that literal-'@' URL as the event's `caldav_url`. Some
  * servers (confirmed: Radicale) echo the href back with the '@' encoded as `%40`. When such a
  * server then reports the resource deleted (RFC 6578 sync-collection) or absent (etag comparison),
  * string equality against the stored URL fails and the local row is never matched: the deletion is

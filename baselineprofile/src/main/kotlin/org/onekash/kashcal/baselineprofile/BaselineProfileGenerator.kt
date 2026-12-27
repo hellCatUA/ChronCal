@@ -113,7 +113,7 @@ class BaselineProfileGenerator {
     }
 
     private companion object {
-        const val PACKAGE_NAME = "org.onekash.kashcal"
+        const val PACKAGE_NAME = "com.hellcatua.chroncal"
 
         // Resolves whichever app-icon alias is enabled.
         const val LAUNCH_COMMAND =

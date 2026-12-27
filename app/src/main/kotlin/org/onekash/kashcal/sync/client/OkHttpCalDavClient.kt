@@ -893,7 +893,7 @@ class OkHttpCalDavClient : CalDavClient {
      * resource name holds an '@' (literal or `%40`), sends it once more with that '@'
      * written the other way. Returns the response and the URL it answered for.
      *
-     * KashCal names a resource after its UID (`<uuid>@kashcal.onekash.org.ics`), and a
+     * ChronCal names a resource after its UID (`<uuid>@com.hellcatua.chroncal.ics`), and a
      * server may store the name with the '@' percent-encoded and then answer only that
      * spelling (Stalwart answers GET and DELETE on the literal '@' with 404). '@' is legal
      * either way in a path segment (RFC 3986 section 3.3), so a 404 on one spelling isn't
@@ -1073,8 +1073,8 @@ class OkHttpCalDavClient : CalDavClient {
         icalData: String
     ): CalDavResult<Pair<String, String>> = withContext(Dispatchers.IO) {
         // The UID becomes one path segment: a '/', '?', '#' or space in another client's
-        // UID is percent-encoded instead of splitting the path. KashCal's own UIDs
-        // (`<uuid>@kashcal.onekash.org`) come out unchanged ('@' is legal in a segment).
+        // UID is percent-encoded instead of splitting the path. ChronCal's own UIDs
+        // (`<uuid>@com.hellcatua.chroncal`) come out unchanged ('@' is legal in a segment).
         val eventUrl = "${calendarUrl.trimEnd('/')}/${encodedPathSegment("$uid.ics")}"
 
         val request = Request.Builder()

@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">KashCal</string>
+    <string name="app_name">ChronCal</string>
 
     <!-- ==================== Widget ==================== -->
     <string name="widget_name">Agenda Heddiw</string>
@@ -171,7 +171,7 @@
     <string name="settings_theme_light_desc">Golau bob amser</string>
     <string name="settings_theme_dark_desc">Tywyll bob amser</string>
     <string name="settings_accent_color">Lliw acen</string>
-    <string name="settings_accent_color_brand">KashCal Glaswyrdd</string>
+    <string name="settings_accent_color_brand">ChronCal Glaswyrdd</string>
     <string name="settings_accent_color_dynamic">Awtomatig</string>
     <string name="settings_accent_color_dynamic_desc">Dilyn lliwiau Material You eich dyfais</string>
     <string name="settings_widgets_section">Widgets</string>
@@ -185,11 +185,8 @@
     <string name="settings_widget_theme_follow_app_desc">Cydweddu ag ymddangosiad golau neu dywyll yr ap</string>
     <string name="settings_app_icon">Eicon yr Ap</string>
     <string name="app_icon_default">Rhagosodedig</string>
-    <string name="app_icon_supporter">Cefnogwr</string>
-    <string name="app_icon_supporter_calendar">Cefnogwr, o\'r enw Calendr</string>
     <string name="app_icon_todays_date">Dyddiad heddiw</string>
     <string name="app_icon_label_calendar">Calendr</string>
-    <string name="app_icon_support_cta">Cefnogi KashCal</string>
     <string name="app_icon_switch_note">Gall newid ailgychwyn yr ap. Mae hysbysiadau bob amser yn defnyddio\'r eicon a\'r enw rhagosodedig.</string>
     <string name="settings_time_format">Fformat Amser</string>
     <string name="settings_start_week_on">Dechrau\'r Wythnos Ar</string>
@@ -219,7 +216,7 @@
     <string name="debug_report_item_exits">Pam y caeodd yr ap yn ddiweddar</string>
     <string name="debug_report_item_exits_detail">Chwalu, rhewi, cof isel</string>
     <string name="debug_report_item_log">Log yr ap</string>
-    <string name="debug_report_item_log_detail">Negeseuon KashCal ei hun, gan gynnwys manylion chwalu</string>
+    <string name="debug_report_item_log_detail">Negeseuon ChronCal ei hun, gan gynnwys manylion chwalu</string>
     <string name="debug_report_item_sync_detail">Cysoniadau diweddar, hyd at 48 awr yn ôl</string>
     <string name="debug_report_item_pending">Newidiadau\'n aros</string>
     <string name="debug_report_item_pending_detail">Golygiadau heb eu hanfon i dy weinydd eto</string>
@@ -232,14 +229,14 @@
 
     <!-- ==================== App Lock (Privacy) ==================== -->
     <string name="app_lock_label">Clo\'r ap</string>
-    <string name="settings_app_lock_info">Angen dilysu\'r ddyfais i agor KashCal.</string>
+    <string name="settings_app_lock_info">Angen dilysu\'r ddyfais i agor ChronCal.</string>
     <string name="app_lock_veil_locked">Ar glo</string>
     <string name="app_lock_veil_unlock">Datgloi</string>
     <string name="app_lock_veil_footnote">Olion bysedd, wyneb neu glo sgrin</string>
     <string name="app_lock_prompt_title">Datglowch i weld eich digwyddiadau</string>
     <string name="app_lock_enroll_message">Gosodwch olion bysedd, wyneb neu glo sgrin yng ngosodiadau\'r system i ddefnyddio clo\'r ap.</string>
     <string name="app_lock_unsupported_message">Ni all y ddyfais hon ddefnyddio clo\'r ap.</string>
-    <string name="app_lock_enabled_message">Clo\'r ap ymlaen. Bydd KashCal yn gofyn i chi ddilysu y tro nesaf y byddwch yn ei agor.</string>
+    <string name="app_lock_enabled_message">Clo\'r ap ymlaen. Bydd ChronCal yn gofyn i chi ddilysu y tro nesaf y byddwch yn ei agor.</string>
     <string name="app_lock_disable_prompt_title">Datglowch i ddiffodd clo\'r ap</string>
 
     <!-- ==================== Backup &amp; Restore Settings ==================== -->
@@ -248,15 +245,15 @@
     <string name="restore_settings_label">Adfer gosodiadau</string>
     <string name="restore_settings_subtitle">O ffeil copi wrth gefn JSON</string>
     <string name="restore_confirm_title">Adfer y copi wrth gefn?</string>
-    <string name="restore_confirm_from">Copi wrth gefn o KashCal %1$s, %2$s</string>
+    <string name="restore_confirm_from">Copi wrth gefn o ChronCal %1$s, %2$s</string>
     <string name="restore_confirm_message_prefs_only">Caiff dy ddewisiadau eu mewnforio.</string>
     <string name="action_restore">Adfer</string>
     <string name="restore_success_title">Adferiad wedi\'i gwblhau</string>
     <string name="restore_success_message_prefs_only">Dewisiadau wedi\'u mewnforio.</string>
     <string name="restore_success_device_calendars_note">Dewiswch galendrau\'ch dyfais eto os ydych yn defnyddio\'r nodwedd honno.</string>
     <string name="restore_error_title">Methodd yr adferiad</string>
-    <string name="restore_error_version_too_new">Cafodd y copi wrth gefn hwn ei greu gyda fersiwn mwy diweddar o KashCal. Diweddarwch KashCal a cheisiwch eto.</string>
-    <string name="restore_error_malformed_json">Nid yw\'r ffeil hon yn gopi wrth gefn dilys o KashCal.</string>
+    <string name="restore_error_version_too_new">Cafodd y copi wrth gefn hwn ei greu gyda fersiwn mwy diweddar o ChronCal. Diweddarwch ChronCal a cheisiwch eto.</string>
+    <string name="restore_error_malformed_json">Nid yw\'r ffeil hon yn gopi wrth gefn dilys o ChronCal.</string>
     <string name="restore_error_invalid_value">Mae\'r ffeil copi wrth gefn hon yn cynnwys data annilys ac ni ellir ei hadfer.</string>
     <string name="restore_error_apply_failure">Aeth rhywbeth o\'i le wrth roi\'r copi wrth gefn ar waith. Ni chadwyd unrhyw newidiadau.</string>
     <string name="backup_error_build_failed">Methodd y copi wrth gefn</string>
@@ -341,7 +338,7 @@
     <string name="status_failed_to_parse">⚠ %1$d wedi methu dosrannu</string>
     <string name="status_built_with_love">Wedi\'i Adeiladu gyda Chariad</string>
     <string name="status_in_austin">yn Austin</string>
-    <string name="status_version">KashCal v%1$s</string>
+    <string name="status_version">ChronCal v%1$s</string>
 
     <!-- ==================== Success Messages ==================== -->
     <string name="success_sync_complete">Cysoni wedi\'i gwblhau</string>
@@ -380,16 +377,16 @@
     <string name="caldav_error_no_calendars">Ni chanfuwyd unrhyw galendrau ar y gweinydd hwn.</string>
     <string name="caldav_error_unexpected">Gwall annisgwyl. Rhowch gynnig arall arni.</string>
     <string name="caldav_error_with_lan_hint">%1$s\n\nOs yw hwn yn weinydd ar eich rhwydwaith lleol, caniatewch fynediad i\'r rhwydwaith lleol i gysylltu.</string>
-    <string name="caldav_error_connection_refused_insecure">Ailgyfeiriodd y gweinydd y cysylltiad i rywle na fydd KashCal yn ei ddilyn (cyfeiriad heb ei amgryptio, neu ddolen ailgyfeirio), felly stopiodd KashCal cyn anfon dy gyfrinair. Gwiria gyfeiriad y gweinydd.</string>
+    <string name="caldav_error_connection_refused_insecure">Ailgyfeiriodd y gweinydd y cysylltiad i rywle na fydd ChronCal yn ei ddilyn (cyfeiriad heb ei amgryptio, neu ddolen ailgyfeirio), felly stopiodd ChronCal cyn anfon dy gyfrinair. Gwiria gyfeiriad y gweinydd.</string>
     <string name="caldav_error_sign_in_again_mismatch">Mae hwn yn gyfrif gwahanol. Mewngofnoda gyda\'r enw defnyddiwr a\'r gweinydd mae\'r cyfrif hwn yn eu defnyddio.</string>
     <string name="local_network_banner_title">Mae angen mynediad i\'r rhwydwaith lleol</string>
-    <string name="local_network_banner_body">Mae\'n edrych fel bod y gweinydd hwn ar eich rhwydwaith lleol. Caniatewch fynediad i\'r rhwydwaith lleol fel y gall KashCal gysylltu ag ef.</string>
+    <string name="local_network_banner_body">Mae\'n edrych fel bod y gweinydd hwn ar eich rhwydwaith lleol. Caniatewch fynediad i\'r rhwydwaith lleol fel y gall ChronCal gysylltu ag ef.</string>
     <string name="local_network_banner_allow">Caniatáu mynediad</string>
     <string name="local_network_banner_dismiss">Ddim nawr</string>
     <string name="hub_app_permissions">Caniatadau\'r ap</string>
     <string name="status_allowed">Wedi caniatáu</string>
     <string name="permission_name_notifications">Hysbysiadau</string>
-    <string name="permission_why_notifications">Fel y gall KashCal dy atgoffa am dy ddigwyddiadau. Hebddo, bydd nodynnau atgoffa\'n aros yn dawel.</string>
+    <string name="permission_why_notifications">Fel y gall ChronCal dy atgoffa am dy ddigwyddiadau. Hebddo, bydd nodynnau atgoffa\'n aros yn dawel.</string>
     <string name="permission_name_contacts">Cysylltiadau</string>
     <string name="permission_why_contacts">Yn awgrymu gwesteion wrth i ti ychwanegu pobl at ddigwyddiad, ac yn dangos pen-blwyddi cysylltiadau. Mae dy gysylltiadau\'n aros ar dy ddyfais.</string>
     <string name="permission_name_calendars">Calendrau</string>
@@ -416,9 +413,9 @@
     <string name="error_migration_title">Gwall Diweddaru</string>
     <string name="error_migration_failed">Wedi methu diweddaru data\'r ap. Ailosodwch yr ap.</string>
     <string name="error_permission_notification_title">Galluogi Hysbysiadau?</string>
-    <string name="error_permission_notification">Mae angen caniatâd hysbysiadau ar KashCal i\'ch atgoffa am ddigwyddiadau sydd ar ddod.</string>
+    <string name="error_permission_notification">Mae angen caniatâd hysbysiadau ar ChronCal i\'ch atgoffa am ddigwyddiadau sydd ar ddod.</string>
     <string name="error_permission_alarm_title">Galluogi Larymau Manwl?</string>
-    <string name="error_permission_alarm">Mae angen caniatâd larymau manwl ar KashCal ar gyfer nodiadau atgoffa cywir.</string>
+    <string name="error_permission_alarm">Mae angen caniatâd larymau manwl ar ChronCal ar gyfer nodiadau atgoffa cywir.</string>
     <string name="error_permission_storage">Mae angen caniatâd storio ar gyfer mewnforio/allforio.</string>
     <string name="error_device_calendar_title">Gwall Calendr</string>
     <string name="error_device_calendar_write_failed">Wedi methu cadw i galendr y ddyfais. Ceisiwch eto.</string>
@@ -453,7 +450,7 @@
     <string name="cd_time_entry_keyboard">Nodi\'r union amser</string>
     <string name="time_entry_dialog_title">Nodi amser</string>
     <string name="time_entry_tap_to_edit">Tapiwch i olygu</string>
-    <string name="cd_version_info">KashCal fersiwn %1$s</string>
+    <string name="cd_version_info">ChronCal fersiwn %1$s</string>
     <string name="cd_about_setting">Ynghylch %1$s</string>
     <string name="cd_color_slider">Llithrydd lliw, %1$s ar hyn o bryd</string>
     <string name="cd_color_slider_state">%1$s, %2$d gradd</string>
@@ -533,7 +530,7 @@
     <string name="help_app_password_step_5">5. Cliciwch Cynhyrchu a\'i gopïo yma</string>
 
     <!-- ==================== Notification Permission Dialog ==================== -->
-    <string name="dialog_notification_permission_message">Mae angen caniatâd hysbysiadau ar KashCal i\'ch atgoffa am ddigwyddiadau sydd ar ddod.</string>
+    <string name="dialog_notification_permission_message">Mae angen caniatâd hysbysiadau ar ChronCal i\'ch atgoffa am ddigwyddiadau sydd ar ddod.</string>
     <string name="dialog_notification_permission_settings_hint">Gallwch newid hyn yn hwyrach yn y Gosodiadau.</string>
 
     <!-- ==================== Accounts Screen ==================== -->
@@ -620,7 +617,7 @@
     <string name="account_detail_discover_calendars">Darganfod Calendrau Newydd</string>
     <string name="account_detail_change_password">Newid Cyfrinair</string>
     <string name="account_detail_sign_in_again">Mewngofnodi Eto</string>
-    <string name="account_detail_sign_in_again_subtitle">Does gan KashCal ddim cyfrinair y cyfrif hwn bellach. Mewngofnoda i gysoni eto. Bydd dy galendrau a\'th ddigwyddiadau\'n aros.</string>
+    <string name="account_detail_sign_in_again_subtitle">Does gan ChronCal ddim cyfrinair y cyfrif hwn bellach. Mewngofnoda i gysoni eto. Bydd dy galendrau a\'th ddigwyddiadau\'n aros.</string>
     <string name="account_detail_sign_out">Allgofnodi</string>
     <string name="account_detail_never_synced">Byth wedi cysoni</string>
     <string name="account_detail_last_success">Llwyddiant diwethaf: %1$s</string>
@@ -638,8 +635,8 @@
     <string name="change_password_label_default">Cyfrinair</string>
 
     <!-- ==================== System Account ==================== -->
-    <string name="kashcal_account_label">KashCal</string>
-    <string name="kashcal_contacts_account_label">KashCal Cysylltiadau</string>
+    <string name="kashcal_account_label">ChronCal</string>
+    <string name="kashcal_contacts_account_label">ChronCal Cysylltiadau</string>
 
     <!-- ==================== Settings Screen ==================== -->
     <string name="settings_device_calendars">Calendrau\'r Ddyfais</string>
@@ -691,7 +688,7 @@
     <string name="calendar_backup_folder">Ffolder</string>
     <string name="calendar_backup_change">Newid</string>
     <string name="calendar_backup_frequency">Amlder</string>
-    <string name="calendar_backup_frequency_info">Gall copïau wrth gefn redeg yn hwyr: mae Android yn dal gwaith cefndir yn ôl pan fydd y ffôn yn segur neu pan nad yw KashCal wedi\'i agor ers tro.</string>
+    <string name="calendar_backup_frequency_info">Gall copïau wrth gefn redeg yn hwyr: mae Android yn dal gwaith cefndir yn ôl pan fydd y ffôn yn segur neu pan nad yw ChronCal wedi\'i agor ers tro.</string>
     <string name="calendar_backup_copies">Copïau i\'w cadw</string>
     <string name="calendar_backup_copies_explained">Mae pob copi wrth gefn yn cadw\'r ffeil flaenorol fel copi â dyddiad. Pan fydd mwy na\'r nifer hwn, caiff y rhai hynaf eu dileu. Mae enw\'r calendr ar y ffeil fwyaf diweddar bob amser.</string>
     <string name="calendar_backup_copies_fewer">Cadw llai o gopïau</string>
@@ -727,18 +724,18 @@
     </plurals>
     <string name="calendar_backup_now">Gwneud copi nawr</string>
     <string name="calendar_backup_running">Yn gwneud copi wrth gefn…</string>
-    <string name="calendar_backup_footer_overwrites">Mae KashCal yn trosysgrifo\'r ffeiliau hyn ym mhob copi wrth gefn, felly nid yw newidiadau a wnewch iddynt mewn apiau eraill yn para. I adfer calendr, defnyddiwch Mewnforio digwyddiadau o ffeil.</string>
+    <string name="calendar_backup_footer_overwrites">Mae ChronCal yn trosysgrifo\'r ffeiliau hyn ym mhob copi wrth gefn, felly nid yw newidiadau a wnewch iddynt mewn apiau eraill yn para. I adfer calendr, defnyddiwch Mewnforio digwyddiadau o ffeil.</string>
     <string name="calendar_backup_off_files_stay">Mae\'r ffeiliau presennol yn aros yn %1$s.</string>
     <string name="calendar_backup_folder_unreachable">Methu cyrraedd %1$s. Efallai ei bod wedi\'i symud, ei dileu neu ei datgysylltu.</string>
     <string name="calendar_backup_error_unsupported">Methu cadw ffeiliau yn %1$s. Dewiswch ffolder arall.</string>
     <string name="calendar_backup_choose_again">Dewis eto</string>
-    <string name="calendar_backup_pick_refused">Ni all KashCal ddefnyddio\'r ffolder honno. Dewiswch un arall.</string>
-    <string name="calendar_backup_pick_cannot_create">Ni all KashCal greu ffeiliau yn y ffolder honno. Dewiswch un arall.</string>
+    <string name="calendar_backup_pick_refused">Ni all ChronCal ddefnyddio\'r ffolder honno. Dewiswch un arall.</string>
+    <string name="calendar_backup_pick_cannot_create">Ni all ChronCal greu ffeiliau yn y ffolder honno. Dewiswch un arall.</string>
     <string name="calendar_backup_failed_title">Methodd y copi wrth gefn o\'r calendrau</string>
     <string name="calendar_backup_folder_unnamed">y ffolder copi wrth gefn</string>
     <string name="calendar_backup_alert_unreachable">Methu cyrraedd %1$s. Tapiwch i\'w ddewis eto.</string>
     <string name="calendar_backup_alert_unsupported">Methu cadw ffeiliau yn %1$s. Tapiwch i ddewis ffolder arall.</string>
-    <string name="calendar_backup_alert_file_retry">Methu cadw %1$s. Bydd KashCal yn ceisio eto yn y copi wrth gefn nesaf.</string>
+    <string name="calendar_backup_alert_file_retry">Methu cadw %1$s. Bydd ChronCal yn ceisio eto yn y copi wrth gefn nesaf.</string>
     <string name="calendar_backup_every_hour">Bob awr</string>
     <string name="calendar_backup_every_day">Bob dydd</string>
     <plurals name="calendar_backup_every_hours">
@@ -762,15 +759,15 @@
     <string name="calendar_backup_interval_too_short">Dewiswch o leiaf 1 awr.</string>
     <string name="calendar_backup_interval_too_long">Dewiswch 30 diwrnod neu lai.</string>
     <plurals name="calendar_backup_alert_files_retry">
-        <item quantity="zero">Methu cadw %d calendr. Bydd KashCal yn ceisio eto yn y copi wrth gefn nesaf.</item>
-        <item quantity="one">Methu cadw %d calendr. Bydd KashCal yn ceisio eto yn y copi wrth gefn nesaf.</item>
-        <item quantity="two">Methu cadw %d galendr. Bydd KashCal yn ceisio eto yn y copi wrth gefn nesaf.</item>
-        <item quantity="few">Methu cadw %d chalendr. Bydd KashCal yn ceisio eto yn y copi wrth gefn nesaf.</item>
-        <item quantity="many">Methu cadw %d chalendr. Bydd KashCal yn ceisio eto yn y copi wrth gefn nesaf.</item>
-        <item quantity="other">Methu cadw %d calendr. Bydd KashCal yn ceisio eto yn y copi wrth gefn nesaf.</item>
+        <item quantity="zero">Methu cadw %d calendr. Bydd ChronCal yn ceisio eto yn y copi wrth gefn nesaf.</item>
+        <item quantity="one">Methu cadw %d calendr. Bydd ChronCal yn ceisio eto yn y copi wrth gefn nesaf.</item>
+        <item quantity="two">Methu cadw %d galendr. Bydd ChronCal yn ceisio eto yn y copi wrth gefn nesaf.</item>
+        <item quantity="few">Methu cadw %d chalendr. Bydd ChronCal yn ceisio eto yn y copi wrth gefn nesaf.</item>
+        <item quantity="many">Methu cadw %d chalendr. Bydd ChronCal yn ceisio eto yn y copi wrth gefn nesaf.</item>
+        <item quantity="other">Methu cadw %d calendr. Bydd ChronCal yn ceisio eto yn y copi wrth gefn nesaf.</item>
     </plurals>
-    <string name="calendar_backup_notifications_app_off">Mae hysbysiadau wedi\'u diffodd ar gyfer KashCal, felly ni all roi gwybod i chi os bydd copi wrth gefn yn methu.</string>
-    <string name="calendar_backup_notifications_channel_off">Mae hysbysiadau copi wrth gefn wedi\'u diffodd, felly ni all KashCal roi gwybod i chi os bydd copi wrth gefn yn methu.</string>
+    <string name="calendar_backup_notifications_app_off">Mae hysbysiadau wedi\'u diffodd ar gyfer ChronCal, felly ni all roi gwybod i chi os bydd copi wrth gefn yn methu.</string>
+    <string name="calendar_backup_notifications_channel_off">Mae hysbysiadau copi wrth gefn wedi\'u diffodd, felly ni all ChronCal roi gwybod i chi os bydd copi wrth gefn yn methu.</string>
     <string name="calendar_backup_open_settings">Agor gosodiadau</string>
     <string name="calendar_backup_not_now">Ddim nawr</string>
     <plurals name="calendar_backup_row_calendars_failed">
@@ -815,7 +812,7 @@
     <string name="cd_calendar_notifications_device_info">Am hysbysiadau calendrau\'r ddyfais</string>
     <string name="cd_device_calendar_notifications">Hysbysiadau calendrau\'r ddyfais</string>
     <string name="calendar_notifications_hidden">Wedi\'i guddio</string>
-    <string name="calendar_notifications_app_off">Mae hysbysiadau KashCal i ffwrdd yng ngosodiadau\'r system, felly does dim calendr yn gallu dy hysbysu.</string>
+    <string name="calendar_notifications_app_off">Mae hysbysiadau ChronCal i ffwrdd yng ngosodiadau\'r system, felly does dim calendr yn gallu dy hysbysu.</string>
     <string name="calendar_notifications_reminders_off">Mae atgofion digwyddiadau i ffwrdd yng ngosodiadau\'r system, felly does dim modd dangos nodiadau atgoffa.</string>
     <string name="cd_notifications_off">hysbysiadau i ffwrdd</string>
     <string name="settings_not_set">Heb ei osod</string>
@@ -895,7 +892,7 @@
     <string name="device_calendars_intro">O Google, Outlook ac apiau cysoni eraill ar y ddyfais hon.</string>
     <string name="device_calendars_show_switch">Galluogi</string>
     <string name="cd_device_calendars_switch">Galluogi calendrau\'r ddyfais</string>
-    <string name="device_calendars_access_off">Mae mynediad at galendr i ffwrdd i KashCal.</string>
+    <string name="device_calendars_access_off">Mae mynediad at galendr i ffwrdd i ChronCal.</string>
     <string name="device_calendars_pick_hint">Dewiswch galendrau i\'w dangos.</string>
     <string name="device_calendars_empty">Heb ddod o hyd i galendrau.</string>
     <string name="device_calendars_local">Lleol</string>
@@ -1941,7 +1938,7 @@
     <string name="share_availability_block_separator">", "</string>
     <string name="share_availability_time_range">%1$s – %2$s</string>
     <string name="share_availability_empty">Dim blociau rhydd o awr o leiaf yn yr ystod a ddewiswyd.</string>
-    <string name="share_from_kashcal_footer">Wedi rhannu o KashCal</string>
+    <string name="share_from_kashcal_footer">Wedi rhannu o ChronCal</string>
     <string name="share_availability_chooser_title">Rhannu argaeledd</string>
     <string name="share_availability_share_failed">Dim ap ar gael i\'w rannu</string>
     <string name="share_availability_window_section">Ffenestr</string>
@@ -1960,7 +1957,7 @@
     <string name="share_as_card_chip_standard">Safonol</string>
     <string name="share_as_card_chip_celebration">Dathliad</string>
     <string name="share_as_card_send">Anfon</string>
-    <string name="share_as_card_attribution">Wedi\'i wneud gyda KashCal</string>
+    <string name="share_as_card_attribution">Wedi\'i wneud gyda ChronCal</string>
     <string name="share_as_card_all_day">Trwy\'r dydd</string>
     <string name="share_as_card_chooser_title">Rhannu digwyddiad</string>
     <string name="share_as_card_share_failed">Methu rhannu\'r cerdyn</string>

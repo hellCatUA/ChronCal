@@ -6,9 +6,10 @@ import org.onekash.kashcal.R
 /**
  * Maps a day of the month to its launcher icon and foreground layer.
  *
- * Each icon is the default card artwork with the day's number on the front card, generated as
- * vector paths so no font is needed at runtime. Its themed layer shows the same number on an
- * outlined calendar card; the static icons keep the undated [R.drawable.ic_launcher_monochrome].
+ * Each icon is the calendar page of the default icon with the day's number on it, generated as
+ * vector paths (images/make_launcher_icons.py) so no font is needed at runtime. Its themed layer
+ * shows the same number on an outlined page; the default icon keeps the undated
+ * [R.drawable.ic_launcher_monochrome].
  */
 object DayIcons {
 

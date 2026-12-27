@@ -190,7 +190,7 @@ class QuickAddViewModel @Inject constructor(
 
                 val now = System.currentTimeMillis()
                 val event = Event(
-                    // Blank uid: EventWriter mints the @kashcal.onekash.org UID, so the
+                    // Blank uid: EventWriter mints the @com.hellcatua.chroncal UID, so the
                     // UI layer isn't a second minting authority.
                     uid = "",
                     calendarId = calendarId,

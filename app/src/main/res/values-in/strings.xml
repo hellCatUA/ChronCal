@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">KashCal</string>
+    <string name="app_name">ChronCal</string>
 
     <!-- ==================== Widget ==================== -->
     <string name="widget_name">Agenda Hari Ini</string>
@@ -171,7 +171,7 @@
     <string name="settings_theme_light_desc">Selalu terang</string>
     <string name="settings_theme_dark_desc">Selalu gelap</string>
     <string name="settings_accent_color">Warna aksen</string>
-    <string name="settings_accent_color_brand">KashCal Teal</string>
+    <string name="settings_accent_color_brand">ChronCal Teal</string>
     <string name="settings_accent_color_dynamic">Otomatis</string>
     <string name="settings_accent_color_dynamic_desc">Ikuti warna Material You perangkat Anda</string>
     <string name="settings_widgets_section">Widget</string>
@@ -185,11 +185,8 @@
     <string name="settings_widget_theme_follow_app_desc">Sesuaikan dengan tampilan terang atau gelap aplikasi</string>
     <string name="settings_app_icon">Ikon Aplikasi</string>
     <string name="app_icon_default">Bawaan</string>
-    <string name="app_icon_supporter">Pendukung</string>
-    <string name="app_icon_supporter_calendar">Pendukung, berlabel Kalender</string>
     <string name="app_icon_todays_date">Tanggal hari ini</string>
     <string name="app_icon_label_calendar">Kalender</string>
-    <string name="app_icon_support_cta">Dukung KashCal</string>
     <string name="app_icon_switch_note">Mengubah ikon dapat memulai ulang aplikasi. Notifikasi selalu menggunakan ikon dan nama bawaan.</string>
     <string name="settings_time_format">Format Waktu</string>
     <string name="settings_start_week_on">Mulai Minggu Pada</string>
@@ -219,7 +216,7 @@
     <string name="debug_report_item_exits">Alasan aplikasi ditutup baru-baru ini</string>
     <string name="debug_report_item_exits_detail">Crash, macet, memori rendah</string>
     <string name="debug_report_item_log">Log aplikasi</string>
-    <string name="debug_report_item_log_detail">Pesan KashCal sendiri, termasuk detail crash</string>
+    <string name="debug_report_item_log_detail">Pesan ChronCal sendiri, termasuk detail crash</string>
     <string name="debug_report_item_sync_detail">Sinkronisasi terbaru, hingga 48 jam terakhir</string>
     <string name="debug_report_item_pending">Perubahan tertunda</string>
     <string name="debug_report_item_pending_detail">Hasil edit yang belum dikirim ke server Anda</string>
@@ -232,14 +229,14 @@
 
     <!-- ==================== App Lock (Privacy) ==================== -->
     <string name="app_lock_label">Kunci aplikasi</string>
-    <string name="settings_app_lock_info">Wajibkan autentikasi perangkat untuk membuka KashCal.</string>
+    <string name="settings_app_lock_info">Wajibkan autentikasi perangkat untuk membuka ChronCal.</string>
     <string name="app_lock_veil_locked">Terkunci</string>
     <string name="app_lock_veil_unlock">Buka kunci</string>
     <string name="app_lock_veil_footnote">Sidik jari, wajah, atau kunci layar</string>
     <string name="app_lock_prompt_title">Buka kunci untuk melihat acara Anda</string>
     <string name="app_lock_enroll_message">Atur sidik jari, wajah, atau kunci layar di pengaturan sistem untuk menggunakan Kunci aplikasi.</string>
     <string name="app_lock_unsupported_message">Perangkat ini tidak dapat menggunakan Kunci aplikasi.</string>
-    <string name="app_lock_enabled_message">Kunci aplikasi aktif. KashCal akan meminta Anda mengautentikasi saat berikutnya Anda membukanya.</string>
+    <string name="app_lock_enabled_message">Kunci aplikasi aktif. ChronCal akan meminta Anda mengautentikasi saat berikutnya Anda membukanya.</string>
     <string name="app_lock_disable_prompt_title">Buka kunci untuk menonaktifkan Kunci aplikasi</string>
 
     <!-- ==================== Backup &amp; Restore Settings ==================== -->
@@ -248,15 +245,15 @@
     <string name="restore_settings_label">Pulihkan pengaturan</string>
     <string name="restore_settings_subtitle">Dari file cadangan JSON</string>
     <string name="restore_confirm_title">Pulihkan cadangan?</string>
-    <string name="restore_confirm_from">Cadangan dari KashCal %1$s, %2$s</string>
+    <string name="restore_confirm_from">Cadangan dari ChronCal %1$s, %2$s</string>
     <string name="restore_confirm_message_prefs_only">Preferensi Anda akan diimpor.</string>
     <string name="action_restore">Pulihkan</string>
     <string name="restore_success_title">Pemulihan selesai</string>
     <string name="restore_success_message_prefs_only">Preferensi diimpor.</string>
     <string name="restore_success_device_calendars_note">Pilih kembali kalender perangkat Anda jika Anda menggunakan fitur tersebut.</string>
     <string name="restore_error_title">Pemulihan gagal</string>
-    <string name="restore_error_version_too_new">Cadangan ini dibuat dengan KashCal versi yang lebih baru. Perbarui KashCal dan coba lagi.</string>
-    <string name="restore_error_malformed_json">File ini bukan cadangan KashCal yang valid.</string>
+    <string name="restore_error_version_too_new">Cadangan ini dibuat dengan ChronCal versi yang lebih baru. Perbarui ChronCal dan coba lagi.</string>
+    <string name="restore_error_malformed_json">File ini bukan cadangan ChronCal yang valid.</string>
     <string name="restore_error_invalid_value">File cadangan ini berisi data tidak valid dan tidak dapat dipulihkan.</string>
     <string name="restore_error_apply_failure">Terjadi kesalahan saat menerapkan cadangan. Tidak ada perubahan yang disimpan.</string>
     <string name="backup_error_build_failed">Pencadangan gagal</string>
@@ -336,7 +333,7 @@
     <string name="status_failed_to_parse">⚠ %1$d gagal diuraikan</string>
     <string name="status_built_with_love">Dibuat dengan Cinta</string>
     <string name="status_in_austin">di Austin</string>
-    <string name="status_version">KashCal v%1$s</string>
+    <string name="status_version">ChronCal v%1$s</string>
 
     <!-- ==================== Success Messages ==================== -->
     <string name="success_sync_complete">Sinkronisasi selesai</string>
@@ -375,16 +372,16 @@
     <string name="caldav_error_no_calendars">Tidak ada kalender ditemukan di server ini.</string>
     <string name="caldav_error_unexpected">Kesalahan tak terduga. Silakan coba lagi.</string>
     <string name="caldav_error_with_lan_hint">%1$s\n\nKalau ini server di jaringan lokalmu, izinkan akses jaringan lokal untuk terhubung.</string>
-    <string name="caldav_error_connection_refused_insecure">Server mengalihkan koneksi ke tempat yang tidak diikuti KashCal (alamat tanpa enkripsi, atau pengalihan berulang), jadi KashCal berhenti sebelum mengirim kata sandi Anda. Periksa alamat server.</string>
+    <string name="caldav_error_connection_refused_insecure">Server mengalihkan koneksi ke tempat yang tidak diikuti ChronCal (alamat tanpa enkripsi, atau pengalihan berulang), jadi ChronCal berhenti sebelum mengirim kata sandi Anda. Periksa alamat server.</string>
     <string name="caldav_error_sign_in_again_mismatch">Ini akun yang berbeda. Masuk dengan nama pengguna dan server yang digunakan akun ini.</string>
     <string name="local_network_banner_title">Perlu akses jaringan lokal</string>
-    <string name="local_network_banner_body">Server ini sepertinya ada di jaringan lokalmu. Izinkan akses jaringan lokal agar KashCal bisa terhubung ke server ini.</string>
+    <string name="local_network_banner_body">Server ini sepertinya ada di jaringan lokalmu. Izinkan akses jaringan lokal agar ChronCal bisa terhubung ke server ini.</string>
     <string name="local_network_banner_allow">Izinkan akses</string>
     <string name="local_network_banner_dismiss">Nanti saja</string>
     <string name="hub_app_permissions">Izin aplikasi</string>
     <string name="status_allowed">Diizinkan</string>
     <string name="permission_name_notifications">Notifikasi</string>
-    <string name="permission_why_notifications">Agar KashCal dapat mengingatkan Anda tentang acara. Tanpa itu, pengingat tetap senyap.</string>
+    <string name="permission_why_notifications">Agar ChronCal dapat mengingatkan Anda tentang acara. Tanpa itu, pengingat tetap senyap.</string>
     <string name="permission_name_contacts">Kontak</string>
     <string name="permission_why_contacts">Menyarankan tamu saat Anda menambahkan orang ke acara, dan menampilkan ulang tahun kontak. Kontak Anda tetap di perangkat Anda.</string>
     <string name="permission_name_calendars">Kalender</string>
@@ -411,9 +408,9 @@
     <string name="error_migration_title">Kesalahan Pembaruan</string>
     <string name="error_migration_failed">Gagal memperbarui data aplikasi. Silakan instal ulang aplikasi.</string>
     <string name="error_permission_notification_title">Aktifkan Notifikasi?</string>
-    <string name="error_permission_notification">KashCal memerlukan izin notifikasi untuk mengingatkan Anda tentang acara mendatang.</string>
+    <string name="error_permission_notification">ChronCal memerlukan izin notifikasi untuk mengingatkan Anda tentang acara mendatang.</string>
     <string name="error_permission_alarm_title">Aktifkan Alarm Tepat?</string>
-    <string name="error_permission_alarm">KashCal memerlukan izin alarm tepat untuk pengingat yang presisi.</string>
+    <string name="error_permission_alarm">ChronCal memerlukan izin alarm tepat untuk pengingat yang presisi.</string>
     <string name="error_permission_storage">Izin penyimpanan diperlukan untuk impor/ekspor.</string>
     <string name="error_device_calendar_title">Kesalahan Kalender</string>
     <string name="error_device_calendar_write_failed">Gagal menyimpan ke kalender perangkat. Silakan coba lagi.</string>
@@ -448,7 +445,7 @@
     <string name="cd_time_entry_keyboard">Masukkan waktu persis</string>
     <string name="time_entry_dialog_title">Masukkan waktu</string>
     <string name="time_entry_tap_to_edit">Ketuk untuk mengedit</string>
-    <string name="cd_version_info">KashCal versi %1$s</string>
+    <string name="cd_version_info">ChronCal versi %1$s</string>
     <string name="cd_about_setting">Tentang %1$s</string>
     <string name="cd_color_slider">Penggeser warna, saat ini %1$s</string>
     <string name="cd_color_slider_state">%1$s, %2$d derajat</string>
@@ -528,7 +525,7 @@
     <string name="help_app_password_step_5">5. Klik Buat dan salin ke sini</string>
 
     <!-- ==================== Notification Permission Dialog ==================== -->
-    <string name="dialog_notification_permission_message">KashCal memerlukan izin notifikasi untuk mengingatkan Anda tentang acara mendatang.</string>
+    <string name="dialog_notification_permission_message">ChronCal memerlukan izin notifikasi untuk mengingatkan Anda tentang acara mendatang.</string>
     <string name="dialog_notification_permission_settings_hint">Anda dapat mengubah ini nanti di Pengaturan.</string>
 
     <!-- ==================== Accounts Screen ==================== -->
@@ -615,7 +612,7 @@
     <string name="account_detail_discover_calendars">Temukan Kalender Baru</string>
     <string name="account_detail_change_password">Ubah Kata Sandi</string>
     <string name="account_detail_sign_in_again">Masuk Lagi</string>
-    <string name="account_detail_sign_in_again_subtitle">KashCal tidak lagi menyimpan kata sandi akun ini. Masuk untuk menyinkronkan lagi. Kalender dan acara Anda tetap tersimpan.</string>
+    <string name="account_detail_sign_in_again_subtitle">ChronCal tidak lagi menyimpan kata sandi akun ini. Masuk untuk menyinkronkan lagi. Kalender dan acara Anda tetap tersimpan.</string>
     <string name="account_detail_sign_out">Keluar</string>
     <string name="account_detail_never_synced">Belum pernah disinkronkan</string>
     <string name="account_detail_last_success">Sukses terakhir: %1$s</string>
@@ -633,8 +630,8 @@
     <string name="change_password_label_default">Kata Sandi</string>
 
     <!-- ==================== System Account ==================== -->
-    <string name="kashcal_account_label">KashCal</string>
-    <string name="kashcal_contacts_account_label">KashCal Kontak</string>
+    <string name="kashcal_account_label">ChronCal</string>
+    <string name="kashcal_contacts_account_label">ChronCal Kontak</string>
 
     <!-- ==================== Settings Screen ==================== -->
     <string name="settings_device_calendars">Kalender Perangkat</string>
@@ -676,7 +673,7 @@
     <string name="calendar_backup_folder">Folder</string>
     <string name="calendar_backup_change">Ubah</string>
     <string name="calendar_backup_frequency">Frekuensi</string>
-    <string name="calendar_backup_frequency_info">Pencadangan bisa terlambat: Android menahan pekerjaan latar belakang saat ponsel tidak digunakan atau KashCal sudah lama tidak dibuka.</string>
+    <string name="calendar_backup_frequency_info">Pencadangan bisa terlambat: Android menahan pekerjaan latar belakang saat ponsel tidak digunakan atau ChronCal sudah lama tidak dibuka.</string>
     <string name="calendar_backup_copies">Salinan yang disimpan</string>
     <string name="calendar_backup_copies_explained">Setiap pencadangan menyimpan file sebelumnya sebagai salinan bertanggal. Jika jumlahnya melebihi angka ini, salinan terlama dihapus. File terbaru selalu memakai nama kalender.</string>
     <string name="calendar_backup_copies_fewer">Simpan lebih sedikit salinan</string>
@@ -697,18 +694,18 @@
     </plurals>
     <string name="calendar_backup_now">Cadangkan sekarang</string>
     <string name="calendar_backup_running">Mencadangkan…</string>
-    <string name="calendar_backup_footer_overwrites">KashCal menimpa file ini setiap kali mencadangkan, jadi perubahan yang dibuat di aplikasi lain tidak akan bertahan. Untuk memulihkan kalender, gunakan Impor acara dari file.</string>
+    <string name="calendar_backup_footer_overwrites">ChronCal menimpa file ini setiap kali mencadangkan, jadi perubahan yang dibuat di aplikasi lain tidak akan bertahan. Untuk memulihkan kalender, gunakan Impor acara dari file.</string>
     <string name="calendar_backup_off_files_stay">File yang ada tetap di %1$s.</string>
     <string name="calendar_backup_folder_unreachable">Tidak dapat menjangkau %1$s. Folder mungkin telah dipindahkan, dihapus, atau terputus.</string>
     <string name="calendar_backup_error_unsupported">Tidak dapat menyimpan file di %1$s. Pilih folder lain.</string>
     <string name="calendar_backup_choose_again">Pilih lagi</string>
-    <string name="calendar_backup_pick_refused">KashCal tidak dapat menggunakan folder itu. Pilih folder lain.</string>
-    <string name="calendar_backup_pick_cannot_create">KashCal tidak dapat membuat file di folder itu. Pilih folder lain.</string>
+    <string name="calendar_backup_pick_refused">ChronCal tidak dapat menggunakan folder itu. Pilih folder lain.</string>
+    <string name="calendar_backup_pick_cannot_create">ChronCal tidak dapat membuat file di folder itu. Pilih folder lain.</string>
     <string name="calendar_backup_failed_title">Pencadangan kalender gagal</string>
     <string name="calendar_backup_folder_unnamed">folder cadangan</string>
     <string name="calendar_backup_alert_unreachable">Tidak dapat menjangkau %1$s. Ketuk untuk memilihnya lagi.</string>
     <string name="calendar_backup_alert_unsupported">Tidak dapat menyimpan file di %1$s. Ketuk untuk memilih folder lain.</string>
-    <string name="calendar_backup_alert_file_retry">Tidak dapat menyimpan %1$s. KashCal akan mencoba lagi pada pencadangan berikutnya.</string>
+    <string name="calendar_backup_alert_file_retry">Tidak dapat menyimpan %1$s. ChronCal akan mencoba lagi pada pencadangan berikutnya.</string>
     <string name="calendar_backup_every_hour">Setiap jam</string>
     <string name="calendar_backup_every_day">Setiap hari</string>
     <plurals name="calendar_backup_every_hours">
@@ -722,10 +719,10 @@
     <string name="calendar_backup_interval_too_short">Pilih minimal 1 jam.</string>
     <string name="calendar_backup_interval_too_long">Pilih 30 hari atau kurang.</string>
     <plurals name="calendar_backup_alert_files_retry">
-        <item quantity="other">Tidak dapat menyimpan %d kalender. KashCal akan mencoba lagi pada pencadangan berikutnya.</item>
+        <item quantity="other">Tidak dapat menyimpan %d kalender. ChronCal akan mencoba lagi pada pencadangan berikutnya.</item>
     </plurals>
-    <string name="calendar_backup_notifications_app_off">Notifikasi KashCal nonaktif, jadi KashCal tidak dapat memberi tahu kamu jika pencadangan gagal.</string>
-    <string name="calendar_backup_notifications_channel_off">Notifikasi pencadangan nonaktif, jadi KashCal tidak dapat memberi tahu kamu jika pencadangan gagal.</string>
+    <string name="calendar_backup_notifications_app_off">Notifikasi ChronCal nonaktif, jadi ChronCal tidak dapat memberi tahu kamu jika pencadangan gagal.</string>
+    <string name="calendar_backup_notifications_channel_off">Notifikasi pencadangan nonaktif, jadi ChronCal tidak dapat memberi tahu kamu jika pencadangan gagal.</string>
     <string name="calendar_backup_open_settings">Buka pengaturan</string>
     <string name="calendar_backup_not_now">Nanti saja</string>
     <plurals name="calendar_backup_row_calendars_failed">
@@ -760,7 +757,7 @@
     <string name="cd_calendar_notifications_device_info">Tentang notifikasi kalender perangkat</string>
     <string name="cd_device_calendar_notifications">Notifikasi kalender perangkat</string>
     <string name="calendar_notifications_hidden">Disembunyikan</string>
-    <string name="calendar_notifications_app_off">Notifikasi untuk KashCal nonaktif di pengaturan sistem, jadi tidak ada kalender yang dapat memberi tahu Anda.</string>
+    <string name="calendar_notifications_app_off">Notifikasi untuk ChronCal nonaktif di pengaturan sistem, jadi tidak ada kalender yang dapat memberi tahu Anda.</string>
     <string name="calendar_notifications_reminders_off">Pengingat acara nonaktif di pengaturan sistem, jadi tidak ada pengingat yang dapat ditampilkan.</string>
     <string name="cd_notifications_off">notifikasi nonaktif</string>
     <string name="settings_not_set">Belum diatur</string>
@@ -840,7 +837,7 @@
     <string name="device_calendars_intro">Dari Google, Outlook, dan aplikasi sinkronisasi lain di perangkat ini.</string>
     <string name="device_calendars_show_switch">Aktifkan</string>
     <string name="cd_device_calendars_switch">Aktifkan kalender perangkat</string>
-    <string name="device_calendars_access_off">Akses kalender nonaktif untuk KashCal.</string>
+    <string name="device_calendars_access_off">Akses kalender nonaktif untuk ChronCal.</string>
     <string name="device_calendars_pick_hint">Pilih kalender untuk ditampilkan.</string>
     <string name="device_calendars_empty">Kalender tidak ditemukan.</string>
     <string name="device_calendars_local">Lokal</string>
@@ -1531,7 +1528,7 @@
     <string name="share_availability_block_separator">", "</string>
     <string name="share_availability_time_range">%1$s – %2$s</string>
     <string name="share_availability_empty">Tidak ada blok luang minimal satu jam dalam rentang yang dipilih.</string>
-    <string name="share_from_kashcal_footer">Dibagikan dari KashCal</string>
+    <string name="share_from_kashcal_footer">Dibagikan dari ChronCal</string>
     <string name="share_availability_chooser_title">Bagikan ketersediaan</string>
     <string name="share_availability_share_failed">Tidak ada aplikasi untuk berbagi</string>
     <string name="share_availability_window_section">Jendela</string>
@@ -1545,7 +1542,7 @@
     <string name="share_as_card_chip_standard">Standar</string>
     <string name="share_as_card_chip_celebration">Perayaan</string>
     <string name="share_as_card_send">Kirim</string>
-    <string name="share_as_card_attribution">Dibuat dengan KashCal</string>
+    <string name="share_as_card_attribution">Dibuat dengan ChronCal</string>
     <string name="share_as_card_all_day">Sepanjang hari</string>
     <string name="share_as_card_chooser_title">Bagikan acara</string>
     <string name="share_as_card_share_failed">Tidak dapat membagikan kartu</string>

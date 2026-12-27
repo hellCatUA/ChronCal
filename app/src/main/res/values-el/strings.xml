@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">KashCal</string>
+    <string name="app_name">ChronCal</string>
 
     <!-- ==================== Widget ==================== -->
     <string name="widget_name">Σημερινή ατζέντα</string>
@@ -171,7 +171,7 @@
     <string name="settings_theme_light_desc">Πάντα φωτεινό</string>
     <string name="settings_theme_dark_desc">Πάντα σκοτεινό</string>
     <string name="settings_accent_color">Χρώμα τονισμού</string>
-    <string name="settings_accent_color_brand">KashCal Πετρόλ</string>
+    <string name="settings_accent_color_brand">ChronCal Πετρόλ</string>
     <string name="settings_accent_color_dynamic">Αυτόματο</string>
     <string name="settings_accent_color_dynamic_desc">Ακολουθήστε τα χρώματα Material You της συσκευής σας</string>
     <string name="settings_widgets_section">Γραφικά στοιχεία</string>
@@ -185,11 +185,8 @@
     <string name="settings_widget_theme_follow_app_desc">Ταιριάζει με τη φωτεινή ή σκοτεινή εμφάνιση της εφαρμογής</string>
     <string name="settings_app_icon">Εικονίδιο εφαρμογής</string>
     <string name="app_icon_default">Προεπιλογή</string>
-    <string name="app_icon_supporter">Υποστηρικτής</string>
-    <string name="app_icon_supporter_calendar">Υποστηρικτής, με ετικέτα Ημερολόγιο</string>
     <string name="app_icon_todays_date">Σημερινή ημερομηνία</string>
     <string name="app_icon_label_calendar">Ημερολόγιο</string>
-    <string name="app_icon_support_cta">Υποστηρίξτε το KashCal</string>
     <string name="app_icon_switch_note">Η αλλαγή του εικονιδίου μπορεί να επανεκκινήσει την εφαρμογή. Οι ειδοποιήσεις χρησιμοποιούν πάντα το προεπιλεγμένο εικονίδιο και όνομα.</string>
     <string name="settings_time_format">Μορφή ώρας</string>
     <string name="settings_start_week_on">Η εβδομάδα αρχίζει</string>
@@ -219,7 +216,7 @@
     <string name="debug_report_item_exits">Γιατί έκλεισε πρόσφατα η εφαρμογή</string>
     <string name="debug_report_item_exits_detail">Καταρρεύσεις, παγώματα, χαμηλή μνήμη</string>
     <string name="debug_report_item_log">Αρχείο καταγραφής εφαρμογής</string>
-    <string name="debug_report_item_log_detail">Τα μηνύματα του ίδιου του KashCal, μαζί με λεπτομέρειες καταρρεύσεων</string>
+    <string name="debug_report_item_log_detail">Τα μηνύματα του ίδιου του ChronCal, μαζί με λεπτομέρειες καταρρεύσεων</string>
     <string name="debug_report_item_sync_detail">Πρόσφατοι συγχρονισμοί, έως και 48 ώρες πίσω</string>
     <string name="debug_report_item_pending">Αλλαγές σε αναμονή</string>
     <string name="debug_report_item_pending_detail">Επεξεργασίες που δεν έχουν σταλεί ακόμα στον διακομιστή σας</string>
@@ -232,14 +229,14 @@
 
     <!-- ==================== App Lock (Privacy) ==================== -->
     <string name="app_lock_label">Κλείδωμα εφαρμογής</string>
-    <string name="settings_app_lock_info">Απαιτείται έλεγχος ταυτότητας συσκευής για το άνοιγμα του KashCal.</string>
+    <string name="settings_app_lock_info">Απαιτείται έλεγχος ταυτότητας συσκευής για το άνοιγμα του ChronCal.</string>
     <string name="app_lock_veil_locked">Κλειδωμένο</string>
     <string name="app_lock_veil_unlock">Ξεκλείδωμα</string>
     <string name="app_lock_veil_footnote">Δακτυλικό αποτύπωμα, πρόσωπο ή κλείδωμα οθόνης</string>
     <string name="app_lock_prompt_title">Ξεκλειδώστε για να δείτε τα συμβάντα σας</string>
     <string name="app_lock_enroll_message">Ρυθμίστε ένα δακτυλικό αποτύπωμα, πρόσωπο ή κλείδωμα οθόνης στις ρυθμίσεις συστήματος για να χρησιμοποιήσετε το Κλείδωμα εφαρμογής.</string>
     <string name="app_lock_unsupported_message">Αυτή η συσκευή δεν μπορεί να χρησιμοποιήσει το Κλείδωμα εφαρμογής.</string>
-    <string name="app_lock_enabled_message">Το Κλείδωμα εφαρμογής είναι ενεργό. Το KashCal θα σας ζητήσει ταυτοποίηση την επόμενη φορά που θα το ανοίξετε.</string>
+    <string name="app_lock_enabled_message">Το Κλείδωμα εφαρμογής είναι ενεργό. Το ChronCal θα σας ζητήσει ταυτοποίηση την επόμενη φορά που θα το ανοίξετε.</string>
     <string name="app_lock_disable_prompt_title">Ξεκλειδώστε για απενεργοποίηση του Κλειδώματος εφαρμογής</string>
 
     <!-- ==================== Backup &amp; Restore Settings ==================== -->
@@ -248,15 +245,15 @@
     <string name="restore_settings_label">Επαναφορά ρυθμίσεων</string>
     <string name="restore_settings_subtitle">Από αρχείο αντιγράφου ασφαλείας JSON</string>
     <string name="restore_confirm_title">Να γίνει επαναφορά του αντιγράφου;</string>
-    <string name="restore_confirm_from">Αντίγραφο από KashCal %1$s, %2$s</string>
+    <string name="restore_confirm_from">Αντίγραφο από ChronCal %1$s, %2$s</string>
     <string name="restore_confirm_message_prefs_only">Οι προτιμήσεις σας θα εισαχθούν.</string>
     <string name="action_restore">Επαναφορά</string>
     <string name="restore_success_title">Η επαναφορά ολοκληρώθηκε</string>
     <string name="restore_success_message_prefs_only">Οι προτιμήσεις εισήχθησαν.</string>
     <string name="restore_success_device_calendars_note">Επίλεξε ξανά τα ημερολόγια της συσκευής σου, αν χρησιμοποιείς αυτή τη λειτουργία.</string>
     <string name="restore_error_title">Η επαναφορά απέτυχε</string>
-    <string name="restore_error_version_too_new">Αυτό το αντίγραφο ασφαλείας δημιουργήθηκε με νεότερη έκδοση του KashCal. Ενημέρωσε το KashCal και δοκίμασε ξανά.</string>
-    <string name="restore_error_malformed_json">Αυτό το αρχείο δεν είναι έγκυρο αντίγραφο ασφαλείας του KashCal.</string>
+    <string name="restore_error_version_too_new">Αυτό το αντίγραφο ασφαλείας δημιουργήθηκε με νεότερη έκδοση του ChronCal. Ενημέρωσε το ChronCal και δοκίμασε ξανά.</string>
+    <string name="restore_error_malformed_json">Αυτό το αρχείο δεν είναι έγκυρο αντίγραφο ασφαλείας του ChronCal.</string>
     <string name="restore_error_invalid_value">Αυτό το αρχείο αντιγράφου ασφαλείας περιέχει μη έγκυρα δεδομένα και δεν μπορεί να γίνει επαναφορά.</string>
     <string name="restore_error_apply_failure">Κάτι πήγε στραβά κατά την εφαρμογή του αντιγράφου ασφαλείας. Δεν αποθηκεύτηκαν αλλαγές.</string>
     <string name="backup_error_build_failed">Η δημιουργία αντιγράφου ασφαλείας απέτυχε</string>
@@ -337,7 +334,7 @@
     <string name="status_failed_to_parse">⚠ %1$d απέτυχαν στην ανάλυση</string>
     <string name="status_built_with_love">Φτιαγμένο με αγάπη</string>
     <string name="status_in_austin">στο Austin</string>
-    <string name="status_version">KashCal v%1$s</string>
+    <string name="status_version">ChronCal v%1$s</string>
 
     <!-- ==================== Success Messages ==================== -->
     <string name="success_sync_complete">Ο συγχρονισμός ολοκληρώθηκε</string>
@@ -376,16 +373,16 @@
     <string name="caldav_error_no_calendars">Δεν βρέθηκαν ημερολόγια σε αυτόν τον διακομιστή.</string>
     <string name="caldav_error_unexpected">Απρόσμενο σφάλμα. Δοκιμάστε ξανά.</string>
     <string name="caldav_error_with_lan_hint">%1$s\n\nΑν πρόκειται για διακομιστή στο τοπικό σας δίκτυο, επιτρέψτε την πρόσβαση στο τοπικό δίκτυο για να συνδεθείτε.</string>
-    <string name="caldav_error_connection_refused_insecure">Ο διακομιστής ανακατεύθυνε τη σύνδεση σε σημείο που το KashCal δεν ακολουθεί (μη κρυπτογραφημένη διεύθυνση ή βρόχο ανακατευθύνσεων), οπότε το KashCal σταμάτησε πριν στείλει τον κωδικό σας. Ελέγξτε τη διεύθυνση του διακομιστή.</string>
+    <string name="caldav_error_connection_refused_insecure">Ο διακομιστής ανακατεύθυνε τη σύνδεση σε σημείο που το ChronCal δεν ακολουθεί (μη κρυπτογραφημένη διεύθυνση ή βρόχο ανακατευθύνσεων), οπότε το ChronCal σταμάτησε πριν στείλει τον κωδικό σας. Ελέγξτε τη διεύθυνση του διακομιστή.</string>
     <string name="caldav_error_sign_in_again_mismatch">Αυτός είναι διαφορετικός λογαριασμός. Συνδεθείτε με το όνομα χρήστη και τον διακομιστή που χρησιμοποιεί αυτός ο λογαριασμός.</string>
     <string name="local_network_banner_title">Απαιτείται πρόσβαση στο τοπικό δίκτυο</string>
-    <string name="local_network_banner_body">Αυτός ο διακομιστής φαίνεται να βρίσκεται στο τοπικό σας δίκτυο. Επιτρέψτε την πρόσβαση στο τοπικό δίκτυο ώστε το KashCal να μπορεί να συνδεθεί σε αυτόν.</string>
+    <string name="local_network_banner_body">Αυτός ο διακομιστής φαίνεται να βρίσκεται στο τοπικό σας δίκτυο. Επιτρέψτε την πρόσβαση στο τοπικό δίκτυο ώστε το ChronCal να μπορεί να συνδεθεί σε αυτόν.</string>
     <string name="local_network_banner_allow">Να επιτραπεί η πρόσβαση</string>
     <string name="local_network_banner_dismiss">Όχι τώρα</string>
     <string name="hub_app_permissions">Άδειες εφαρμογής</string>
     <string name="status_allowed">Επιτρέπεται</string>
     <string name="permission_name_notifications">Ειδοποιήσεις</string>
-    <string name="permission_why_notifications">Ώστε το KashCal να σας υπενθυμίζει τα συμβάντα σας. Χωρίς αυτήν, οι υπενθυμίσεις παραμένουν σιωπηλές.</string>
+    <string name="permission_why_notifications">Ώστε το ChronCal να σας υπενθυμίζει τα συμβάντα σας. Χωρίς αυτήν, οι υπενθυμίσεις παραμένουν σιωπηλές.</string>
     <string name="permission_name_contacts">Επαφές</string>
     <string name="permission_why_contacts">Προτείνει προσκεκλημένους καθώς προσθέτετε άτομα σε ένα συμβάν και εμφανίζει γενέθλια επαφών. Οι επαφές σας παραμένουν στη συσκευή σας.</string>
     <string name="permission_name_calendars">Ημερολόγια</string>
@@ -412,9 +409,9 @@
     <string name="error_migration_title">Σφάλμα ενημέρωσης</string>
     <string name="error_migration_failed">Αποτυχία ενημέρωσης δεδομένων. Εγκαταστήστε ξανά την εφαρμογή.</string>
     <string name="error_permission_notification_title">Ενεργοποίηση ειδοποιήσεων;</string>
-    <string name="error_permission_notification">Το KashCal χρειάζεται άδεια ειδοποιήσεων για να σας υπενθυμίζει τα επερχόμενα συμβάντα.</string>
+    <string name="error_permission_notification">Το ChronCal χρειάζεται άδεια ειδοποιήσεων για να σας υπενθυμίζει τα επερχόμενα συμβάντα.</string>
     <string name="error_permission_alarm_title">Ενεργοποίηση ακριβών ξυπνητηριών;</string>
-    <string name="error_permission_alarm">Το KashCal χρειάζεται άδεια ακριβών ξυπνητηριών για ακριβείς υπενθυμίσεις.</string>
+    <string name="error_permission_alarm">Το ChronCal χρειάζεται άδεια ακριβών ξυπνητηριών για ακριβείς υπενθυμίσεις.</string>
     <string name="error_permission_storage">Απαιτείται άδεια αποθηκευτικού χώρου για εισαγωγή/εξαγωγή.</string>
     <string name="error_device_calendar_title">Σφάλμα ημερολογίου</string>
     <string name="error_device_calendar_write_failed">Αποτυχία αποθήκευσης στο ημερολόγιο συσκευής. Δοκιμάστε ξανά.</string>
@@ -449,7 +446,7 @@
     <string name="cd_time_entry_keyboard">Εισαγωγή ακριβούς ώρας</string>
     <string name="time_entry_dialog_title">Εισαγωγή ώρας</string>
     <string name="time_entry_tap_to_edit">Πατήστε για επεξεργασία</string>
-    <string name="cd_version_info">KashCal έκδοση %1$s</string>
+    <string name="cd_version_info">ChronCal έκδοση %1$s</string>
     <string name="cd_about_setting">Σχετικά με %1$s</string>
     <string name="cd_color_slider">Ρυθμιστικό χρώματος, τρέχον %1$s</string>
     <string name="cd_color_slider_state">%1$s, %2$d μοίρες</string>
@@ -529,7 +526,7 @@
     <string name="help_app_password_step_5">5. Πατήστε Δημιουργία και αντιγράψτε εδώ</string>
 
     <!-- ==================== Notification Permission Dialog ==================== -->
-    <string name="dialog_notification_permission_message">Το KashCal χρειάζεται άδεια ειδοποιήσεων για να σας υπενθυμίζει τα επερχόμενα συμβάντα.</string>
+    <string name="dialog_notification_permission_message">Το ChronCal χρειάζεται άδεια ειδοποιήσεων για να σας υπενθυμίζει τα επερχόμενα συμβάντα.</string>
     <string name="dialog_notification_permission_settings_hint">Μπορείτε να το αλλάξετε αργότερα στις Ρυθμίσεις.</string>
 
     <!-- ==================== Accounts Screen ==================== -->
@@ -616,7 +613,7 @@
     <string name="account_detail_discover_calendars">Ανακάλυψη νέων ημερολογίων</string>
     <string name="account_detail_change_password">Αλλαγή κωδικού</string>
     <string name="account_detail_sign_in_again">Σύνδεση ξανά</string>
-    <string name="account_detail_sign_in_again_subtitle">Το KashCal δεν έχει πλέον τον κωδικό αυτού του λογαριασμού. Συνδεθείτε για να γίνει ξανά συγχρονισμός. Τα ημερολόγια και τα συμβάντα σας διατηρούνται.</string>
+    <string name="account_detail_sign_in_again_subtitle">Το ChronCal δεν έχει πλέον τον κωδικό αυτού του λογαριασμού. Συνδεθείτε για να γίνει ξανά συγχρονισμός. Τα ημερολόγια και τα συμβάντα σας διατηρούνται.</string>
     <string name="account_detail_sign_out">Αποσύνδεση</string>
     <string name="account_detail_never_synced">Ποτέ δεν συγχρονίστηκε</string>
     <string name="account_detail_last_success">Τελευταία επιτυχία: %1$s</string>
@@ -634,8 +631,8 @@
     <string name="change_password_label_default">Κωδικός</string>
 
     <!-- ==================== System Account ==================== -->
-    <string name="kashcal_account_label">KashCal</string>
-    <string name="kashcal_contacts_account_label">KashCal Επαφές</string>
+    <string name="kashcal_account_label">ChronCal</string>
+    <string name="kashcal_contacts_account_label">ChronCal Επαφές</string>
 
     <!-- ==================== Settings Screen ==================== -->
     <string name="settings_device_calendars">Ημερολόγια συσκευής</string>
@@ -679,7 +676,7 @@
     <string name="calendar_backup_folder">Φάκελος</string>
     <string name="calendar_backup_change">Αλλαγή</string>
     <string name="calendar_backup_frequency">Συχνότητα</string>
-    <string name="calendar_backup_frequency_info">Τα αντίγραφα ασφαλείας μπορεί να καθυστερήσουν: το Android περιορίζει τις εργασίες στο παρασκήνιο όταν το τηλέφωνο είναι αδρανές ή όταν το KashCal δεν έχει ανοιχτεί για αρκετό καιρό.</string>
+    <string name="calendar_backup_frequency_info">Τα αντίγραφα ασφαλείας μπορεί να καθυστερήσουν: το Android περιορίζει τις εργασίες στο παρασκήνιο όταν το τηλέφωνο είναι αδρανές ή όταν το ChronCal δεν έχει ανοιχτεί για αρκετό καιρό.</string>
     <string name="calendar_backup_copies">Αντίγραφα προς διατήρηση</string>
     <string name="calendar_backup_copies_explained">Κάθε αντίγραφο ασφαλείας διατηρεί το προηγούμενο αρχείο ως αντίγραφο με ημερομηνία. Όταν ξεπεράσουν αυτόν τον αριθμό, διαγράφονται τα παλαιότερα. Το νεότερο αρχείο έχει πάντα το όνομα του ημερολογίου.</string>
     <string name="calendar_backup_copies_fewer">Λιγότερα αντίγραφα</string>
@@ -703,18 +700,18 @@
     </plurals>
     <string name="calendar_backup_now">Δημιουργία αντιγράφου τώρα</string>
     <string name="calendar_backup_running">Δημιουργία αντιγράφου…</string>
-    <string name="calendar_backup_footer_overwrites">Το KashCal αντικαθιστά αυτά τα αρχεία σε κάθε αντίγραφο ασφαλείας, οπότε οι αλλαγές από άλλες εφαρμογές δεν διατηρούνται. Για να επαναφέρετε ένα ημερολόγιο, χρησιμοποιήστε την επιλογή «Εισαγωγή συμβάντων από αρχείο».</string>
+    <string name="calendar_backup_footer_overwrites">Το ChronCal αντικαθιστά αυτά τα αρχεία σε κάθε αντίγραφο ασφαλείας, οπότε οι αλλαγές από άλλες εφαρμογές δεν διατηρούνται. Για να επαναφέρετε ένα ημερολόγιο, χρησιμοποιήστε την επιλογή «Εισαγωγή συμβάντων από αρχείο».</string>
     <string name="calendar_backup_off_files_stay">Τα υπάρχοντα αρχεία παραμένουν εδώ: %1$s.</string>
     <string name="calendar_backup_folder_unreachable">Δεν υπάρχει πρόσβαση: %1$s. Ίσως μετακινήθηκε, διαγράφηκε ή αποσυνδέθηκε.</string>
     <string name="calendar_backup_error_unsupported">Δεν είναι δυνατή η αποθήκευση αρχείων εδώ: %1$s. Επιλέξτε άλλο φάκελο.</string>
     <string name="calendar_backup_choose_again">Επιλέξτε ξανά</string>
-    <string name="calendar_backup_pick_refused">Το KashCal δεν μπορεί να χρησιμοποιήσει αυτόν τον φάκελο. Επιλέξτε άλλον.</string>
-    <string name="calendar_backup_pick_cannot_create">Το KashCal δεν μπορεί να δημιουργήσει αρχεία σε αυτόν τον φάκελο. Επιλέξτε άλλον.</string>
+    <string name="calendar_backup_pick_refused">Το ChronCal δεν μπορεί να χρησιμοποιήσει αυτόν τον φάκελο. Επιλέξτε άλλον.</string>
+    <string name="calendar_backup_pick_cannot_create">Το ChronCal δεν μπορεί να δημιουργήσει αρχεία σε αυτόν τον φάκελο. Επιλέξτε άλλον.</string>
     <string name="calendar_backup_failed_title">Το αντίγραφο ασφαλείας ημερολογίων απέτυχε</string>
     <string name="calendar_backup_folder_unnamed">φάκελος αντιγράφων ασφαλείας</string>
     <string name="calendar_backup_alert_unreachable">Δεν υπάρχει πρόσβαση: %1$s. Πατήστε για να επιλέξετε ξανά τον φάκελο.</string>
     <string name="calendar_backup_alert_unsupported">Δεν είναι δυνατή η αποθήκευση αρχείων εδώ: %1$s. Πατήστε για να επιλέξετε άλλο φάκελο.</string>
-    <string name="calendar_backup_alert_file_retry">Δεν ήταν δυνατή η αποθήκευση: %1$s. Το KashCal θα προσπαθήσει ξανά στο επόμενο αντίγραφο ασφαλείας.</string>
+    <string name="calendar_backup_alert_file_retry">Δεν ήταν δυνατή η αποθήκευση: %1$s. Το ChronCal θα προσπαθήσει ξανά στο επόμενο αντίγραφο ασφαλείας.</string>
     <string name="calendar_backup_every_hour">Κάθε ώρα</string>
     <string name="calendar_backup_every_day">Κάθε ημέρα</string>
     <plurals name="calendar_backup_every_hours">
@@ -730,11 +727,11 @@
     <string name="calendar_backup_interval_too_short">Επιλέξτε τουλάχιστον 1 ώρα.</string>
     <string name="calendar_backup_interval_too_long">Επιλέξτε έως 30 ημέρες.</string>
     <plurals name="calendar_backup_alert_files_retry">
-        <item quantity="one">Δεν ήταν δυνατή η αποθήκευση %d ημερολογίου. Το KashCal θα προσπαθήσει ξανά στο επόμενο αντίγραφο ασφαλείας.</item>
-        <item quantity="other">Δεν ήταν δυνατή η αποθήκευση %d ημερολογίων. Το KashCal θα προσπαθήσει ξανά στο επόμενο αντίγραφο ασφαλείας.</item>
+        <item quantity="one">Δεν ήταν δυνατή η αποθήκευση %d ημερολογίου. Το ChronCal θα προσπαθήσει ξανά στο επόμενο αντίγραφο ασφαλείας.</item>
+        <item quantity="other">Δεν ήταν δυνατή η αποθήκευση %d ημερολογίων. Το ChronCal θα προσπαθήσει ξανά στο επόμενο αντίγραφο ασφαλείας.</item>
     </plurals>
-    <string name="calendar_backup_notifications_app_off">Οι ειδοποιήσεις είναι απενεργοποιημένες για το KashCal, οπότε δεν μπορεί να σας ειδοποιήσει αν αποτύχει ένα αντίγραφο ασφαλείας.</string>
-    <string name="calendar_backup_notifications_channel_off">Οι ειδοποιήσεις αντιγράφων ασφαλείας είναι απενεργοποιημένες, οπότε το KashCal δεν μπορεί να σας ειδοποιήσει αν αποτύχει ένα αντίγραφο ασφαλείας.</string>
+    <string name="calendar_backup_notifications_app_off">Οι ειδοποιήσεις είναι απενεργοποιημένες για το ChronCal, οπότε δεν μπορεί να σας ειδοποιήσει αν αποτύχει ένα αντίγραφο ασφαλείας.</string>
+    <string name="calendar_backup_notifications_channel_off">Οι ειδοποιήσεις αντιγράφων ασφαλείας είναι απενεργοποιημένες, οπότε το ChronCal δεν μπορεί να σας ειδοποιήσει αν αποτύχει ένα αντίγραφο ασφαλείας.</string>
     <string name="calendar_backup_open_settings">Άνοιγμα ρυθμίσεων</string>
     <string name="calendar_backup_not_now">Όχι τώρα</string>
     <plurals name="calendar_backup_row_calendars_failed">
@@ -771,7 +768,7 @@
     <string name="cd_calendar_notifications_device_info">Σχετικά με τις ειδοποιήσεις ημερολογίων συσκευής</string>
     <string name="cd_device_calendar_notifications">Ειδοποιήσεις ημερολογίων συσκευής</string>
     <string name="calendar_notifications_hidden">Κρυφό</string>
-    <string name="calendar_notifications_app_off">Οι ειδοποιήσεις για το KashCal είναι απενεργοποιημένες στις ρυθμίσεις συστήματος, οπότε κανένα ημερολόγιο δεν μπορεί να σας ειδοποιήσει.</string>
+    <string name="calendar_notifications_app_off">Οι ειδοποιήσεις για το ChronCal είναι απενεργοποιημένες στις ρυθμίσεις συστήματος, οπότε κανένα ημερολόγιο δεν μπορεί να σας ειδοποιήσει.</string>
     <string name="calendar_notifications_reminders_off">Οι Υπενθυμίσεις Συμβάντων είναι απενεργοποιημένες στις ρυθμίσεις συστήματος, οπότε δεν μπορούν να εμφανιστούν υπενθυμίσεις.</string>
     <string name="cd_notifications_off">ειδοποιήσεις ανενεργές</string>
     <string name="settings_not_set">Δεν έχει οριστεί</string>
@@ -851,7 +848,7 @@
     <string name="device_calendars_intro">Από Google, Outlook και άλλες εφαρμογές συγχρονισμού σε αυτή τη συσκευή.</string>
     <string name="device_calendars_show_switch">Ενεργοποίηση</string>
     <string name="cd_device_calendars_switch">Ενεργοποίηση ημερολογίων συσκευής</string>
-    <string name="device_calendars_access_off">Η πρόσβαση στο ημερολόγιο είναι απενεργοποιημένη για το KashCal.</string>
+    <string name="device_calendars_access_off">Η πρόσβαση στο ημερολόγιο είναι απενεργοποιημένη για το ChronCal.</string>
     <string name="device_calendars_pick_hint">Επιλέξτε ημερολόγια για εμφάνιση.</string>
     <string name="device_calendars_empty">Δεν βρέθηκαν ημερολόγια.</string>
     <string name="device_calendars_local">Τοπικό</string>
@@ -1612,7 +1609,7 @@
     <string name="share_availability_block_separator">", "</string>
     <string name="share_availability_time_range">%1$s – %2$s</string>
     <string name="share_availability_empty">Δεν υπάρχουν ελεύθερα μπλοκ τουλάχιστον μίας ώρας στο επιλεγμένο εύρος.</string>
-    <string name="share_from_kashcal_footer">Κοινοποιήθηκε από το KashCal</string>
+    <string name="share_from_kashcal_footer">Κοινοποιήθηκε από το ChronCal</string>
     <string name="share_availability_chooser_title">Κοινή χρήση διαθεσιμότητας</string>
     <string name="share_availability_share_failed">Δεν υπάρχει διαθέσιμη εφαρμογή για κοινή χρήση</string>
     <string name="share_availability_window_section">Εύρος</string>
@@ -1627,7 +1624,7 @@
     <string name="share_as_card_chip_standard">Τυπικό</string>
     <string name="share_as_card_chip_celebration">Γιορτή</string>
     <string name="share_as_card_send">Αποστολή</string>
-    <string name="share_as_card_attribution">Δημιουργήθηκε με το KashCal</string>
+    <string name="share_as_card_attribution">Δημιουργήθηκε με το ChronCal</string>
     <string name="share_as_card_all_day">Ολοήμερο</string>
     <string name="share_as_card_chooser_title">Κοινοποίηση εκδήλωσης</string>
     <string name="share_as_card_share_failed">Δεν ήταν δυνατή η κοινοποίηση της κάρτας</string>

@@ -166,7 +166,7 @@ class PickerSheetSelectableSemanticsTest {
 
     @OptIn(ExperimentalMaterial3Api::class)
     @Test
-    fun `app icon rows are grouped radio buttons, footer stays a button, tap selects`() {
+    fun `app icon rows are grouped radio buttons, the note isn't one, tap selects`() {
         var picked: AppIconPreset? = null
         composeTestRule.setContent {
             MaterialTheme {
@@ -174,18 +174,14 @@ class PickerSheetSelectableSemanticsTest {
                     sheetState = rememberModalBottomSheetState(),
                     currentPreset = AppIconPreset.DEFAULT,
                     onPresetSelect = { picked = it },
-                    onSupportClick = {},
                     onDismiss = {},
                 )
             }
         }
-        // radioCount = 5 (the five icon rows) asserts the "Support KashCal" footer (a Role.Button
-        // action row) and the info note aren't radios.
-        assertRadioGroupSemantics(selectedLabel = "Default", unselectedLabel = "Supporter", radioCount = 5)
-        composeTestRule.onNodeWithText("Support KashCal")
-            .assert(SemanticsMatcher.expectValue(SemanticsProperties.Role, Role.Button))
-        composeTestRule.onNodeWithText("Supporter").performClick()
-        assertEquals(AppIconPreset.SUPPORTER, picked)
+        // radioCount = 2 (the two icon rows) asserts the info note isn't a radio.
+        assertRadioGroupSemantics(selectedLabel = "Default", unselectedLabel = "Today's date", radioCount = 2)
+        composeTestRule.onNodeWithText("Today's date").performClick()
+        assertEquals(AppIconPreset.TODAYS_DATE, picked)
     }
 
     @OptIn(ExperimentalMaterial3Api::class)
@@ -198,34 +194,13 @@ class PickerSheetSelectableSemanticsTest {
                     sheetState = rememberModalBottomSheetState(),
                     currentPreset = AppIconPreset.TODAYS_DATE,
                     onPresetSelect = { picked = it },
-                    onSupportClick = {},
                     onDismiss = {},
                 )
             }
         }
-        assertRadioGroupSemantics(selectedLabel = "Today's date", unselectedLabel = "Default", radioCount = 5)
+        assertRadioGroupSemantics(selectedLabel = "Today's date", unselectedLabel = "Default", radioCount = 2)
         composeTestRule.onNodeWithText("Today's date").performClick()
         assertEquals(AppIconPreset.TODAYS_DATE, picked)
-    }
-
-    @OptIn(ExperimentalMaterial3Api::class)
-    @Test
-    fun `the Kash icon is a radio row that reports its preset`() {
-        var picked: AppIconPreset? = null
-        composeTestRule.setContent {
-            MaterialTheme {
-                AppIconSheet(
-                    sheetState = rememberModalBottomSheetState(),
-                    currentPreset = AppIconPreset.KASH,
-                    onPresetSelect = { picked = it },
-                    onSupportClick = {},
-                    onDismiss = {},
-                )
-            }
-        }
-        assertRadioGroupSemantics(selectedLabel = "Kash", unselectedLabel = "Default", radioCount = 5)
-        composeTestRule.onNodeWithText("Default").performClick()
-        assertEquals(AppIconPreset.DEFAULT, picked)
     }
 
     // ==================== Sync frequency ====================

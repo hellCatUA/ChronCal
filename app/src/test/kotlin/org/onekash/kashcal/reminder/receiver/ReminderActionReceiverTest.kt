@@ -50,12 +50,12 @@ class ReminderActionReceiverTest {
 
     @Test
     fun `ACTION_SNOOZE constant has correct value`() {
-        assertEquals("org.onekash.kashcal.SNOOZE_REMINDER", ReminderNotificationManager.ACTION_SNOOZE)
+        assertEquals("com.hellcatua.chroncal.SNOOZE_REMINDER", ReminderNotificationManager.ACTION_SNOOZE)
     }
 
     @Test
     fun `ACTION_DISMISS constant has correct value`() {
-        assertEquals("org.onekash.kashcal.DISMISS_REMINDER", ReminderNotificationManager.ACTION_DISMISS)
+        assertEquals("com.hellcatua.chroncal.DISMISS_REMINDER", ReminderNotificationManager.ACTION_DISMISS)
     }
 
     @Test

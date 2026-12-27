@@ -339,7 +339,7 @@ class ReminderSchedulerConstantsTest {
 
     @Test
     fun `action reminder alarm constant is correct`() {
-        assertEquals("org.onekash.kashcal.REMINDER_ALARM", ReminderScheduler.ACTION_REMINDER_ALARM)
+        assertEquals("com.hellcatua.chroncal.REMINDER_ALARM", ReminderScheduler.ACTION_REMINDER_ALARM)
     }
 
     @Test

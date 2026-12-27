@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">KashCal</string>
+    <string name="app_name">ChronCal</string>
 
     <!-- ==================== Widget ==================== -->
     <string name="widget_name">Bugünün Gündemi</string>
@@ -171,7 +171,7 @@
     <string name="settings_theme_light_desc">Her zaman açık</string>
     <string name="settings_theme_dark_desc">Her zaman koyu</string>
     <string name="settings_accent_color">Vurgu rengi</string>
-    <string name="settings_accent_color_brand">KashCal Turkuaz</string>
+    <string name="settings_accent_color_brand">ChronCal Turkuaz</string>
     <string name="settings_accent_color_dynamic">Otomatik</string>
     <string name="settings_accent_color_dynamic_desc">Cihazının Material You renklerini takip et</string>
     <string name="settings_widgets_section">Widget\'lar</string>
@@ -185,11 +185,8 @@
     <string name="settings_widget_theme_follow_app_desc">Uygulamanın açık veya koyu görünümüne uy</string>
     <string name="settings_app_icon">Uygulama Simgesi</string>
     <string name="app_icon_default">Varsayılan</string>
-    <string name="app_icon_supporter">Destekçi</string>
-    <string name="app_icon_supporter_calendar">Destekçi, Takvim adıyla</string>
     <string name="app_icon_todays_date">Bugünün tarihi</string>
     <string name="app_icon_label_calendar">Takvim</string>
-    <string name="app_icon_support_cta">KashCal\'ı Destekle</string>
     <string name="app_icon_switch_note">Simgeyi değiştirmek uygulamayı yeniden başlatabilir. Bildirimler her zaman varsayılan simgeyi ve adı kullanır.</string>
     <string name="settings_time_format">Saat Biçimi</string>
     <string name="settings_start_week_on">Haftayı Başlat</string>
@@ -219,7 +216,7 @@
     <string name="debug_report_item_exits">Uygulamanın son kapanma nedenleri</string>
     <string name="debug_report_item_exits_detail">Çökmeler, donmalar, düşük bellek</string>
     <string name="debug_report_item_log">Uygulama günlüğü</string>
-    <string name="debug_report_item_log_detail">KashCal\'in kendi iletileri, çökme ayrıntıları dahil</string>
+    <string name="debug_report_item_log_detail">ChronCal\'in kendi iletileri, çökme ayrıntıları dahil</string>
     <string name="debug_report_item_sync_detail">Son eşitlemeler, 48 saate kadar geriye</string>
     <string name="debug_report_item_pending">Bekleyen değişiklikler</string>
     <string name="debug_report_item_pending_detail">Henüz sunucuna gönderilmemiş düzenlemeler</string>
@@ -232,14 +229,14 @@
 
     <!-- ==================== App Lock (Privacy) ==================== -->
     <string name="app_lock_label">Uygulama kilidi</string>
-    <string name="settings_app_lock_info">KashCal\'i açmak için cihaz kimlik doğrulaması iste.</string>
+    <string name="settings_app_lock_info">ChronCal\'i açmak için cihaz kimlik doğrulaması iste.</string>
     <string name="app_lock_veil_locked">Kilitli</string>
     <string name="app_lock_veil_unlock">Kilidi aç</string>
     <string name="app_lock_veil_footnote">Parmak izi, yüz veya ekran kilidi</string>
     <string name="app_lock_prompt_title">Etkinliklerinizi görmek için kilidi açın</string>
     <string name="app_lock_enroll_message">Uygulama kilidini kullanmak için sistem ayarlarında bir parmak izi, yüz veya ekran kilidi ayarlayın.</string>
     <string name="app_lock_unsupported_message">Bu cihaz Uygulama kilidini kullanamaz.</string>
-    <string name="app_lock_enabled_message">Uygulama kilidi açık. KashCal, bir sonraki açılışınızda kimlik doğrulaması isteyecek.</string>
+    <string name="app_lock_enabled_message">Uygulama kilidi açık. ChronCal, bir sonraki açılışınızda kimlik doğrulaması isteyecek.</string>
     <string name="app_lock_disable_prompt_title">Uygulama kilidini kapatmak için kilidi açın</string>
 
     <!-- ==================== Backup &amp; Restore Settings ==================== -->
@@ -248,15 +245,15 @@
     <string name="restore_settings_label">Ayarları geri yükle</string>
     <string name="restore_settings_subtitle">JSON yedek dosyasından</string>
     <string name="restore_confirm_title">Yedek geri yüklensin mi?</string>
-    <string name="restore_confirm_from">KashCal %1$s sürümünden yedek, %2$s</string>
+    <string name="restore_confirm_from">ChronCal %1$s sürümünden yedek, %2$s</string>
     <string name="restore_confirm_message_prefs_only">Tercihlerin içe aktarılacak.</string>
     <string name="action_restore">Geri Yükle</string>
     <string name="restore_success_title">Geri yükleme tamamlandı</string>
     <string name="restore_success_message_prefs_only">Tercihler içe aktarıldı.</string>
     <string name="restore_success_device_calendars_note">Cihaz takvimlerini kullanıyorsan tekrar seç.</string>
     <string name="restore_error_title">Geri yükleme başarısız</string>
-    <string name="restore_error_version_too_new">Bu yedek, KashCal\'ın daha yeni bir sürümüyle oluşturulmuş. Lütfen KashCal\'ı güncelleyip tekrar dene.</string>
-    <string name="restore_error_malformed_json">Bu dosya geçerli bir KashCal yedeği değil.</string>
+    <string name="restore_error_version_too_new">Bu yedek, ChronCal\'ın daha yeni bir sürümüyle oluşturulmuş. Lütfen ChronCal\'ı güncelleyip tekrar dene.</string>
+    <string name="restore_error_malformed_json">Bu dosya geçerli bir ChronCal yedeği değil.</string>
     <string name="restore_error_invalid_value">Bu yedek dosyası geçersiz veri içeriyor ve geri yüklenemez.</string>
     <string name="restore_error_apply_failure">Yedek uygulanırken bir sorun oluştu. Hiçbir değişiklik kaydedilmedi.</string>
     <string name="backup_error_build_failed">Yedekleme başarısız oldu</string>
@@ -337,7 +334,7 @@
     <string name="status_failed_to_parse">⚠ %1$d ayrıştırılamadı</string>
     <string name="status_built_with_love">Sevgiyle Yapıldı</string>
     <string name="status_in_austin">Austin\'da</string>
-    <string name="status_version">KashCal v%1$s</string>
+    <string name="status_version">ChronCal v%1$s</string>
 
     <!-- ==================== Success Messages ==================== -->
     <string name="success_sync_complete">Eşitleme tamamlandı</string>
@@ -376,16 +373,16 @@
     <string name="caldav_error_no_calendars">Bu sunucuda takvim bulunamadı.</string>
     <string name="caldav_error_unexpected">Beklenmeyen hata. Lütfen tekrar deneyin.</string>
     <string name="caldav_error_with_lan_hint">%1$s\n\nBu, yerel ağındaki bir sunucuysa, bağlanmak için yerel ağ erişimine izin ver.</string>
-    <string name="caldav_error_connection_refused_insecure">Sunucu bağlantıyı KashCal\'ın izlemediği bir yere yönlendirdi (şifrelenmemiş bir adres ya da yönlendirme döngüsü), bu yüzden KashCal şifreni göndermeden önce durdu. Sunucu adresini kontrol et.</string>
+    <string name="caldav_error_connection_refused_insecure">Sunucu bağlantıyı ChronCal\'ın izlemediği bir yere yönlendirdi (şifrelenmemiş bir adres ya da yönlendirme döngüsü), bu yüzden ChronCal şifreni göndermeden önce durdu. Sunucu adresini kontrol et.</string>
     <string name="caldav_error_sign_in_again_mismatch">Bu farklı bir hesap. Bu hesabın kullandığı kullanıcı adı ve sunucuyla giriş yap.</string>
     <string name="local_network_banner_title">Yerel ağ erişimi gerekli</string>
-    <string name="local_network_banner_body">Bu sunucu, yerel ağında gibi görünüyor. KashCal\'ın ona bağlanabilmesi için yerel ağ erişimine izin ver.</string>
+    <string name="local_network_banner_body">Bu sunucu, yerel ağında gibi görünüyor. ChronCal\'ın ona bağlanabilmesi için yerel ağ erişimine izin ver.</string>
     <string name="local_network_banner_allow">Erişime izin ver</string>
     <string name="local_network_banner_dismiss">Şimdi değil</string>
     <string name="hub_app_permissions">Uygulama izinleri</string>
     <string name="status_allowed">İzin verildi</string>
     <string name="permission_name_notifications">Bildirimler</string>
-    <string name="permission_why_notifications">KashCal\'in etkinliklerini sana hatırlatabilmesi için. Bu izin olmadan hatırlatıcılar sessiz kalır.</string>
+    <string name="permission_why_notifications">ChronCal\'in etkinliklerini sana hatırlatabilmesi için. Bu izin olmadan hatırlatıcılar sessiz kalır.</string>
     <string name="permission_name_contacts">Kişiler</string>
     <string name="permission_why_contacts">Bir etkinliğe kişi eklerken konuk önerir ve kişilerin doğum günlerini gösterir. Kişilerin cihazında kalır.</string>
     <string name="permission_name_calendars">Takvimler</string>
@@ -412,9 +409,9 @@
     <string name="error_migration_title">Güncelleme Hatası</string>
     <string name="error_migration_failed">Uygulama verileri güncellenemedi. Uygulamayı yeniden yükle.</string>
     <string name="error_permission_notification_title">Bildirimler Etkinleştirilsin mi?</string>
-    <string name="error_permission_notification">KashCal, yaklaşan etkinlikleri hatırlatmak için bildirim izni gerektirir.</string>
+    <string name="error_permission_notification">ChronCal, yaklaşan etkinlikleri hatırlatmak için bildirim izni gerektirir.</string>
     <string name="error_permission_alarm_title">Kesin Alarmlar Etkinleştirilsin mi?</string>
-    <string name="error_permission_alarm">KashCal, hassas hatırlatıcılar için kesin alarm izni gerektirir.</string>
+    <string name="error_permission_alarm">ChronCal, hassas hatırlatıcılar için kesin alarm izni gerektirir.</string>
     <string name="error_permission_storage">İçe/dışa aktarma için depolama izni gerekli.</string>
     <string name="error_device_calendar_title">Takvim Hatası</string>
     <string name="error_device_calendar_write_failed">Cihaz takvimine kaydedilemedi. Tekrar dene.</string>
@@ -449,7 +446,7 @@
     <string name="cd_time_entry_keyboard">Tam saati gir</string>
     <string name="time_entry_dialog_title">Saati gir</string>
     <string name="time_entry_tap_to_edit">Düzenlemek için dokun</string>
-    <string name="cd_version_info">KashCal sürüm %1$s</string>
+    <string name="cd_version_info">ChronCal sürüm %1$s</string>
     <string name="cd_about_setting">%1$s hakkında</string>
     <string name="cd_color_slider">Renk kaydırıcı, şu anda %1$s</string>
     <string name="cd_color_slider_state">%1$s, %2$d derece</string>
@@ -529,7 +526,7 @@
     <string name="help_app_password_step_5">5. Oluştur\'a tıkla ve buraya yapıştır</string>
 
     <!-- ==================== Notification Permission Dialog ==================== -->
-    <string name="dialog_notification_permission_message">KashCal, yaklaşan etkinlikleri hatırlatmak için bildirim izni gerektirir.</string>
+    <string name="dialog_notification_permission_message">ChronCal, yaklaşan etkinlikleri hatırlatmak için bildirim izni gerektirir.</string>
     <string name="dialog_notification_permission_settings_hint">Bunu daha sonra Ayarlar\'dan değiştirebilirsin.</string>
 
     <!-- ==================== Accounts Screen ==================== -->
@@ -616,7 +613,7 @@
     <string name="account_detail_discover_calendars">Yeni Takvimleri Keşfet</string>
     <string name="account_detail_change_password">Parola Değiştir</string>
     <string name="account_detail_sign_in_again">Tekrar Giriş Yap</string>
-    <string name="account_detail_sign_in_again_subtitle">KashCal\'da bu hesabın parolası artık yok. Tekrar eşitlemek için giriş yap. Takvimlerin ve etkinliklerin korunur.</string>
+    <string name="account_detail_sign_in_again_subtitle">ChronCal\'da bu hesabın parolası artık yok. Tekrar eşitlemek için giriş yap. Takvimlerin ve etkinliklerin korunur.</string>
     <string name="account_detail_sign_out">Çıkış Yap</string>
     <string name="account_detail_never_synced">Hiç eşitlenmedi</string>
     <string name="account_detail_last_success">Son başarılı: %1$s</string>
@@ -634,8 +631,8 @@
     <string name="change_password_label_default">Parola</string>
 
     <!-- ==================== System Account ==================== -->
-    <string name="kashcal_account_label">KashCal</string>
-    <string name="kashcal_contacts_account_label">KashCal Kişiler</string>
+    <string name="kashcal_account_label">ChronCal</string>
+    <string name="kashcal_contacts_account_label">ChronCal Kişiler</string>
 
     <!-- ==================== Settings Screen ==================== -->
     <string name="settings_device_calendars">Cihaz Takvimleri</string>
@@ -679,7 +676,7 @@
     <string name="calendar_backup_folder">Klasör</string>
     <string name="calendar_backup_change">Değiştir</string>
     <string name="calendar_backup_frequency">Sıklık</string>
-    <string name="calendar_backup_frequency_info">Yedeklemeler gecikebilir: Telefon boştayken veya KashCal bir süredir açılmadıysa Android arka plan işlerini erteler.</string>
+    <string name="calendar_backup_frequency_info">Yedeklemeler gecikebilir: Telefon boştayken veya ChronCal bir süredir açılmadıysa Android arka plan işlerini erteler.</string>
     <string name="calendar_backup_copies">Saklanacak kopyalar</string>
     <string name="calendar_backup_copies_explained">Her yedekleme, önceki dosyayı tarihli bir kopya olarak saklar. Kopya sayısı bu sayıyı aşınca en eskiler silinir. En yeni dosya her zaman takvimin adını taşır.</string>
     <string name="calendar_backup_copies_fewer">Daha az kopya sakla</string>
@@ -703,18 +700,18 @@
     </plurals>
     <string name="calendar_backup_now">Şimdi yedekle</string>
     <string name="calendar_backup_running">Yedekleniyor…</string>
-    <string name="calendar_backup_footer_overwrites">KashCal her yedeklemede bu dosyaların üzerine yazar, bu yüzden başka uygulamalarda yapılan değişiklikler kalıcı olmaz. Bir takvimi geri yüklemek için “Etkinlikleri dosyadan içe aktar” seçeneğini kullan.</string>
+    <string name="calendar_backup_footer_overwrites">ChronCal her yedeklemede bu dosyaların üzerine yazar, bu yüzden başka uygulamalarda yapılan değişiklikler kalıcı olmaz. Bir takvimi geri yüklemek için “Etkinlikleri dosyadan içe aktar” seçeneğini kullan.</string>
     <string name="calendar_backup_off_files_stay">Mevcut dosyalar şurada kalır: %1$s.</string>
     <string name="calendar_backup_folder_unreachable">Ulaşılamıyor: %1$s. Taşınmış, silinmiş veya bağlantısı kesilmiş olabilir.</string>
     <string name="calendar_backup_error_unsupported">Dosyalar buraya kaydedilemiyor: %1$s. Başka bir klasör seç.</string>
     <string name="calendar_backup_choose_again">Yeniden seç</string>
-    <string name="calendar_backup_pick_refused">KashCal bu klasörü kullanamıyor. Başka bir klasör seç.</string>
-    <string name="calendar_backup_pick_cannot_create">KashCal bu klasörde dosya oluşturamıyor. Başka bir klasör seç.</string>
+    <string name="calendar_backup_pick_refused">ChronCal bu klasörü kullanamıyor. Başka bir klasör seç.</string>
+    <string name="calendar_backup_pick_cannot_create">ChronCal bu klasörde dosya oluşturamıyor. Başka bir klasör seç.</string>
     <string name="calendar_backup_failed_title">Takvim yedeklemesi başarısız oldu</string>
     <string name="calendar_backup_folder_unnamed">yedekleme klasörü</string>
     <string name="calendar_backup_alert_unreachable">Ulaşılamıyor: %1$s. Yeniden seçmek için dokun.</string>
     <string name="calendar_backup_alert_unsupported">Dosyalar buraya kaydedilemiyor: %1$s. Başka bir klasör seçmek için dokun.</string>
-    <string name="calendar_backup_alert_file_retry">Kaydedilemedi: %1$s. KashCal sonraki yedeklemede yeniden deneyecek.</string>
+    <string name="calendar_backup_alert_file_retry">Kaydedilemedi: %1$s. ChronCal sonraki yedeklemede yeniden deneyecek.</string>
     <string name="calendar_backup_every_hour">Her saat</string>
     <string name="calendar_backup_every_day">Her gün</string>
     <plurals name="calendar_backup_every_hours">
@@ -730,11 +727,11 @@
     <string name="calendar_backup_interval_too_short">En az 1 saat seç.</string>
     <string name="calendar_backup_interval_too_long">30 gün veya daha kısa bir süre seç.</string>
     <plurals name="calendar_backup_alert_files_retry">
-        <item quantity="one">%d takvim kaydedilemedi. KashCal sonraki yedeklemede yeniden deneyecek.</item>
-        <item quantity="other">%d takvim kaydedilemedi. KashCal sonraki yedeklemede yeniden deneyecek.</item>
+        <item quantity="one">%d takvim kaydedilemedi. ChronCal sonraki yedeklemede yeniden deneyecek.</item>
+        <item quantity="other">%d takvim kaydedilemedi. ChronCal sonraki yedeklemede yeniden deneyecek.</item>
     </plurals>
-    <string name="calendar_backup_notifications_app_off">KashCal için bildirimler kapalı, bu yüzden yedekleme başarısız olursa sana haber veremez.</string>
-    <string name="calendar_backup_notifications_channel_off">Yedekleme bildirimleri kapalı, bu yüzden KashCal yedekleme başarısız olursa sana haber veremez.</string>
+    <string name="calendar_backup_notifications_app_off">ChronCal için bildirimler kapalı, bu yüzden yedekleme başarısız olursa sana haber veremez.</string>
+    <string name="calendar_backup_notifications_channel_off">Yedekleme bildirimleri kapalı, bu yüzden ChronCal yedekleme başarısız olursa sana haber veremez.</string>
     <string name="calendar_backup_open_settings">Ayarları aç</string>
     <string name="calendar_backup_not_now">Şimdi değil</string>
     <plurals name="calendar_backup_row_calendars_failed">
@@ -771,7 +768,7 @@
     <string name="cd_calendar_notifications_device_info">Cihaz takvimi bildirimleri hakkında</string>
     <string name="cd_device_calendar_notifications">Cihaz takvimi bildirimleri</string>
     <string name="calendar_notifications_hidden">Gizli</string>
-    <string name="calendar_notifications_app_off">Sistem ayarlarında KashCal için bildirimler kapalı, bu yüzden hiçbir takvim sana bildirim gönderemez.</string>
+    <string name="calendar_notifications_app_off">Sistem ayarlarında ChronCal için bildirimler kapalı, bu yüzden hiçbir takvim sana bildirim gönderemez.</string>
     <string name="calendar_notifications_reminders_off">Sistem ayarlarında Etkinlik Hatırlatıcıları kapalı, bu yüzden hiçbir hatırlatıcı gösterilemez.</string>
     <string name="cd_notifications_off">bildirimler kapalı</string>
     <string name="settings_not_set">Ayarlanmadı</string>
@@ -851,7 +848,7 @@
     <string name="device_calendars_intro">Google, Outlook ve bu cihazdaki diğer eşitleme uygulamalarından.</string>
     <string name="device_calendars_show_switch">Etkinleştir</string>
     <string name="cd_device_calendars_switch">Cihaz takvimlerini etkinleştir</string>
-    <string name="device_calendars_access_off">KashCal için takvim erişimi kapalı.</string>
+    <string name="device_calendars_access_off">ChronCal için takvim erişimi kapalı.</string>
     <string name="device_calendars_pick_hint">Gösterilecek takvimleri seç.</string>
     <string name="device_calendars_empty">Takvim bulunamadı.</string>
     <string name="device_calendars_local">Yerel</string>
@@ -1612,7 +1609,7 @@
     <string name="share_availability_block_separator">", "</string>
     <string name="share_availability_time_range">%1$s – %2$s</string>
     <string name="share_availability_empty">Seçilen aralıkta en az bir saatlik boş blok yok.</string>
-    <string name="share_from_kashcal_footer">KashCal\'dan paylaşıldı</string>
+    <string name="share_from_kashcal_footer">ChronCal\'dan paylaşıldı</string>
     <string name="share_availability_chooser_title">Müsaitliği paylaş</string>
     <string name="share_availability_share_failed">Paylaşım için uygulama bulunamadı</string>
     <string name="share_availability_window_section">Aralık</string>
@@ -1627,7 +1624,7 @@
     <string name="share_as_card_chip_standard">Standart</string>
     <string name="share_as_card_chip_celebration">Kutlama</string>
     <string name="share_as_card_send">Gönder</string>
-    <string name="share_as_card_attribution">KashCal ile yapıldı</string>
+    <string name="share_as_card_attribution">ChronCal ile yapıldı</string>
     <string name="share_as_card_all_day">Tüm gün</string>
     <string name="share_as_card_chooser_title">Etkinliği paylaş</string>
     <string name="share_as_card_share_failed">Kart paylaşılamadı</string>

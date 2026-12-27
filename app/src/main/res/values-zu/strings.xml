@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">KashCal</string>
+    <string name="app_name">ChronCal</string>
 
     <!-- ==================== Widget ==================== -->
     <string name="widget_name">I-Agenda Yanamuhla</string>
@@ -171,7 +171,7 @@
     <string name="settings_theme_light_desc">Njalo kukhanya</string>
     <string name="settings_theme_dark_desc">Njalo mnyama</string>
     <string name="settings_accent_color">Umbala ogqamile</string>
-    <string name="settings_accent_color_brand">KashCal Oluhlaza Okwesibhakabhaka</string>
+    <string name="settings_accent_color_brand">ChronCal Oluhlaza Okwesibhakabhaka</string>
     <string name="settings_accent_color_dynamic">Okuzenzakalelayo</string>
     <string name="settings_accent_color_dynamic_desc">Landela imibala ye-Material You yedivayisi yakho</string>
     <string name="settings_widgets_section">Amawijethi</string>
@@ -185,11 +185,8 @@
     <string name="settings_widget_theme_follow_app_desc">Fanisa nokubukeka okukhanyayo noma okumnyama kohlelo lokusebenza</string>
     <string name="settings_app_icon">Isithonjana sohlelo lokusebenza</string>
     <string name="app_icon_default">Okuzenzakalelayo</string>
-    <string name="app_icon_supporter">Umsekeli</string>
-    <string name="app_icon_supporter_calendar">Umsekeli, obizwa ngokuthi Ikhalenda</string>
     <string name="app_icon_todays_date">Usuku lwanamuhla</string>
     <string name="app_icon_label_calendar">Ikhalenda</string>
-    <string name="app_icon_support_cta">Sekela KashCal</string>
     <string name="app_icon_switch_note">Ukushintsha isithonjana kungase kuqale kabusha uhlelo lokusebenza. Izaziso zihlala zisebenzisa isithonjana negama okuzenzakalelayo.</string>
     <string name="settings_time_format">Ifomethi Yesikhathi</string>
     <string name="settings_start_week_on">Qala Isonto Ngo</string>
@@ -219,7 +216,7 @@
     <string name="debug_report_item_exits">Ukuthi kungani uhlelo lokusebenza luvaleke muva nje</string>
     <string name="debug_report_item_exits_detail">Ukuphahlazeka, ukungasabeli, inkumbulo ephansi</string>
     <string name="debug_report_item_log">Ilogu yohlelo lokusebenza</string>
-    <string name="debug_report_item_log_detail">Imilayezo ye-KashCal uqobo, kuhlanganise nemininingwane yokuphahlazeka</string>
+    <string name="debug_report_item_log_detail">Imilayezo ye-ChronCal uqobo, kuhlanganise nemininingwane yokuphahlazeka</string>
     <string name="debug_report_item_sync_detail">Ukuvumelanisa kwakamuva, kuze kube amahora angu-48 emuva</string>
     <string name="debug_report_item_pending">Izinguquko ezilindile</string>
     <string name="debug_report_item_pending_detail">Izinguquko ezingakathunyelwa kuseva yakho</string>
@@ -232,14 +229,14 @@
 
     <!-- ==================== App Lock (Privacy) ==================== -->
     <string name="app_lock_label">Ukukhiya uhlelo lokusebenza</string>
-    <string name="settings_app_lock_info">Kudinga ukuqinisekiswa kwedivayisi ukuvula i-KashCal.</string>
+    <string name="settings_app_lock_info">Kudinga ukuqinisekiswa kwedivayisi ukuvula i-ChronCal.</string>
     <string name="app_lock_veil_locked">Kukhiyiwe</string>
     <string name="app_lock_veil_unlock">Vula</string>
     <string name="app_lock_veil_footnote">Izigxivizo zeminwe, ubuso noma ukukhiya isikrini</string>
     <string name="app_lock_prompt_title">Vula ukuze ubone izehlakalo zakho</string>
     <string name="app_lock_enroll_message">Setha izigxivizo zeminwe, ubuso noma ukukhiya isikrini kuzilungiselelo zesistimu ukuze usebenzise Ukukhiya uhlelo lokusebenza.</string>
     <string name="app_lock_unsupported_message">Le divayisi ayikwazi ukusebenzisa Ukukhiya uhlelo lokusebenza.</string>
-    <string name="app_lock_enabled_message">Ukukhiya uhlelo lokusebenza kuvuliwe. I-KashCal izokucela ukuthi uqinisekise ngokulandelayo lapho uvula.</string>
+    <string name="app_lock_enabled_message">Ukukhiya uhlelo lokusebenza kuvuliwe. I-ChronCal izokucela ukuthi uqinisekise ngokulandelayo lapho uvula.</string>
     <string name="app_lock_disable_prompt_title">Vula ukuze uvale Ukukhiya uhlelo lokusebenza</string>
 
     <!-- ==================== Backup &amp; Restore Settings ==================== -->
@@ -248,15 +245,15 @@
     <string name="restore_settings_label">Buyisela izilungiselelo</string>
     <string name="restore_settings_subtitle">Kusuka kufayela lesipele le-JSON</string>
     <string name="restore_confirm_title">Buyisela isipele?</string>
-    <string name="restore_confirm_from">Isipele esivela ku-KashCal %1$s, %2$s</string>
+    <string name="restore_confirm_from">Isipele esivela ku-ChronCal %1$s, %2$s</string>
     <string name="restore_confirm_message_prefs_only">Okuncamelwayo kwakho kuzongeniswa.</string>
     <string name="action_restore">Buyisela</string>
     <string name="restore_success_title">Ukubuyisela kuqediwe</string>
     <string name="restore_success_message_prefs_only">Okuncamelwayo kungenisiwe.</string>
     <string name="restore_success_device_calendars_note">Khetha kabusha amakhalenda edivayisi yakho uma usebenzisa leso sakhi.</string>
     <string name="restore_error_title">Ukubuyisela kuhlulekile</string>
-    <string name="restore_error_version_too_new">Leli sipele lenziwe ngenguqulo entsha ye-KashCal. Sicela ubuyekeze i-KashCal uzame futhi.</string>
-    <string name="restore_error_malformed_json">Leli fayela akusilo isipele se-KashCal esivumelekile.</string>
+    <string name="restore_error_version_too_new">Leli sipele lenziwe ngenguqulo entsha ye-ChronCal. Sicela ubuyekeze i-ChronCal uzame futhi.</string>
+    <string name="restore_error_malformed_json">Leli fayela akusilo isipele se-ChronCal esivumelekile.</string>
     <string name="restore_error_invalid_value">Leli fayela lesipele liqukethe idatha engavumelekile futhi alikwazi ukubuyiselwa.</string>
     <string name="restore_error_apply_failure">Kukhona okungahambanga kahle ngenkathi kusetshenziswa isipele. Azikho izinguquko ezigciniwe.</string>
     <string name="backup_error_build_failed">Ukusekela kuhlulekile</string>
@@ -337,7 +334,7 @@
     <string name="status_failed_to_parse">⚠ %1$d yehlulekile ukuhlaziywa</string>
     <string name="status_built_with_love">Kwakhiwe Ngothando</string>
     <string name="status_in_austin">e-Austin</string>
-    <string name="status_version">KashCal v%1$s</string>
+    <string name="status_version">ChronCal v%1$s</string>
 
     <!-- ==================== Success Messages ==================== -->
     <string name="success_sync_complete">Ukuvumelanisa kuphelile</string>
@@ -376,16 +373,16 @@
     <string name="caldav_error_no_calendars">Akukho amakhalenda atholakele kule seva.</string>
     <string name="caldav_error_unexpected">Iphutha elingalindelekile. Sicela uzame futhi.</string>
     <string name="caldav_error_with_lan_hint">%1$s\n\nUma le seva ikwinethiwekhi yakho yendawo, vumela ukufinyelela kwinethiwekhi yendawo ukuze uxhume.</string>
-    <string name="caldav_error_connection_refused_insecure">Iseva iqondise kabusha uxhumano endaweni i-KashCal engayilandeli (ikheli elingabethelwe, noma uluphu lokuqondisa kabusha), ngakho i-KashCal imile ngaphambi kokuthumela iphasiwedi yakho. Hlola ikheli leseva.</string>
+    <string name="caldav_error_connection_refused_insecure">Iseva iqondise kabusha uxhumano endaweni i-ChronCal engayilandeli (ikheli elingabethelwe, noma uluphu lokuqondisa kabusha), ngakho i-ChronCal imile ngaphambi kokuthumela iphasiwedi yakho. Hlola ikheli leseva.</string>
     <string name="caldav_error_sign_in_again_mismatch">Le akhawunti ehlukile. Ngena ngegama lomsebenzisi neseva esetshenziswa yile akhawunti.</string>
     <string name="local_network_banner_title">Kudingeka ukufinyelela kwinethiwekhi yendawo</string>
-    <string name="local_network_banner_body">Le seva ibukeka ingathi ikwinethiwekhi yakho yendawo. Vumela ukufinyelela kwinethiwekhi yendawo ukuze i-KashCal ikwazi ukuxhuma kuyo.</string>
+    <string name="local_network_banner_body">Le seva ibukeka ingathi ikwinethiwekhi yakho yendawo. Vumela ukufinyelela kwinethiwekhi yendawo ukuze i-ChronCal ikwazi ukuxhuma kuyo.</string>
     <string name="local_network_banner_allow">Vumela ukufinyelela</string>
     <string name="local_network_banner_dismiss">Hhayi manje</string>
     <string name="hub_app_permissions">Izimvume zohlelo lokusebenza</string>
     <string name="status_allowed">Kuvunyelwe</string>
     <string name="permission_name_notifications">Izaziso</string>
-    <string name="permission_why_notifications">Ukuze i-KashCal ikukhumbuze ngemicimbi yakho. Ngaphandle kwayo, izikhumbuzi zihlala zithule.</string>
+    <string name="permission_why_notifications">Ukuze i-ChronCal ikukhumbuze ngemicimbi yakho. Ngaphandle kwayo, izikhumbuzi zihlala zithule.</string>
     <string name="permission_name_contacts">Oxhumana nabo</string>
     <string name="permission_why_contacts">Iphakamisa izivakashi njengoba wengeza abantu emcimbini, futhi ibonise izinsuku zokuzalwa zabo oxhumana nabo. Abantu oxhumana nabo bahlala kudivayisi yakho.</string>
     <string name="permission_name_calendars">Amakhalenda</string>
@@ -412,9 +409,9 @@
     <string name="error_migration_title">Iphutha Lokubuyekeza</string>
     <string name="error_migration_failed">Yehlulekile ukubuyekeza idatha ye-app. Sicela ufake kabusha i-app.</string>
     <string name="error_permission_notification_title">Nika Amandla Izaziso?</string>
-    <string name="error_permission_notification">KashCal idinga imvume yezaziso ukuze ikikhumbuze ngemicimbi ezayo.</string>
+    <string name="error_permission_notification">ChronCal idinga imvume yezaziso ukuze ikikhumbuze ngemicimbi ezayo.</string>
     <string name="error_permission_alarm_title">Nika Amandla Ama-Alamu Anembayo?</string>
-    <string name="error_permission_alarm">KashCal idinga imvume ye-alamu enembayo yezikhumbuzi ezinembayo.</string>
+    <string name="error_permission_alarm">ChronCal idinga imvume ye-alamu enembayo yezikhumbuzi ezinembayo.</string>
     <string name="error_permission_storage">Imvume yesitoreji iyadingeka yokungenisa/yokuthumela.</string>
     <string name="error_device_calendar_title">Iphutha Lekhalenda</string>
     <string name="error_device_calendar_write_failed">Yehlulekile ukulondoloza ekhalendeni yedivayisi. Sicela uzame futhi.</string>
@@ -449,7 +446,7 @@
     <string name="cd_time_entry_keyboard">Faka isikhathi esiqondile</string>
     <string name="time_entry_dialog_title">Faka isikhathi</string>
     <string name="time_entry_tap_to_edit">Thepha ukuze uhlele</string>
-    <string name="cd_version_info">KashCal inguqulo %1$s</string>
+    <string name="cd_version_info">ChronCal inguqulo %1$s</string>
     <string name="cd_about_setting">Mayelana no-%1$s</string>
     <string name="cd_color_slider">Isishelelisi sombala, okwamanje %1$s</string>
     <string name="cd_color_slider_state">%1$s, amadigri angu-%2$d</string>
@@ -529,7 +526,7 @@
     <string name="help_app_password_step_5">5. Chofoza Khiqiza bese ukopisha lapha</string>
 
     <!-- ==================== Notification Permission Dialog ==================== -->
-    <string name="dialog_notification_permission_message">KashCal idinga imvume yezaziso ukuze ikikhumbuze ngemicimbi ezayo.</string>
+    <string name="dialog_notification_permission_message">ChronCal idinga imvume yezaziso ukuze ikikhumbuze ngemicimbi ezayo.</string>
     <string name="dialog_notification_permission_settings_hint">Ungakuguqula lokhu kamuva kuZilungiselelo.</string>
 
     <!-- ==================== Accounts Screen ==================== -->
@@ -616,7 +613,7 @@
     <string name="account_detail_discover_calendars">Thola Amakhalenda Amasha</string>
     <string name="account_detail_change_password">Shintsha Iphasiwedi</string>
     <string name="account_detail_sign_in_again">Ngena Futhi</string>
-    <string name="account_detail_sign_in_again_subtitle">I-KashCal ayisenayo iphasiwedi yale akhawunti. Ngena ukuze uvumelanise futhi. Amakhalenda akho nemicimbi yakho kuyagcinwa.</string>
+    <string name="account_detail_sign_in_again_subtitle">I-ChronCal ayisenayo iphasiwedi yale akhawunti. Ngena ukuze uvumelanise futhi. Amakhalenda akho nemicimbi yakho kuyagcinwa.</string>
     <string name="account_detail_sign_out">Phuma</string>
     <string name="account_detail_never_synced">Akukaze kuvumelaniselwe</string>
     <string name="account_detail_last_success">Ukuphumelela okokugcina: %1$s</string>
@@ -634,8 +631,8 @@
     <string name="change_password_label_default">Iphasiwedi</string>
 
     <!-- ==================== System Account ==================== -->
-    <string name="kashcal_account_label">KashCal</string>
-    <string name="kashcal_contacts_account_label">KashCal Oxhumana nabo</string>
+    <string name="kashcal_account_label">ChronCal</string>
+    <string name="kashcal_contacts_account_label">ChronCal Oxhumana nabo</string>
 
     <!-- ==================== Settings Screen ==================== -->
     <string name="settings_device_calendars">Amakhalenda Edivayisi</string>
@@ -679,7 +676,7 @@
     <string name="calendar_backup_folder">Ifolda</string>
     <string name="calendar_backup_change">Shintsha</string>
     <string name="calendar_backup_frequency">Ukuvama</string>
-    <string name="calendar_backup_frequency_info">Izipele zingase zibambezeleke: i-Android ibambezela umsebenzi ongemuva uma ifoni ingasetshenziswa noma i-KashCal ingavulwanga isikhathi esithile.</string>
+    <string name="calendar_backup_frequency_info">Izipele zingase zibambezeleke: i-Android ibambezela umsebenzi ongemuva uma ifoni ingasetshenziswa noma i-ChronCal ingavulwanga isikhathi esithile.</string>
     <string name="calendar_backup_copies">Amakhophi okugcinwa</string>
     <string name="calendar_backup_copies_explained">Isipele ngasinye sigcina ifayela langaphambilini njengekhophi enosuku. Uma kunamakhophi angaphezu kwale nombolo, amadala kakhulu ayasuswa. Ifayela elisha kakhulu lihlala linegama lekhalenda.</string>
     <string name="calendar_backup_copies_fewer">Gcina amakhophi ambalwa</string>
@@ -703,18 +700,18 @@
     </plurals>
     <string name="calendar_backup_now">Yenza isipele manje</string>
     <string name="calendar_backup_running">Yenza isipele…</string>
-    <string name="calendar_backup_footer_overwrites">I-KashCal ibhala phezu kwala mafayela esipeleni ngasinye, ngakho izinguquko ezenziwe kuwo kwezinye izinhlelo zokusebenza azihlali. Ukuze ubuyisele ikhalenda, sebenzisa okuthi “Ngenisa imicimbi kusuka efayeleni”.</string>
+    <string name="calendar_backup_footer_overwrites">I-ChronCal ibhala phezu kwala mafayela esipeleni ngasinye, ngakho izinguquko ezenziwe kuwo kwezinye izinhlelo zokusebenza azihlali. Ukuze ubuyisele ikhalenda, sebenzisa okuthi “Ngenisa imicimbi kusuka efayeleni”.</string>
     <string name="calendar_backup_off_files_stay">Amafayela akhona ahlala ku-%1$s.</string>
     <string name="calendar_backup_folder_unreachable">Ayikwazi ukufinyelela ku-%1$s. Kungenzeka ukuthi ihanjisiwe, isusiwe noma inqanyuliwe.</string>
     <string name="calendar_backup_error_unsupported">Ayikwazi ukulondoloza amafayela ku-%1$s. Khetha enye ifolda.</string>
     <string name="calendar_backup_choose_again">Khetha futhi</string>
-    <string name="calendar_backup_pick_refused">I-KashCal ayikwazi ukusebenzisa leyo folda. Khetha enye.</string>
-    <string name="calendar_backup_pick_cannot_create">I-KashCal ayikwazi ukudala amafayela kuleyo folda. Khetha enye.</string>
+    <string name="calendar_backup_pick_refused">I-ChronCal ayikwazi ukusebenzisa leyo folda. Khetha enye.</string>
+    <string name="calendar_backup_pick_cannot_create">I-ChronCal ayikwazi ukudala amafayela kuleyo folda. Khetha enye.</string>
     <string name="calendar_backup_failed_title">Isipele sekhalenda sehlulekile</string>
     <string name="calendar_backup_folder_unnamed">ifolda yesipele</string>
     <string name="calendar_backup_alert_unreachable">Ayikwazi ukufinyelela ku-%1$s. Thepha ukuze uyikhethe futhi.</string>
     <string name="calendar_backup_alert_unsupported">Ayikwazi ukulondoloza amafayela ku-%1$s. Thepha ukuze ukhethe enye ifolda.</string>
-    <string name="calendar_backup_alert_file_retry">Ayikwazanga ukulondoloza %1$s. I-KashCal izozama futhi esipeleni esilandelayo.</string>
+    <string name="calendar_backup_alert_file_retry">Ayikwazanga ukulondoloza %1$s. I-ChronCal izozama futhi esipeleni esilandelayo.</string>
     <string name="calendar_backup_every_hour">Njalo ngehora</string>
     <string name="calendar_backup_every_day">Nsuku zonke</string>
     <plurals name="calendar_backup_every_hours">
@@ -730,11 +727,11 @@
     <string name="calendar_backup_interval_too_short">Khetha okungenani ihora eli-1.</string>
     <string name="calendar_backup_interval_too_long">Khetha izinsuku ezingu-30 noma ngaphansi.</string>
     <plurals name="calendar_backup_alert_files_retry">
-        <item quantity="one">Ayikwazanga ukulondoloza ikhalenda elingu-%d. I-KashCal izozama futhi esipeleni esilandelayo.</item>
-        <item quantity="other">Ayikwazanga ukulondoloza amakhalenda angu-%d. I-KashCal izozama futhi esipeleni esilandelayo.</item>
+        <item quantity="one">Ayikwazanga ukulondoloza ikhalenda elingu-%d. I-ChronCal izozama futhi esipeleni esilandelayo.</item>
+        <item quantity="other">Ayikwazanga ukulondoloza amakhalenda angu-%d. I-ChronCal izozama futhi esipeleni esilandelayo.</item>
     </plurals>
-    <string name="calendar_backup_notifications_app_off">Izaziso zivaliwe ku-KashCal, ngakho ayikwazi ukukwazisa uma isipele sehluleka.</string>
-    <string name="calendar_backup_notifications_channel_off">Izaziso zesipele zivaliwe, ngakho i-KashCal ayikwazi ukukwazisa uma isipele sehluleka.</string>
+    <string name="calendar_backup_notifications_app_off">Izaziso zivaliwe ku-ChronCal, ngakho ayikwazi ukukwazisa uma isipele sehluleka.</string>
+    <string name="calendar_backup_notifications_channel_off">Izaziso zesipele zivaliwe, ngakho i-ChronCal ayikwazi ukukwazisa uma isipele sehluleka.</string>
     <string name="calendar_backup_open_settings">Vula izilungiselelo</string>
     <string name="calendar_backup_not_now">Hhayi manje</string>
     <plurals name="calendar_backup_row_calendars_failed">
@@ -771,7 +768,7 @@
     <string name="cd_calendar_notifications_device_info">Mayelana nezaziso zamakhalenda edivayisi</string>
     <string name="cd_device_calendar_notifications">Izaziso zamakhalenda edivayisi</string>
     <string name="calendar_notifications_hidden">Kufihliwe</string>
-    <string name="calendar_notifications_app_off">Izaziso zivaliwe ku-KashCal kuzilungiselelo zesistimu, ngakho akukho khalenda engakwazisa.</string>
+    <string name="calendar_notifications_app_off">Izaziso zivaliwe ku-ChronCal kuzilungiselelo zesistimu, ngakho akukho khalenda engakwazisa.</string>
     <string name="calendar_notifications_reminders_off">Izikhumbuzi zemicimbi zivaliwe kuzilungiselelo zesistimu, ngakho azikho izikhumbuzi ezingabonakala.</string>
     <string name="cd_notifications_off">izaziso zivaliwe</string>
     <string name="settings_not_set">Akulungiselelwe</string>
@@ -851,7 +848,7 @@
     <string name="device_calendars_intro">Kusuka ku-Google, Outlook, namanye ama-app okuvumelanisa kule divayisi.</string>
     <string name="device_calendars_show_switch">Nika amandla</string>
     <string name="cd_device_calendars_switch">Nika amandla amakhalenda edivayisi</string>
-    <string name="device_calendars_access_off">Ukufinyelela kwekhalenda kuvaliwe ku-KashCal.</string>
+    <string name="device_calendars_access_off">Ukufinyelela kwekhalenda kuvaliwe ku-ChronCal.</string>
     <string name="device_calendars_pick_hint">Khetha amakhalenda ozowabonisa.</string>
     <string name="device_calendars_empty">Awekho amakhalenda atholakele.</string>
     <string name="device_calendars_local">Okwangakini</string>
@@ -1613,7 +1610,7 @@
     <string name="share_availability_block_separator">", "</string>
     <string name="share_availability_time_range">%1$s – %2$s</string>
     <string name="share_availability_empty">Azikho izikhala ezikhululekile zehora elilodwa okungenani enanini elikhethiwe.</string>
-    <string name="share_from_kashcal_footer">Kwabelwane kusuka ku-KashCal</string>
+    <string name="share_from_kashcal_footer">Kwabelwane kusuka ku-ChronCal</string>
     <string name="share_availability_chooser_title">Yabelana ngokutholakala</string>
     <string name="share_availability_share_failed">Akukho uhlelo lokusebenza lokwabelana</string>
     <string name="share_availability_window_section">Iwindi</string>
@@ -1628,7 +1625,7 @@
     <string name="share_as_card_chip_standard">Okuvamile</string>
     <string name="share_as_card_chip_celebration">Umgubho</string>
     <string name="share_as_card_send">Thumela</string>
-    <string name="share_as_card_attribution">Kwenziwe nge-KashCal</string>
+    <string name="share_as_card_attribution">Kwenziwe nge-ChronCal</string>
     <string name="share_as_card_all_day">Usuku lonke</string>
     <string name="share_as_card_chooser_title">Yabelana ngomcimbi</string>
     <string name="share_as_card_share_failed">Ayikwazanga ukwabelana ngekhadi</string>

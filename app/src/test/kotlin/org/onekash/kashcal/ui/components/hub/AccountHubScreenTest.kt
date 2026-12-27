@@ -16,7 +16,6 @@ import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
-import androidx.compose.ui.test.performScrollTo
 import androidx.compose.ui.test.performTextClearance
 import androidx.compose.ui.test.performTextInput
 import androidx.test.core.app.ApplicationProvider
@@ -37,7 +36,7 @@ import java.util.Locale
 /**
  * Compose tests for [AccountHubScreen]: each row invokes its own callback, the back arrow, the
  * hero's edit and save of initials, the three section headers with no nested Widgets sub-header,
- * the app-lock and app-permissions rows, and the two rows that open the browser. Opening and
+ * the app-lock and app-permissions rows, and the row that opens the browser. Opening and
  * closing the overlay lives in the caller and isn't tested here. The `makeItYours` slot is stubbed
  * so no Hilt graph is needed, and a test checks it renders under its section header. Run the class
  * alone: Robolectric runs of more than one class hit a native crash.
@@ -158,14 +157,11 @@ class AccountHubScreenTest {
     }
 
     @Test
-    fun `booking waitlist sits between share availability and print your week`() {
+    fun `KashCal's waitlist and its maker's other apps aren't offered`() {
         render()
 
-        val share = composeTestRule.onNodeWithText("Share availability").getUnclippedBoundsInRoot()
-        val booking = composeTestRule.onNodeWithText("Booking waitlist").getUnclippedBoundsInRoot()
-        val print = composeTestRule.onNodeWithText("Print your week").getUnclippedBoundsInRoot()
-        assertTrue("below Share availability", booking.top > share.top)
-        assertTrue("above Print your week", booking.top < print.top)
+        composeTestRule.onNodeWithText("Booking waitlist").assertDoesNotExist()
+        composeTestRule.onNodeWithText("More from OneKash Labs").assertDoesNotExist()
     }
 
     @Test
@@ -173,7 +169,6 @@ class AccountHubScreenTest {
         render()
 
         listOf(
-            "Booking waitlist" to ExternalLinks.BOOKING,
             "How your data stays yours" to ExternalLinks.PRIVACY,
         ).forEach { (label, url) ->
             composeTestRule.onNode(
@@ -186,25 +181,6 @@ class AccountHubScreenTest {
             assertEquals(Intent.ACTION_VIEW, opened.action)
             assertEquals(url, opened.dataString)
         }
-        assertEquals("https://kashcal.onekash.org/booking/", ExternalLinks.BOOKING)
-    }
-
-    @Test
-    fun `more from OneKash Labs sits below the privacy rows and above About`() {
-        val cb = Callbacks()
-        render(callbacks = cb)
-
-        val row = composeTestRule.onNodeWithText("More from OneKash Labs")
-        val privacy = composeTestRule.onNodeWithText("How your data stays yours").getUnclippedBoundsInRoot()
-        val about = composeTestRule.onNodeWithText("About").getUnclippedBoundsInRoot()
-        assertTrue("below the privacy rows", row.getUnclippedBoundsInRoot().top > privacy.top)
-        assertTrue("above About", row.getUnclippedBoundsInRoot().top < about.top)
-
-        row.performScrollTo().performClick()
-        assertEquals(1, cb.moreApps)
-        assertEquals(0, cb.about)
-        // It opens a sheet in the app, so it doesn't say it opens the browser.
-        composeTestRule.onNodeWithContentDescription("More from OneKash Labs, Opens in browser").assertDoesNotExist()
     }
 
     @Test

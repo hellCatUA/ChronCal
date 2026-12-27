@@ -56,7 +56,7 @@ class DeviceCalendarReminderScheduler @Inject constructor(
     companion object {
         private const val TAG = "DeviceCalReminderSched"
 
-        const val ACTION_DEVICE_REMINDER_ALARM = "org.onekash.kashcal.DEVICE_REMINDER_ALARM"
+        const val ACTION_DEVICE_REMINDER_ALARM = "com.hellcatua.chroncal.DEVICE_REMINDER_ALARM"
 
         // Same keys as DeviceCalendarReminderNotificationManager's extras.
         const val EXTRA_EVENT_ID = "device_event_id"

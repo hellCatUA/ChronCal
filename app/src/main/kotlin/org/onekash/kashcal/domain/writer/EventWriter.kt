@@ -1464,7 +1464,7 @@ class EventWriter @Inject constructor(
     // ========== Helper Functions ==========
 
     private fun generateUid(): String {
-        return "${UUID.randomUUID()}@kashcal.onekash.org"
+        return "${UUID.randomUUID()}@com.hellcatua.chroncal"
     }
 
     /**

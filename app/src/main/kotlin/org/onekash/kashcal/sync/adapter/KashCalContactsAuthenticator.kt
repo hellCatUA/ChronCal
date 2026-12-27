@@ -16,8 +16,8 @@ import org.onekash.kashcal.sync.adapter.KashCalContactsAuthenticator.Companion.A
  * Credentials live in [org.onekash.kashcal.data.credential.CredentialManager]
  * (EncryptedSharedPreferences). The type lets [ContactSystemAccountRegistrar] create one
  * email-named contacts account per login. A distinct type keeps contacts an independent Contacts
- * source, separate from the singleton calendar account ([KashCalAuthenticator], type
- * `org.onekash.kashcal`). Without a registered account type Android purges any RawContacts
+ * source, separate from the singleton calendar account ([KashCalAuthenticator.ACCOUNT_TYPE]).
+ * Without a registered account type Android purges any RawContacts
  * written under it.
  */
 class KashCalContactsAuthenticator(
@@ -25,7 +25,7 @@ class KashCalContactsAuthenticator(
 ) : AbstractAccountAuthenticator(context) {
 
     companion object {
-        const val ACCOUNT_TYPE = "org.onekash.kashcal.contacts"
+        const val ACCOUNT_TYPE = "com.hellcatua.chroncal.contacts"
     }
 
     override fun addAccount(

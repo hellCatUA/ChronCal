@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">KashCal</string>
+    <string name="app_name">ChronCal</string>
 
     <!-- ==================== Widget ==================== -->
     <string name="widget_name">今日の予定</string>
@@ -171,7 +171,7 @@
     <string name="settings_theme_light_desc">常にライト</string>
     <string name="settings_theme_dark_desc">常にダーク</string>
     <string name="settings_accent_color">アクセントカラー</string>
-    <string name="settings_accent_color_brand">KashCal ティール</string>
+    <string name="settings_accent_color_brand">ChronCal ティール</string>
     <string name="settings_accent_color_dynamic">自動</string>
     <string name="settings_accent_color_dynamic_desc">デバイスの Material You カラーに従います</string>
     <string name="settings_widgets_section">ウィジェット</string>
@@ -185,11 +185,8 @@
     <string name="settings_widget_theme_follow_app_desc">アプリの明るい/暗い外観に合わせます</string>
     <string name="settings_app_icon">アプリアイコン</string>
     <string name="app_icon_default">デフォルト</string>
-    <string name="app_icon_supporter">サポーター</string>
-    <string name="app_icon_supporter_calendar">サポーター（表示名は「カレンダー」）</string>
     <string name="app_icon_todays_date">今日の日付</string>
     <string name="app_icon_label_calendar">カレンダー</string>
-    <string name="app_icon_support_cta">KashCal を支援</string>
     <string name="app_icon_switch_note">アイコンを変更するとアプリが再起動することがあります。通知では常にデフォルトのアイコンと名前が使用されます。</string>
     <string name="settings_time_format">時間の形式</string>
     <string name="settings_start_week_on">週の開始日</string>
@@ -219,7 +216,7 @@
     <string name="debug_report_item_exits">アプリが最近終了した理由</string>
     <string name="debug_report_item_exits_detail">クラッシュ、フリーズ、メモリ不足</string>
     <string name="debug_report_item_log">アプリのログ</string>
-    <string name="debug_report_item_log_detail">KashCal自身のメッセージ（クラッシュの詳細を含む）</string>
+    <string name="debug_report_item_log_detail">ChronCal自身のメッセージ（クラッシュの詳細を含む）</string>
     <string name="debug_report_item_sync_detail">最近の同期（最大48時間前まで）</string>
     <string name="debug_report_item_pending">未送信の変更</string>
     <string name="debug_report_item_pending_detail">まだサーバーに送信されていない編集</string>
@@ -232,14 +229,14 @@
 
     <!-- ==================== App Lock (Privacy) ==================== -->
     <string name="app_lock_label">アプリロック</string>
-    <string name="settings_app_lock_info">KashCal を開くにはデバイス認証が必要です。</string>
+    <string name="settings_app_lock_info">ChronCal を開くにはデバイス認証が必要です。</string>
     <string name="app_lock_veil_locked">ロック中</string>
     <string name="app_lock_veil_unlock">ロック解除</string>
     <string name="app_lock_veil_footnote">指紋、顔、または画面ロック</string>
     <string name="app_lock_prompt_title">ロックを解除して予定を表示</string>
     <string name="app_lock_enroll_message">アプリロックを使用するには、システム設定で指紋、顔、または画面ロックを設定してください。</string>
     <string name="app_lock_unsupported_message">このデバイスではアプリロックを使用できません。</string>
-    <string name="app_lock_enabled_message">アプリロックがオンになりました。次回KashCalを開くときに認証を求められます。</string>
+    <string name="app_lock_enabled_message">アプリロックがオンになりました。次回ChronCalを開くときに認証を求められます。</string>
     <string name="app_lock_disable_prompt_title">ロックを解除してアプリロックをオフにする</string>
 
     <!-- ==================== Backup &amp; Restore Settings ==================== -->
@@ -248,15 +245,15 @@
     <string name="restore_settings_label">設定を復元</string>
     <string name="restore_settings_subtitle">JSONバックアップファイルから</string>
     <string name="restore_confirm_title">バックアップを復元しますか？</string>
-    <string name="restore_confirm_from">KashCal %1$s のバックアップ、%2$s</string>
+    <string name="restore_confirm_from">ChronCal %1$s のバックアップ、%2$s</string>
     <string name="restore_confirm_message_prefs_only">設定がインポートされます。</string>
     <string name="action_restore">復元</string>
     <string name="restore_success_title">復元が完了しました</string>
     <string name="restore_success_message_prefs_only">設定をインポートしました。</string>
     <string name="restore_success_device_calendars_note">デバイスのカレンダー機能を使用している場合は、再度選択してください。</string>
     <string name="restore_error_title">復元に失敗しました</string>
-    <string name="restore_error_version_too_new">このバックアップは新しいバージョンのKashCalで作成されています。KashCalを更新してからもう一度お試しください。</string>
-    <string name="restore_error_malformed_json">このファイルは有効なKashCalのバックアップではありません。</string>
+    <string name="restore_error_version_too_new">このバックアップは新しいバージョンのChronCalで作成されています。ChronCalを更新してからもう一度お試しください。</string>
+    <string name="restore_error_malformed_json">このファイルは有効なChronCalのバックアップではありません。</string>
     <string name="restore_error_invalid_value">このバックアップファイルには無効なデータが含まれており、復元できません。</string>
     <string name="restore_error_apply_failure">バックアップの適用中に問題が発生しました。変更は保存されていません。</string>
     <string name="backup_error_build_failed">バックアップに失敗しました</string>
@@ -336,7 +333,7 @@
     <string name="status_failed_to_parse">⚠ %1$d件の解析に失敗</string>
     <string name="status_built_with_love">愛を込めて開発</string>
     <string name="status_in_austin">Austin より</string>
-    <string name="status_version">KashCal v%1$s</string>
+    <string name="status_version">ChronCal v%1$s</string>
 
     <!-- ==================== Success Messages ==================== -->
     <string name="success_sync_complete">同期完了</string>
@@ -375,16 +372,16 @@
     <string name="caldav_error_no_calendars">このサーバーでカレンダーが見つかりませんでした。</string>
     <string name="caldav_error_unexpected">予期しないエラーが発生しました。もう一度お試しください。</string>
     <string name="caldav_error_with_lan_hint">%1$s\n\nこのサーバーがローカルネットワーク上にある場合は、接続するためにローカルネットワークへのアクセスを許可してください。</string>
-    <string name="caldav_error_connection_refused_insecure">サーバーが KashCal の追わない接続先（暗号化されていないアドレス、またはリダイレクトのループ）に転送したため、パスワードを送信する前に KashCal は中止しました。サーバーのアドレスを確認してください。</string>
+    <string name="caldav_error_connection_refused_insecure">サーバーが ChronCal の追わない接続先（暗号化されていないアドレス、またはリダイレクトのループ）に転送したため、パスワードを送信する前に ChronCal は中止しました。サーバーのアドレスを確認してください。</string>
     <string name="caldav_error_sign_in_again_mismatch">これは別のアカウントです。このアカウントで使用しているユーザー名とサーバーでサインインしてください。</string>
     <string name="local_network_banner_title">ローカルネットワークへのアクセスが必要です</string>
-    <string name="local_network_banner_body">このサーバーはローカルネットワーク上にあるようです。KashCal が接続できるように、ローカルネットワークへのアクセスを許可してください。</string>
+    <string name="local_network_banner_body">このサーバーはローカルネットワーク上にあるようです。ChronCal が接続できるように、ローカルネットワークへのアクセスを許可してください。</string>
     <string name="local_network_banner_allow">アクセスを許可</string>
     <string name="local_network_banner_dismiss">後で</string>
     <string name="hub_app_permissions">アプリの権限</string>
     <string name="status_allowed">許可済み</string>
     <string name="permission_name_notifications">通知</string>
-    <string name="permission_why_notifications">KashCalが予定をリマインドできるようにします。許可しないと、リマインダーは通知されません。</string>
+    <string name="permission_why_notifications">ChronCalが予定をリマインドできるようにします。許可しないと、リマインダーは通知されません。</string>
     <string name="permission_name_contacts">連絡先</string>
     <string name="permission_why_contacts">予定に人を追加するときにゲストを提案し、連絡先の誕生日を表示します。連絡先は端末内に保持されます。</string>
     <string name="permission_name_calendars">カレンダー</string>
@@ -411,9 +408,9 @@
     <string name="error_migration_title">アップデートエラー</string>
     <string name="error_migration_failed">アプリデータの更新に失敗しました。アプリを再インストールしてください。</string>
     <string name="error_permission_notification_title">通知を有効にしますか？</string>
-    <string name="error_permission_notification">KashCalは今後の予定をお知らせするために通知の許可が必要です。</string>
+    <string name="error_permission_notification">ChronCalは今後の予定をお知らせするために通知の許可が必要です。</string>
     <string name="error_permission_alarm_title">正確なアラームを有効にしますか？</string>
-    <string name="error_permission_alarm">KashCalは正確なリマインダーのために正確なアラームの許可が必要です。</string>
+    <string name="error_permission_alarm">ChronCalは正確なリマインダーのために正確なアラームの許可が必要です。</string>
     <string name="error_permission_storage">インポート／エクスポートにはストレージの許可が必要です。</string>
     <string name="error_device_calendar_title">カレンダーエラー</string>
     <string name="error_device_calendar_write_failed">デバイスカレンダーへの保存に失敗しました。もう一度お試しください。</string>
@@ -448,7 +445,7 @@
     <string name="cd_time_entry_keyboard">正確な時刻を入力する</string>
     <string name="time_entry_dialog_title">時刻を入力</string>
     <string name="time_entry_tap_to_edit">タップして編集</string>
-    <string name="cd_version_info">KashCal バージョン%1$s</string>
+    <string name="cd_version_info">ChronCal バージョン%1$s</string>
     <string name="cd_about_setting">%1$s について</string>
     <string name="cd_color_slider">カラースライダー、現在%1$s</string>
     <string name="cd_color_slider_state">%1$s、%2$d度</string>
@@ -528,7 +525,7 @@
     <string name="help_app_password_step_5">5. 生成をクリックしてここにコピー</string>
 
     <!-- ==================== Notification Permission Dialog ==================== -->
-    <string name="dialog_notification_permission_message">KashCalは今後の予定をお知らせするために通知の許可が必要です。</string>
+    <string name="dialog_notification_permission_message">ChronCalは今後の予定をお知らせするために通知の許可が必要です。</string>
     <string name="dialog_notification_permission_settings_hint">後から設定で変更できます。</string>
 
     <!-- ==================== Accounts Screen ==================== -->
@@ -615,7 +612,7 @@
     <string name="account_detail_discover_calendars">新しいカレンダーを検出</string>
     <string name="account_detail_change_password">パスワードを変更</string>
     <string name="account_detail_sign_in_again">もう一度サインイン</string>
-    <string name="account_detail_sign_in_again_subtitle">KashCal にこのアカウントのパスワードが保存されていません。サインインすると再び同期できます。カレンダーと予定はそのまま残ります。</string>
+    <string name="account_detail_sign_in_again_subtitle">ChronCal にこのアカウントのパスワードが保存されていません。サインインすると再び同期できます。カレンダーと予定はそのまま残ります。</string>
     <string name="account_detail_sign_out">サインアウト</string>
     <string name="account_detail_never_synced">未同期</string>
     <string name="account_detail_last_success">最終成功: %1$s</string>
@@ -633,8 +630,8 @@
     <string name="change_password_label_default">パスワード</string>
 
     <!-- ==================== System Account ==================== -->
-    <string name="kashcal_account_label">KashCal</string>
-    <string name="kashcal_contacts_account_label">KashCal 連絡先</string>
+    <string name="kashcal_account_label">ChronCal</string>
+    <string name="kashcal_contacts_account_label">ChronCal 連絡先</string>
 
     <!-- ==================== Settings Screen ==================== -->
     <string name="settings_device_calendars">デバイスカレンダー</string>
@@ -676,7 +673,7 @@
     <string name="calendar_backup_folder">フォルダ</string>
     <string name="calendar_backup_change">変更</string>
     <string name="calendar_backup_frequency">頻度</string>
-    <string name="calendar_backup_frequency_info">バックアップは遅れて実行されることがあります。スマートフォンがアイドル状態のときや、KashCalをしばらく開いていないときは、Androidがバックグラウンド処理を控えるためです。</string>
+    <string name="calendar_backup_frequency_info">バックアップは遅れて実行されることがあります。スマートフォンがアイドル状態のときや、ChronCalをしばらく開いていないときは、Androidがバックグラウンド処理を控えるためです。</string>
     <string name="calendar_backup_copies">保持するコピー数</string>
     <string name="calendar_backup_copies_explained">バックアップのたびに、前のファイルは日付付きのコピーとして保持されます。この数を超えると、古いものから削除されます。最新のファイルには常にカレンダー名が付きます。</string>
     <string name="calendar_backup_copies_fewer">コピーを減らす</string>
@@ -697,18 +694,18 @@
     </plurals>
     <string name="calendar_backup_now">今すぐバックアップ</string>
     <string name="calendar_backup_running">バックアップ中…</string>
-    <string name="calendar_backup_footer_overwrites">KashCalはバックアップのたびにこれらのファイルを上書きするため、他のアプリで加えた変更は残りません。カレンダーを復元するには、「ファイルから予定をインポート」を使用してください。</string>
+    <string name="calendar_backup_footer_overwrites">ChronCalはバックアップのたびにこれらのファイルを上書きするため、他のアプリで加えた変更は残りません。カレンダーを復元するには、「ファイルから予定をインポート」を使用してください。</string>
     <string name="calendar_backup_off_files_stay">既存のファイルは%1$sに残ります。</string>
     <string name="calendar_backup_folder_unreachable">%1$sにアクセスできません。移動、削除、または接続が解除された可能性があります。</string>
     <string name="calendar_backup_error_unsupported">%1$sにはファイルを保存できません。別のフォルダを選択してください。</string>
     <string name="calendar_backup_choose_again">もう一度選択</string>
-    <string name="calendar_backup_pick_refused">KashCalはそのフォルダを使用できません。別のフォルダを選択してください。</string>
-    <string name="calendar_backup_pick_cannot_create">KashCalはそのフォルダにファイルを作成できません。別のフォルダを選択してください。</string>
+    <string name="calendar_backup_pick_refused">ChronCalはそのフォルダを使用できません。別のフォルダを選択してください。</string>
+    <string name="calendar_backup_pick_cannot_create">ChronCalはそのフォルダにファイルを作成できません。別のフォルダを選択してください。</string>
     <string name="calendar_backup_failed_title">カレンダーのバックアップに失敗しました</string>
     <string name="calendar_backup_folder_unnamed">バックアップフォルダ</string>
     <string name="calendar_backup_alert_unreachable">%1$sにアクセスできません。タップしてもう一度選択してください。</string>
     <string name="calendar_backup_alert_unsupported">%1$sにはファイルを保存できません。タップして別のフォルダを選択してください。</string>
-    <string name="calendar_backup_alert_file_retry">%1$sを保存できませんでした。KashCalは次回のバックアップで再試行します。</string>
+    <string name="calendar_backup_alert_file_retry">%1$sを保存できませんでした。ChronCalは次回のバックアップで再試行します。</string>
     <string name="calendar_backup_every_hour">1時間ごと</string>
     <string name="calendar_backup_every_day">毎日</string>
     <plurals name="calendar_backup_every_hours">
@@ -722,10 +719,10 @@
     <string name="calendar_backup_interval_too_short">1時間以上で選択してください。</string>
     <string name="calendar_backup_interval_too_long">30日以内で選択してください。</string>
     <plurals name="calendar_backup_alert_files_retry">
-        <item quantity="other">%d件のカレンダーを保存できませんでした。KashCalは次回のバックアップで再試行します。</item>
+        <item quantity="other">%d件のカレンダーを保存できませんでした。ChronCalは次回のバックアップで再試行します。</item>
     </plurals>
-    <string name="calendar_backup_notifications_app_off">KashCalの通知がオフになっているため、バックアップに失敗しても通知できません。</string>
-    <string name="calendar_backup_notifications_channel_off">バックアップの通知がオフになっているため、KashCalはバックアップに失敗しても通知できません。</string>
+    <string name="calendar_backup_notifications_app_off">ChronCalの通知がオフになっているため、バックアップに失敗しても通知できません。</string>
+    <string name="calendar_backup_notifications_channel_off">バックアップの通知がオフになっているため、ChronCalはバックアップに失敗しても通知できません。</string>
     <string name="calendar_backup_open_settings">設定を開く</string>
     <string name="calendar_backup_not_now">後で</string>
     <plurals name="calendar_backup_row_calendars_failed">
@@ -760,7 +757,7 @@
     <string name="cd_calendar_notifications_device_info">デバイスカレンダーの通知について</string>
     <string name="cd_device_calendar_notifications">デバイスカレンダーの通知</string>
     <string name="calendar_notifications_hidden">非表示</string>
-    <string name="calendar_notifications_app_off">システム設定でKashCalの通知がオフになっているため、どのカレンダーからも通知されません。</string>
+    <string name="calendar_notifications_app_off">システム設定でChronCalの通知がオフになっているため、どのカレンダーからも通知されません。</string>
     <string name="calendar_notifications_reminders_off">システム設定で予定のリマインダーがオフになっているため、リマインダーは表示されません。</string>
     <string name="cd_notifications_off">通知オフ</string>
     <string name="settings_not_set">未設定</string>
@@ -840,7 +837,7 @@
     <string name="device_calendars_intro">このデバイスのGoogle、Outlook、その他の同期アプリから。</string>
     <string name="device_calendars_show_switch">有効にする</string>
     <string name="cd_device_calendars_switch">デバイスカレンダーを有効にする</string>
-    <string name="device_calendars_access_off">KashCalのカレンダーへのアクセスがオフになっています。</string>
+    <string name="device_calendars_access_off">ChronCalのカレンダーへのアクセスがオフになっています。</string>
     <string name="device_calendars_pick_hint">表示するカレンダーを選んでください。</string>
     <string name="device_calendars_empty">カレンダーが見つかりませんでした。</string>
     <string name="device_calendars_local">ローカル</string>
@@ -1530,7 +1527,7 @@
     <string name="share_availability_block_separator">", "</string>
     <string name="share_availability_time_range">%1$s – %2$s</string>
     <string name="share_availability_empty">選択した範囲に1時間以上の空きブロックがありません。</string>
-    <string name="share_from_kashcal_footer">KashCalから共有</string>
+    <string name="share_from_kashcal_footer">ChronCalから共有</string>
     <string name="share_availability_chooser_title">空き状況を共有</string>
     <string name="share_availability_share_failed">共有できるアプリがありません</string>
     <string name="share_availability_window_section">期間</string>
@@ -1544,7 +1541,7 @@
     <string name="share_as_card_chip_standard">標準</string>
     <string name="share_as_card_chip_celebration">お祝い</string>
     <string name="share_as_card_send">送信</string>
-    <string name="share_as_card_attribution">KashCalで作成</string>
+    <string name="share_as_card_attribution">ChronCalで作成</string>
     <string name="share_as_card_all_day">終日</string>
     <string name="share_as_card_chooser_title">予定を共有</string>
     <string name="share_as_card_share_failed">カードを共有できませんでした</string>

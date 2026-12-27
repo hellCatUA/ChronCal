@@ -55,15 +55,15 @@ class AboutSheetTest {
     fun `the sheet names the app, says what it is and shows the version`() {
         show()
 
-        composeTestRule.onNode(hasText("KashCal") and isHeading()).assertExists()
+        composeTestRule.onNode(hasText("ChronCal") and isHeading()).assertExists()
         composeTestRule.onNodeWithText("All your calendars in one private app.").assertExists()
         composeTestRule.onNodeWithText("Help and guides").assertExists()
-        composeTestRule.onNodeWithText("Setup, sync and questions").assertExists()
+        composeTestRule.onNodeWithText("KashCal's guides: setup, sync and questions").assertExists()
         composeTestRule.onNodeWithText("Source code").assertExists()
         composeTestRule.onNodeWithText("Apache 2.0, on GitHub").assertExists()
         composeTestRule.onNodeWithText("Support KashCal").assertExists()
         composeTestRule.onNodeWithText("Thank you to everyone who already does").assertExists()
-        composeTestRule.onNodeWithText("Built with ❤️ in Austin").assertExists()
+        composeTestRule.onNodeWithText("Based on KashCal by OneKash Labs").assertExists()
         composeTestRule.onNodeWithText("Version 2026.10.30-2").assertExists()
     }
 
@@ -83,7 +83,7 @@ class AboutSheetTest {
         show()
 
         for ((title, detail) in listOf(
-            "Help and guides" to "Setup, sync and questions",
+            "Help and guides" to "KashCal's guides: setup, sync and questions",
             "Source code" to "Apache 2.0, on GitHub",
             "Support KashCal" to "Thank you to everyone who already does",
         )) {

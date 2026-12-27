@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">KashCal</string>
+    <string name="app_name">ChronCal</string>
 
     <!-- ==================== Widget ==================== -->
     <string name="widget_name">Gaurko agenda</string>
@@ -171,7 +171,7 @@
     <string name="settings_theme_light_desc">Beti argia</string>
     <string name="settings_theme_dark_desc">Beti iluna</string>
     <string name="settings_accent_color">Azentu-kolorea</string>
-    <string name="settings_accent_color_brand">KashCal Turkesa</string>
+    <string name="settings_accent_color_brand">ChronCal Turkesa</string>
     <string name="settings_accent_color_dynamic">Automatikoa</string>
     <string name="settings_accent_color_dynamic_desc">Jarraitu zure gailuaren Material You koloreei</string>
     <string name="settings_widgets_section">Widgetak</string>
@@ -185,11 +185,8 @@
     <string name="settings_widget_theme_follow_app_desc">Bat egin aplikazioaren itxura argi edo ilunarekin</string>
     <string name="settings_app_icon">Aplikazioaren ikonoa</string>
     <string name="app_icon_default">Lehenetsia</string>
-    <string name="app_icon_supporter">Laguntzaile</string>
-    <string name="app_icon_supporter_calendar">Laguntzaile, Egutegia izenekoa</string>
     <string name="app_icon_todays_date">Gaurko data</string>
     <string name="app_icon_label_calendar">Egutegia</string>
-    <string name="app_icon_support_cta">Lagundu KashCal</string>
     <string name="app_icon_switch_note">Aldatzeak aplikazioa berrabiaraz dezake. Jakinarazpenek beti erabiltzen dute ikono eta izen lehenetsia.</string>
     <string name="settings_time_format">Ordu-formatua</string>
     <string name="settings_start_week_on">Astea hasi hemen</string>
@@ -219,7 +216,7 @@
     <string name="debug_report_item_exits">Aplikazioa azkenaldian zergatik itxi den</string>
     <string name="debug_report_item_exits_detail">Hutsegiteak, blokeoak, memoria gutxi</string>
     <string name="debug_report_item_log">Aplikazioaren erregistroa</string>
-    <string name="debug_report_item_log_detail">KashCal-en mezu propioak, hutsegiteen xehetasunak barne</string>
+    <string name="debug_report_item_log_detail">ChronCal-en mezu propioak, hutsegiteen xehetasunak barne</string>
     <string name="debug_report_item_sync_detail">Azken sinkronizazioak, 48 ordu atzera arte</string>
     <string name="debug_report_item_pending">Zain dauden aldaketak</string>
     <string name="debug_report_item_pending_detail">Zure zerbitzarira oraindik bidali gabeko edizioak</string>
@@ -232,14 +229,14 @@
 
     <!-- ==================== App Lock (Privacy) ==================== -->
     <string name="app_lock_label">Aplikazioaren blokeoa</string>
-    <string name="settings_app_lock_info">Gailuaren autentifikazioa eskatzen du KashCal irekitzeko.</string>
+    <string name="settings_app_lock_info">Gailuaren autentifikazioa eskatzen du ChronCal irekitzeko.</string>
     <string name="app_lock_veil_locked">Blokeatuta</string>
     <string name="app_lock_veil_unlock">Desblokeatu</string>
     <string name="app_lock_veil_footnote">Hatz-marka, aurpegia edo pantaila-blokeoa</string>
     <string name="app_lock_prompt_title">Desblokeatu zure gertaerak ikusteko</string>
     <string name="app_lock_enroll_message">Konfiguratu hatz-marka, aurpegia edo pantaila-blokeoa sistemaren ezarpenetan aplikazioaren blokeoa erabiltzeko.</string>
     <string name="app_lock_unsupported_message">Gailu honek ezin du aplikazioaren blokeoa erabili.</string>
-    <string name="app_lock_enabled_message">Aplikazioaren blokeoa aktibatuta. KashCal-ek autentifikatzeko eskatuko dizu hurrengoan irekitzean.</string>
+    <string name="app_lock_enabled_message">Aplikazioaren blokeoa aktibatuta. ChronCal-ek autentifikatzeko eskatuko dizu hurrengoan irekitzean.</string>
     <string name="app_lock_disable_prompt_title">Desblokeatu aplikazioaren blokeoa desaktibatzeko</string>
 
     <!-- ==================== Backup &amp; Restore Settings ==================== -->
@@ -248,15 +245,15 @@
     <string name="restore_settings_label">Leheneratu ezarpenak</string>
     <string name="restore_settings_subtitle">JSON babeskopia-fitxategi batetik</string>
     <string name="restore_confirm_title">Babeskopia leheneratu?</string>
-    <string name="restore_confirm_from">KashCal %1$s-ren babeskopia, %2$s</string>
+    <string name="restore_confirm_from">ChronCal %1$s-ren babeskopia, %2$s</string>
     <string name="restore_confirm_message_prefs_only">Zure hobespenak inportatuko dira.</string>
     <string name="action_restore">Leheneratu</string>
     <string name="restore_success_title">Leheneratzea amaitu da</string>
     <string name="restore_success_message_prefs_only">Hobespenak inportatuta.</string>
     <string name="restore_success_device_calendars_note">Hautatu berriz gailuko egutegiak eginbide hori erabiltzen baduzu.</string>
     <string name="restore_error_title">Leheneratzeak huts egin du</string>
-    <string name="restore_error_version_too_new">Babeskopia hau KashCal-en bertsio berriago batekin sortu zen. Eguneratu KashCal eta saiatu berriz.</string>
-    <string name="restore_error_malformed_json">Fitxategi hau ez da KashCal-en baliozko babeskopia bat.</string>
+    <string name="restore_error_version_too_new">Babeskopia hau ChronCal-en bertsio berriago batekin sortu zen. Eguneratu ChronCal eta saiatu berriz.</string>
+    <string name="restore_error_malformed_json">Fitxategi hau ez da ChronCal-en baliozko babeskopia bat.</string>
     <string name="restore_error_invalid_value">Babeskopia-fitxategi honek baliogabeko datuak ditu eta ezin da leheneratu.</string>
     <string name="restore_error_apply_failure">Zerbait gaizki joan da babeskopia aplikatzean. Ez da aldaketarik gorde.</string>
     <string name="backup_error_build_failed">Babeskopiak huts egin du</string>
@@ -337,7 +334,7 @@
     <string name="status_failed_to_parse">⚠ %1$d ezin izan dira analizatu</string>
     <string name="status_built_with_love">Maitasunez egina</string>
     <string name="status_in_austin">Austin-en</string>
-    <string name="status_version">KashCal v%1$s</string>
+    <string name="status_version">ChronCal v%1$s</string>
 
     <!-- ==================== Success Messages ==================== -->
     <string name="success_sync_complete">Sinkronizazioa osatuta</string>
@@ -376,16 +373,16 @@
     <string name="caldav_error_no_calendars">Ez da egutegirik aurkitu zerbitzari honetan.</string>
     <string name="caldav_error_unexpected">Ustekabeko errorea. Saiatu berriro.</string>
     <string name="caldav_error_with_lan_hint">%1$s\n\nHau zure sare lokaleko zerbitzari bat bada, baimendu sare lokalerako sarbidea konektatzeko.</string>
-    <string name="caldav_error_connection_refused_insecure">Zerbitzariak konexioa KashCal-ek jarraitzen ez duen leku batera birbideratu du (zifratu gabeko helbide batera edo birbideratze-begizta batera); beraz, KashCal gelditu egin da zure pasahitza bidali aurretik. Egiaztatu zerbitzariaren helbidea.</string>
+    <string name="caldav_error_connection_refused_insecure">Zerbitzariak konexioa ChronCal-ek jarraitzen ez duen leku batera birbideratu du (zifratu gabeko helbide batera edo birbideratze-begizta batera); beraz, ChronCal gelditu egin da zure pasahitza bidali aurretik. Egiaztatu zerbitzariaren helbidea.</string>
     <string name="caldav_error_sign_in_again_mismatch">Beste kontu bat da hau. Hasi saioa kontu honek erabiltzen dituen erabiltzaile-izenarekin eta zerbitzariarekin.</string>
     <string name="local_network_banner_title">Sare lokalerako sarbidea behar da</string>
-    <string name="local_network_banner_body">Badirudi zerbitzari hau zure sare lokalean dagoela. Baimendu sare lokalerako sarbidea KashCal bertara konektatu ahal izan dadin.</string>
+    <string name="local_network_banner_body">Badirudi zerbitzari hau zure sare lokalean dagoela. Baimendu sare lokalerako sarbidea ChronCal bertara konektatu ahal izan dadin.</string>
     <string name="local_network_banner_allow">Baimendu sarbidea</string>
     <string name="local_network_banner_dismiss">Orain ez</string>
     <string name="hub_app_permissions">Aplikazioaren baimenak</string>
     <string name="status_allowed">Baimenduta</string>
     <string name="permission_name_notifications">Jakinarazpenak</string>
-    <string name="permission_why_notifications">KashCal-ek zure gertaerak gogoraraz diezazkizun. Hori gabe, gogorarazpenak isilik geratzen dira.</string>
+    <string name="permission_why_notifications">ChronCal-ek zure gertaerak gogoraraz diezazkizun. Hori gabe, gogorarazpenak isilik geratzen dira.</string>
     <string name="permission_name_contacts">Kontaktuak</string>
     <string name="permission_why_contacts">Gertaera bati jendea gehitzen diozun bitartean gonbidatuak iradokitzen ditu, eta kontaktuen urtebetetzeak erakusten ditu. Zure kontaktuak zure gailuan geratzen dira.</string>
     <string name="permission_name_calendars">Egutegiak</string>
@@ -412,9 +409,9 @@
     <string name="error_migration_title">Eguneratze-errorea</string>
     <string name="error_migration_failed">Aplikazioaren datuak eguneratzeak huts egin du. Mesedez berrinstalatu aplikazioa.</string>
     <string name="error_permission_notification_title">Jakinarazpenak gaitu?</string>
-    <string name="error_permission_notification">KashCal-ek jakinarazpen-baimena behar du hurrengo gertaerak gogoratzeko.</string>
+    <string name="error_permission_notification">ChronCal-ek jakinarazpen-baimena behar du hurrengo gertaerak gogoratzeko.</string>
     <string name="error_permission_alarm_title">Alarma zehatzak gaitu?</string>
-    <string name="error_permission_alarm">KashCal-ek alarma zehatzen baimena behar du gogorarazle zehatzak lortzeko.</string>
+    <string name="error_permission_alarm">ChronCal-ek alarma zehatzen baimena behar du gogorarazle zehatzak lortzeko.</string>
     <string name="error_permission_storage">Biltegi-baimena behar da inportatzeko/esportatzeko.</string>
     <string name="error_device_calendar_title">Egutegi-errorea</string>
     <string name="error_device_calendar_write_failed">Gailuko egutegian gordetzeak huts egin du. Saiatu berriro.</string>
@@ -449,7 +446,7 @@
     <string name="cd_time_entry_keyboard">Sartu ordu zehatza</string>
     <string name="time_entry_dialog_title">Sartu ordua</string>
     <string name="time_entry_tap_to_edit">Sakatu editatzeko</string>
-    <string name="cd_version_info">KashCal %1$s bertsioa</string>
+    <string name="cd_version_info">ChronCal %1$s bertsioa</string>
     <string name="cd_about_setting">%1$s(r)i buruz</string>
     <string name="cd_color_slider">Kolore-graduatzailea, unean %1$s</string>
     <string name="cd_color_slider_state">%1$s, %2$d gradu</string>
@@ -529,7 +526,7 @@
     <string name="help_app_password_step_5">5. Sakatu Sortu eta kopiatu hona</string>
 
     <!-- ==================== Notification Permission Dialog ==================== -->
-    <string name="dialog_notification_permission_message">KashCal-ek jakinarazpen-baimena behar du hurrengo gertaerak gogoratzeko.</string>
+    <string name="dialog_notification_permission_message">ChronCal-ek jakinarazpen-baimena behar du hurrengo gertaerak gogoratzeko.</string>
     <string name="dialog_notification_permission_settings_hint">Hau geroago alda dezakezu Ezarpenetan.</string>
 
     <!-- ==================== Accounts Screen ==================== -->
@@ -616,7 +613,7 @@
     <string name="account_detail_discover_calendars">Egutegi berriak aurkitu</string>
     <string name="account_detail_change_password">Pasahitza aldatu</string>
     <string name="account_detail_sign_in_again">Hasi saioa berriro</string>
-    <string name="account_detail_sign_in_again_subtitle">KashCal-ek ez du jada kontu honen pasahitza. Hasi saioa berriro sinkronizatzeko. Zure egutegiak eta gertaerak gordeta daude.</string>
+    <string name="account_detail_sign_in_again_subtitle">ChronCal-ek ez du jada kontu honen pasahitza. Hasi saioa berriro sinkronizatzeko. Zure egutegiak eta gertaerak gordeta daude.</string>
     <string name="account_detail_sign_out">Amaitu saioa</string>
     <string name="account_detail_never_synced">Inoiz sinkronizatu gabe</string>
     <string name="account_detail_last_success">Azken sinkronizazioa: %1$s</string>
@@ -634,8 +631,8 @@
     <string name="change_password_label_default">Pasahitza</string>
 
     <!-- ==================== System Account ==================== -->
-    <string name="kashcal_account_label">KashCal</string>
-    <string name="kashcal_contacts_account_label">KashCal Kontaktuak</string>
+    <string name="kashcal_account_label">ChronCal</string>
+    <string name="kashcal_contacts_account_label">ChronCal Kontaktuak</string>
 
     <!-- ==================== Settings Screen ==================== -->
     <string name="settings_device_calendars">Gailuko egutegiak</string>
@@ -679,7 +676,7 @@
     <string name="calendar_backup_folder">Karpeta</string>
     <string name="calendar_backup_change">Aldatu</string>
     <string name="calendar_backup_frequency">Maiztasuna</string>
-    <string name="calendar_backup_frequency_info">Babeskopiak berandu egin daitezke: Android-ek atzeko planoko lana atzeratzen du telefonoa inaktibo dagoenean edo KashCal aspaldian ireki ez denean.</string>
+    <string name="calendar_backup_frequency_info">Babeskopiak berandu egin daitezke: Android-ek atzeko planoko lana atzeratzen du telefonoa inaktibo dagoenean edo ChronCal aspaldian ireki ez denean.</string>
     <string name="calendar_backup_copies">Gorde beharreko kopiak</string>
     <string name="calendar_backup_copies_explained">Babeskopia bakoitzak aurreko fitxategia datadun kopia gisa gordetzen du. Kopuru hori gainditzen denean, zaharrenak ezabatzen dira. Fitxategi berrienak egutegiaren izena du beti.</string>
     <string name="calendar_backup_copies_fewer">Gorde kopia gutxiago</string>
@@ -703,18 +700,18 @@
     </plurals>
     <string name="calendar_backup_now">Egin babeskopia orain</string>
     <string name="calendar_backup_running">Babeskopia egiten…</string>
-    <string name="calendar_backup_footer_overwrites">KashCal-ek fitxategi hauek gainidazten ditu babeskopia bakoitzean; beraz, beste aplikazioetan egindako aldaketak ez dira mantentzen. Egutegi bat leheneratzeko, erabili Inportatu ekitaldiak fitxategitik.</string>
+    <string name="calendar_backup_footer_overwrites">ChronCal-ek fitxategi hauek gainidazten ditu babeskopia bakoitzean; beraz, beste aplikazioetan egindako aldaketak ez dira mantentzen. Egutegi bat leheneratzeko, erabili Inportatu ekitaldiak fitxategitik.</string>
     <string name="calendar_backup_off_files_stay">Lehendik dauden fitxategiak hemen geratzen dira: %1$s.</string>
     <string name="calendar_backup_folder_unreachable">Ezin da atzitu: %1$s. Baliteke lekuz aldatu, ezabatu edo deskonektatu izana.</string>
     <string name="calendar_backup_error_unsupported">Ezin da fitxategirik gorde hemen: %1$s. Aukeratu beste karpeta bat.</string>
     <string name="calendar_backup_choose_again">Aukeratu berriro</string>
-    <string name="calendar_backup_pick_refused">KashCal-ek ezin du karpeta hori erabili. Aukeratu beste bat.</string>
-    <string name="calendar_backup_pick_cannot_create">KashCal-ek ezin du fitxategirik sortu karpeta horretan. Aukeratu beste bat.</string>
+    <string name="calendar_backup_pick_refused">ChronCal-ek ezin du karpeta hori erabili. Aukeratu beste bat.</string>
+    <string name="calendar_backup_pick_cannot_create">ChronCal-ek ezin du fitxategirik sortu karpeta horretan. Aukeratu beste bat.</string>
     <string name="calendar_backup_failed_title">Egutegien babeskopiak huts egin du</string>
     <string name="calendar_backup_folder_unnamed">babeskopien karpeta</string>
     <string name="calendar_backup_alert_unreachable">Ezin da atzitu: %1$s. Sakatu berriro aukeratzeko.</string>
     <string name="calendar_backup_alert_unsupported">Ezin da fitxategirik gorde hemen: %1$s. Sakatu beste karpeta bat aukeratzeko.</string>
-    <string name="calendar_backup_alert_file_retry">Ezin izan da gorde: %1$s. KashCal hurrengo babeskopian saiatuko da berriro.</string>
+    <string name="calendar_backup_alert_file_retry">Ezin izan da gorde: %1$s. ChronCal hurrengo babeskopian saiatuko da berriro.</string>
     <string name="calendar_backup_every_hour">Orduro</string>
     <string name="calendar_backup_every_day">Egunero</string>
     <plurals name="calendar_backup_every_hours">
@@ -730,11 +727,11 @@
     <string name="calendar_backup_interval_too_short">Aukeratu ordu 1 gutxienez.</string>
     <string name="calendar_backup_interval_too_long">Aukeratu 30 egun edo gutxiago.</string>
     <plurals name="calendar_backup_alert_files_retry">
-        <item quantity="one">Ezin izan da egutegi %d gorde. KashCal hurrengo babeskopian saiatuko da berriro.</item>
-        <item quantity="other">Ezin izan dira %d egutegi gorde. KashCal hurrengo babeskopian saiatuko da berriro.</item>
+        <item quantity="one">Ezin izan da egutegi %d gorde. ChronCal hurrengo babeskopian saiatuko da berriro.</item>
+        <item quantity="other">Ezin izan dira %d egutegi gorde. ChronCal hurrengo babeskopian saiatuko da berriro.</item>
     </plurals>
-    <string name="calendar_backup_notifications_app_off">KashCal-en jakinarazpenak desaktibatuta daude; beraz, ezin dizu jakinarazi babeskopia batek huts egiten badu.</string>
-    <string name="calendar_backup_notifications_channel_off">Babeskopien jakinarazpenak desaktibatuta daude; beraz, KashCal-ek ezin dizu jakinarazi babeskopia batek huts egiten badu.</string>
+    <string name="calendar_backup_notifications_app_off">ChronCal-en jakinarazpenak desaktibatuta daude; beraz, ezin dizu jakinarazi babeskopia batek huts egiten badu.</string>
+    <string name="calendar_backup_notifications_channel_off">Babeskopien jakinarazpenak desaktibatuta daude; beraz, ChronCal-ek ezin dizu jakinarazi babeskopia batek huts egiten badu.</string>
     <string name="calendar_backup_open_settings">Ireki ezarpenak</string>
     <string name="calendar_backup_not_now">Orain ez</string>
     <plurals name="calendar_backup_row_calendars_failed">
@@ -771,7 +768,7 @@
     <string name="cd_calendar_notifications_device_info">Gailuko egutegien jakinarazpenei buruz</string>
     <string name="cd_device_calendar_notifications">Gailuko egutegien jakinarazpenak</string>
     <string name="calendar_notifications_hidden">Ezkutatuta</string>
-    <string name="calendar_notifications_app_off">KashCal-en jakinarazpenak desaktibatuta daude sistemaren ezarpenetan; beraz, egutegiek ezin dizute jakinarazpenik bidali.</string>
+    <string name="calendar_notifications_app_off">ChronCal-en jakinarazpenak desaktibatuta daude sistemaren ezarpenetan; beraz, egutegiek ezin dizute jakinarazpenik bidali.</string>
     <string name="calendar_notifications_reminders_off">Gertaeren oroigarriak desaktibatuta daude sistemaren ezarpenetan; beraz, ezin da oroigarririk erakutsi.</string>
     <string name="cd_notifications_off">jakinarazpenak desaktibatuta</string>
     <string name="settings_not_set">Ezarri gabe</string>
@@ -851,7 +848,7 @@
     <string name="device_calendars_intro">Google, Outlook eta gailu honetako beste sinkronizazio-aplikazioetatik.</string>
     <string name="device_calendars_show_switch">Gaitu</string>
     <string name="cd_device_calendars_switch">Gailuko egutegiak gaitu</string>
-    <string name="device_calendars_access_off">KashCal-en egutegirako sarbidea desaktibatuta dago.</string>
+    <string name="device_calendars_access_off">ChronCal-en egutegirako sarbidea desaktibatuta dago.</string>
     <string name="device_calendars_pick_hint">Aukeratu erakutsi nahi dituzun egutegiak.</string>
     <string name="device_calendars_empty">Ez da egutegirik aurkitu.</string>
     <string name="device_calendars_local">Lokala</string>
@@ -1613,7 +1610,7 @@
     <string name="share_availability_block_separator">", "</string>
     <string name="share_availability_time_range">%1$s – %2$s</string>
     <string name="share_availability_empty">Hautatutako tartean ez dago gutxienez ordubeteko bloke libreak.</string>
-    <string name="share_from_kashcal_footer">KashCal-etik partekatua</string>
+    <string name="share_from_kashcal_footer">ChronCal-etik partekatua</string>
     <string name="share_availability_chooser_title">Erabilgarritasuna partekatu</string>
     <string name="share_availability_share_failed">Ez dago partekatzeko aplikaziorik</string>
     <string name="share_availability_window_section">Tartea</string>
@@ -1628,7 +1625,7 @@
     <string name="share_as_card_chip_standard">Estandarra</string>
     <string name="share_as_card_chip_celebration">Ospakizuna</string>
     <string name="share_as_card_send">Bidali</string>
-    <string name="share_as_card_attribution">KashCal-ekin egina</string>
+    <string name="share_as_card_attribution">ChronCal-ekin egina</string>
     <string name="share_as_card_all_day">Egun osoa</string>
     <string name="share_as_card_chooser_title">Partekatu gertaera</string>
     <string name="share_as_card_share_failed">Ezin izan da txartela partekatu</string>

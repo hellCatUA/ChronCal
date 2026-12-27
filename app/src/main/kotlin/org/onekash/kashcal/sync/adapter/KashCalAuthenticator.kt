@@ -23,7 +23,7 @@ class KashCalAuthenticator(
 ) : AbstractAccountAuthenticator(context) {
 
     companion object {
-        const val ACCOUNT_TYPE = "org.onekash.kashcal"
+        const val ACCOUNT_TYPE = "com.hellcatua.chroncal"
     }
 
     override fun addAccount(

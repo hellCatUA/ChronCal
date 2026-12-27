@@ -55,7 +55,7 @@ class ShareCardComposableTest {
         composeTestRule.onNodeWithText("SUN").assertIsDisplayed()
         composeTestRule.onNodeWithText("Sam's Café · Mission St").assertIsDisplayed()
         composeTestRule.onNodeWithText("11:30 AM – 1:00 PM").assertIsDisplayed()
-        composeTestRule.onNodeWithText("Made with KashCal").assertIsDisplayed()
+        composeTestRule.onNodeWithText("Made with ChronCal").assertIsDisplayed()
     }
 
     @Test
@@ -88,7 +88,7 @@ class ShareCardComposableTest {
                     isAllDay = false,
                     isMultiDay = false,
                     multiDayRangeText = null,
-                    attribution = "Made with KashCal",
+                    attribution = "Made with ChronCal",
                 )
             }
         }
@@ -123,7 +123,7 @@ class ShareCardComposableTest {
                     isAllDay = false,
                     isMultiDay = false,
                     multiDayRangeText = null,
-                    attribution = "Made with KashCal",
+                    attribution = "Made with ChronCal",
                 )
             }
         }
@@ -145,7 +145,7 @@ class ShareCardComposableTest {
                     isAllDay = false,
                     isMultiDay = false,
                     multiDayRangeText = null,
-                    attribution = "Made with KashCal",
+                    attribution = "Made with ChronCal",
                 )
             }
         }
@@ -194,7 +194,7 @@ class ShareCardComposableTest {
                     isAllDay = false,
                     isMultiDay = false,
                     multiDayRangeText = null,
-                    attribution = "Made with KashCal",
+                    attribution = "Made with ChronCal",
                 )
             }
         }
@@ -218,7 +218,7 @@ class ShareCardComposableTest {
                     isAllDay = false,
                     isMultiDay = false,
                     multiDayRangeText = null,
-                    attribution = "Made with KashCal",
+                    attribution = "Made with ChronCal",
                 )
             }
         }

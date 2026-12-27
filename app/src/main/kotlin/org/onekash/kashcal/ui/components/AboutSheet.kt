@@ -37,9 +37,10 @@ import org.onekash.kashcal.ui.components.kash.KashPose
 import org.onekash.kashcal.util.ExternalLinks
 
 /**
- * Shows About KashCal at full height: Kash with an armful of calendars, the app name and what it
- * is, rows that open the help pages, the source code and the donate page, and a footer with the
- * installed [versionName]. Swiping it down, tapping outside it or Back calls [onDismiss].
+ * Shows About ChronCal at full height: Kash with an armful of calendars, the app name and what it
+ * is, rows that open the help pages, the source code and KashCal's donate page, and a footer with
+ * the app it is based on and the installed [versionName]. Swiping it down, tapping outside it or
+ * Back calls [onDismiss].
  *
  * [onOpenLink] opens a link with [ExternalLinks.openUrl] unless a caller passes its own, and
  * returns false when no app opens it; a line under the rows then says so until a link opens. The
@@ -79,7 +80,7 @@ fun AboutSheet(
                     horizontalAlignment = Alignment.CenterHorizontally,
                 ) {
                     Text(
-                        text = stringResource(R.string.about_built_in_austin),
+                        text = stringResource(R.string.about_based_on, stringResource(R.string.onekash_labs)),
                         style = MaterialTheme.typography.bodyMedium,
                         textAlign = TextAlign.Center,
                     )

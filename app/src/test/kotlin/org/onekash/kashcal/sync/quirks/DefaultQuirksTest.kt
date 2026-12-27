@@ -772,7 +772,7 @@ END:VCALENDAR</cal:calendar-data>
     fun `getAdditionalHeaders includes User-Agent`() {
         val headers = quirks.getAdditionalHeaders()
         assertTrue(headers.containsKey("User-Agent"))
-        assertTrue(headers["User-Agent"]!!.contains("KashCal"))
+        assertTrue(headers["User-Agent"]!!.contains("ChronCal"))
     }
 
     // ========== Helper ==========

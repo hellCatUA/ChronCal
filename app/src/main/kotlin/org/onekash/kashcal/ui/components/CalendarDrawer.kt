@@ -65,15 +65,15 @@ import org.onekash.kashcal.util.ExternalLinks
  * Shows the navigation drawer: view-mode switching and calendar visibility.
  *
  * From the top:
- * - the "KashCal" branding header, then Insights, the year recap row when [yearRecapRow] is set,
+ * - the app name as a header, then Insights, the year recap row when [yearRecapRow] is set,
  *   and a compact row per view mode, each showing its selected state
  * - Room calendars grouped by account, with leading checkboxes, except the Offline account
  * - birthday and anniversary calendars under one "Contacts" header
  * - device calendars grouped by account, only when the feature is enabled and at least one
  *   device calendar is enabled
- * - the Offline account ([AccountProvider.LOCAL]), KashCal's own calendars, under a header of its
+ * - the Offline account ([AccountProvider.LOCAL]), ChronCal's own calendars, under a header of its
  *   own
- * - Settings and the Feedback link
+ * - Settings, and the help link while [ExternalLinks.SHOW_KASHCAL_OFFERS] is on
  */
 @Composable
 fun CalendarDrawer(
@@ -389,29 +389,32 @@ fun CalendarDrawer(
                 }
             }
 
-            item(key = "feedback") {
-                val uriHandler = LocalUriHandler.current
-                Row(
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .padding(horizontal = 12.dp, vertical = 2.dp)
-                        .clip(RoundedCornerShape(50))
-                        .clickable { uriHandler.openUri(ExternalLinks.HELP) }
-                        .padding(horizontal = 16.dp, vertical = 8.dp),
-                    verticalAlignment = Alignment.CenterVertically,
-                    horizontalArrangement = Arrangement.spacedBy(12.dp)
-                ) {
-                    Icon(
-                        imageVector = Icons.Default.HelpOutline,
-                        contentDescription = null,
-                        tint = MaterialTheme.colorScheme.onSurfaceVariant,
-                        modifier = Modifier.size(20.dp)
-                    )
-                    Text(
-                        text = stringResource(R.string.drawer_share_feedback),
-                        style = MaterialTheme.typography.bodyMedium,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant
-                    )
+            // KashCal's help pages; About links to them with a line that says whose they are.
+            if (ExternalLinks.SHOW_KASHCAL_OFFERS) {
+                item(key = "feedback") {
+                    val uriHandler = LocalUriHandler.current
+                    Row(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .padding(horizontal = 12.dp, vertical = 2.dp)
+                            .clip(RoundedCornerShape(50))
+                            .clickable { uriHandler.openUri(ExternalLinks.HELP) }
+                            .padding(horizontal = 16.dp, vertical = 8.dp),
+                        verticalAlignment = Alignment.CenterVertically,
+                        horizontalArrangement = Arrangement.spacedBy(12.dp)
+                    ) {
+                        Icon(
+                            imageVector = Icons.Default.HelpOutline,
+                            contentDescription = null,
+                            tint = MaterialTheme.colorScheme.onSurfaceVariant,
+                            modifier = Modifier.size(20.dp)
+                        )
+                        Text(
+                            text = stringResource(R.string.drawer_share_feedback),
+                            style = MaterialTheme.typography.bodyMedium,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant
+                        )
+                    }
                 }
             }
 

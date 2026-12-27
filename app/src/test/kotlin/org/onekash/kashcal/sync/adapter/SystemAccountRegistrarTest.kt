@@ -57,7 +57,7 @@ class SystemAccountRegistrarTest {
 
         val accounts = accountManager.getAccountsByType(KashCalAuthenticator.ACCOUNT_TYPE)
         assertEquals(1, accounts.size)
-        assertEquals("KashCal", accounts[0].name)
+        assertEquals("ChronCal", accounts[0].name)
     }
 
     @Test

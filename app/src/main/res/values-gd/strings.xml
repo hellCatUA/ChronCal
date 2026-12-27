@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">KashCal</string>
+    <string name="app_name">ChronCal</string>
 
     <!-- ==================== Widget ==================== -->
     <string name="widget_name">Clàr-gnothaich an-diugh</string>
@@ -171,7 +171,7 @@
     <string name="settings_theme_light_desc">Soilleir an-còmhnaidh</string>
     <string name="settings_theme_dark_desc">Dorcha an-còmhnaidh</string>
     <string name="settings_accent_color">Dath sònrachaidh</string>
-    <string name="settings_accent_color_brand">KashCal Gorm-uaine</string>
+    <string name="settings_accent_color_brand">ChronCal Gorm-uaine</string>
     <string name="settings_accent_color_dynamic">Fèin-obrachail</string>
     <string name="settings_accent_color_dynamic_desc">Lean dathan Material You an inneil agad</string>
     <string name="settings_widgets_section">Widgets</string>
@@ -185,11 +185,8 @@
     <string name="settings_widget_theme_follow_app_desc">Freagair ri coltas soilleir no dorcha na h-aplacaid</string>
     <string name="settings_app_icon">Ìomhaigheag na h-aplacaid</string>
     <string name="app_icon_default">Bunaiteach</string>
-    <string name="app_icon_supporter">Neach-taic</string>
-    <string name="app_icon_supporter_calendar">Neach-taic, leis an ainm Mìosachan</string>
     <string name="app_icon_todays_date">Ceann-latha an-diugh</string>
     <string name="app_icon_label_calendar">Mìosachan</string>
-    <string name="app_icon_support_cta">Cuir taic ri KashCal</string>
     <string name="app_icon_switch_note">Faodaidh atharrachadh an aplacaid ath-thòiseachadh. Bidh brathan an-còmhnaidh a\' cleachdadh na h-ìomhaigheige is an ainm bhunaitich.</string>
     <string name="settings_time_format">Cruth Ùine</string>
     <string name="settings_start_week_on">Tòisich an t-Seachdain Air</string>
@@ -219,7 +216,7 @@
     <string name="debug_report_item_exits">Carson a dhùin an aplacaid o chionn goirid</string>
     <string name="debug_report_item_exits_detail">Tuislidhean, reothadh, cuimhne ìosal</string>
     <string name="debug_report_item_log">Loga na h-aplacaid</string>
-    <string name="debug_report_item_log_detail">Teachdaireachdan KashCal fhèin, a\' gabhail a-steach fiosrachadh mu thuislidhean</string>
+    <string name="debug_report_item_log_detail">Teachdaireachdan ChronCal fhèin, a\' gabhail a-steach fiosrachadh mu thuislidhean</string>
     <string name="debug_report_item_sync_detail">Sioncronachaidhean o chionn goirid, suas ri 48 uair a thìde air ais</string>
     <string name="debug_report_item_pending">Atharrachaidhean a\' feitheamh</string>
     <string name="debug_report_item_pending_detail">Deasachaidhean nach deach a chur chun an fhrithealaiche agad fhathast</string>
@@ -232,14 +229,14 @@
 
     <!-- ==================== App Lock (Privacy) ==================== -->
     <string name="app_lock_label">Glas na h-aplacaid</string>
-    <string name="settings_app_lock_info">Feumaidh e dearbhadh an uidheim gus KashCal fhosgladh.</string>
+    <string name="settings_app_lock_info">Feumaidh e dearbhadh an uidheim gus ChronCal fhosgladh.</string>
     <string name="app_lock_veil_locked">Glaiste</string>
     <string name="app_lock_veil_unlock">Fosgail</string>
     <string name="app_lock_veil_footnote">Meur-lorg, aodann no glas-sgrìn</string>
     <string name="app_lock_prompt_title">Fosgail gus na tachartasan agad fhaicinn</string>
     <string name="app_lock_enroll_message">Suidhich meur-lorg, aodann no glas-sgrìn ann an roghainnean an t-siostaim gus glas na h-aplacaid a chleachdadh.</string>
     <string name="app_lock_unsupported_message">Chan urrainn dhan uidheam seo glas na h-aplacaid a chleachdadh.</string>
-    <string name="app_lock_enabled_message">Tha glas na h-aplacaid air. Iarraidh KashCal ort dearbhadh a dhèanamh an ath-thuras a dh\'fhosglas tu e.</string>
+    <string name="app_lock_enabled_message">Tha glas na h-aplacaid air. Iarraidh ChronCal ort dearbhadh a dhèanamh an ath-thuras a dh\'fhosglas tu e.</string>
     <string name="app_lock_disable_prompt_title">Fosgail gus glas na h-aplacaid a chur dheth</string>
 
     <!-- ==================== Backup &amp; Restore Settings ==================== -->
@@ -248,15 +245,15 @@
     <string name="restore_settings_label">Aisig na roghainnean</string>
     <string name="restore_settings_subtitle">À faidhle lethbhreac-glèidhidh JSON</string>
     <string name="restore_confirm_title">A bheil thu airson an lethbhreac-glèidhidh aiseag?</string>
-    <string name="restore_confirm_from">Lethbhreac-glèidhidh bho KashCal %1$s, %2$s</string>
+    <string name="restore_confirm_from">Lethbhreac-glèidhidh bho ChronCal %1$s, %2$s</string>
     <string name="restore_confirm_message_prefs_only">Thèid na roghainnean agad ion-phortadh.</string>
     <string name="action_restore">Aisig</string>
     <string name="restore_success_title">Chaidh an aiseag a choileanadh</string>
     <string name="restore_success_message_prefs_only">Roghainnean ion-phortaichte.</string>
     <string name="restore_success_device_calendars_note">Tagh mìosachain an uidheim a-rithist ma tha thu a\' cleachdadh na feart sin.</string>
     <string name="restore_error_title">Dh\'fhàilnich an aiseag</string>
-    <string name="restore_error_version_too_new">Chaidh an lethbhreac-glèidhidh seo a chruthachadh le tionndadh nas ùire de KashCal. Ùraich KashCal is feuch ris a-rithist.</string>
-    <string name="restore_error_malformed_json">Chan e lethbhreac-glèidhidh KashCal dligheach a tha san fhaidhle seo.</string>
+    <string name="restore_error_version_too_new">Chaidh an lethbhreac-glèidhidh seo a chruthachadh le tionndadh nas ùire de ChronCal. Ùraich ChronCal is feuch ris a-rithist.</string>
+    <string name="restore_error_malformed_json">Chan e lethbhreac-glèidhidh ChronCal dligheach a tha san fhaidhle seo.</string>
     <string name="restore_error_invalid_value">Tha dàta mì-dhligheach san fhaidhle lethbhreac-glèidhidh seo agus cha ghabh aiseag.</string>
     <string name="restore_error_apply_failure">Chaidh rudeigin cearr fhad \'s a bha an lethbhreac-glèidhidh ga chur an sàs. Cha deach atharrachadh sam bith a shàbhaladh.</string>
     <string name="backup_error_build_failed">Dh\'fhairtlich an lethbhreac-glèidhidh</string>
@@ -339,7 +336,7 @@
     <string name="status_failed_to_parse">⚠ Dh\'fhàillig %1$d parsadh</string>
     <string name="status_built_with_love">Air a Thogail le Gaol</string>
     <string name="status_in_austin">ann an Austin</string>
-    <string name="status_version">KashCal v%1$s</string>
+    <string name="status_version">ChronCal v%1$s</string>
 
     <!-- ==================== Success Messages ==================== -->
     <string name="success_sync_complete">Sioncronachadh crìochnaichte</string>
@@ -378,16 +375,16 @@
     <string name="caldav_error_no_calendars">Cha deach mìosachan sam bith a lorg air an fhrithealaiche seo.</string>
     <string name="caldav_error_unexpected">Mearachd ris nach robh dùil. Feuch ris a-rithist.</string>
     <string name="caldav_error_with_lan_hint">%1$s\n\nMas e frithealaiche air an lìonra ionadail agad a tha seo, ceadaich inntrigeadh don lìonra ionadail gus ceangal.</string>
-    <string name="caldav_error_connection_refused_insecure">Dh\'ath-stiùir am frithealaiche an ceangal gu àite nach lean KashCal (seòladh gun chrioptachadh no lùb ath-stiùiridh), mar sin stad KashCal mus deach am facal-faire agad a chur. Thoir sùil air seòladh an fhrithealaiche.</string>
+    <string name="caldav_error_connection_refused_insecure">Dh\'ath-stiùir am frithealaiche an ceangal gu àite nach lean ChronCal (seòladh gun chrioptachadh no lùb ath-stiùiridh), mar sin stad ChronCal mus deach am facal-faire agad a chur. Thoir sùil air seòladh an fhrithealaiche.</string>
     <string name="caldav_error_sign_in_again_mismatch">\'S e cunntas eile a tha seo. Clàraich a-steach leis an ainm-cleachdaiche agus leis an fhrithealaiche a bhios an cunntas seo a\' cleachdadh.</string>
     <string name="local_network_banner_title">Tha feum air inntrigeadh don lìonra ionadail</string>
-    <string name="local_network_banner_body">Tha coltas gu bheil am frithealaiche seo air an lìonra ionadail agad. Ceadaich inntrigeadh don lìonra ionadail gus an urrainn do KashCal ceangal ris.</string>
+    <string name="local_network_banner_body">Tha coltas gu bheil am frithealaiche seo air an lìonra ionadail agad. Ceadaich inntrigeadh don lìonra ionadail gus an urrainn do ChronCal ceangal ris.</string>
     <string name="local_network_banner_allow">Ceadaich inntrigeadh</string>
     <string name="local_network_banner_dismiss">Chan ann an-dràsta</string>
     <string name="hub_app_permissions">Ceadan na h-aplacaid</string>
     <string name="status_allowed">Ceadaichte</string>
     <string name="permission_name_notifications">Brathan</string>
-    <string name="permission_why_notifications">Gus an cuir KashCal na tachartasan agad nad chuimhne. Às aonais, fanaidh cuimhneachain sàmhach.</string>
+    <string name="permission_why_notifications">Gus an cuir ChronCal na tachartasan agad nad chuimhne. Às aonais, fanaidh cuimhneachain sàmhach.</string>
     <string name="permission_name_contacts">Luchd-aithne</string>
     <string name="permission_why_contacts">Molaidh e aoighean fhad \'s a chuireas tu daoine ri tachartas, is seallaidh e co-làithean breith an luchd-aithne. Fanaidh an luchd-aithne agad air an uidheam agad.</string>
     <string name="permission_name_calendars">Mìosachain</string>
@@ -414,9 +411,9 @@
     <string name="error_migration_title">Mearachd Ùrachaidh</string>
     <string name="error_migration_failed">Dh\'fhàillig ùrachadh dàta an aip. Ath-stàlaich an aip.</string>
     <string name="error_permission_notification_title">Cuir Brathan an Comas?</string>
-    <string name="error_permission_notification">Feumaidh KashCal cead bhrathan gus do chuimhneachadh mu thachartasan a tha a\' tighinn.</string>
+    <string name="error_permission_notification">Feumaidh ChronCal cead bhrathan gus do chuimhneachadh mu thachartasan a tha a\' tighinn.</string>
     <string name="error_permission_alarm_title">Cuir Cluig Mhionaideach an Comas?</string>
-    <string name="error_permission_alarm">Feumaidh KashCal cead chluig mhionaideach airson cuimhneachanan pongail.</string>
+    <string name="error_permission_alarm">Feumaidh ChronCal cead chluig mhionaideach airson cuimhneachanan pongail.</string>
     <string name="error_permission_storage">Tha cead stòrais a dhìth airson ion-phortachadh/às-phortachadh.</string>
     <string name="error_device_calendar_title">Mearachd Mìosachain</string>
     <string name="error_device_calendar_write_failed">Dh\'fhàillig sàbhladh gu mìosachan an uidheim. Feuch a-rithist.</string>
@@ -451,7 +448,7 @@
     <string name="cd_time_entry_keyboard">Cuir a-steach an t-àm mionaideach</string>
     <string name="time_entry_dialog_title">Cuir a-steach an t-àm</string>
     <string name="time_entry_tap_to_edit">Thoir gnogag gus deasachadh</string>
-    <string name="cd_version_info">KashCal tionndadh %1$s</string>
+    <string name="cd_version_info">ChronCal tionndadh %1$s</string>
     <string name="cd_about_setting">Mu dhèidhinn %1$s</string>
     <string name="cd_color_slider">Sleamhnaiche dath, %1$s an-dràsta</string>
     <string name="cd_color_slider_state">%1$s, %2$d ceum</string>
@@ -531,7 +528,7 @@
     <string name="help_app_password_step_5">5. Cliog Gin agus dèan lethbhreac an seo</string>
 
     <!-- ==================== Notification Permission Dialog ==================== -->
-    <string name="dialog_notification_permission_message">Feumaidh KashCal cead bhrathan gus do chuimhneachadh mu thachartasan a tha a\' tighinn.</string>
+    <string name="dialog_notification_permission_message">Feumaidh ChronCal cead bhrathan gus do chuimhneachadh mu thachartasan a tha a\' tighinn.</string>
     <string name="dialog_notification_permission_settings_hint">\'S urrainn dhut seo atharrachadh nas anmoiche sna Roghainnean.</string>
 
     <!-- ==================== Accounts Screen ==================== -->
@@ -618,7 +615,7 @@
     <string name="account_detail_discover_calendars">Lorg Mìosachain Ùra</string>
     <string name="account_detail_change_password">Atharraich Facal-faire</string>
     <string name="account_detail_sign_in_again">Clàraich a-steach a-rithist</string>
-    <string name="account_detail_sign_in_again_subtitle">Chan eil facal-faire a\' chunntais seo aig KashCal tuilleadh. Clàraich a-steach gus sioncronachadh a-rithist. Fanaidh na mìosachain is na tachartasan agad.</string>
+    <string name="account_detail_sign_in_again_subtitle">Chan eil facal-faire a\' chunntais seo aig ChronCal tuilleadh. Clàraich a-steach gus sioncronachadh a-rithist. Fanaidh na mìosachain is na tachartasan agad.</string>
     <string name="account_detail_sign_out">Clàraich a-mach</string>
     <string name="account_detail_never_synced">Nach deach a shioncronachadh riamh</string>
     <string name="account_detail_last_success">Soirbheachadh mu dheireadh: %1$s</string>
@@ -636,8 +633,8 @@
     <string name="change_password_label_default">Facal-faire</string>
 
     <!-- ==================== System Account ==================== -->
-    <string name="kashcal_account_label">KashCal</string>
-    <string name="kashcal_contacts_account_label">KashCal Luchd-aithne</string>
+    <string name="kashcal_account_label">ChronCal</string>
+    <string name="kashcal_contacts_account_label">ChronCal Luchd-aithne</string>
 
     <!-- ==================== Settings Screen ==================== -->
     <string name="settings_device_calendars">Mìosachain an Uidheim</string>
@@ -685,7 +682,7 @@
     <string name="calendar_backup_folder">Pasgan</string>
     <string name="calendar_backup_change">Atharraich</string>
     <string name="calendar_backup_frequency">Tricead</string>
-    <string name="calendar_backup_frequency_info">Dh\'fhaoidte gun ruith lethbhreacan-glèidhidh anmoch: cumaidh Android obair sa chùlaibh air ais nuair a bhios am fòn na thàmh no mur deach KashCal fhosgladh o chionn greis.</string>
+    <string name="calendar_backup_frequency_info">Dh\'fhaoidte gun ruith lethbhreacan-glèidhidh anmoch: cumaidh Android obair sa chùlaibh air ais nuair a bhios am fòn na thàmh no mur deach ChronCal fhosgladh o chionn greis.</string>
     <string name="calendar_backup_copies">Lethbhreacan ri chumail</string>
     <string name="calendar_backup_copies_explained">Cumaidh gach lethbhreac-glèidhidh am faidhle roimhe mar lethbhreac le ceann-latha. Nuair a bhios barrachd air an àireamh seo ann, thèid an fheadhainn as sine a sguabadh às. Bidh ainm a\' mhìosachain air an fhaidhle as ùire an-còmhnaidh.</string>
     <string name="calendar_backup_copies_fewer">Cùm nas lugha de lethbhreacan</string>
@@ -715,18 +712,18 @@
     </plurals>
     <string name="calendar_backup_now">Dèan lethbhreac an-dràsta</string>
     <string name="calendar_backup_running">A’ dèanamh lethbhreac-glèidhidh…</string>
-    <string name="calendar_backup_footer_overwrites">Sgrìobhaidh KashCal thairis air na faidhlichean seo aig gach lethbhreac-glèidhidh, mar sin cha mhair atharraichean a nì thu orra ann an aplacaidean eile. Airson mìosachan aiseag, cleachd Ion-phortaich tachartasan bho fhaidhle.</string>
+    <string name="calendar_backup_footer_overwrites">Sgrìobhaidh ChronCal thairis air na faidhlichean seo aig gach lethbhreac-glèidhidh, mar sin cha mhair atharraichean a nì thu orra ann an aplacaidean eile. Airson mìosachan aiseag, cleachd Ion-phortaich tachartasan bho fhaidhle.</string>
     <string name="calendar_backup_off_files_stay">Fuirichidh na faidhlichean a th\' ann mu thràth ann an %1$s.</string>
     <string name="calendar_backup_folder_unreachable">Cha ruig sinn %1$s. Dh\'fhaoidte gun deach a ghluasad, a sguabadh às no a dhì-cheangal.</string>
     <string name="calendar_backup_error_unsupported">Chan urrainn dhuinn faidhlichean a shàbhaladh an-seo: %1$s. Tagh pasgan eile.</string>
     <string name="calendar_backup_choose_again">Tagh a-rithist</string>
-    <string name="calendar_backup_pick_refused">Chan urrainn do KashCal am pasgan sin a chleachdadh. Tagh fear eile.</string>
-    <string name="calendar_backup_pick_cannot_create">Chan urrainn do KashCal faidhlichean a chruthachadh sa phasgan sin. Tagh fear eile.</string>
+    <string name="calendar_backup_pick_refused">Chan urrainn do ChronCal am pasgan sin a chleachdadh. Tagh fear eile.</string>
+    <string name="calendar_backup_pick_cannot_create">Chan urrainn do ChronCal faidhlichean a chruthachadh sa phasgan sin. Tagh fear eile.</string>
     <string name="calendar_backup_failed_title">Dh\'fhàillig lethbhreac-glèidhidh nam mìosachan</string>
     <string name="calendar_backup_folder_unnamed">am pasgan lethbhreac-glèidhidh</string>
     <string name="calendar_backup_alert_unreachable">Cha ruig sinn %1$s. Thoir gnogag gus a thaghadh a-rithist.</string>
     <string name="calendar_backup_alert_unsupported">Chan urrainn dhuinn faidhlichean a shàbhaladh an-seo: %1$s. Thoir gnogag gus pasgan eile a thaghadh.</string>
-    <string name="calendar_backup_alert_file_retry">Cha b\' urrainn dhuinn %1$s a shàbhaladh. Feuchaidh KashCal ris a-rithist aig an ath lethbhreac-glèidhidh.</string>
+    <string name="calendar_backup_alert_file_retry">Cha b\' urrainn dhuinn %1$s a shàbhaladh. Feuchaidh ChronCal ris a-rithist aig an ath lethbhreac-glèidhidh.</string>
     <string name="calendar_backup_every_hour">Gach uair a thìde</string>
     <string name="calendar_backup_every_day">Gach là</string>
     <plurals name="calendar_backup_every_hours">
@@ -746,13 +743,13 @@
     <string name="calendar_backup_interval_too_short">Tagh uair a thìde air a char as lugha.</string>
     <string name="calendar_backup_interval_too_long">Tagh 30 là no nas lugha.</string>
     <plurals name="calendar_backup_alert_files_retry">
-        <item quantity="one">Cha b\' urrainn dhuinn %d mhìosachan a shàbhaladh. Feuchaidh KashCal ris a-rithist aig an ath lethbhreac-glèidhidh.</item>
-        <item quantity="two">Cha b\' urrainn dhuinn %d mhìosachan a shàbhaladh. Feuchaidh KashCal ris a-rithist aig an ath lethbhreac-glèidhidh.</item>
-        <item quantity="few">Cha b\' urrainn dhuinn %d mìosachain a shàbhaladh. Feuchaidh KashCal ris a-rithist aig an ath lethbhreac-glèidhidh.</item>
-        <item quantity="other">Cha b\' urrainn dhuinn %d mìosachan a shàbhaladh. Feuchaidh KashCal ris a-rithist aig an ath lethbhreac-glèidhidh.</item>
+        <item quantity="one">Cha b\' urrainn dhuinn %d mhìosachan a shàbhaladh. Feuchaidh ChronCal ris a-rithist aig an ath lethbhreac-glèidhidh.</item>
+        <item quantity="two">Cha b\' urrainn dhuinn %d mhìosachan a shàbhaladh. Feuchaidh ChronCal ris a-rithist aig an ath lethbhreac-glèidhidh.</item>
+        <item quantity="few">Cha b\' urrainn dhuinn %d mìosachain a shàbhaladh. Feuchaidh ChronCal ris a-rithist aig an ath lethbhreac-glèidhidh.</item>
+        <item quantity="other">Cha b\' urrainn dhuinn %d mìosachan a shàbhaladh. Feuchaidh ChronCal ris a-rithist aig an ath lethbhreac-glèidhidh.</item>
     </plurals>
-    <string name="calendar_backup_notifications_app_off">Tha na brathan dheth airson KashCal, mar sin chan urrainn dha innse dhut ma dh\'fhàilligeas lethbhreac-glèidhidh.</string>
-    <string name="calendar_backup_notifications_channel_off">Tha brathan nan lethbhreacan-glèidhidh dheth, mar sin chan urrainn do KashCal innse dhut ma dh\'fhàilligeas lethbhreac-glèidhidh.</string>
+    <string name="calendar_backup_notifications_app_off">Tha na brathan dheth airson ChronCal, mar sin chan urrainn dha innse dhut ma dh\'fhàilligeas lethbhreac-glèidhidh.</string>
+    <string name="calendar_backup_notifications_channel_off">Tha brathan nan lethbhreacan-glèidhidh dheth, mar sin chan urrainn do ChronCal innse dhut ma dh\'fhàilligeas lethbhreac-glèidhidh.</string>
     <string name="calendar_backup_open_settings">Fosgail na roghainnean</string>
     <string name="calendar_backup_not_now">Chan ann an-dràsta</string>
     <plurals name="calendar_backup_row_calendars_failed">
@@ -793,7 +790,7 @@
     <string name="cd_calendar_notifications_device_info">Mu bhrathan o mhìosachain an uidheim</string>
     <string name="cd_device_calendar_notifications">Brathan o mhìosachain an uidheim</string>
     <string name="calendar_notifications_hidden">Falaichte</string>
-    <string name="calendar_notifications_app_off">Tha brathan KashCal dheth ann an roghainnean an t-siostaim, mar sin chan urrainn do mhìosachan sam bith brath a chur thugad.</string>
+    <string name="calendar_notifications_app_off">Tha brathan ChronCal dheth ann an roghainnean an t-siostaim, mar sin chan urrainn do mhìosachan sam bith brath a chur thugad.</string>
     <string name="calendar_notifications_reminders_off">Tha cuimhneachain thachartasan dheth ann an roghainnean an t-siostaim, mar sin chan urrainnear cuimhneachain a shealltainn.</string>
     <string name="cd_notifications_off">brathan dheth</string>
     <string name="settings_not_set">Gun suidheachadh</string>
@@ -873,7 +870,7 @@
     <string name="device_calendars_intro">Bho Google, Outlook is aplacaidean sioncronachaidh eile air an uidheam seo.</string>
     <string name="device_calendars_show_switch">Cuir an comas</string>
     <string name="cd_device_calendars_switch">Cuir an comas mìosachain an uidheim</string>
-    <string name="device_calendars_access_off">Tha cothrom air a’ mhìosachan dheth airson KashCal.</string>
+    <string name="device_calendars_access_off">Tha cothrom air a’ mhìosachan dheth airson ChronCal.</string>
     <string name="device_calendars_pick_hint">Tagh mìosachain airson an sealltainn.</string>
     <string name="device_calendars_empty">Cha deach mìosachan a lorg.</string>
     <string name="device_calendars_local">Ionadail</string>
@@ -1777,7 +1774,7 @@
     <string name="share_availability_block_separator">", "</string>
     <string name="share_availability_time_range">%1$s – %2$s</string>
     <string name="share_availability_empty">Chan eil blocaichean saora de uair a thìde air a\' char as lugha san raon a thaghadh.</string>
-    <string name="share_from_kashcal_footer">Air co-roinneadh o KashCal</string>
+    <string name="share_from_kashcal_footer">Air co-roinneadh o ChronCal</string>
     <string name="share_availability_chooser_title">Co-roinn ri-fhaotainneachd</string>
     <string name="share_availability_share_failed">Chan eil aplacaid ann airson co-roinneadh</string>
     <string name="share_availability_window_section">Uinneag</string>
@@ -1794,7 +1791,7 @@
     <string name="share_as_card_chip_standard">Stannardach</string>
     <string name="share_as_card_chip_celebration">Subhachas</string>
     <string name="share_as_card_send">Cuir</string>
-    <string name="share_as_card_attribution">Air a dhèanamh le KashCal</string>
+    <string name="share_as_card_attribution">Air a dhèanamh le ChronCal</string>
     <string name="share_as_card_all_day">Fad an latha</string>
     <string name="share_as_card_chooser_title">Co-roinn tachartas</string>
     <string name="share_as_card_share_failed">Cha b\'urrainn dhuinn an cairt a cho-roinneadh</string>

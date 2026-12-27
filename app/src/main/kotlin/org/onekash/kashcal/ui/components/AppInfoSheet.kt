@@ -20,6 +20,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextDecoration
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -27,8 +28,8 @@ import org.onekash.kashcal.R
 import org.onekash.kashcal.util.ExternalLinks
 
 /**
- * Shows the app info bottom sheet: the "Built with Love in Austin" message, the privacy
- * tagline, a support button and the website link.
+ * Shows the app info bottom sheet: the app's name, the app it is based on with a link to its
+ * website, and the privacy tagline.
  */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -50,15 +51,16 @@ fun AppInfoSheet(
             horizontalAlignment = Alignment.CenterHorizontally
         ) {
             Text(
-                text = stringResource(R.string.status_built_with_love),
+                text = stringResource(R.string.app_name),
                 style = MaterialTheme.typography.headlineMedium,
                 fontWeight = FontWeight.Bold,
                 color = MaterialTheme.colorScheme.primary
             )
             Spacer(modifier = Modifier.height(4.dp))
             Text(
-                text = stringResource(R.string.status_in_austin),
-                style = MaterialTheme.typography.titleLarge,
+                text = stringResource(R.string.about_based_on, stringResource(R.string.onekash_labs)),
+                style = MaterialTheme.typography.titleMedium,
+                textAlign = TextAlign.Center,
                 fontWeight = FontWeight.Light
             )
 
@@ -79,16 +81,18 @@ fun AppInfoSheet(
 
             Spacer(modifier = Modifier.height(24.dp))
 
-            OutlinedButton(
-                onClick = { ExternalLinks.openUrl(context, ExternalLinks.DONATE) }
-            ) {
-                Text(
-                    text = stringResource(R.string.action_keep_it_that_way),
-                    style = MaterialTheme.typography.bodyLarge
-                )
-            }
+            if (ExternalLinks.SHOW_KASHCAL_OFFERS) {
+                OutlinedButton(
+                    onClick = { ExternalLinks.openUrl(context, ExternalLinks.DONATE) }
+                ) {
+                    Text(
+                        text = stringResource(R.string.action_keep_it_that_way),
+                        style = MaterialTheme.typography.bodyLarge
+                    )
+                }
 
-            Spacer(modifier = Modifier.height(16.dp))
+                Spacer(modifier = Modifier.height(16.dp))
+            }
 
             Text(
                 text = "kashcal.onekash.org",

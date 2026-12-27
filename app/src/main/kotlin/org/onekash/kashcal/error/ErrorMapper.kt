@@ -1,6 +1,7 @@
 package org.onekash.kashcal.error
 
 import org.onekash.kashcal.R
+import org.onekash.kashcal.util.ExternalLinks
 import java.net.ConnectException
 import java.net.SocketTimeoutException
 import java.net.UnknownHostException
@@ -237,7 +238,7 @@ object ErrorMapper {
             messageResId = R.string.error_database_corruption,
             primaryAction = DialogAction(
                 labelResId = R.string.action_report_issue,
-                callback = ErrorActionCallback.OpenUrl("https://github.com/KashCal/KashCal/issues")
+                callback = ErrorActionCallback.OpenUrl(ExternalLinks.SOURCE)
             ),
             secondaryAction = DialogAction(
                 labelResId = R.string.action_close,

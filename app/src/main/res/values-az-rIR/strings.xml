@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">KashCal</string>
+    <string name="app_name">ChronCal</string>
 
     <!-- ==================== Widget ==================== -->
     <string name="widget_name">بو گونون گۆندَلی</string>
@@ -171,7 +171,7 @@
     <string name="settings_theme_light_desc">همیشه آچیق</string>
     <string name="settings_theme_dark_desc">همیشه تیره</string>
     <string name="settings_accent_color">رنگ تاکید</string>
-    <string name="settings_accent_color_brand">KashCal فیروزه‌ای</string>
+    <string name="settings_accent_color_brand">ChronCal فیروزه‌ای</string>
     <string name="settings_accent_color_dynamic">اوتوماتیک</string>
     <string name="settings_accent_color_dynamic_desc">جیهازینیزین Material You رنگلرینی ایزلیین</string>
     <string name="settings_widgets_section">ویجت‌لر</string>
@@ -185,11 +185,8 @@
     <string name="settings_widget_theme_follow_app_desc">تطبیقین آچیق یا تیره گؤرونوشونه اویغونلاش</string>
     <string name="settings_app_icon">تطبیق آیکونو</string>
     <string name="app_icon_default">پیش‌فرض</string>
-    <string name="app_icon_supporter">دستکچی</string>
-    <string name="app_icon_supporter_calendar">دستکچی، تقویم آدلی</string>
     <string name="app_icon_todays_date">بو گونون تاریخی</string>
     <string name="app_icon_label_calendar">تقویم</string>
-    <string name="app_icon_support_cta">KashCal-ی دستکله</string>
     <string name="app_icon_switch_note">آیکونو دَییشمک تطبیقی یئنی‌دن باشلادا بیلر. بیلدیریشلر همیشه پیش‌فرض آیکون و آدی ایستفاده ائدیر.</string>
     <string name="settings_time_format">وقت فورماتی</string>
     <string name="settings_start_week_on">هفته باشلانغیجی</string>
@@ -219,7 +216,7 @@
     <string name="debug_report_item_exits">تطبیق سون واختلار نییه باغلاندی</string>
     <string name="debug_report_item_exits_detail">چؤکمه‌لر، دونمالار، آز یادداش</string>
     <string name="debug_report_item_log">تطبیق ژورنالی</string>
-    <string name="debug_report_item_log_detail">KashCal-ین اؤز مئساژلاری، چؤکمه بیلگیلری داخیل</string>
+    <string name="debug_report_item_log_detail">ChronCal-ین اؤز مئساژلاری، چؤکمه بیلگیلری داخیل</string>
     <string name="debug_report_item_sync_detail">سون همزمانلاشدیرمالار، ۴۸ ساعاتا قدر گئری</string>
     <string name="debug_report_item_pending">گؤزله‌ین دَییشیکلیکلر</string>
     <string name="debug_report_item_pending_detail">هله سرورونوزا گؤندریلمه‌میش دَییشیکلیکلر</string>
@@ -232,14 +229,14 @@
 
     <!-- ==================== App Lock (Privacy) ==================== -->
     <string name="app_lock_label">تطبیق قیفلی</string>
-    <string name="settings_app_lock_info">KashCal-ی آچماق اوچون جیهاز تصدیقی طلب اولونور.</string>
+    <string name="settings_app_lock_info">ChronCal-ی آچماق اوچون جیهاز تصدیقی طلب اولونور.</string>
     <string name="app_lock_veil_locked">قیفلی</string>
     <string name="app_lock_veil_unlock">قیفلی آچ</string>
     <string name="app_lock_veil_footnote">بارماق ایزی، اوز یا صفحه قیفلی</string>
     <string name="app_lock_prompt_title">حادیثه‌لرینیزه باخماق اوچون قیفلی آچین</string>
     <string name="app_lock_enroll_message">تطبیق قیفلینی ایستفاده ائتمک اوچون سیستم تنظیماتلاریندا بارماق ایزی، اوز یا صفحه قیفلی قورون.</string>
     <string name="app_lock_unsupported_message">بو جیهاز تطبیق قیفلینی ایستفاده اده بیلمز.</string>
-    <string name="app_lock_enabled_message">تطبیق قیفلی آچیقدیر. KashCal گله‌ن دفعه آچدیغینیزدا تصدیق ایسته‌یه‌جک.</string>
+    <string name="app_lock_enabled_message">تطبیق قیفلی آچیقدیر. ChronCal گله‌ن دفعه آچدیغینیزدا تصدیق ایسته‌یه‌جک.</string>
     <string name="app_lock_disable_prompt_title">تطبیق قیفلینی سؤندورمک اوچون قیفلی آچین</string>
 
     <!-- ==================== Backup &amp; Restore Settings ==================== -->
@@ -248,15 +245,15 @@
     <string name="restore_settings_label">تنظیماتلاری برپا ائت</string>
     <string name="restore_settings_subtitle">JSON یِدک فایلین‌دان</string>
     <string name="restore_confirm_title">یِدک برپا ائدیلسین؟</string>
-    <string name="restore_confirm_from">KashCal %1$s، %2$s دن یِدک</string>
+    <string name="restore_confirm_from">ChronCal %1$s، %2$s دن یِدک</string>
     <string name="restore_confirm_message_prefs_only">بو ترجیحلرینیزینو ایمپورت ائده‌جک.</string>
     <string name="action_restore">برپا ائت</string>
     <string name="restore_success_title">برپا ائتمه تاماملاندی</string>
     <string name="restore_success_message_prefs_only">ترجیحلرینیز ایمپورت ائدیلدی.</string>
     <string name="restore_success_device_calendars_note">اگر بو اؤزللیغی ایستفاده ائدیرسینیز، جیهاز تقویم‌لرینیزین یئنی‌دن سئچین.</string>
     <string name="restore_error_title">برپا ائتمه اوغورسوز اولدو</string>
-    <string name="restore_error_version_too_new">بو یِدک KashCal-ین داها یئنی بیر نوسخه‌سی ایله یارادیلیب. لطفاً KashCal-ی یئنی‌له‌یین و یئنی‌دن جهد ائدین.</string>
-    <string name="restore_error_malformed_json">بو فایل کئچرلی بیر KashCal یِدکی دئییل.</string>
+    <string name="restore_error_version_too_new">بو یِدک ChronCal-ین داها یئنی بیر نوسخه‌سی ایله یارادیلیب. لطفاً ChronCal-ی یئنی‌له‌یین و یئنی‌دن جهد ائدین.</string>
+    <string name="restore_error_malformed_json">بو فایل کئچرلی بیر ChronCal یِدکی دئییل.</string>
     <string name="restore_error_invalid_value">بو یِدک فایلی کئچرسز وئری‌لر ایحتیوا ائدیر و برپا ائدیله بیلمز.</string>
     <string name="restore_error_apply_failure">یِدکی تطبیق ائدرکن بیر شئی یانلیش گئتدی. هئچ بیر دَییشیکلیک ساخلانمادی.</string>
     <string name="backup_error_build_failed">یِدکله‌مه اوغورسوز اولدو</string>
@@ -337,7 +334,7 @@
     <string name="status_failed_to_parse">⚠ %1$d پارس ائدیله بیلمدی</string>
     <string name="status_built_with_love">سِوگی ایله یارادیلیب</string>
     <string name="status_in_austin">Austin-دا</string>
-    <string name="status_version">KashCal v%1$s</string>
+    <string name="status_version">ChronCal v%1$s</string>
 
     <!-- ==================== Success Messages ==================== -->
     <string name="success_sync_complete">همزمانلاشدیرما تاماملاندی</string>
@@ -376,16 +373,16 @@
     <string name="caldav_error_no_calendars">بو سروردا تقویم تاپیلمادی.</string>
     <string name="caldav_error_unexpected">گؤزله‌نیلمه‌ین خطا. لطفاً یئنی‌دن جهد ائدین.</string>
     <string name="caldav_error_with_lan_hint">%1$s\n\nاگر بو یئرلی شبکه‌نیزده بیر سروردورسا، باغلانماق اوچون یئرلی شبکه گیریشینه ایجازه وئرین.</string>
-    <string name="caldav_error_connection_refused_insecure">سرور باغلانتی‌نی KashCal-ین ایزله‌مه‌یه‌جگی بیر یئره یؤنلندیردی (شیفرله‌نمه‌میش بیر آدرس یا دؤنگو یؤنلندیرمه)، بو سبب‌دن KashCal پارولونوزو گؤندرمه‌دن دایاندی. سرور آدرسینی یوخ‌لایین.</string>
+    <string name="caldav_error_connection_refused_insecure">سرور باغلانتی‌نی ChronCal-ین ایزله‌مه‌یه‌جگی بیر یئره یؤنلندیردی (شیفرله‌نمه‌میش بیر آدرس یا دؤنگو یؤنلندیرمه)، بو سبب‌دن ChronCal پارولونوزو گؤندرمه‌دن دایاندی. سرور آدرسینی یوخ‌لایین.</string>
     <string name="caldav_error_sign_in_again_mismatch">بو باشقا حسابدیر. بو حسابین ایستفاده ائتدیگی ایستفاده‌چی آدی و سرور ایله داخیل اولون.</string>
     <string name="local_network_banner_title">یئرلی شبکه گیریشی لازیمدیر</string>
-    <string name="local_network_banner_body">بو سرور یئرلی شبکه‌نیزده کیمی گؤرونور. KashCal-ین باغلانا بیلمه‌سی اوچون یئرلی شبکه گیریشینه ایجازه وئرین.</string>
+    <string name="local_network_banner_body">بو سرور یئرلی شبکه‌نیزده کیمی گؤرونور. ChronCal-ین باغلانا بیلمه‌سی اوچون یئرلی شبکه گیریشینه ایجازه وئرین.</string>
     <string name="local_network_banner_allow">گیریشه ایجازه وئر</string>
     <string name="local_network_banner_dismiss">ایندی یوخ</string>
     <string name="hub_app_permissions">تطبیق ایجازه‌لری</string>
     <string name="status_allowed">ایجازه وئریلیب</string>
     <string name="permission_name_notifications">بیلدیریشلر</string>
-    <string name="permission_why_notifications">KashCal-ین سیزی حادیثه‌لرینیز باره‌ده خاطیرلادا بیلمه‌سی اوچون. اولمادا، خاطیرلاتمالار سس‌سیز قالار.</string>
+    <string name="permission_why_notifications">ChronCal-ین سیزی حادیثه‌لرینیز باره‌ده خاطیرلادا بیلمه‌سی اوچون. اولمادا، خاطیرلاتمالار سس‌سیز قالار.</string>
     <string name="permission_name_contacts">کونٹاکتلار</string>
     <string name="permission_why_contacts">حادیثه‌یه آدام آرتیرارکن قوناق‌لار پیشنهاد ائدیر و کونٹاکت آد گونلرینی گؤستریر. کونٹاکتلارینیز جیهازینیزدا قالیر.</string>
     <string name="permission_name_calendars">تقویم‌لر</string>
@@ -412,9 +409,9 @@
     <string name="error_migration_title">یئنیله‌مه خطاسی</string>
     <string name="error_migration_failed">تطبیق وئری‌لرینی یئنیله‌مک اوغورسوز اولدو. لطفاً تطبیقی یئنی‌دن قورون.</string>
     <string name="error_permission_notification_title">بیلدیریشلری فعال ائدسین؟</string>
-    <string name="error_permission_notification">KashCal-ین سیزی گله‌ن حادیثه‌لر باره‌ده خاطیرلادا بیلمه‌سی اوچون بیلدیریش ایجازه‌سی لازیمدیر.</string>
+    <string name="error_permission_notification">ChronCal-ین سیزی گله‌ن حادیثه‌لر باره‌ده خاطیرلادا بیلمه‌سی اوچون بیلدیریش ایجازه‌سی لازیمدیر.</string>
     <string name="error_permission_alarm_title">دقیق زنگلری فعال ائدسین؟</string>
-    <string name="error_permission_alarm">KashCal-ین دقیق خاطیرلاتمالار اوچون دقیق زنگ ایجازه‌سی لازیمدیر.</string>
+    <string name="error_permission_alarm">ChronCal-ین دقیق خاطیرلاتمالار اوچون دقیق زنگ ایجازه‌سی لازیمدیر.</string>
     <string name="error_permission_storage">ایمپورت/ائکسپورت اوچون یادداش ایجازه‌سی لازیمدیر.</string>
     <string name="error_device_calendar_title">تقویم خطاسی</string>
     <string name="error_device_calendar_write_failed">جیهاز تقویمینه ساخلاماق اوغورسوز اولدو. لطفاً یئنی‌دن جهد ائدین.</string>
@@ -449,7 +446,7 @@
     <string name="cd_time_entry_keyboard">دقیق واختی داخیل ائت</string>
     <string name="time_entry_dialog_title">واخت داخیل ائت</string>
     <string name="time_entry_tap_to_edit">دَییشدیرمک اوچون وور</string>
-    <string name="cd_version_info">KashCal نوسخه‌سی %1$s. دیباگ سئچنکلری اوچون اوزون باس.</string>
+    <string name="cd_version_info">ChronCal نوسخه‌سی %1$s. دیباگ سئچنکلری اوچون اوزون باس.</string>
     <string name="cd_about_setting">%1$s حاقدا</string>
     <string name="cd_color_slider">رنگ سوروشر، حاضیردا %1$s</string>
     <string name="cd_color_slider_state">%1$s، %2$d درجه</string>
@@ -529,7 +526,7 @@
     <string name="help_app_password_step_5">۵. یاراتا کلیک ائدین و بورایا کؤچورون</string>
 
     <!-- ==================== Notification Permission Dialog ==================== -->
-    <string name="dialog_notification_permission_message">KashCal-ین سیزی گله‌ن حادیثه‌لر باره‌ده خاطیرلادا بیلمه‌سی اوچون بیلدیریش ایجازه‌سی لازیمدیر.</string>
+    <string name="dialog_notification_permission_message">ChronCal-ین سیزی گله‌ن حادیثه‌لر باره‌ده خاطیرلادا بیلمه‌سی اوچون بیلدیریش ایجازه‌سی لازیمدیر.</string>
     <string name="dialog_notification_permission_settings_hint">بونو سونرا تنظیماتلاردا دَییشدیره بیلرسینیز.</string>
 
     <!-- ==================== Accounts Screen ==================== -->
@@ -616,7 +613,7 @@
     <string name="account_detail_discover_calendars">یئنی تقویم‌لری کشف ائت</string>
     <string name="account_detail_change_password">پارولی دَییشدیر</string>
     <string name="account_detail_sign_in_again">یئنی‌دن داخیل اول</string>
-    <string name="account_detail_sign_in_again_subtitle">KashCal-دا بو حسابین پارولو آرتیق یوخدور. یئنی‌دن همزمانلاشدیرماق اوچون داخیل اولون. تقویم‌لرینیز و حادیثه‌لرینیز قالیر.</string>
+    <string name="account_detail_sign_in_again_subtitle">ChronCal-دا بو حسابین پارولو آرتیق یوخدور. یئنی‌دن همزمانلاشدیرماق اوچون داخیل اولون. تقویم‌لرینیز و حادیثه‌لرینیز قالیر.</string>
     <string name="account_detail_sign_out">چیخیش ائت</string>
     <string name="account_detail_never_synced">هئچ واخت همزمانلاشدیریلماییب</string>
     <string name="account_detail_last_success">سون اوغور: %1$s</string>
@@ -634,8 +631,8 @@
     <string name="change_password_label_default">پارول</string>
 
     <!-- ==================== System Account ==================== -->
-    <string name="kashcal_account_label">KashCal</string>
-    <string name="kashcal_contacts_account_label">KashCal Contacts</string>
+    <string name="kashcal_account_label">ChronCal</string>
+    <string name="kashcal_contacts_account_label">ChronCal Contacts</string>
 
     <!-- ==================== Settings Screen ==================== -->
     <string name="settings_device_calendars">جیهاز تقویم‌لری</string>
@@ -679,7 +676,7 @@
     <string name="calendar_backup_folder">قوولوق</string>
     <string name="calendar_backup_change">دَییشدیر</string>
     <string name="calendar_backup_frequency">تئزلیک</string>
-    <string name="calendar_backup_frequency_info">یِدکلر گئج ایشله‌یه بیلر: تلفن بوش قالاندا یا KashCal بیر مدت آچیلمایاندا Android آرخا پلان ایشلرینی ساخلاییر.</string>
+    <string name="calendar_backup_frequency_info">یِدکلر گئج ایشله‌یه بیلر: تلفن بوش قالاندا یا ChronCal بیر مدت آچیلمایاندا Android آرخا پلان ایشلرینی ساخلاییر.</string>
     <string name="calendar_backup_copies">ساخلاناجاق نوسخه‌لر</string>
     <string name="calendar_backup_copies_explained">هر یِدکله‌مه اؤنجه‌کی فایلی تاریخلی نوسخه کیمی ساخلاییر. سایی بو رقمدن چوخ اولاندا، اَن کؤهنه‌لری سیلینیر. اَن یئنی فایل همیشه تقویمین آدینی داشیییر.</string>
     <string name="calendar_backup_copies_fewer">داها آز نوسخه ساخلا</string>
@@ -703,18 +700,18 @@
     </plurals>
     <string name="calendar_backup_now">ایندی یِدکله</string>
     <string name="calendar_backup_running">یِدکله‌نیر…</string>
-    <string name="calendar_backup_footer_overwrites">KashCal هر یِدکله‌مه‌ده بو فایل‌لاری یئنی‌دن یازیر، اونا گؤره باشقا تطبیق‌لرده ائدیلن دَییشیکلیکلر قالمیر. بیر تقویمی گئری قایتارماق اوچون «فایلدان حادیثه‌لری ایمپورت ائت»-ی ایستفاده ائدین.</string>
+    <string name="calendar_backup_footer_overwrites">ChronCal هر یِدکله‌مه‌ده بو فایل‌لاری یئنی‌دن یازیر، اونا گؤره باشقا تطبیق‌لرده ائدیلن دَییشیکلیکلر قالمیر. بیر تقویمی گئری قایتارماق اوچون «فایلدان حادیثه‌لری ایمپورت ائت»-ی ایستفاده ائدین.</string>
     <string name="calendar_backup_off_files_stay">وار اولان فایل‌لار %1$s-دا قالیر.</string>
     <string name="calendar_backup_folder_unreachable">%1$s-ا چاتماق اولمور. یئری دَییشدیریلمیش، سیلینمیش یا آیریلمیش اولا بیلر.</string>
     <string name="calendar_backup_error_unsupported">%1$s-دا فایل ساخلاماق اولمور. باشقا قوولوق سئچین.</string>
     <string name="calendar_backup_choose_again">یئنی‌دن سئچ</string>
-    <string name="calendar_backup_pick_refused">KashCal او قوولوغو ایستفاده ائده بیلمز. باشقاسینی سئچین.</string>
-    <string name="calendar_backup_pick_cannot_create">KashCal او قوولوقدا فایل یارادا بیلمز. باشقاسینی سئچین.</string>
+    <string name="calendar_backup_pick_refused">ChronCal او قوولوغو ایستفاده ائده بیلمز. باشقاسینی سئچین.</string>
+    <string name="calendar_backup_pick_cannot_create">ChronCal او قوولوقدا فایل یارادا بیلمز. باشقاسینی سئچین.</string>
     <string name="calendar_backup_failed_title">تقویم یِدکله‌مه‌سی اوغورسوز اولدو</string>
     <string name="calendar_backup_folder_unnamed">یِدک قوولوغو</string>
     <string name="calendar_backup_alert_unreachable">%1$s-ا چاتماق اولمور. یئنی‌دن سئچمک اوچون وورون.</string>
     <string name="calendar_backup_alert_unsupported">%1$s-دا فایل ساخلاماق اولمور. باشقا قوولوق سئچمک اوچون وورون.</string>
-    <string name="calendar_backup_alert_file_retry">%1$s ساخلانا بیلمدی. KashCal سونراکی یِدکله‌مه‌ده یئنی‌دن جهد ائده‌جک.</string>
+    <string name="calendar_backup_alert_file_retry">%1$s ساخلانا بیلمدی. ChronCal سونراکی یِدکله‌مه‌ده یئنی‌دن جهد ائده‌جک.</string>
     <string name="calendar_backup_every_hour">هر ساعات</string>
     <string name="calendar_backup_every_day">هر گون</string>
     <plurals name="calendar_backup_every_hours">
@@ -730,11 +727,11 @@
     <string name="calendar_backup_interval_too_short">اَن آزی ۱ ساعات سئچین.</string>
     <string name="calendar_backup_interval_too_long">۳۰ گون یا داها آز سئچین.</string>
     <plurals name="calendar_backup_alert_files_retry">
-        <item quantity="one">%d تقویم ساخلانا بیلمدی. KashCal سونراکی یِدکله‌مه‌ده یئنی‌دن جهد ائده‌جک.</item>
-        <item quantity="other">%d تقویم ساخلانا بیلمدی. KashCal سونراکی یِدکله‌مه‌ده یئنی‌دن جهد ائده‌جک.</item>
+        <item quantity="one">%d تقویم ساخلانا بیلمدی. ChronCal سونراکی یِدکله‌مه‌ده یئنی‌دن جهد ائده‌جک.</item>
+        <item quantity="other">%d تقویم ساخلانا بیلمدی. ChronCal سونراکی یِدکله‌مه‌ده یئنی‌دن جهد ائده‌جک.</item>
     </plurals>
-    <string name="calendar_backup_notifications_app_off">KashCal اوچون بیلدیریشلر سؤنولودور، اونا گؤره یِدکله‌مه اوغورسوز اولسا خبر وئره بیلمز.</string>
-    <string name="calendar_backup_notifications_channel_off">یِدکله‌مه بیلدیریشلری سؤنولودور، اونا گؤره KashCal یِدکله‌مه اوغورسوز اولسا خبر وئره بیلمز.</string>
+    <string name="calendar_backup_notifications_app_off">ChronCal اوچون بیلدیریشلر سؤنولودور، اونا گؤره یِدکله‌مه اوغورسوز اولسا خبر وئره بیلمز.</string>
+    <string name="calendar_backup_notifications_channel_off">یِدکله‌مه بیلدیریشلری سؤنولودور، اونا گؤره ChronCal یِدکله‌مه اوغورسوز اولسا خبر وئره بیلمز.</string>
     <string name="calendar_backup_open_settings">تنظیماتلاری آچ</string>
     <string name="calendar_backup_not_now">ایندی یوخ</string>
     <plurals name="calendar_backup_row_calendars_failed">
@@ -771,7 +768,7 @@
     <string name="cd_calendar_notifications_device_info">جیهاز تقویم بیلدیریشلری حاقدا</string>
     <string name="cd_device_calendar_notifications">جیهاز تقویم بیلدیریشلری</string>
     <string name="calendar_notifications_hidden">گیزلی</string>
-    <string name="calendar_notifications_app_off">سیستم تنظیماتلاریندا KashCal اوچون بیلدیریشلر سؤنولودور، بو سبب‌دن هئچ بیر تقویم سیزه بیلدیریش وئره بیلمز.</string>
+    <string name="calendar_notifications_app_off">سیستم تنظیماتلاریندا ChronCal اوچون بیلدیریشلر سؤنولودور، بو سبب‌دن هئچ بیر تقویم سیزه بیلدیریش وئره بیلمز.</string>
     <string name="calendar_notifications_reminders_off">سیستم تنظیماتلاریندا حادیثه خاطیرلاتمالاری سؤنولودور، بو سبب‌دن هئچ بیر خاطیرلاتما گؤرونه بیلمز.</string>
     <string name="cd_notifications_off">بیلدیریشلر سؤنولو</string>
     <string name="settings_not_set">قورولماییب</string>
@@ -851,7 +848,7 @@
     <string name="device_calendars_intro">بو جیهازداکی Google، Outlook و باشقا همزمانلاشدیرما تطبیق‌لریندن.</string>
     <string name="device_calendars_show_switch">فعال ائت</string>
     <string name="cd_device_calendars_switch">جیهاز تقویم‌لرینی فعال ائت</string>
-    <string name="device_calendars_access_off">KashCal اوچون تقویم گیریشی سؤنولودور.</string>
+    <string name="device_calendars_access_off">ChronCal اوچون تقویم گیریشی سؤنولودور.</string>
     <string name="device_calendars_pick_hint">گؤستریله‌جک تقویم‌لری سئچین.</string>
     <string name="device_calendars_empty">تقویم تاپیلمادی.</string>
     <string name="device_calendars_local">یئرلی</string>
@@ -1616,7 +1613,7 @@
     <string name="share_availability_block_separator">، </string>
     <string name="share_availability_time_range">%1$s – %2$s</string>
     <string name="share_availability_empty">سئچیلمیش آرالیق‌دا ان آز بیر ساعتیک بوش بلوک یوخدور.</string>
-    <string name="share_from_kashcal_footer">KashCal-دان پایلاشیلدی</string>
+    <string name="share_from_kashcal_footer">ChronCal-دان پایلاشیلدی</string>
     <string name="share_availability_chooser_title">الده اولماغی پایلاش</string>
     <string name="share_availability_share_failed">پایلاشماق اوچون تطبیق الده یوخدور</string>
     <string name="share_availability_window_section">پنجره</string>
@@ -1631,7 +1628,7 @@
     <string name="share_as_card_chip_standard">استاندارت</string>
     <string name="share_as_card_chip_celebration">جشن</string>
     <string name="share_as_card_send">گؤندر</string>
-    <string name="share_as_card_attribution">KashCal ایله حاضیرلانیب</string>
+    <string name="share_as_card_attribution">ChronCal ایله حاضیرلانیب</string>
     <string name="share_as_card_all_day">بوتون گون</string>
     <string name="share_as_card_chooser_title">حادیثه‌نی پایلاش</string>
     <string name="share_as_card_share_failed">کارت پایلاشیلا بیلمدی</string>

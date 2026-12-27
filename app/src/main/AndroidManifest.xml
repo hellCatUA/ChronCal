@@ -240,63 +240,13 @@
 
         <!-- App-icon aliases. Exactly one is enabled at a time; switching the icon enables the
              chosen alias and disables the others (see AppIconUtility). The default alias is the
-             only one enabled at install; the supporter variants share one gold icon and differ
-             only in the launcher label. Each alias carries the LAUNCHER filter and the
+             only one enabled at install. Each alias carries the LAUNCHER filter and the
              app-shortcuts meta-data so shortcuts survive an icon swap. Each targets MainActivity
              directly: Android 12+ keeps a root activity alive on Back only when the launcher
              started it. When a background date switch may run: DateIconRefresher. -->
         <activity-alias
             android:name=".MainActivityDefault"
             android:exported="true"
-            android:targetActivity=".MainActivity">
-            <intent-filter>
-                <action android:name="android.intent.action.MAIN" />
-                <category android:name="android.intent.category.DEFAULT" />
-                <category android:name="android.intent.category.LAUNCHER" />
-            </intent-filter>
-            <meta-data
-                android:name="android.app.shortcuts"
-                android:resource="@xml/shortcuts"/>
-        </activity-alias>
-
-        <activity-alias
-            android:name=".MainActivityKash"
-            android:enabled="false"
-            android:exported="true"
-            android:icon="@mipmap/ic_launcher_kash"
-            android:targetActivity=".MainActivity">
-            <intent-filter>
-                <action android:name="android.intent.action.MAIN" />
-                <category android:name="android.intent.category.DEFAULT" />
-                <category android:name="android.intent.category.LAUNCHER" />
-            </intent-filter>
-            <meta-data
-                android:name="android.app.shortcuts"
-                android:resource="@xml/shortcuts"/>
-        </activity-alias>
-
-        <activity-alias
-            android:name=".MainActivitySupporter"
-            android:enabled="false"
-            android:exported="true"
-            android:icon="@mipmap/ic_launcher_supporter"
-            android:targetActivity=".MainActivity">
-            <intent-filter>
-                <action android:name="android.intent.action.MAIN" />
-                <category android:name="android.intent.category.DEFAULT" />
-                <category android:name="android.intent.category.LAUNCHER" />
-            </intent-filter>
-            <meta-data
-                android:name="android.app.shortcuts"
-                android:resource="@xml/shortcuts"/>
-        </activity-alias>
-
-        <activity-alias
-            android:name=".MainActivitySupporterCalendar"
-            android:enabled="false"
-            android:exported="true"
-            android:icon="@mipmap/ic_launcher_supporter"
-            android:label="@string/app_icon_label_calendar"
             android:targetActivity=".MainActivity">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
@@ -887,7 +837,7 @@
             android:name=".reminder.receiver.ReminderAlarmReceiver"
             android:exported="false">
             <intent-filter>
-                <action android:name="org.onekash.kashcal.REMINDER_ALARM" />
+                <action android:name="com.hellcatua.chroncal.REMINDER_ALARM" />
             </intent-filter>
         </receiver>
 
@@ -896,8 +846,8 @@
             android:name=".reminder.receiver.ReminderActionReceiver"
             android:exported="false">
             <intent-filter>
-                <action android:name="org.onekash.kashcal.SNOOZE_REMINDER" />
-                <action android:name="org.onekash.kashcal.DISMISS_REMINDER" />
+                <action android:name="com.hellcatua.chroncal.SNOOZE_REMINDER" />
+                <action android:name="com.hellcatua.chroncal.DISMISS_REMINDER" />
             </intent-filter>
         </receiver>
 
@@ -906,7 +856,7 @@
             android:name=".reminder.device.DeviceCalendarAlarmReceiver"
             android:exported="false">
             <intent-filter>
-                <action android:name="org.onekash.kashcal.DEVICE_REMINDER_ALARM" />
+                <action android:name="com.hellcatua.chroncal.DEVICE_REMINDER_ALARM" />
             </intent-filter>
         </receiver>
 
@@ -922,8 +872,8 @@
             android:name=".reminder.device.DeviceCalendarReminderActionReceiver"
             android:exported="false">
             <intent-filter>
-                <action android:name="org.onekash.kashcal.DEVICE_SNOOZE_REMINDER" />
-                <action android:name="org.onekash.kashcal.DEVICE_DISMISS_REMINDER" />
+                <action android:name="com.hellcatua.chroncal.DEVICE_SNOOZE_REMINDER" />
+                <action android:name="com.hellcatua.chroncal.DEVICE_DISMISS_REMINDER" />
             </intent-filter>
         </receiver>
 
@@ -1021,7 +971,7 @@
         </receiver>
 
         <!-- Account authenticator for CalendarProvider registration.
-             Registers org.onekash.kashcal account type with Android.
+             Registers com.hellcatua.chroncal account type with Android.
              exported="false" — only the system account framework binds to this. -->
         <service
             android:name=".sync.adapter.KashCalAuthenticatorService"
@@ -1050,7 +1000,7 @@
         </service>
 
         <!-- Account authenticator for the dedicated contacts source.
-             Registers org.onekash.kashcal.contacts account type so per-login,
+             Registers com.hellcatua.chroncal.contacts account type so per-login,
              email-named contacts accounts stay independent of the singleton
              calendar account. exported="false" — only the system account
              framework binds to this. -->

@@ -59,7 +59,7 @@ class RoomEventShareTextTest {
     private fun shared(event: Event, occurrence: String?, timePattern: String = "h:mm a"): String =
         event.buildShareText(occurrence?.let(::at), timePattern, resources)
 
-    private fun text(vararg lines: String) = (lines.toList() + listOf("", "Shared from KashCal", "")).joinToString("\n")
+    private fun text(vararg lines: String) = (lines.toList() + listOf("", "Shared from ChronCal", "")).joinToString("\n")
 
     @Test
     fun `a one-off event is shared with its title, time and location`() {

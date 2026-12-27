@@ -2,7 +2,6 @@ package org.onekash.kashcal.ui.screens.settings
 
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
-import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -17,9 +16,7 @@ import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.selection.selectableGroup
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.filled.OpenInNew
 import androidx.compose.material.icons.filled.Check
-import androidx.compose.material.icons.filled.Favorite
 import androidx.compose.material.icons.filled.Info
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.HorizontalDivider
@@ -39,22 +36,16 @@ import androidx.compose.ui.res.colorResource
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
-import androidx.compose.ui.semantics.contentDescription
-import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
 import org.onekash.kashcal.R
 import org.onekash.kashcal.ui.appicon.AppIconPreset
 import java.time.LocalDate
 
-/** The heart color of the supporter launcher icon, reused for the donate cue in the sheet. */
-private val SupporterHeartRed = Color(0xFFD6304A)
-
 /**
  * Shows the launcher icon picker; picking a row calls [onPresetSelect] and then [onDismiss].
  *
- * Layout: the icon options as one uninterrupted list, a divider, a "Support KashCal" footer link
- * (the honor-system nudge tied to the supporter icons), and an inline note on what switching
- * does. The note stays in the sheet instead of a blocking dialog.
+ * Layout: the icon options as one uninterrupted list, a divider, and an inline note on what
+ * switching does. The note stays in the sheet instead of a blocking dialog.
  */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -62,7 +53,6 @@ fun AppIconSheet(
     sheetState: SheetState,
     currentPreset: AppIconPreset,
     onPresetSelect: (AppIconPreset) -> Unit,
-    onSupportClick: () -> Unit,
     onDismiss: () -> Unit,
 ) {
     // The date icon's row previews today's number; read once for the sheet's lifetime.
@@ -75,8 +65,8 @@ fun AppIconSheet(
             modifier = Modifier
                 .fillMaxWidth()
                 .padding(bottom = 32.dp)
-                // Groups the icon option rows for TalkBack "N of M"; the footer link and
-                // info note aren't selectable, so they stay outside the radio group.
+                // Groups the icon option rows for TalkBack "N of M"; the info note isn't
+                // selectable, so it stays outside the radio group.
                 .selectableGroup(),
         ) {
             Text(
@@ -106,49 +96,11 @@ fun AppIconSheet(
                 modifier = Modifier.padding(top = 8.dp),
             )
 
-            // Donate nudge for the supporter icons.
-            val supportCta = stringResource(R.string.app_icon_support_cta)
-            val opensInBrowser = stringResource(R.string.cd_opens_in_browser)
-            Row(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .clickable(role = Role.Button) { onSupportClick() }
-                    // The OpenInNew glyph is the only "leaves the app" cue and is
-                    // decorative to TalkBack, so fold it into the row's merged label.
-                    .semantics(mergeDescendants = true) {
-                        contentDescription = "$supportCta, $opensInBrowser"
-                    }
-                    .padding(horizontal = 24.dp, vertical = 16.dp),
-                verticalAlignment = Alignment.CenterVertically,
-            ) {
-                Icon(
-                    imageVector = Icons.Default.Favorite,
-                    contentDescription = null,
-                    // A red heart matching the supporter launcher icon reads as a donate cue,
-                    // not a UI accent.
-                    tint = SupporterHeartRed,
-                    modifier = Modifier.size(20.dp),
-                )
-                Spacer(modifier = Modifier.width(12.dp))
-                Text(
-                    text = supportCta,
-                    style = MaterialTheme.typography.bodyLarge,
-                    color = MaterialTheme.colorScheme.primary,
-                    modifier = Modifier.weight(1f),
-                )
-                Icon(
-                    imageVector = Icons.AutoMirrored.Filled.OpenInNew,
-                    contentDescription = null,
-                    tint = MaterialTheme.colorScheme.primary,
-                    modifier = Modifier.size(20.dp),
-                )
-            }
-
             // What to expect when switching.
             Row(
                 modifier = Modifier
                     .fillMaxWidth()
-                    .padding(horizontal = 24.dp),
+                    .padding(start = 24.dp, top = 16.dp, end = 24.dp),
                 verticalAlignment = Alignment.Top,
             ) {
                 Icon(

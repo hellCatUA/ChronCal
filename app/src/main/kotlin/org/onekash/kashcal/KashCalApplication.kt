@@ -255,7 +255,7 @@ class KashCalApplication : Application(), Configuration.Provider {
             }
         }
 
-        Log.d(TAG, "KashCal application started")
+        Log.d(TAG, "ChronCal application started")
     }
 
     /**

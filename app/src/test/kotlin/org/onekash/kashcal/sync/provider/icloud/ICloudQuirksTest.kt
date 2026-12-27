@@ -633,7 +633,7 @@ END:VCALENDAR</calendar-data>
     fun `additional headers include user agent`() {
         val headers = quirks.getAdditionalHeaders()
         assertTrue(headers.containsKey("User-Agent"))
-        assertTrue(headers["User-Agent"]!!.contains("KashCal"))
+        assertTrue(headers["User-Agent"]!!.contains("ChronCal"))
     }
 
     // extractDeletedHrefs tests

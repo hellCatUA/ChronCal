@@ -72,7 +72,7 @@ class OkHttpIcsFetcher @Inject constructor() : IcsFetcher {
         val requestBuilder = Request.Builder()
             .url(subscription.getNormalizedUrl())
             .header("Accept", "text/calendar, */*")
-            .header("User-Agent", "KashCal/1.0")
+            .header("User-Agent", "ChronCal/1.0")
 
         // Conditional request from the cached validators; a match returns 304.
         subscription.etag?.let { etag ->

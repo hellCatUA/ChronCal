@@ -47,10 +47,10 @@ class JoinMeetingActivity : Activity() {
         private const val NO_NOTIFICATION = -1
 
         /** Join action of a Room event's reminder. */
-        const val ACTION_JOIN_MEETING = "org.onekash.kashcal.JOIN_MEETING"
+        const val ACTION_JOIN_MEETING = "com.hellcatua.chroncal.JOIN_MEETING"
 
         /** Join action of a device-calendar event's reminder. */
-        const val ACTION_DEVICE_JOIN_MEETING = "org.onekash.kashcal.DEVICE_JOIN_MEETING"
+        const val ACTION_DEVICE_JOIN_MEETING = "com.hellcatua.chroncal.DEVICE_JOIN_MEETING"
 
         const val EXTRA_JOIN_URL = "join_url"
         const val EXTRA_NOTIFICATION_ID = "join_notification_id"

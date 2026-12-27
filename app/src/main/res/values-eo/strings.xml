@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">KashCal</string>
+    <string name="app_name">ChronCal</string>
 
     <!-- ==================== Widget ==================== -->
     <string name="widget_name">Hodaŭa tagordo</string>
@@ -171,7 +171,7 @@
     <string name="settings_theme_light_desc">Ĉiam hela</string>
     <string name="settings_theme_dark_desc">Ĉiam malhela</string>
     <string name="settings_accent_color">Akcenta koloro</string>
-    <string name="settings_accent_color_brand">KashCal Turkisa</string>
+    <string name="settings_accent_color_brand">ChronCal Turkisa</string>
     <string name="settings_accent_color_dynamic">Aŭtomata</string>
     <string name="settings_accent_color_dynamic_desc">Sekvu la Material You kolorojn de via aparato</string>
     <string name="settings_widgets_section">Fenestraĵoj</string>
@@ -185,11 +185,8 @@
     <string name="settings_widget_theme_follow_app_desc">Kongruu kun la hela aŭ malhela aspekto de la aplikaĵo</string>
     <string name="settings_app_icon">Aplikaĵa piktogramo</string>
     <string name="app_icon_default">Defaŭlta</string>
-    <string name="app_icon_supporter">Subtenanto</string>
-    <string name="app_icon_supporter_calendar">Subtenanto, etikedita Kalendaro</string>
     <string name="app_icon_todays_date">Hodiaŭa dato</string>
     <string name="app_icon_label_calendar">Kalendaro</string>
-    <string name="app_icon_support_cta">Subteni KashCal</string>
     <string name="app_icon_switch_note">Ŝanĝo povas restartigi la aplikaĵon. Sciigoj ĉiam uzas la defaŭltan piktogramon kaj nomon.</string>
     <string name="settings_time_format">Hora formato</string>
     <string name="settings_start_week_on">Komenci semajnon je</string>
@@ -219,7 +216,7 @@
     <string name="debug_report_item_exits">Kial la aplikaĵo lastatempe fermiĝis</string>
     <string name="debug_report_item_exits_detail">Kraŝoj, frostiĝoj, malmulte da memoro</string>
     <string name="debug_report_item_log">Aplikaĵa protokolo</string>
-    <string name="debug_report_item_log_detail">La propraj mesaĝoj de KashCal, inkluzive de detaloj pri kraŝoj</string>
+    <string name="debug_report_item_log_detail">La propraj mesaĝoj de ChronCal, inkluzive de detaloj pri kraŝoj</string>
     <string name="debug_report_item_sync_detail">Lastatempaj sinkronigoj, ĝis 48 horoj antaŭe</string>
     <string name="debug_report_item_pending">Atendantaj ŝanĝoj</string>
     <string name="debug_report_item_pending_detail">Redaktoj ankoraŭ ne senditaj al via servilo</string>
@@ -232,14 +229,14 @@
 
     <!-- ==================== App Lock (Privacy) ==================== -->
     <string name="app_lock_label">Aplikaĵa ŝloso</string>
-    <string name="settings_app_lock_info">Postulas aparatan aŭtentikigon por malfermi KashCal.</string>
+    <string name="settings_app_lock_info">Postulas aparatan aŭtentikigon por malfermi ChronCal.</string>
     <string name="app_lock_veil_locked">Ŝlosita</string>
     <string name="app_lock_veil_unlock">Malŝlosi</string>
     <string name="app_lock_veil_footnote">Fingrospuro, vizaĝo aŭ ekranŝloso</string>
     <string name="app_lock_prompt_title">Malŝlosu por vidi viajn eventojn</string>
     <string name="app_lock_enroll_message">Agordu fingrospuron, vizaĝon aŭ ekranŝloson en la sistemaj agordoj por uzi la aplikaĵan ŝloson.</string>
     <string name="app_lock_unsupported_message">Ĉi tiu aparato ne povas uzi la aplikaĵan ŝloson.</string>
-    <string name="app_lock_enabled_message">Aplikaĵa ŝloso ŝaltita. KashCal petos ke vi aŭtentigu venontfoje kiam vi malfermos ĝin.</string>
+    <string name="app_lock_enabled_message">Aplikaĵa ŝloso ŝaltita. ChronCal petos ke vi aŭtentigu venontfoje kiam vi malfermos ĝin.</string>
     <string name="app_lock_disable_prompt_title">Malŝlosu por malŝalti la aplikaĵan ŝloson</string>
 
     <!-- ==================== Backup &amp; Restore Settings ==================== -->
@@ -248,15 +245,15 @@
     <string name="restore_settings_label">Restarigi agordojn</string>
     <string name="restore_settings_subtitle">El JSON-sekurkopia dosiero</string>
     <string name="restore_confirm_title">Ĉu restarigi sekurkopion?</string>
-    <string name="restore_confirm_from">Sekurkopio el KashCal %1$s, %2$s</string>
+    <string name="restore_confirm_from">Sekurkopio el ChronCal %1$s, %2$s</string>
     <string name="restore_confirm_message_prefs_only">Viaj preferoj estos importitaj.</string>
     <string name="action_restore">Restarigi</string>
     <string name="restore_success_title">Restarigo kompleta</string>
     <string name="restore_success_message_prefs_only">Preferoj importitaj.</string>
     <string name="restore_success_device_calendars_note">Elektu viajn aparatajn kalendarojn denove se vi uzas tiun funkcion.</string>
     <string name="restore_error_title">Restarigo malsukcesis</string>
-    <string name="restore_error_version_too_new">Ĉi tiu sekurkopio estis kreita per pli nova versio de KashCal. Bonvolu ĝisdatigi KashCal kaj reprovi.</string>
-    <string name="restore_error_malformed_json">Ĉi tiu dosiero ne estas valida KashCal-sekurkopio.</string>
+    <string name="restore_error_version_too_new">Ĉi tiu sekurkopio estis kreita per pli nova versio de ChronCal. Bonvolu ĝisdatigi ChronCal kaj reprovi.</string>
+    <string name="restore_error_malformed_json">Ĉi tiu dosiero ne estas valida ChronCal-sekurkopio.</string>
     <string name="restore_error_invalid_value">Ĉi tiu sekurkopia dosiero enhavas nevalidajn datumojn kaj ne povas esti restarigita.</string>
     <string name="restore_error_apply_failure">Io malĝustis dum apliko de la sekurkopio. Neniuj ŝanĝoj estis konservitaj.</string>
     <string name="backup_error_build_failed">Sekurkopio malsukcesis</string>
@@ -337,7 +334,7 @@
     <string name="status_failed_to_parse">⚠ %1$d ne povis esti analizitaj</string>
     <string name="status_built_with_love">Kreita kun amo</string>
     <string name="status_in_austin">en Austin</string>
-    <string name="status_version">KashCal v%1$s</string>
+    <string name="status_version">ChronCal v%1$s</string>
 
     <!-- ==================== Success Messages ==================== -->
     <string name="success_sync_complete">Sinkronigo kompleta</string>
@@ -376,16 +373,16 @@
     <string name="caldav_error_no_calendars">Neniu kalendaro trovita sur ĉi tiu servilo.</string>
     <string name="caldav_error_unexpected">Neatendita eraro. Bonvolu reprovi.</string>
     <string name="caldav_error_with_lan_hint">%1$s\n\nSe ĉi tio estas servilo en via loka reto, permesu aliron al la loka reto por konektiĝi.</string>
-    <string name="caldav_error_connection_refused_insecure">La servilo alidirektis la konekton al loko, kien KashCal ne sekvas (neĉifrita adreso aŭ alidirekta buklo), do KashCal haltis antaŭ ol sendi vian pasvorton. Kontrolu la adreson de la servilo.</string>
+    <string name="caldav_error_connection_refused_insecure">La servilo alidirektis la konekton al loko, kien ChronCal ne sekvas (neĉifrita adreso aŭ alidirekta buklo), do ChronCal haltis antaŭ ol sendi vian pasvorton. Kontrolu la adreson de la servilo.</string>
     <string name="caldav_error_sign_in_again_mismatch">Ĉi tio estas alia konto. Ensalutu per la uzantnomo kaj servilo, kiujn ĉi tiu konto uzas.</string>
     <string name="local_network_banner_title">Necesas aliro al la loka reto</string>
-    <string name="local_network_banner_body">Ĉi tiu servilo ŝajnas esti en via loka reto. Permesu aliron al la loka reto por ke KashCal povu konektiĝi al ĝi.</string>
+    <string name="local_network_banner_body">Ĉi tiu servilo ŝajnas esti en via loka reto. Permesu aliron al la loka reto por ke ChronCal povu konektiĝi al ĝi.</string>
     <string name="local_network_banner_allow">Permesi aliron</string>
     <string name="local_network_banner_dismiss">Ne nun</string>
     <string name="hub_app_permissions">Permesoj de la aplikaĵo</string>
     <string name="status_allowed">Permesita</string>
     <string name="permission_name_notifications">Sciigoj</string>
-    <string name="permission_why_notifications">Por ke KashCal povu memorigi vin pri viaj eventoj. Sen ĝi, memorigoj restas silentaj.</string>
+    <string name="permission_why_notifications">Por ke ChronCal povu memorigi vin pri viaj eventoj. Sen ĝi, memorigoj restas silentaj.</string>
     <string name="permission_name_contacts">Kontaktoj</string>
     <string name="permission_why_contacts">Sugestas gastojn dum vi aldonas homojn al evento, kaj montras naskiĝtagojn de kontaktoj. Viaj kontaktoj restas en via aparato.</string>
     <string name="permission_name_calendars">Kalendaroj</string>
@@ -412,9 +409,9 @@
     <string name="error_migration_title">Ĝisdatiga eraro</string>
     <string name="error_migration_failed">Malsukcesis aktualigi aplikaĵajn datumojn. Bonvolu reinstali la aplikaĵon.</string>
     <string name="error_permission_notification_title">Ŝalti sciigojn?</string>
-    <string name="error_permission_notification">KashCal bezonas sciigan permeson por rememorigi vin pri venontaj eventoj.</string>
+    <string name="error_permission_notification">ChronCal bezonas sciigan permeson por rememorigi vin pri venontaj eventoj.</string>
     <string name="error_permission_alarm_title">Ŝalti precizajn alarmojn?</string>
-    <string name="error_permission_alarm">KashCal bezonas precizalarman permeson por precizaj rememorigo.</string>
+    <string name="error_permission_alarm">ChronCal bezonas precizalarman permeson por precizaj rememorigo.</string>
     <string name="error_permission_storage">Memora permeso bezonata por importi/eksporti.</string>
     <string name="error_device_calendar_title">Kalendara eraro</string>
     <string name="error_device_calendar_write_failed">Malsukcesis konservi en aparata kalendaro. Bonvolu reprovi.</string>
@@ -449,7 +446,7 @@
     <string name="cd_time_entry_keyboard">Entajpu precizan horon</string>
     <string name="time_entry_dialog_title">Entajpu horon</string>
     <string name="time_entry_tap_to_edit">Tuŝetu por redakti</string>
-    <string name="cd_version_info">KashCal versio %1$s</string>
+    <string name="cd_version_info">ChronCal versio %1$s</string>
     <string name="cd_about_setting">Pri %1$s</string>
     <string name="cd_color_slider">Kolora glitilo, nune %1$s</string>
     <string name="cd_color_slider_state">%1$s, %2$d gradoj</string>
@@ -529,7 +526,7 @@
     <string name="help_app_password_step_5">5. Alklaku Generi kaj kopiu ĉi tien</string>
 
     <!-- ==================== Notification Permission Dialog ==================== -->
-    <string name="dialog_notification_permission_message">KashCal bezonas sciigan permeson por rememorigi vin pri venontaj eventoj.</string>
+    <string name="dialog_notification_permission_message">ChronCal bezonas sciigan permeson por rememorigi vin pri venontaj eventoj.</string>
     <string name="dialog_notification_permission_settings_hint">Vi povas ŝanĝi ĉi tion poste en Agordoj.</string>
 
     <!-- ==================== Accounts Screen ==================== -->
@@ -616,7 +613,7 @@
     <string name="account_detail_discover_calendars">Malkovri novajn kalendarojn</string>
     <string name="account_detail_change_password">Ŝanĝi pasvorton</string>
     <string name="account_detail_sign_in_again">Ensaluti denove</string>
-    <string name="account_detail_sign_in_again_subtitle">KashCal ne plu havas la pasvorton de ĉi tiu konto. Ensalutu por denove sinkronigi. Viaj kalendaroj kaj eventoj restas.</string>
+    <string name="account_detail_sign_in_again_subtitle">ChronCal ne plu havas la pasvorton de ĉi tiu konto. Ensalutu por denove sinkronigi. Viaj kalendaroj kaj eventoj restas.</string>
     <string name="account_detail_sign_out">Elsaluti</string>
     <string name="account_detail_never_synced">Neniam sinkronigita</string>
     <string name="account_detail_last_success">Lasta sukceso: %1$s</string>
@@ -634,8 +631,8 @@
     <string name="change_password_label_default">Pasvorto</string>
 
     <!-- ==================== System Account ==================== -->
-    <string name="kashcal_account_label">KashCal</string>
-    <string name="kashcal_contacts_account_label">KashCal Kontaktoj</string>
+    <string name="kashcal_account_label">ChronCal</string>
+    <string name="kashcal_contacts_account_label">ChronCal Kontaktoj</string>
 
     <!-- ==================== Settings Screen ==================== -->
     <string name="settings_device_calendars">Aparataj kalendaroj</string>
@@ -679,7 +676,7 @@
     <string name="calendar_backup_folder">Dosierujo</string>
     <string name="calendar_backup_change">Ŝanĝi</string>
     <string name="calendar_backup_frequency">Ofteco</string>
-    <string name="calendar_backup_frequency_info">Sekurkopioj povas okazi malfrue: Android prokrastas fonan laboron, kiam la telefono estas neaktiva aŭ KashCal ne estis malfermita dum iom da tempo.</string>
+    <string name="calendar_backup_frequency_info">Sekurkopioj povas okazi malfrue: Android prokrastas fonan laboron, kiam la telefono estas neaktiva aŭ ChronCal ne estis malfermita dum iom da tempo.</string>
     <string name="calendar_backup_copies">Konservotaj kopioj</string>
     <string name="calendar_backup_copies_explained">Ĉiu sekurkopio konservas la antaŭan dosieron kiel datitan kopion. Kiam estas pli ol ĉi tiu nombro, la plej malnovaj estas forigitaj. La plej nova dosiero ĉiam havas la nomon de la kalendaro.</string>
     <string name="calendar_backup_copies_fewer">Konservi malpli da kopioj</string>
@@ -703,18 +700,18 @@
     </plurals>
     <string name="calendar_backup_now">Sekurkopii nun</string>
     <string name="calendar_backup_running">Sekurkopiado…</string>
-    <string name="calendar_backup_footer_overwrites">KashCal anstataŭigas ĉi tiujn dosierojn ĉe ĉiu sekurkopio, do ŝanĝoj faritaj al ili en aliaj aplikaĵoj ne daŭras. Por restarigi kalendaron, uzu Importi eventojn el dosiero.</string>
+    <string name="calendar_backup_footer_overwrites">ChronCal anstataŭigas ĉi tiujn dosierojn ĉe ĉiu sekurkopio, do ŝanĝoj faritaj al ili en aliaj aplikaĵoj ne daŭras. Por restarigi kalendaron, uzu Importi eventojn el dosiero.</string>
     <string name="calendar_backup_off_files_stay">Ekzistantaj dosieroj restas en %1$s.</string>
     <string name="calendar_backup_folder_unreachable">Ne atingeblas: %1$s. Ĝi eble estis movita, forigita aŭ malkonektita.</string>
     <string name="calendar_backup_error_unsupported">Ne eblas konservi dosierojn en %1$s. Elektu alian dosierujon.</string>
     <string name="calendar_backup_choose_again">Denove elekti</string>
-    <string name="calendar_backup_pick_refused">KashCal ne povas uzi tiun dosierujon. Elektu alian.</string>
-    <string name="calendar_backup_pick_cannot_create">KashCal ne povas krei dosierojn en tiu dosierujo. Elektu alian.</string>
+    <string name="calendar_backup_pick_refused">ChronCal ne povas uzi tiun dosierujon. Elektu alian.</string>
+    <string name="calendar_backup_pick_cannot_create">ChronCal ne povas krei dosierojn en tiu dosierujo. Elektu alian.</string>
     <string name="calendar_backup_failed_title">Sekurkopio de kalendaroj malsukcesis</string>
     <string name="calendar_backup_folder_unnamed">la sekurkopia dosierujo</string>
     <string name="calendar_backup_alert_unreachable">Ne atingeblas: %1$s. Tuŝetu por denove elekti ĝin.</string>
     <string name="calendar_backup_alert_unsupported">Ne eblas konservi dosierojn en %1$s. Tuŝetu por elekti alian dosierujon.</string>
-    <string name="calendar_backup_alert_file_retry">Ne eblis konservi %1$s. KashCal reprovos ĉe la sekva sekurkopio.</string>
+    <string name="calendar_backup_alert_file_retry">Ne eblis konservi %1$s. ChronCal reprovos ĉe la sekva sekurkopio.</string>
     <string name="calendar_backup_every_hour">Ĉiun horon</string>
     <string name="calendar_backup_every_day">Ĉiutage</string>
     <plurals name="calendar_backup_every_hours">
@@ -730,11 +727,11 @@
     <string name="calendar_backup_interval_too_short">Elektu almenaŭ 1 horon.</string>
     <string name="calendar_backup_interval_too_long">Elektu 30 tagojn aŭ malpli.</string>
     <plurals name="calendar_backup_alert_files_retry">
-        <item quantity="one">Ne eblis konservi %d kalendaron. KashCal reprovos ĉe la sekva sekurkopio.</item>
-        <item quantity="other">Ne eblis konservi %d kalendarojn. KashCal reprovos ĉe la sekva sekurkopio.</item>
+        <item quantity="one">Ne eblis konservi %d kalendaron. ChronCal reprovos ĉe la sekva sekurkopio.</item>
+        <item quantity="other">Ne eblis konservi %d kalendarojn. ChronCal reprovos ĉe la sekva sekurkopio.</item>
     </plurals>
-    <string name="calendar_backup_notifications_app_off">Sciigoj estas malŝaltitaj por KashCal, do ĝi ne povas sciigi vin, se sekurkopio malsukcesas.</string>
-    <string name="calendar_backup_notifications_channel_off">Sekurkopiaj sciigoj estas malŝaltitaj, do KashCal ne povas sciigi vin, se sekurkopio malsukcesas.</string>
+    <string name="calendar_backup_notifications_app_off">Sciigoj estas malŝaltitaj por ChronCal, do ĝi ne povas sciigi vin, se sekurkopio malsukcesas.</string>
+    <string name="calendar_backup_notifications_channel_off">Sekurkopiaj sciigoj estas malŝaltitaj, do ChronCal ne povas sciigi vin, se sekurkopio malsukcesas.</string>
     <string name="calendar_backup_open_settings">Malfermi agordojn</string>
     <string name="calendar_backup_not_now">Ne nun</string>
     <plurals name="calendar_backup_row_calendars_failed">
@@ -771,7 +768,7 @@
     <string name="cd_calendar_notifications_device_info">Pri sciigoj de aparataj kalendaroj</string>
     <string name="cd_device_calendar_notifications">Sciigoj de aparataj kalendaroj</string>
     <string name="calendar_notifications_hidden">Kaŝita</string>
-    <string name="calendar_notifications_app_off">Sciigoj por KashCal estas malŝaltitaj en la sistemaj agordoj, do neniu kalendaro povas sciigi vin.</string>
+    <string name="calendar_notifications_app_off">Sciigoj por ChronCal estas malŝaltitaj en la sistemaj agordoj, do neniu kalendaro povas sciigi vin.</string>
     <string name="calendar_notifications_reminders_off">Eventaj memorigoj estas malŝaltitaj en la sistemaj agordoj, do neniuj memorigoj povas aperi.</string>
     <string name="cd_notifications_off">sciigoj malŝaltitaj</string>
     <string name="settings_not_set">Ne agordita</string>
@@ -851,7 +848,7 @@
     <string name="device_calendars_intro">El Google, Outlook kaj aliaj sinkronigaj aplikaĵoj en ĉi tiu aparato.</string>
     <string name="device_calendars_show_switch">Ŝalti</string>
     <string name="cd_device_calendars_switch">Ŝalti aparatajn kalendarojn</string>
-    <string name="device_calendars_access_off">Aliro al kalendaro estas malŝaltita por KashCal.</string>
+    <string name="device_calendars_access_off">Aliro al kalendaro estas malŝaltita por ChronCal.</string>
     <string name="device_calendars_pick_hint">Elektu kalendarojn por montri.</string>
     <string name="device_calendars_empty">Neniu kalendaro troviĝis.</string>
     <string name="device_calendars_local">Loka</string>
@@ -1613,7 +1610,7 @@
     <string name="share_availability_block_separator">", "</string>
     <string name="share_availability_time_range">%1$s – %2$s</string>
     <string name="share_availability_empty">Neniuj liberaj blokoj de almenaŭ unu horo en la elektita intervalo.</string>
-    <string name="share_from_kashcal_footer">Kunhavigita el KashCal</string>
+    <string name="share_from_kashcal_footer">Kunhavigita el ChronCal</string>
     <string name="share_availability_chooser_title">Kunhavigi disponeblon</string>
     <string name="share_availability_share_failed">Neniu aplikaĵo disponebla por kunhavigi</string>
     <string name="share_availability_window_section">Fenestro</string>
@@ -1628,7 +1625,7 @@
     <string name="share_as_card_chip_standard">Norma</string>
     <string name="share_as_card_chip_celebration">Festo</string>
     <string name="share_as_card_send">Sendi</string>
-    <string name="share_as_card_attribution">Farita per KashCal</string>
+    <string name="share_as_card_attribution">Farita per ChronCal</string>
     <string name="share_as_card_all_day">La tutan tagon</string>
     <string name="share_as_card_chooser_title">Kunhavigi eventon</string>
     <string name="share_as_card_share_failed">Ne eblis kunhavigi karton</string>

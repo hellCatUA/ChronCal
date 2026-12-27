@@ -21,7 +21,7 @@ class SystemAccountRegistrar(private val context: Context) {
 
     companion object {
         private const val TAG = "SystemAccountRegistrar"
-        private const val ACCOUNT_NAME = "KashCal"
+        private const val ACCOUNT_NAME = "ChronCal"
         private const val CALENDAR_AUTHORITY = "com.android.calendar"
     }
 
@@ -43,7 +43,7 @@ class SystemAccountRegistrar(private val context: Context) {
                 // WorkManager.
                 ContentResolver.setIsSyncable(account, CALENDAR_AUTHORITY, 1)
                 ContentResolver.setSyncAutomatically(account, CALENDAR_AUTHORITY, false)
-                Log.i(TAG, "Registered KashCal account for CalendarProvider visibility")
+                Log.i(TAG, "Registered ChronCal account for CalendarProvider visibility")
             } else {
                 Log.w(TAG, "Failed to create account (may already exist)")
             }

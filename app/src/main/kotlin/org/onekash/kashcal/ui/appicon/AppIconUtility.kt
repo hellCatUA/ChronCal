@@ -100,7 +100,7 @@ class AppIconUtility internal constructor(
         }
         val turnsSomethingOff = enabled.any { it != plan.toEnable }
         if (turnsSomethingOff && !canSwitch()) {
-            Log.w(TAG, "App-icon switch deferred: KashCal is in use")
+            Log.w(TAG, "App-icon switch deferred: ChronCal is in use")
             return@synchronized false
         }
         apply(plan)

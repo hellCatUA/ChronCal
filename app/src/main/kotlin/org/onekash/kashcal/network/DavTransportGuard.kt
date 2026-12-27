@@ -33,7 +33,7 @@ class DavTransportRefusedException(
     fromHost: String,
     toHost: String?,
 ) : IOException(
-    "Connection refused by KashCal ($reason): ${fromHost.maskHost()}" +
+    "Connection refused by ChronCal ($reason): ${fromHost.maskHost()}" +
         (toHost?.let { " -> ${it.maskHost()}" } ?: "")
 )
 

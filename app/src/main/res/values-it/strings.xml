@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">KashCal</string>
+    <string name="app_name">ChronCal</string>
 
     <!-- ==================== Widget ==================== -->
     <string name="widget_name">Agenda di oggi</string>
@@ -171,7 +171,7 @@
     <string name="settings_theme_light_desc">Sempre chiaro</string>
     <string name="settings_theme_dark_desc">Sempre scuro</string>
     <string name="settings_accent_color">Colore d\'accento</string>
-    <string name="settings_accent_color_brand">Verde acqua KashCal</string>
+    <string name="settings_accent_color_brand">Verde acqua ChronCal</string>
     <string name="settings_accent_color_dynamic">Automatico</string>
     <string name="settings_accent_color_dynamic_desc">Segui i colori Material You del tuo dispositivo</string>
     <string name="settings_widgets_section">Widgets</string>
@@ -185,11 +185,8 @@
     <string name="settings_widget_theme_follow_app_desc">Usa l\'aspetto chiaro o scuro dell\'app</string>
     <string name="settings_app_icon">Icona dell\'app</string>
     <string name="app_icon_default">Predefinito</string>
-    <string name="app_icon_supporter">Sostenitore</string>
-    <string name="app_icon_supporter_calendar">Sostenitore, con nome Calendario</string>
     <string name="app_icon_todays_date">Data di oggi</string>
     <string name="app_icon_label_calendar">Calendario</string>
-    <string name="app_icon_support_cta">Sostieni KashCal</string>
     <string name="app_icon_switch_note">Cambiare l\'icona potrebbe riavviare l\'app. Le notifiche usano sempre l\'icona e il nome predefiniti.</string>
     <string name="settings_time_format">Formato ora</string>
     <string name="settings_start_week_on">Inizia settimana il</string>
@@ -219,7 +216,7 @@
     <string name="debug_report_item_exits">Perché l\'app si è chiusa di recente</string>
     <string name="debug_report_item_exits_detail">Arresti anomali, blocchi, memoria insufficiente</string>
     <string name="debug_report_item_log">Log dell\'app</string>
-    <string name="debug_report_item_log_detail">Messaggi di KashCal, inclusi i dettagli degli arresti anomali</string>
+    <string name="debug_report_item_log_detail">Messaggi di ChronCal, inclusi i dettagli degli arresti anomali</string>
     <string name="debug_report_item_sync_detail">Sincronizzazioni recenti, fino a 48 ore fa</string>
     <string name="debug_report_item_pending">Modifiche in attesa</string>
     <string name="debug_report_item_pending_detail">Modifiche non ancora inviate al tuo server</string>
@@ -232,14 +229,14 @@
 
     <!-- ==================== App Lock (Privacy) ==================== -->
     <string name="app_lock_label">Blocco dell\'app</string>
-    <string name="settings_app_lock_info">Richiede l\'autenticazione del dispositivo per aprire KashCal.</string>
+    <string name="settings_app_lock_info">Richiede l\'autenticazione del dispositivo per aprire ChronCal.</string>
     <string name="app_lock_veil_locked">Bloccata</string>
     <string name="app_lock_veil_unlock">Sblocca</string>
     <string name="app_lock_veil_footnote">Impronta, volto o blocco schermo</string>
     <string name="app_lock_prompt_title">Sblocca per vedere i tuoi eventi</string>
     <string name="app_lock_enroll_message">Configura un\'impronta, il volto o un blocco schermo nelle impostazioni di sistema per usare il blocco dell\'app.</string>
     <string name="app_lock_unsupported_message">Questo dispositivo non può usare il blocco dell\'app.</string>
-    <string name="app_lock_enabled_message">Blocco dell\'app attivato. KashCal ti chiederà di autenticarti alla prossima apertura.</string>
+    <string name="app_lock_enabled_message">Blocco dell\'app attivato. ChronCal ti chiederà di autenticarti alla prossima apertura.</string>
     <string name="app_lock_disable_prompt_title">Sblocca per disattivare il blocco dell\'app</string>
 
     <!-- ==================== Backup &amp; Restore Settings ==================== -->
@@ -248,15 +245,15 @@
     <string name="restore_settings_label">Ripristina impostazioni</string>
     <string name="restore_settings_subtitle">Da un file di backup JSON</string>
     <string name="restore_confirm_title">Ripristinare il backup?</string>
-    <string name="restore_confirm_from">Backup di KashCal %1$s, %2$s</string>
+    <string name="restore_confirm_from">Backup di ChronCal %1$s, %2$s</string>
     <string name="restore_confirm_message_prefs_only">Le tue preferenze verranno importate.</string>
     <string name="action_restore">Ripristina</string>
     <string name="restore_success_title">Ripristino completato</string>
     <string name="restore_success_message_prefs_only">Preferenze importate.</string>
     <string name="restore_success_device_calendars_note">Seleziona di nuovo i calendari del dispositivo se usi questa funzione.</string>
     <string name="restore_error_title">Ripristino non riuscito</string>
-    <string name="restore_error_version_too_new">Questo backup è stato creato con una versione più recente di KashCal. Aggiorna KashCal e riprova.</string>
-    <string name="restore_error_malformed_json">Questo file non è un backup di KashCal valido.</string>
+    <string name="restore_error_version_too_new">Questo backup è stato creato con una versione più recente di ChronCal. Aggiorna ChronCal e riprova.</string>
+    <string name="restore_error_malformed_json">Questo file non è un backup di ChronCal valido.</string>
     <string name="restore_error_invalid_value">Questo file di backup contiene dati non validi e non può essere ripristinato.</string>
     <string name="restore_error_apply_failure">Si è verificato un errore durante l\'applicazione del backup. Nessuna modifica è stata salvata.</string>
     <string name="backup_error_build_failed">Backup non riuscito</string>
@@ -338,7 +335,7 @@
     <string name="status_failed_to_parse">⚠ %1$d non analizzati</string>
     <string name="status_built_with_love">Fatto con amore</string>
     <string name="status_in_austin">ad Austin</string>
-    <string name="status_version">KashCal v%1$s</string>
+    <string name="status_version">ChronCal v%1$s</string>
 
     <!-- ==================== Success Messages ==================== -->
     <string name="success_sync_complete">Sincronizzazione completata</string>
@@ -377,16 +374,16 @@
     <string name="caldav_error_no_calendars">Nessun calendario trovato su questo server.</string>
     <string name="caldav_error_unexpected">Errore imprevisto. Riprova.</string>
     <string name="caldav_error_with_lan_hint">%1$s\n\nSe si tratta di un server sulla tua rete locale, consenti l\'accesso alla rete locale per poterti connettere.</string>
-    <string name="caldav_error_connection_refused_insecure">Il server ha reindirizzato la connessione verso una destinazione che KashCal non segue (un indirizzo non cifrato o un ciclo di reindirizzamenti), quindi KashCal si è fermato prima di inviare la tua password. Controlla l\'indirizzo del server.</string>
+    <string name="caldav_error_connection_refused_insecure">Il server ha reindirizzato la connessione verso una destinazione che ChronCal non segue (un indirizzo non cifrato o un ciclo di reindirizzamenti), quindi ChronCal si è fermato prima di inviare la tua password. Controlla l\'indirizzo del server.</string>
     <string name="caldav_error_sign_in_again_mismatch">Questo è un account diverso. Accedi con il nome utente e il server usati da questo account.</string>
     <string name="local_network_banner_title">Accesso alla rete locale necessario</string>
-    <string name="local_network_banner_body">Questo server sembra trovarsi sulla tua rete locale. Consenti l\'accesso alla rete locale in modo che KashCal possa connettersi.</string>
+    <string name="local_network_banner_body">Questo server sembra trovarsi sulla tua rete locale. Consenti l\'accesso alla rete locale in modo che ChronCal possa connettersi.</string>
     <string name="local_network_banner_allow">Consenti accesso</string>
     <string name="local_network_banner_dismiss">Non ora</string>
     <string name="hub_app_permissions">Autorizzazioni dell\'app</string>
     <string name="status_allowed">Consentito</string>
     <string name="permission_name_notifications">Notifiche</string>
-    <string name="permission_why_notifications">Così KashCal può ricordarti i tuoi eventi. Senza, i promemoria restano silenziosi.</string>
+    <string name="permission_why_notifications">Così ChronCal può ricordarti i tuoi eventi. Senza, i promemoria restano silenziosi.</string>
     <string name="permission_name_contacts">Contatti</string>
     <string name="permission_why_contacts">Suggerisce invitati quando aggiungi persone a un evento e mostra i compleanni dei contatti. I tuoi contatti restano sul tuo dispositivo.</string>
     <string name="permission_name_calendars">Calendari</string>
@@ -413,9 +410,9 @@
     <string name="error_migration_title">Errore di aggiornamento</string>
     <string name="error_migration_failed">Aggiornamento dati dell\'app non riuscito. Reinstalla l\'app.</string>
     <string name="error_permission_notification_title">Attivare le notifiche?</string>
-    <string name="error_permission_notification">KashCal ha bisogno del permesso per le notifiche per ricordarti i prossimi eventi.</string>
+    <string name="error_permission_notification">ChronCal ha bisogno del permesso per le notifiche per ricordarti i prossimi eventi.</string>
     <string name="error_permission_alarm_title">Attivare le sveglie esatte?</string>
-    <string name="error_permission_alarm">KashCal ha bisogno del permesso per sveglie esatte per promemoria precisi.</string>
+    <string name="error_permission_alarm">ChronCal ha bisogno del permesso per sveglie esatte per promemoria precisi.</string>
     <string name="error_permission_storage">Permesso di archiviazione necessario per importazione/esportazione.</string>
     <string name="error_device_calendar_title">Errore calendario</string>
     <string name="error_device_calendar_write_failed">Salvataggio nel calendario del dispositivo non riuscito. Riprova.</string>
@@ -450,7 +447,7 @@
     <string name="cd_time_entry_keyboard">Inserisci l\'ora esatta</string>
     <string name="time_entry_dialog_title">Inserisci l\'ora</string>
     <string name="time_entry_tap_to_edit">Tocca per modificare</string>
-    <string name="cd_version_info">KashCal versione %1$s</string>
+    <string name="cd_version_info">ChronCal versione %1$s</string>
     <string name="cd_about_setting">Informazioni su %1$s</string>
     <string name="cd_color_slider">Cursore colore, attualmente %1$s</string>
     <string name="cd_color_slider_state">%1$s, %2$d gradi</string>
@@ -530,7 +527,7 @@
     <string name="help_app_password_step_5">5. Clicca su Genera e copiala qui</string>
 
     <!-- ==================== Notification Permission Dialog ==================== -->
-    <string name="dialog_notification_permission_message">KashCal ha bisogno del permesso per le notifiche per ricordarti i prossimi eventi.</string>
+    <string name="dialog_notification_permission_message">ChronCal ha bisogno del permesso per le notifiche per ricordarti i prossimi eventi.</string>
     <string name="dialog_notification_permission_settings_hint">Puoi cambiare questa impostazione più tardi nelle Impostazioni.</string>
 
     <!-- ==================== Accounts Screen ==================== -->
@@ -617,7 +614,7 @@
     <string name="account_detail_discover_calendars">Scopri nuovi calendari</string>
     <string name="account_detail_change_password">Cambia password</string>
     <string name="account_detail_sign_in_again">Accedi di nuovo</string>
-    <string name="account_detail_sign_in_again_subtitle">KashCal non ha più la password di questo account. Accedi per sincronizzare di nuovo. I tuoi calendari ed eventi restano al loro posto.</string>
+    <string name="account_detail_sign_in_again_subtitle">ChronCal non ha più la password di questo account. Accedi per sincronizzare di nuovo. I tuoi calendari ed eventi restano al loro posto.</string>
     <string name="account_detail_sign_out">Esci</string>
     <string name="account_detail_never_synced">Mai sincronizzato</string>
     <string name="account_detail_last_success">Ultimo successo: %1$s</string>
@@ -635,8 +632,8 @@
     <string name="change_password_label_default">Password</string>
 
     <!-- ==================== System Account ==================== -->
-    <string name="kashcal_account_label">KashCal</string>
-    <string name="kashcal_contacts_account_label">KashCal Contatti</string>
+    <string name="kashcal_account_label">ChronCal</string>
+    <string name="kashcal_contacts_account_label">ChronCal Contatti</string>
 
     <!-- ==================== Settings Screen ==================== -->
     <string name="settings_device_calendars">Calendari del dispositivo</string>
@@ -682,7 +679,7 @@
     <string name="calendar_backup_folder">Cartella</string>
     <string name="calendar_backup_change">Cambia</string>
     <string name="calendar_backup_frequency">Frequenza</string>
-    <string name="calendar_backup_frequency_info">I backup possono essere eseguiti in ritardo: Android limita le attività in background quando il telefono è inattivo o KashCal non viene aperto da un po\'.</string>
+    <string name="calendar_backup_frequency_info">I backup possono essere eseguiti in ritardo: Android limita le attività in background quando il telefono è inattivo o ChronCal non viene aperto da un po\'.</string>
     <string name="calendar_backup_copies">Copie da conservare</string>
     <string name="calendar_backup_copies_explained">Ogni backup conserva il file precedente come copia datata. Quando le copie superano questo numero, vengono eliminate le più vecchie. Il file più recente ha sempre il nome del calendario.</string>
     <string name="calendar_backup_copies_fewer">Conserva meno copie</string>
@@ -706,18 +703,18 @@
     </plurals>
     <string name="calendar_backup_now">Esegui backup ora</string>
     <string name="calendar_backup_running">Backup in corso…</string>
-    <string name="calendar_backup_footer_overwrites">KashCal sovrascrive questi file a ogni backup, quindi le modifiche fatte in altre app non vengono mantenute. Per ripristinare un calendario, usa Importa eventi da file.</string>
+    <string name="calendar_backup_footer_overwrites">ChronCal sovrascrive questi file a ogni backup, quindi le modifiche fatte in altre app non vengono mantenute. Per ripristinare un calendario, usa Importa eventi da file.</string>
     <string name="calendar_backup_off_files_stay">I file esistenti restano in %1$s.</string>
     <string name="calendar_backup_folder_unreachable">Impossibile raggiungere %1$s. Potrebbe essere stata spostata, eliminata o scollegata.</string>
     <string name="calendar_backup_error_unsupported">Impossibile usare %1$s per salvare file. Scegli un\'altra cartella.</string>
     <string name="calendar_backup_choose_again">Scegli di nuovo</string>
-    <string name="calendar_backup_pick_refused">KashCal non può usare questa cartella. Scegline un\'altra.</string>
-    <string name="calendar_backup_pick_cannot_create">KashCal non può creare file in questa cartella. Scegline un\'altra.</string>
+    <string name="calendar_backup_pick_refused">ChronCal non può usare questa cartella. Scegline un\'altra.</string>
+    <string name="calendar_backup_pick_cannot_create">ChronCal non può creare file in questa cartella. Scegline un\'altra.</string>
     <string name="calendar_backup_failed_title">Backup dei calendari non riuscito</string>
     <string name="calendar_backup_folder_unnamed">la cartella di backup</string>
     <string name="calendar_backup_alert_unreachable">Impossibile raggiungere %1$s. Tocca per sceglierla di nuovo.</string>
     <string name="calendar_backup_alert_unsupported">Impossibile usare %1$s per salvare file. Tocca per scegliere un\'altra cartella.</string>
-    <string name="calendar_backup_alert_file_retry">Impossibile salvare %1$s. KashCal riproverà al prossimo backup.</string>
+    <string name="calendar_backup_alert_file_retry">Impossibile salvare %1$s. ChronCal riproverà al prossimo backup.</string>
     <string name="calendar_backup_every_hour">Ogni ora</string>
     <string name="calendar_backup_every_day">Ogni giorno</string>
     <plurals name="calendar_backup_every_hours">
@@ -733,11 +730,11 @@
     <string name="calendar_backup_interval_too_short">Scegli almeno 1 ora.</string>
     <string name="calendar_backup_interval_too_long">Scegli 30 giorni o meno.</string>
     <plurals name="calendar_backup_alert_files_retry">
-        <item quantity="one">Impossibile salvare %d calendario. KashCal riproverà al prossimo backup.</item>
-        <item quantity="other">Impossibile salvare %d calendari. KashCal riproverà al prossimo backup.</item>
+        <item quantity="one">Impossibile salvare %d calendario. ChronCal riproverà al prossimo backup.</item>
+        <item quantity="other">Impossibile salvare %d calendari. ChronCal riproverà al prossimo backup.</item>
     </plurals>
-    <string name="calendar_backup_notifications_app_off">Le notifiche di KashCal sono disattivate, quindi non può avvisarti se un backup non riesce.</string>
-    <string name="calendar_backup_notifications_channel_off">Le notifiche dei backup sono disattivate, quindi KashCal non può avvisarti se un backup non riesce.</string>
+    <string name="calendar_backup_notifications_app_off">Le notifiche di ChronCal sono disattivate, quindi non può avvisarti se un backup non riesce.</string>
+    <string name="calendar_backup_notifications_channel_off">Le notifiche dei backup sono disattivate, quindi ChronCal non può avvisarti se un backup non riesce.</string>
     <string name="calendar_backup_open_settings">Apri Impostazioni</string>
     <string name="calendar_backup_not_now">Non ora</string>
     <plurals name="calendar_backup_row_calendars_failed">
@@ -774,7 +771,7 @@
     <string name="cd_calendar_notifications_device_info">Informazioni sulle notifiche dei calendari del dispositivo</string>
     <string name="cd_device_calendar_notifications">Notifiche dei calendari del dispositivo</string>
     <string name="calendar_notifications_hidden">Nascosto</string>
-    <string name="calendar_notifications_app_off">Le notifiche di KashCal sono disattivate nelle impostazioni di sistema, quindi nessun calendario può avvisarti.</string>
+    <string name="calendar_notifications_app_off">Le notifiche di ChronCal sono disattivate nelle impostazioni di sistema, quindi nessun calendario può avvisarti.</string>
     <string name="calendar_notifications_reminders_off">I promemoria eventi sono disattivati nelle impostazioni di sistema, quindi nessun promemoria può essere mostrato.</string>
     <string name="cd_notifications_off">notifiche disattivate</string>
     <string name="settings_not_set">Non impostato</string>
@@ -854,7 +851,7 @@
     <string name="device_calendars_intro">Da Google, Outlook e altre app di sincronizzazione su questo dispositivo.</string>
     <string name="device_calendars_show_switch">Attiva</string>
     <string name="cd_device_calendars_switch">Attiva calendari del dispositivo</string>
-    <string name="device_calendars_access_off">L\'accesso al calendario è disattivato per KashCal.</string>
+    <string name="device_calendars_access_off">L\'accesso al calendario è disattivato per ChronCal.</string>
     <string name="device_calendars_pick_hint">Scegli i calendari da mostrare.</string>
     <string name="device_calendars_empty">Nessun calendario trovato.</string>
     <string name="device_calendars_local">Locale</string>
@@ -1654,7 +1651,7 @@
     <string name="share_availability_block_separator">", "</string>
     <string name="share_availability_time_range">%1$s – %2$s</string>
     <string name="share_availability_empty">Nessun blocco libero di almeno un\'ora nell\'intervallo selezionato.</string>
-    <string name="share_from_kashcal_footer">Condiviso da KashCal</string>
+    <string name="share_from_kashcal_footer">Condiviso da ChronCal</string>
     <string name="share_availability_chooser_title">Condividi disponibilità</string>
     <string name="share_availability_share_failed">Nessuna app per condividere</string>
     <string name="share_availability_window_section">Intervallo</string>
@@ -1669,7 +1666,7 @@
     <string name="share_as_card_chip_standard">Standard</string>
     <string name="share_as_card_chip_celebration">Celebrazione</string>
     <string name="share_as_card_send">Invia</string>
-    <string name="share_as_card_attribution">Creato con KashCal</string>
+    <string name="share_as_card_attribution">Creato con ChronCal</string>
     <string name="share_as_card_all_day">Tutto il giorno</string>
     <string name="share_as_card_chooser_title">Condividi evento</string>
     <string name="share_as_card_share_failed">Impossibile condividere la scheda</string>

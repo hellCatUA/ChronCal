@@ -42,7 +42,7 @@ class ChangeNotifier @Inject constructor(
     private val inviteNotifier: InviteNotifier
 ) {
     companion object {
-        const val ACTION_SHOW_CHANGES = "org.onekash.kashcal.SHOW_RECENT_CHANGES"
+        const val ACTION_SHOW_CHANGES = "com.hellcatua.chroncal.SHOW_RECENT_CHANGES"
         const val EXTRA_RECENT_CHANGE_ID = "recent_change_id"
 
         /** Batches up to this size list one line per change. */

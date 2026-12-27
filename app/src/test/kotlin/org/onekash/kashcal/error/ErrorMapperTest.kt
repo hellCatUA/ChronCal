@@ -294,17 +294,17 @@ class ErrorMapperTest {
     // ==================== Database Corruption ====================
 
     @Test
-    fun `DatabaseCorruption maps to Dialog with OpenUrl to GitHub issues`() {
+    fun `DatabaseCorruption maps to Dialog with OpenUrl to the app's repository`() {
         val error = CalendarError.Storage.DatabaseCorruption
         val presentation = ErrorMapper.toPresentation(error)
 
         assertTrue(presentation is ErrorPresentation.Dialog)
         val dialog = presentation as ErrorPresentation.Dialog
 
-        // The primary action opens the GitHub issues page
+        // The primary action opens ChronCal's page on GitHub, not KashCal's issue tracker
         assertTrue(dialog.primaryAction.callback is ErrorActionCallback.OpenUrl)
         val openUrl = dialog.primaryAction.callback as ErrorActionCallback.OpenUrl
-        assertEquals("https://github.com/KashCal/KashCal/issues", openUrl.url)
+        assertEquals("https://github.com/hellCatUA/ChronCal", openUrl.url)
 
         // Dismissible: the user can close it and reinstall or resync
         assertTrue(dialog.dismissible)

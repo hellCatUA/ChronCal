@@ -14,7 +14,7 @@ class BackupFilenameTest {
         val instant = Instant.parse("2026-04-23T14:30:05Z")
         val filename = BackupFilename.generate(instant, ZoneId.of("UTC"))
 
-        assertEquals("kashcal-backup-2026-04-23T14-30.json", filename)
+        assertEquals("chroncal-backup-2026-04-23T14-30.json", filename)
     }
 
     @Test
@@ -23,7 +23,7 @@ class BackupFilenameTest {
         val instant = Instant.parse("2026-04-23T23:45:00Z")
         val filename = BackupFilename.generate(instant, ZoneId.of("+05:00"))
 
-        assertEquals("kashcal-backup-2026-04-24T04-45.json", filename)
+        assertEquals("chroncal-backup-2026-04-24T04-45.json", filename)
     }
 
     @Test
@@ -31,7 +31,7 @@ class BackupFilenameTest {
         val instant = Instant.parse("2026-01-02T03:04:00Z")
         val filename = BackupFilename.generate(instant, ZoneId.of("UTC"))
 
-        assertEquals("kashcal-backup-2026-01-02T03-04.json", filename)
+        assertEquals("chroncal-backup-2026-01-02T03-04.json", filename)
     }
 
     @Test
@@ -43,7 +43,7 @@ class BackupFilenameTest {
 
         // An instant always maps to a valid local time; the asserts check only the date
         // prefix and the ".json" suffix.
-        assertTrue(filename.startsWith("kashcal-backup-2026-03-08T"))
+        assertTrue(filename.startsWith("chroncal-backup-2026-03-08T"))
         assertTrue(filename.endsWith(".json"))
     }
 

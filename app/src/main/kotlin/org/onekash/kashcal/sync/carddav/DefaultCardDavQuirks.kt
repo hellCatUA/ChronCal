@@ -56,7 +56,7 @@ open class DefaultCardDavQuirks(
         resolveUrl(href, baseHostOf(addressBookUrl))
 
     override fun getAdditionalHeaders(): Map<String, String> =
-        mapOf("User-Agent" to "KashCal/2.0 (Android)")
+        mapOf("User-Agent" to "ChronCal/2.0 (Android)")
 
     override fun isSyncTokenInvalid(responseCode: Int, responseBody: String): Boolean =
         // 410 Gone or a DAV:valid-sync-token precondition body means an expired token. A bare

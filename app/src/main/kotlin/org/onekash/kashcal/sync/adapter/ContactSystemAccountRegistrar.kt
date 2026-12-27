@@ -13,8 +13,8 @@ import javax.inject.Singleton
  * Manages the per-login contacts account in Android AccountManager.
  *
  * Unlike the singleton calendar account ([SystemAccountRegistrar]), contacts get one account per
- * login, named after the login email, under the dedicated `org.onekash.kashcal.contacts` type
- * ([KashCalContactsAuthenticator]). Android shows the account name as the Contacts source label,
+ * login, named after the login email, under the dedicated
+ * [KashCalContactsAuthenticator.ACCOUNT_TYPE]. Android shows the account name as the Contacts source label,
  * so the user sees the login email. A registered account type is also what stops Android from
  * purging the RawContacts written under it.
  *

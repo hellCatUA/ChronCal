@@ -105,7 +105,7 @@ class DebugReportExporter(
         val time: (Long?) -> String = { formatTime(it, zone) }
         val writeRaw: (String) -> Unit = { out.write(it); out.write("\n") }
         val write: (String) -> Unit = { writeRaw(DebugReportMasker.mask(it)) }
-        write("KashCal debug report")
+        write("ChronCal debug report")
         write("Created   ${time(now.toEpochMilli())}")
         write("App       ${BuildConfig.VERSION_NAME} (${BuildConfig.VERSION_CODE})")
         write("Device    ${Build.MANUFACTURER} ${Build.MODEL}")
@@ -256,7 +256,7 @@ class DebugReportExporter(
     private companion object {
         const val SHARED_DIR = "shared"
         const val AUTHORITY_SUFFIX = ".fileprovider"
-        const val FILE_PREFIX = "kashcal-debug-report-"
+        const val FILE_PREFIX = "chroncal-debug-report-"
         const val FILE_SUFFIX = ".txt"
         const val MAX_APP_LOG_LINES = 10_000
 

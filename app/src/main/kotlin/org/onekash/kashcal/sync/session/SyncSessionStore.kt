@@ -118,7 +118,7 @@ class SyncSessionStore @Inject constructor(
         val stats = getSummaryStats(sessions)
 
         return buildString {
-            appendLine("KashCal Sync History")
+            appendLine("ChronCal Sync History")
             // Header: "X syncs   ↑Y pushed   ↓Z pulled", plus the issue count when any
             val headerParts = mutableListOf("${stats.totalSyncs} syncs")
             headerParts.add("↑${stats.totalPushed} pushed")

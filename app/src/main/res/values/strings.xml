@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <!-- Brand name: keep "KashCal" in every locale except zh-rCN (开序历) and zh-rTW (開序曆) -->
-    <string name="app_name">KashCal</string>
+    <!-- Brand name: keep "ChronCal" in every locale. "KashCal" stays only where a string means the app ChronCal is built from. -->
+    <string name="app_name">ChronCal</string>
 
     <!-- ==================== Widget ==================== -->
     <!-- Widget names/descriptions shown in Android's widget picker -->
@@ -278,7 +278,7 @@
     <string name="settings_theme_light_desc">Always light</string>
     <string name="settings_theme_dark_desc">Always dark</string>
     <string name="settings_accent_color">Accent color</string>
-    <string name="settings_accent_color_brand">KashCal Teal</string>
+    <string name="settings_accent_color_brand">ChronCal Teal</string>
     <string name="settings_accent_color_dynamic">Automatic</string>
     <string name="settings_accent_color_dynamic_desc">Follow your device\'s Material You colors</string>
     <string name="settings_widgets_section">Widgets</string>
@@ -293,13 +293,8 @@
     <string name="settings_widget_theme_follow_app_desc">Match the app\'s light or dark appearance</string>
     <string name="settings_app_icon">App Icon</string>
     <string name="app_icon_default">Default</string>
-    <!-- Picker row for the icon showing the app's mascot. Kash is its name. -->
-    <string name="app_icon_kash" translatable="false">Kash</string>
-    <string name="app_icon_supporter">Supporter</string>
-    <string name="app_icon_supporter_calendar">Supporter, labeled Calendar</string>
     <string name="app_icon_todays_date">Today\'s date</string>
     <string name="app_icon_label_calendar">Calendar</string>
-    <string name="app_icon_support_cta">Support KashCal</string>
     <string name="app_icon_switch_note">Changing the icon may restart the app. Notifications always use the default icon and name.</string>
     <string name="settings_time_format">Time format</string>
     <string name="settings_start_week_on">Start week on</string>
@@ -339,8 +334,8 @@
     <string name="debug_report_item_exits">Why the app closed recently</string>
     <string name="debug_report_item_exits_detail">Crashes, freezes, low memory</string>
     <string name="debug_report_item_log">App log</string>
-    <!-- Keep "KashCal" untranslated -->
-    <string name="debug_report_item_log_detail">KashCal\'s own messages, including crash details</string>
+    <!-- Keep "ChronCal" untranslated -->
+    <string name="debug_report_item_log_detail">ChronCal\'s own messages, including crash details</string>
     <string name="debug_report_item_sync_detail">Recent syncs, up to 48 hours back</string>
     <string name="debug_report_item_pending">Waiting changes</string>
     <string name="debug_report_item_pending_detail">Edits not yet sent to your server</string>
@@ -356,7 +351,7 @@
     <!-- Settings toggle. Write the app name as this locale writes it elsewhere. -->
     <string name="app_lock_label">App lock</string>
     <!-- Tooltip explaining the App lock toggle -->
-    <string name="settings_app_lock_info">Require device authentication to open KashCal.</string>
+    <string name="settings_app_lock_info">Require device authentication to open ChronCal.</string>
     <!-- Branded lock screen (veil) shown over the app while locked. -->
     <string name="app_lock_veil_locked">Locked</string>
     <string name="app_lock_veil_unlock">Unlock</string>
@@ -368,7 +363,7 @@
     <!-- Shown when the device has no hardware/software capable of authenticating. -->
     <string name="app_lock_unsupported_message">This device can\'t use App lock.</string>
     <!-- Inline confirmation after enabling the lock. Write the app name as this locale writes it elsewhere. -->
-    <string name="app_lock_enabled_message">App lock on. KashCal will ask you to authenticate next time you open it.</string>
+    <string name="app_lock_enabled_message">App lock on. ChronCal will ask you to authenticate next time you open it.</string>
     <!-- System biometric prompt title shown when turning the lock OFF (required by the OS). Short; no app name. -->
     <string name="app_lock_disable_prompt_title">Unlock to turn off App lock</string>
 
@@ -378,9 +373,9 @@
     <string name="backup_settings_subtitle">As a JSON file</string>
     <string name="restore_settings_label">Restore settings</string>
     <string name="restore_settings_subtitle">From a JSON backup file</string>
-    <!-- Restore confirmation dialog. %1$s = app version, %2$s = ISO-8601 timestamp. Write the app name as this locale writes it elsewhere. -->
+    <!-- Restore confirmation dialog. %1$s = app version, %2$s = ISO-8601 timestamp. Don\'t name the app: a KashCal backup restores here too, and the file doesn\'t say which app made it. -->
     <string name="restore_confirm_title">Restore backup?</string>
-    <string name="restore_confirm_from">Backup from KashCal %1$s, %2$s</string>
+    <string name="restore_confirm_from">Backup from version %1$s, %2$s</string>
     <!-- Shown in the confirm dialog when the backup has no subscriptions. -->
     <string name="restore_confirm_message_prefs_only">This will import your preferences.</string>
     <string name="action_restore">Restore</string>
@@ -390,10 +385,10 @@
     <string name="restore_success_message_prefs_only">Imported your preferences.</string>
     <!-- Shown only if the backup enabled device calendars. -->
     <string name="restore_success_device_calendars_note">Select your device calendars again if you use that feature.</string>
-    <!-- Restore error dialog variants. Keep "KashCal" and "JSON" untranslated. -->
+    <!-- Restore error dialog variants. Keep "ChronCal" and "JSON" untranslated. -->
     <string name="restore_error_title">Restore failed</string>
-    <string name="restore_error_version_too_new">This backup was created with a newer version of KashCal. Please update KashCal and try again.</string>
-    <string name="restore_error_malformed_json">This file is not a valid KashCal backup.</string>
+    <string name="restore_error_version_too_new">This backup is from a newer version than this app can read. Please update ChronCal and try again.</string>
+    <string name="restore_error_malformed_json">This file is not a valid ChronCal backup.</string>
     <string name="restore_error_invalid_value">This backup file contains invalid data and cannot be restored.</string>
     <string name="restore_error_apply_failure">Something went wrong while applying the backup. No changes were saved.</string>
     <!-- Backup/restore error snackbars shown from the Activity. -->
@@ -415,7 +410,7 @@
     <string name="onboarding_device_title">On this device</string>
     <!-- Detail under "On this device". Keep "Google" and "Outlook" untranslated; "sync apps" = apps that sync a calendar account into the device. -->
     <string name="onboarding_phone_detail">Google, Outlook, and sync apps</string>
-    <!-- Button: start with KashCal's calendar that stays on this phone and never syncs -->
+    <!-- Button: start with ChronCal's calendar that stays on this phone and never syncs -->
     <string name="onboarding_use_offline">Use offline calendar</string>
     <!-- Line under the button; three short statements -->
     <string name="onboarding_trust">Open source. No ads. No tracking.</string>
@@ -437,11 +432,11 @@
 
     <!-- ==================== About ==================== -->
     <!-- The sheet the account hub's About row opens -->
-    <!-- One line under the app name: what KashCal is, as the README says it -->
+    <!-- One line under the app name: what ChronCal is -->
     <string name="about_tagline">All your calendars in one private app.</string>
     <!-- Row that opens the website's help pages -->
     <string name="about_help_title">Help and guides</string>
-    <string name="about_help_detail">Setup, sync and questions</string>
+    <string name="about_help_detail">KashCal\'s guides: setup, sync and questions</string>
     <!-- Row that opens the app's source code on GitHub. Keep "Apache 2.0" and "GitHub" untranslated. -->
     <string name="about_source_title">Source code</string>
     <string name="about_source_detail">Apache 2.0, on GitHub</string>
@@ -450,6 +445,8 @@
     <string name="about_support_detail">Thank you to everyone who already does</string>
     <!-- Shown below a web link when no app on the device can open it -->
     <string name="about_link_failed">No app can open this link.</string>
+    <!-- Footer of About, and under the app name in App info: credits the app that ChronCal is built from. %1$s = its maker, "OneKash Labs". Keep "KashCal". -->
+    <string name="about_based_on">Based on KashCal by %1$s</string>
     <!-- Footer. Keep the heart emoji and "Austin". -->
     <string name="about_built_in_austin">Built with ❤️ in Austin</string>
     <!-- Footer, under the line above: the installed version, e.g. "Version 2026.10.30-2" -->
@@ -511,7 +508,7 @@
     <!-- Compact overflow badge for the all-day strip in week/3-day view; just "+N" (e.g. +2). Number only, no words to translate. -->
     <string name="status_more_events_compact" translatable="false">+%1$d</string>
     <string name="status_no_sync_sessions">No sync sessions yet.\n\nTrigger a sync by pulling down to refresh on the calendar view.</string>
-    <!-- Sync History empty text when no iCloud or CalDAV account is set up, or all are set to Sync off. Offline calendars are KashCal's local calendars; device calendars are synced by the account that owns them (Google, Samsung, ...). -->
+    <!-- Sync History empty text when no iCloud or CalDAV account is set up, or all are set to Sync off. Offline calendars are ChronCal's local calendars; device calendars are synced by the account that owns them (Google, Samsung, ...). -->
     <string name="status_no_sync_account">No sync account set up. Offline calendars stay on this device; device calendars sync through their own account.</string>
     <string name="status_no_writable_calendars">No writable calendars available</string>
     <!-- %1$d = number of events -->
@@ -525,8 +522,8 @@
     <string name="status_built_with_love">Built with Love</string>
     <!-- City name: Austin, Texas. Keep "Austin" untranslated. Translate "in" only. -->
     <string name="status_in_austin">in Austin</string>
-    <!-- %1$s = version number. Keep "KashCal" and "v" untranslated. -->
-    <string name="status_version">KashCal v%1$s</string>
+    <!-- %1$s = version number. Keep "ChronCal" and "v" untranslated. -->
+    <string name="status_version">ChronCal v%1$s</string>
 
     <!-- ==================== Success Messages ==================== -->
     <string name="success_sync_complete">Sync complete</string>
@@ -586,13 +583,13 @@
     <string name="caldav_error_unexpected">Unexpected error. Please try again.</string>
     <!-- Appended to a connection failure (arg %1$s is the underlying error) when local-network access may be blocked on Android 17+. -->
     <string name="caldav_error_with_lan_hint">%1$s\n\nIf this is a server on your local network, allow local network access to connect.</string>
-    <!-- Shown inline in sign-in, Discover calendars and password change when KashCal refused a connection: the server redirected to plain http on another host, an https account was pointed at plain http, or the server kept redirecting. The password was not sent. -->
-    <string name="caldav_error_connection_refused_insecure">The server redirected the connection somewhere KashCal won\'t follow (an unencrypted address, or a redirect loop), so KashCal stopped before sending your password. Check the server address.</string>
+    <!-- Shown inline in sign-in, Discover calendars and password change when ChronCal refused a connection: the server redirected to plain http on another host, an https account was pointed at plain http, or the server kept redirecting. The password was not sent. -->
+    <string name="caldav_error_connection_refused_insecure">The server redirected the connection somewhere ChronCal won\'t follow (an unencrypted address, or a redirect loop), so ChronCal stopped before sending your password. Check the server address.</string>
     <string name="caldav_error_sign_in_again_mismatch">This is a different account. Sign in with the username and server this account uses.</string>
 
     <!-- Local-network permission banner in CalDAV sign-in (Android 17+) -->
     <string name="local_network_banner_title">Local network access needed</string>
-    <string name="local_network_banner_body">This server looks like it\'s on your local network. Allow local network access so KashCal can connect to it.</string>
+    <string name="local_network_banner_body">This server looks like it\'s on your local network. Allow local network access so ChronCal can connect to it.</string>
     <string name="local_network_banner_allow">Allow access</string>
     <string name="local_network_banner_dismiss">Not now</string>
 
@@ -602,7 +599,7 @@
 
     <!-- App permissions sheet: row names and "why we ask" tooltip text, one pair per runtime permission -->
     <string name="permission_name_notifications">Notifications</string>
-    <string name="permission_why_notifications">So KashCal can remind you about your events. Without it, reminders stay silent.</string>
+    <string name="permission_why_notifications">So ChronCal can remind you about your events. Without it, reminders stay silent.</string>
     <string name="permission_name_contacts">Contacts</string>
     <string name="permission_why_contacts">Suggests guests as you add people to an event, and shows contact birthdays. Your contacts stay on your device.</string>
     <string name="permission_name_calendars">Calendars</string>
@@ -636,11 +633,11 @@
     <string name="error_migration_title">Update Error</string>
     <string name="error_migration_failed">Failed to update app data. Please reinstall the app.</string>
 
-    <!-- Permission Errors — keep "KashCal" untranslated -->
+    <!-- Permission Errors — keep "ChronCal" untranslated -->
     <string name="error_permission_notification_title">Enable Notifications?</string>
-    <string name="error_permission_notification">KashCal needs notification permission to remind you about upcoming events.</string>
+    <string name="error_permission_notification">ChronCal needs notification permission to remind you about upcoming events.</string>
     <string name="error_permission_alarm_title">Enable Exact Alarms?</string>
-    <string name="error_permission_alarm">KashCal needs exact alarm permission for precise reminders.</string>
+    <string name="error_permission_alarm">ChronCal needs exact alarm permission for precise reminders.</string>
     <string name="error_permission_storage">Storage permission required for import/export.</string>
 
     <!-- Device Calendar Errors -->
@@ -689,7 +686,7 @@
     <string name="time_entry_dialog_title">Enter time</string>
     <string name="time_entry_tap_to_edit">Tap to edit</string>
     <!-- %1$s = version name -->
-    <string name="cd_version_info">KashCal version %1$s</string>
+    <string name="cd_version_info">ChronCal version %1$s</string>
     <!-- Accessibility label for the info (ⓘ) button next to a setting. %1$s = setting name -->
     <string name="cd_about_setting">About %1$s</string>
     <!-- %1$s = color name (e.g., "Red", "Blue") -->
@@ -796,7 +793,7 @@
     <string name="help_app_password_step_5">5. Click Generate and copy here</string>
 
     <!-- ==================== Notification Permission Dialog ==================== -->
-    <string name="dialog_notification_permission_message">KashCal needs notification permission to remind you about upcoming events.</string>
+    <string name="dialog_notification_permission_message">ChronCal needs notification permission to remind you about upcoming events.</string>
     <string name="dialog_notification_permission_settings_hint">You can change this later in Settings.</string>
 
     <!-- ==================== Accounts Screen ==================== -->
@@ -923,7 +920,7 @@
     <string name="account_detail_discover_calendars">Discover New Calendars</string>
     <string name="account_detail_change_password">Change Password</string>
     <string name="account_detail_sign_in_again">Sign In Again</string>
-    <string name="account_detail_sign_in_again_subtitle">KashCal no longer has this account\'s password. Sign in to sync again. Your calendars and events stay.</string>
+    <string name="account_detail_sign_in_again_subtitle">ChronCal no longer has this account\'s password. Sign in to sync again. Your calendars and events stay.</string>
     <string name="account_detail_sign_out">Sign Out</string>
     <string name="account_detail_never_synced">Never synced</string>
     <string name="account_detail_last_success">Last success: %1$s</string>
@@ -943,10 +940,10 @@
     <string name="change_password_label_default">Password</string>
 
     <!-- ==================== System Account ==================== -->
-    <!-- System account label: the brand name, localised only in zh-rCN and zh-rTW -->
-    <string name="kashcal_account_label">KashCal</string>
-    <!-- Contacts source account label: the brand name, localised only in zh-rCN and zh-rTW -->
-    <string name="kashcal_contacts_account_label">KashCal Contacts</string>
+    <!-- System account label: the brand name. Keep "ChronCal" in every locale. -->
+    <string name="kashcal_account_label">ChronCal</string>
+    <!-- Contacts source account label. Keep "ChronCal" in every locale. -->
+    <string name="kashcal_contacts_account_label">ChronCal Contacts</string>
 
     <!-- ==================== Settings Screen ==================== -->
     <!-- "Device calendars" = calendars from other apps on this phone -->
@@ -1001,7 +998,7 @@
     <string name="calendar_backup_folder">Folder</string>
     <string name="calendar_backup_change">Change</string>
     <string name="calendar_backup_frequency">Frequency</string>
-    <string name="calendar_backup_frequency_info">Backups can run late: Android holds back background work when the phone is idle or KashCal hasn\'t been opened for a while.</string>
+    <string name="calendar_backup_frequency_info">Backups can run late: Android holds back background work when the phone is idle or ChronCal hasn\'t been opened for a while.</string>
     <string name="calendar_backup_copies">Copies to keep</string>
     <string name="calendar_backup_copies_explained">Each backup keeps the previous file as a dated copy. When there are more than this number, the oldest are deleted. The newest file always has the calendar\'s name.</string>
     <string name="calendar_backup_copies_fewer">Keep fewer copies</string>
@@ -1029,18 +1026,18 @@
     </plurals>
     <string name="calendar_backup_now">Back up now</string>
     <string name="calendar_backup_running">Backing up…</string>
-    <string name="calendar_backup_footer_overwrites">KashCal overwrites these files at each backup, so changes made to them in other apps don\'t last. To restore a calendar, use Import events from file.</string>
+    <string name="calendar_backup_footer_overwrites">ChronCal overwrites these files at each backup, so changes made to them in other apps don\'t last. To restore a calendar, use Import events from file.</string>
     <string name="calendar_backup_off_files_stay">Existing files stay in %1$s.</string>
     <string name="calendar_backup_folder_unreachable">Can\'t reach %1$s. It may have been moved, deleted or disconnected.</string>
     <string name="calendar_backup_error_unsupported">Can\'t save files in %1$s. Choose another folder.</string>
     <string name="calendar_backup_choose_again">Choose again</string>
-    <string name="calendar_backup_pick_refused">KashCal can\'t use that folder. Choose another one.</string>
-    <string name="calendar_backup_pick_cannot_create">KashCal can\'t create files in that folder. Choose another one.</string>
+    <string name="calendar_backup_pick_refused">ChronCal can\'t use that folder. Choose another one.</string>
+    <string name="calendar_backup_pick_cannot_create">ChronCal can\'t create files in that folder. Choose another one.</string>
     <string name="calendar_backup_failed_title">Calendar backup failed</string>
     <string name="calendar_backup_folder_unnamed">the backup folder</string>
     <string name="calendar_backup_alert_unreachable">Can\'t reach %1$s. Tap to choose it again.</string>
     <string name="calendar_backup_alert_unsupported">Can\'t save files in %1$s. Tap to choose another folder.</string>
-    <string name="calendar_backup_alert_file_retry">Couldn\'t save %1$s. KashCal will try again at the next backup.</string>
+    <string name="calendar_backup_alert_file_retry">Couldn\'t save %1$s. ChronCal will try again at the next backup.</string>
     <string name="calendar_backup_every_hour">Every hour</string>
     <string name="calendar_backup_every_day">Every day</string>
     <!-- Used for counts other than exactly 1; "Every hour" covers 1. -->
@@ -1060,11 +1057,11 @@
     <string name="calendar_backup_interval_too_short">Choose at least 1 hour.</string>
     <string name="calendar_backup_interval_too_long">Choose 30 days or less.</string>
     <plurals name="calendar_backup_alert_files_retry">
-        <item quantity="one">Couldn\'t save %d calendar. KashCal will try again at the next backup.</item>
-        <item quantity="other">Couldn\'t save %d calendars. KashCal will try again at the next backup.</item>
+        <item quantity="one">Couldn\'t save %d calendar. ChronCal will try again at the next backup.</item>
+        <item quantity="other">Couldn\'t save %d calendars. ChronCal will try again at the next backup.</item>
     </plurals>
-    <string name="calendar_backup_notifications_app_off">Notifications are off for KashCal, so it can\'t notify you if a backup fails.</string>
-    <string name="calendar_backup_notifications_channel_off">Backup notifications are off, so KashCal can\'t notify you if a backup fails.</string>
+    <string name="calendar_backup_notifications_app_off">Notifications are off for ChronCal, so it can\'t notify you if a backup fails.</string>
+    <string name="calendar_backup_notifications_channel_off">Backup notifications are off, so ChronCal can\'t notify you if a backup fails.</string>
     <string name="calendar_backup_open_settings">Open settings</string>
     <string name="calendar_backup_not_now">Not now</string>
     <plurals name="calendar_backup_row_calendars_failed">
@@ -1120,16 +1117,16 @@
     <string name="cd_state_expanded">expanded</string>
     <!-- Read by TalkBack after a button's label when the detail it shows is closed (lowercase state word, not an action) -->
     <string name="cd_state_collapsed">collapsed</string>
-    <!-- Detail shown inline when the info button next to the "Device calendars" heading in the Calendar notifications sheet is tapped; that heading has a switch that turns KashCal's reminders off for every device calendar (calendars from other apps on the phone) -->
+    <!-- Detail shown inline when the info button next to the "Device calendars" heading in the Calendar notifications sheet is tapped; that heading has a switch that turns ChronCal's reminders off for every device calendar (calendars from other apps on the phone) -->
     <string name="calendar_notifications_device_info">Turn off to silence all device calendars, including ones you add later.</string>
     <!-- Read by TalkBack for the info button next to the "Device calendars" heading in the Calendar notifications sheet -->
     <string name="cd_calendar_notifications_device_info">About device calendar notifications</string>
-    <!-- Read by TalkBack for the switch next to the "Device calendars" heading in the Calendar notifications sheet; it turns KashCal's reminders on or off for every device calendar -->
+    <!-- Read by TalkBack for the switch next to the "Device calendars" heading in the Calendar notifications sheet; it turns ChronCal's reminders on or off for every device calendar -->
     <string name="cd_device_calendar_notifications">Device calendar notifications</string>
     <!-- Second line of a calendar row in the Calendar notifications sheet: the calendar is hidden from the calendar views (hiding doesn't change its notifications) -->
     <string name="calendar_notifications_hidden">Hidden</string>
-    <!-- Banner at the top of the Calendar notifications sheet when KashCal's notifications are turned off in Android's system settings; its button opens those settings -->
-    <string name="calendar_notifications_app_off">Notifications are off for KashCal in system settings, so no calendar can notify you.</string>
+    <!-- Banner at the top of the Calendar notifications sheet when ChronCal's notifications are turned off in Android's system settings; its button opens those settings -->
+    <string name="calendar_notifications_app_off">Notifications are off for ChronCal in system settings, so no calendar can notify you.</string>
     <!-- Banner at the top of the Calendar notifications sheet when only the Event Reminders notification channel is turned off in Android's system settings; its button opens that channel's settings -->
     <string name="calendar_notifications_reminders_off">Event reminders are off in system settings, so no reminders can show.</string>
     <!-- Read by TalkBack after a calendar's name in the drawer when that calendar's notifications are muted -->
@@ -1251,15 +1248,15 @@
     <string name="status_hours_ago">%1$dh ago</string>
 
     <!-- ==================== i18n: Device Calendars Sheet ==================== -->
-    <!-- "Device calendars" = calendars from other apps on this phone, not KashCal's own calendars -->
+    <!-- "Device calendars" = calendars from other apps on this phone, not ChronCal's own calendars -->
     <!-- Line under the Device calendars heading: where these calendars come from. "Sync apps" = apps that sync a calendar account into the phone's calendar storage; keep "Google" and "Outlook" untranslated. -->
     <string name="device_calendars_intro">From Google, Outlook, and other sync apps on this device.</string>
     <!-- Label of the switch that turns device calendars on or off; the heading above names them. Use the same verb as action_enable -->
     <string name="device_calendars_show_switch">Enable</string>
     <!-- Screen-reader name of that switch. Include the switch's visible label (device_calendars_show_switch) word for word, so a voice command saying the label still finds it; word order follows the language -->
     <string name="cd_device_calendars_switch">Enable device calendars</string>
-    <!-- Note above the switch on the Device calendars screen while KashCal can't read the phone's calendars (never asked or refused); its button reuses action_allow. Kept short on purpose: the heading and intro above say what the screen shows. Write the app name as this locale writes it elsewhere. -->
-    <string name="device_calendars_access_off">Calendar access is off for KashCal.</string>
+    <!-- Note above the switch on the Device calendars screen while ChronCal can't read the phone's calendars (never asked or refused); its button reuses action_allow. Kept short on purpose: the heading and intro above say what the screen shows. Write the app name as this locale writes it elsewhere. -->
+    <string name="device_calendars_access_off">Calendar access is off for ChronCal.</string>
     <!-- Shown under the switch while it is on and no calendar is picked yet -->
     <string name="device_calendars_pick_hint">Pick calendars to show.</string>
     <!-- Shown when the phone returned no calendars: the app looked and found none -->
@@ -2348,7 +2345,7 @@
     <!-- Empty-state message shown when no qualifying free block was found -->
     <string name="share_availability_empty">No free blocks of at least an hour in the selected range.</string>
     <!-- Footer line appended to share text from event share, device event share, and availability share. Write the app name as this locale writes it elsewhere. -->
-    <string name="share_from_kashcal_footer">Shared from KashCal</string>
+    <string name="share_from_kashcal_footer">Shared from ChronCal</string>
     <!-- Title shown in the Android share chooser -->
     <string name="share_availability_chooser_title">Share availability</string>
     <!-- Snackbar shown if no app is available to receive the shared text -->
@@ -2378,7 +2375,7 @@
     <!-- Send button label in the share-as-card sheet -->
     <string name="share_as_card_send">Send</string>
     <!-- Attribution at the bottom-right of the rendered share card. Write the app name as this locale writes it elsewhere. -->
-    <string name="share_as_card_attribution">Made with KashCal</string>
+    <string name="share_as_card_attribution">Made with ChronCal</string>
     <!-- All-day label shown on the share card when the event has no specific time -->
     <string name="share_as_card_all_day">All day</string>
     <!-- System chooser title shown when the user taps Send on a share card -->

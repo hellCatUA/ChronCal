@@ -27,6 +27,7 @@ import java.time.Instant
 import java.time.ZoneId
 import java.util.Locale
 import javax.inject.Inject
+import org.onekash.kashcal.util.ExternalLinks
 
 private const val TAG = "ShareAvailabilityVM"
 private const val MIN_BLOCK_MINUTES = 60L
@@ -103,7 +104,7 @@ class ShareAvailabilityViewModel(
                 workEndMin = endMin,
                 includeAllDay = includeAllDay,
                 timeFormatPref = timeFormat,
-                showBookingCard = !cardDismissed && !bookingCardDismissed
+                showBookingCard = ExternalLinks.SHOW_KASHCAL_OFFERS && !cardDismissed && !bookingCardDismissed
             )
         }
     }

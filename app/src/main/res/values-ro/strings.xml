@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">KashCal</string>
+    <string name="app_name">ChronCal</string>
 
     <!-- ==================== Widget ==================== -->
     <string name="widget_name">Agenda de azi</string>
@@ -171,7 +171,7 @@
     <string name="settings_theme_light_desc">Întotdeauna luminoasă</string>
     <string name="settings_theme_dark_desc">Întotdeauna întunecată</string>
     <string name="settings_accent_color">Culoare de accent</string>
-    <string name="settings_accent_color_brand">KashCal Turcoaz</string>
+    <string name="settings_accent_color_brand">ChronCal Turcoaz</string>
     <string name="settings_accent_color_dynamic">Automat</string>
     <string name="settings_accent_color_dynamic_desc">Urmează culorile Material You ale dispozitivului tău</string>
     <string name="settings_widgets_section">Widgeturi</string>
@@ -185,11 +185,8 @@
     <string name="settings_widget_theme_follow_app_desc">Se potrivește cu aspectul luminos sau întunecat al aplicației</string>
     <string name="settings_app_icon">Pictograma aplicației</string>
     <string name="app_icon_default">Implicit</string>
-    <string name="app_icon_supporter">Susținător</string>
-    <string name="app_icon_supporter_calendar">Susținător, etichetat Calendar</string>
     <string name="app_icon_todays_date">Data de azi</string>
     <string name="app_icon_label_calendar">Calendar</string>
-    <string name="app_icon_support_cta">Susține KashCal</string>
     <string name="app_icon_switch_note">Schimbarea pictogramei poate reporni aplicația. Notificările folosesc întotdeauna pictograma și numele implicite.</string>
     <string name="settings_time_format">Format oră</string>
     <string name="settings_start_week_on">Săptămâna începe</string>
@@ -219,7 +216,7 @@
     <string name="debug_report_item_exits">De ce s-a închis recent aplicația</string>
     <string name="debug_report_item_exits_detail">Blocări, înghețări, memorie insuficientă</string>
     <string name="debug_report_item_log">Jurnalul aplicației</string>
-    <string name="debug_report_item_log_detail">Mesajele proprii ale KashCal, inclusiv detaliile blocărilor</string>
+    <string name="debug_report_item_log_detail">Mesajele proprii ale ChronCal, inclusiv detaliile blocărilor</string>
     <string name="debug_report_item_sync_detail">Sincronizări recente, până la 48 de ore în urmă</string>
     <string name="debug_report_item_pending">Modificări în așteptare</string>
     <string name="debug_report_item_pending_detail">Modificări care nu au fost încă trimise la serverul tău</string>
@@ -232,14 +229,14 @@
 
     <!-- ==================== App Lock (Privacy) ==================== -->
     <string name="app_lock_label">Blocare aplicație</string>
-    <string name="settings_app_lock_info">Solicită autentificarea dispozitivului pentru a deschide KashCal.</string>
+    <string name="settings_app_lock_info">Solicită autentificarea dispozitivului pentru a deschide ChronCal.</string>
     <string name="app_lock_veil_locked">Blocat</string>
     <string name="app_lock_veil_unlock">Deblochează</string>
     <string name="app_lock_veil_footnote">Amprentă, față sau blocarea ecranului</string>
     <string name="app_lock_prompt_title">Deblochează pentru a-ți vedea evenimentele</string>
     <string name="app_lock_enroll_message">Configurează o amprentă, o față sau o blocare a ecranului în setările sistemului pentru a folosi Blocarea aplicației.</string>
     <string name="app_lock_unsupported_message">Acest dispozitiv nu poate folosi Blocarea aplicației.</string>
-    <string name="app_lock_enabled_message">Blocarea aplicației este activă. KashCal îți va cere autentificarea data viitoare când o deschizi.</string>
+    <string name="app_lock_enabled_message">Blocarea aplicației este activă. ChronCal îți va cere autentificarea data viitoare când o deschizi.</string>
     <string name="app_lock_disable_prompt_title">Deblochează pentru a dezactiva Blocarea aplicației</string>
 
     <!-- ==================== Backup &amp; Restore Settings ==================== -->
@@ -248,15 +245,15 @@
     <string name="restore_settings_label">Restaurează setările</string>
     <string name="restore_settings_subtitle">Dintr-un fișier de rezervă JSON</string>
     <string name="restore_confirm_title">Restaurezi copia de rezervă?</string>
-    <string name="restore_confirm_from">Copie de rezervă din KashCal %1$s, %2$s</string>
+    <string name="restore_confirm_from">Copie de rezervă din ChronCal %1$s, %2$s</string>
     <string name="restore_confirm_message_prefs_only">Preferințele tale vor fi importate.</string>
     <string name="action_restore">Restaurează</string>
     <string name="restore_success_title">Restaurare finalizată</string>
     <string name="restore_success_message_prefs_only">Preferințe importate.</string>
     <string name="restore_success_device_calendars_note">Selectează din nou calendarele dispozitivului dacă folosești această funcție.</string>
     <string name="restore_error_title">Restaurarea a eșuat</string>
-    <string name="restore_error_version_too_new">Această copie de rezervă a fost creată cu o versiune mai nouă a KashCal. Actualizează KashCal și încearcă din nou.</string>
-    <string name="restore_error_malformed_json">Acest fișier nu este o copie de rezervă KashCal validă.</string>
+    <string name="restore_error_version_too_new">Această copie de rezervă a fost creată cu o versiune mai nouă a ChronCal. Actualizează ChronCal și încearcă din nou.</string>
+    <string name="restore_error_malformed_json">Acest fișier nu este o copie de rezervă ChronCal validă.</string>
     <string name="restore_error_invalid_value">Acest fișier de rezervă conține date nevalide și nu poate fi restaurat.</string>
     <string name="restore_error_apply_failure">Ceva a mers prost la aplicarea copiei de rezervă. Nicio modificare nu a fost salvată.</string>
     <string name="backup_error_build_failed">Copia de siguranță a eșuat</string>
@@ -338,7 +335,7 @@
     <string name="status_failed_to_parse">⚠ %1$d nu au putut fi procesate</string>
     <string name="status_built_with_love">Făcut cu dragoste</string>
     <string name="status_in_austin">în Austin</string>
-    <string name="status_version">KashCal v%1$s</string>
+    <string name="status_version">ChronCal v%1$s</string>
 
     <!-- ==================== Success Messages ==================== -->
     <string name="success_sync_complete">Sincronizare completă</string>
@@ -377,16 +374,16 @@
     <string name="caldav_error_no_calendars">Nu s-au găsit calendare pe acest server.</string>
     <string name="caldav_error_unexpected">Eroare neașteptată. Încercați din nou.</string>
     <string name="caldav_error_with_lan_hint">%1$s\n\nDacă acesta este un server din rețeaua ta locală, permite accesul la rețeaua locală pentru a te conecta.</string>
-    <string name="caldav_error_connection_refused_insecure">Serverul a redirecționat conexiunea către un loc unde KashCal nu merge (o adresă necriptată sau o buclă de redirecționări), așa că KashCal s-a oprit înainte să îți trimită parola. Verifică adresa serverului.</string>
+    <string name="caldav_error_connection_refused_insecure">Serverul a redirecționat conexiunea către un loc unde ChronCal nu merge (o adresă necriptată sau o buclă de redirecționări), așa că ChronCal s-a oprit înainte să îți trimită parola. Verifică adresa serverului.</string>
     <string name="caldav_error_sign_in_again_mismatch">Acesta este alt cont. Conectează-te cu numele de utilizator și serverul pe care le folosește acest cont.</string>
     <string name="local_network_banner_title">Este necesar accesul la rețeaua locală</string>
-    <string name="local_network_banner_body">Se pare că acest server este în rețeaua ta locală. Permite accesul la rețeaua locală pentru ca KashCal să se poată conecta la el.</string>
+    <string name="local_network_banner_body">Se pare că acest server este în rețeaua ta locală. Permite accesul la rețeaua locală pentru ca ChronCal să se poată conecta la el.</string>
     <string name="local_network_banner_allow">Permite accesul</string>
     <string name="local_network_banner_dismiss">Nu acum</string>
     <string name="hub_app_permissions">Permisiuni aplicație</string>
     <string name="status_allowed">Permis</string>
     <string name="permission_name_notifications">Notificări</string>
-    <string name="permission_why_notifications">Ca KashCal să îți poată aminti de evenimentele tale. Fără aceasta, mementourile rămân silențioase.</string>
+    <string name="permission_why_notifications">Ca ChronCal să îți poată aminti de evenimentele tale. Fără aceasta, mementourile rămân silențioase.</string>
     <string name="permission_name_contacts">Contacte</string>
     <string name="permission_why_contacts">Sugerează invitați când adaugi persoane la un eveniment și afișează zilele de naștere ale contactelor. Contactele tale rămân pe dispozitivul tău.</string>
     <string name="permission_name_calendars">Calendare</string>
@@ -413,9 +410,9 @@
     <string name="error_migration_title">Eroare de actualizare</string>
     <string name="error_migration_failed">Actualizarea datelor aplicației a eșuat. Reinstalează aplicația.</string>
     <string name="error_permission_notification_title">Activezi notificările?</string>
-    <string name="error_permission_notification">KashCal are nevoie de permisiunea de notificări pentru a te reaminti despre evenimentele viitoare.</string>
+    <string name="error_permission_notification">ChronCal are nevoie de permisiunea de notificări pentru a te reaminti despre evenimentele viitoare.</string>
     <string name="error_permission_alarm_title">Activezi alarmele exacte?</string>
-    <string name="error_permission_alarm">KashCal are nevoie de permisiunea pentru alarme exacte pentru mementouri precise.</string>
+    <string name="error_permission_alarm">ChronCal are nevoie de permisiunea pentru alarme exacte pentru mementouri precise.</string>
     <string name="error_permission_storage">Permisiune de stocare necesară pentru import/export.</string>
     <string name="error_device_calendar_title">Eroare calendar</string>
     <string name="error_device_calendar_write_failed">Nu s-a putut salva în calendarul dispozitivului. Încearcă din nou.</string>
@@ -450,7 +447,7 @@
     <string name="cd_time_entry_keyboard">Introdu ora exactă</string>
     <string name="time_entry_dialog_title">Introdu ora</string>
     <string name="time_entry_tap_to_edit">Atinge pentru editare</string>
-    <string name="cd_version_info">KashCal versiunea %1$s</string>
+    <string name="cd_version_info">ChronCal versiunea %1$s</string>
     <string name="cd_about_setting">Despre %1$s</string>
     <string name="cd_color_slider">Cursor culoare, acum %1$s</string>
     <string name="cd_color_slider_state">%1$s, %2$d grade</string>
@@ -530,7 +527,7 @@
     <string name="help_app_password_step_5">5. Apasă Generează și copiază aici</string>
 
     <!-- ==================== Notification Permission Dialog ==================== -->
-    <string name="dialog_notification_permission_message">KashCal are nevoie de permisiunea de notificări pentru a te reaminti despre evenimentele viitoare.</string>
+    <string name="dialog_notification_permission_message">ChronCal are nevoie de permisiunea de notificări pentru a te reaminti despre evenimentele viitoare.</string>
     <string name="dialog_notification_permission_settings_hint">Poți schimba asta mai târziu din Setări.</string>
 
     <!-- ==================== Accounts Screen ==================== -->
@@ -617,7 +614,7 @@
     <string name="account_detail_discover_calendars">Descoperă calendare noi</string>
     <string name="account_detail_change_password">Schimbă parola</string>
     <string name="account_detail_sign_in_again">Conectează-te din nou</string>
-    <string name="account_detail_sign_in_again_subtitle">KashCal nu mai are parola acestui cont. Conectează-te pentru a sincroniza din nou. Calendarele și evenimentele tale se păstrează.</string>
+    <string name="account_detail_sign_in_again_subtitle">ChronCal nu mai are parola acestui cont. Conectează-te pentru a sincroniza din nou. Calendarele și evenimentele tale se păstrează.</string>
     <string name="account_detail_sign_out">Deconectare</string>
     <string name="account_detail_never_synced">Niciodată sincronizat</string>
     <string name="account_detail_last_success">Ultima reușită: %1$s</string>
@@ -635,8 +632,8 @@
     <string name="change_password_label_default">Parolă</string>
 
     <!-- ==================== System Account ==================== -->
-    <string name="kashcal_account_label">KashCal</string>
-    <string name="kashcal_contacts_account_label">KashCal Contacte</string>
+    <string name="kashcal_account_label">ChronCal</string>
+    <string name="kashcal_contacts_account_label">ChronCal Contacte</string>
 
     <!-- ==================== Settings Screen ==================== -->
     <string name="settings_device_calendars">Calendare dispozitiv</string>
@@ -682,7 +679,7 @@
     <string name="calendar_backup_folder">Dosar</string>
     <string name="calendar_backup_change">Schimbă</string>
     <string name="calendar_backup_frequency">Frecvență</string>
-    <string name="calendar_backup_frequency_info">Copiile de rezervă pot întârzia: Android amână activitatea din fundal când telefonul nu este folosit sau când KashCal nu a fost deschis de ceva timp.</string>
+    <string name="calendar_backup_frequency_info">Copiile de rezervă pot întârzia: Android amână activitatea din fundal când telefonul nu este folosit sau când ChronCal nu a fost deschis de ceva timp.</string>
     <string name="calendar_backup_copies">Copii păstrate</string>
     <string name="calendar_backup_copies_explained">Fiecare copie de rezervă păstrează fișierul anterior ca o copie datată. Când sunt mai multe decât acest număr, cele mai vechi sunt șterse. Cel mai nou fișier are mereu numele calendarului.</string>
     <string name="calendar_backup_copies_fewer">Păstrează mai puține copii</string>
@@ -709,18 +706,18 @@
     </plurals>
     <string name="calendar_backup_now">Fă copia de rezervă acum</string>
     <string name="calendar_backup_running">Se face copia de rezervă…</string>
-    <string name="calendar_backup_footer_overwrites">KashCal suprascrie aceste fișiere la fiecare copie de rezervă, așa că modificările făcute în alte aplicații nu se păstrează. Pentru a restaura un calendar, folosește „Importă evenimente din fișier”.</string>
+    <string name="calendar_backup_footer_overwrites">ChronCal suprascrie aceste fișiere la fiecare copie de rezervă, așa că modificările făcute în alte aplicații nu se păstrează. Pentru a restaura un calendar, folosește „Importă evenimente din fișier”.</string>
     <string name="calendar_backup_off_files_stay">Fișierele existente rămân în %1$s.</string>
     <string name="calendar_backup_folder_unreachable">Nu se poate accesa %1$s. Este posibil să fi fost mutat, șters sau deconectat.</string>
     <string name="calendar_backup_error_unsupported">Nu se pot salva fișiere în %1$s. Alege alt dosar.</string>
     <string name="calendar_backup_choose_again">Alege din nou</string>
-    <string name="calendar_backup_pick_refused">KashCal nu poate folosi acest dosar. Alege altul.</string>
-    <string name="calendar_backup_pick_cannot_create">KashCal nu poate crea fișiere în acel dosar. Alege altul.</string>
+    <string name="calendar_backup_pick_refused">ChronCal nu poate folosi acest dosar. Alege altul.</string>
+    <string name="calendar_backup_pick_cannot_create">ChronCal nu poate crea fișiere în acel dosar. Alege altul.</string>
     <string name="calendar_backup_failed_title">Copia de rezervă a calendarelor a eșuat</string>
     <string name="calendar_backup_folder_unnamed">dosarul copiilor de rezervă</string>
     <string name="calendar_backup_alert_unreachable">Nu se poate accesa %1$s. Atinge pentru a-l alege din nou.</string>
     <string name="calendar_backup_alert_unsupported">Nu se pot salva fișiere în %1$s. Atinge pentru a alege alt dosar.</string>
-    <string name="calendar_backup_alert_file_retry">Nu s-a putut salva %1$s. KashCal va reîncerca la următoarea copie de rezervă.</string>
+    <string name="calendar_backup_alert_file_retry">Nu s-a putut salva %1$s. ChronCal va reîncerca la următoarea copie de rezervă.</string>
     <string name="calendar_backup_every_hour">La fiecare oră</string>
     <string name="calendar_backup_every_day">Zilnic</string>
     <plurals name="calendar_backup_every_hours">
@@ -738,12 +735,12 @@
     <string name="calendar_backup_interval_too_short">Alege cel puțin 1 oră.</string>
     <string name="calendar_backup_interval_too_long">Alege cel mult 30 de zile.</string>
     <plurals name="calendar_backup_alert_files_retry">
-        <item quantity="one">Nu s-a putut salva %d calendar. KashCal va reîncerca la următoarea copie de rezervă.</item>
-        <item quantity="few">Nu s-au putut salva %d calendare. KashCal va reîncerca la următoarea copie de rezervă.</item>
-        <item quantity="other">Nu s-au putut salva %d de calendare. KashCal va reîncerca la următoarea copie de rezervă.</item>
+        <item quantity="one">Nu s-a putut salva %d calendar. ChronCal va reîncerca la următoarea copie de rezervă.</item>
+        <item quantity="few">Nu s-au putut salva %d calendare. ChronCal va reîncerca la următoarea copie de rezervă.</item>
+        <item quantity="other">Nu s-au putut salva %d de calendare. ChronCal va reîncerca la următoarea copie de rezervă.</item>
     </plurals>
-    <string name="calendar_backup_notifications_app_off">Notificările sunt dezactivate pentru KashCal, așa că nu te poate anunța dacă o copie de rezervă eșuează.</string>
-    <string name="calendar_backup_notifications_channel_off">Notificările pentru copiile de rezervă sunt dezactivate, așa că KashCal nu te poate anunța dacă o copie de rezervă eșuează.</string>
+    <string name="calendar_backup_notifications_app_off">Notificările sunt dezactivate pentru ChronCal, așa că nu te poate anunța dacă o copie de rezervă eșuează.</string>
+    <string name="calendar_backup_notifications_channel_off">Notificările pentru copiile de rezervă sunt dezactivate, așa că ChronCal nu te poate anunța dacă o copie de rezervă eșuează.</string>
     <string name="calendar_backup_open_settings">Deschide setările</string>
     <string name="calendar_backup_not_now">Nu acum</string>
     <plurals name="calendar_backup_row_calendars_failed">
@@ -782,7 +779,7 @@
     <string name="cd_calendar_notifications_device_info">Despre notificările calendarelor dispozitiv</string>
     <string name="cd_device_calendar_notifications">Notificările calendarelor dispozitiv</string>
     <string name="calendar_notifications_hidden">Ascuns</string>
-    <string name="calendar_notifications_app_off">Notificările pentru KashCal sunt oprite în setările sistemului, așa că niciun calendar nu te poate notifica.</string>
+    <string name="calendar_notifications_app_off">Notificările pentru ChronCal sunt oprite în setările sistemului, așa că niciun calendar nu te poate notifica.</string>
     <string name="calendar_notifications_reminders_off">Mementourile pentru evenimente sunt oprite în setările sistemului, așa că nu se pot afișa mementouri.</string>
     <string name="cd_notifications_off">notificări dezactivate</string>
     <string name="settings_not_set">Nesetat</string>
@@ -862,7 +859,7 @@
     <string name="device_calendars_intro">Din Google, Outlook și alte aplicații de sincronizare de pe acest dispozitiv.</string>
     <string name="device_calendars_show_switch">Activează</string>
     <string name="cd_device_calendars_switch">Activează calendarele dispozitivului</string>
-    <string name="device_calendars_access_off">Accesul la calendar este oprit pentru KashCal.</string>
+    <string name="device_calendars_access_off">Accesul la calendar este oprit pentru ChronCal.</string>
     <string name="device_calendars_pick_hint">Alege calendarele de afișat.</string>
     <string name="device_calendars_empty">Nu s-au găsit calendare.</string>
     <string name="device_calendars_local">Local</string>
@@ -1694,7 +1691,7 @@
     <string name="share_availability_block_separator">", "</string>
     <string name="share_availability_time_range">%1$s – %2$s</string>
     <string name="share_availability_empty">Nu există blocuri libere de cel puțin o oră în intervalul selectat.</string>
-    <string name="share_from_kashcal_footer">Distribuit din KashCal</string>
+    <string name="share_from_kashcal_footer">Distribuit din ChronCal</string>
     <string name="share_availability_chooser_title">Partajează disponibilitatea</string>
     <string name="share_availability_share_failed">Nicio aplicație disponibilă pentru partajare</string>
     <string name="share_availability_window_section">Interval</string>
@@ -1710,7 +1707,7 @@
     <string name="share_as_card_chip_standard">Standard</string>
     <string name="share_as_card_chip_celebration">Sărbătoare</string>
     <string name="share_as_card_send">Trimite</string>
-    <string name="share_as_card_attribution">Creat cu KashCal</string>
+    <string name="share_as_card_attribution">Creat cu ChronCal</string>
     <string name="share_as_card_all_day">Toată ziua</string>
     <string name="share_as_card_chooser_title">Partajează evenimentul</string>
     <string name="share_as_card_share_failed">Cardul nu a putut fi partajat</string>

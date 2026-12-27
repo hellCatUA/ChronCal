@@ -50,7 +50,7 @@ android {
     }
 
     defaultConfig {
-        applicationId = "org.onekash.kashcal"
+        applicationId = "com.hellcatua.chroncal"
         minSdk = 31
         targetSdk = 37
         versionCode = versionProps.getProperty("VERSION_CODE").toInt()

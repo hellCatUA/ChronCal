@@ -50,7 +50,7 @@ object IcsPatcher {
 
     private val parser = ICalParser()
     private val generator = ICalGenerator(
-        prodId = "-//KashCal//KashCal 2.0//EN",
+        prodId = "-//ChronCal//ChronCal 2.0//EN",
         includeAppleExtensions = true
     )
 

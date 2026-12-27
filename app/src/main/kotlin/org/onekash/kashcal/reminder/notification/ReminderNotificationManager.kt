@@ -36,9 +36,9 @@ class ReminderNotificationManager @Inject constructor(
     private val dataStore: KashCalDataStore
 ) {
     companion object {
-        const val ACTION_SNOOZE = "org.onekash.kashcal.SNOOZE_REMINDER"
-        const val ACTION_DISMISS = "org.onekash.kashcal.DISMISS_REMINDER"
-        const val ACTION_SHOW_EVENT = "org.onekash.kashcal.SHOW_REMINDER_EVENT"
+        const val ACTION_SNOOZE = "com.hellcatua.chroncal.SNOOZE_REMINDER"
+        const val ACTION_DISMISS = "com.hellcatua.chroncal.DISMISS_REMINDER"
+        const val ACTION_SHOW_EVENT = "com.hellcatua.chroncal.SHOW_REMINDER_EVENT"
 
         const val EXTRA_REMINDER_ID = "reminder_id"
         const val EXTRA_SNOOZE_DURATION_MINUTES = "snooze_duration_minutes"

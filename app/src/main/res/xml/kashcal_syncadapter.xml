@@ -2,7 +2,7 @@
 <sync-adapter
     xmlns:android="http://schemas.android.com/apk/res/android"
     android:contentAuthority="com.android.calendar"
-    android:accountType="org.onekash.kashcal"
+    android:accountType="com.hellcatua.chroncal"
     android:userVisible="false"
     android:supportsUploading="false"
     android:isAlwaysSyncable="false"

@@ -78,7 +78,7 @@ class YearRecapCardTest {
         composeTestRule.onNodeWithText("busiest month").assertExists()
         composeTestRule.onNodeWithText("97").assertExists()
         composeTestRule.onNodeWithText("days to yourself").assertExists()
-        composeTestRule.onNodeWithText("KashCal").assertExists()
+        composeTestRule.onNodeWithText("ChronCal").assertExists()
     }
 
     @Test

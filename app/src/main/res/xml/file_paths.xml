@@ -9,13 +9,13 @@
     <!--
         Cache directory for temporary ICS exports and debug reports.
         Files here are auto-cleaned by system when storage is low.
-        Path: /data/data/org.onekash.kashcal/cache/shared/
+        Path: /data/data/com.hellcatua.chroncal/cache/shared/
     -->
     <cache-path name="shared_ics" path="shared/" />
 
     <!--
         Internal files directory for persistent exports.
-        Path: /data/data/org.onekash.kashcal/files/exports/
+        Path: /data/data/com.hellcatua.chroncal/files/exports/
     -->
     <files-path name="exports" path="exports/" />
 </paths>

@@ -282,6 +282,15 @@ class OkHttpIcsFetcherRetryTest {
         assertEquals("Should only make 1 request", 1, mockServer.requestCount)
     }
 
+    @Test
+    fun `requests name this app, not KashCal`() = runTest {
+        mockServer.enqueue(MockResponse().setResponseCode(200).setBody(validIcsContent))
+
+        fetcher.fetch(subscription)
+
+        assertEquals("ChronCal/1.0", mockServer.takeRequest().getHeader("User-Agent"))
+    }
+
     // ==================== Every response is closed ====================
 
     private fun withBody(code: Int) = MockResponse().setResponseCode(code).setBody("status $code")

@@ -27,7 +27,7 @@ internal object ShareCardFixtures {
             isAllDay = false,
             isMultiDay = false,
             multiDayRangeText = null,
-            attribution = "Made with KashCal",
+            attribution = "Made with ChronCal",
         )
     }
 
@@ -44,7 +44,7 @@ internal object ShareCardFixtures {
             isAllDay = true,
             isMultiDay = false,
             multiDayRangeText = null,
-            attribution = "Made with KashCal",
+            attribution = "Made with ChronCal",
         )
     }
 
@@ -61,7 +61,7 @@ internal object ShareCardFixtures {
             isAllDay = false,
             isMultiDay = false,
             multiDayRangeText = null,
-            attribution = "Made with KashCal",
+            attribution = "Made with ChronCal",
         )
     }
 }

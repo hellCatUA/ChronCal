@@ -16,7 +16,7 @@ import org.robolectric.annotation.GraphicsMode
  */
 @RunWith(RobolectricTestRunner::class)
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
-@Config(manifest = Config.NONE, sdk = [34], qualifiers = "w360dp-h720dp-mdpi")
+@Config(manifest = Config.NONE, sdk = [34], qualifiers = "w420dp-h720dp-mdpi")
 class ShareCardScreenshotTest {
 
     @Test

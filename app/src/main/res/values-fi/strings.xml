@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">KashCal</string>
+    <string name="app_name">ChronCal</string>
 
     <!-- ==================== Widget ==================== -->
     <string name="widget_name">Päivän ohjelma</string>
@@ -171,7 +171,7 @@
     <string name="settings_theme_light_desc">Aina vaalea</string>
     <string name="settings_theme_dark_desc">Aina tumma</string>
     <string name="settings_accent_color">Korostusväri</string>
-    <string name="settings_accent_color_brand">KashCal-sinivihreä</string>
+    <string name="settings_accent_color_brand">ChronCal-sinivihreä</string>
     <string name="settings_accent_color_dynamic">Automaattinen</string>
     <string name="settings_accent_color_dynamic_desc">Seuraa laitteesi Material You -värejä</string>
     <string name="settings_widgets_section">Widgetit</string>
@@ -185,11 +185,8 @@
     <string name="settings_widget_theme_follow_app_desc">Seuraa sovelluksen vaaleaa tai tummaa ulkoasua</string>
     <string name="settings_app_icon">Sovelluksen kuvake</string>
     <string name="app_icon_default">Oletus</string>
-    <string name="app_icon_supporter">Tukija</string>
-    <string name="app_icon_supporter_calendar">Tukija, nimellä Kalenteri</string>
     <string name="app_icon_todays_date">Tämän päivän päivämäärä</string>
     <string name="app_icon_label_calendar">Kalenteri</string>
-    <string name="app_icon_support_cta">Tue KashCalia</string>
     <string name="app_icon_switch_note">Kuvakkeen vaihtaminen voi käynnistää sovelluksen uudelleen. Ilmoitukset käyttävät aina oletuskuvaketta ja -nimeä.</string>
     <string name="settings_time_format">Aikamuoto</string>
     <string name="settings_start_week_on">Viikko alkaa</string>
@@ -219,7 +216,7 @@
     <string name="debug_report_item_exits">Miksi sovellus sulkeutui äskettäin</string>
     <string name="debug_report_item_exits_detail">Kaatumiset, jumiutumiset, vähäinen muisti</string>
     <string name="debug_report_item_log">Sovelluksen loki</string>
-    <string name="debug_report_item_log_detail">KashCalin omat viestit, kaatumistiedot mukaan lukien</string>
+    <string name="debug_report_item_log_detail">ChronCalin omat viestit, kaatumistiedot mukaan lukien</string>
     <string name="debug_report_item_sync_detail">Viimeaikaiset synkronoinnit enintään 48 tunnin ajalta</string>
     <string name="debug_report_item_pending">Odottavat muutokset</string>
     <string name="debug_report_item_pending_detail">Muokkaukset, joita ei ole vielä lähetetty palvelimellesi</string>
@@ -232,14 +229,14 @@
 
     <!-- ==================== App Lock (Privacy) ==================== -->
     <string name="app_lock_label">Sovelluslukko</string>
-    <string name="settings_app_lock_info">Vaadi laitteen todennus KashCalin avaamiseen.</string>
+    <string name="settings_app_lock_info">Vaadi laitteen todennus ChronCalin avaamiseen.</string>
     <string name="app_lock_veil_locked">Lukittu</string>
     <string name="app_lock_veil_unlock">Avaa lukitus</string>
     <string name="app_lock_veil_footnote">Sormenjälki, kasvot tai näytön lukitus</string>
     <string name="app_lock_prompt_title">Avaa lukitus nähdäksesi tapahtumasi</string>
     <string name="app_lock_enroll_message">Määritä sormenjälki, kasvot tai näytön lukitus järjestelmäasetuksissa käyttääksesi sovelluslukkoa.</string>
     <string name="app_lock_unsupported_message">Tämä laite ei voi käyttää sovelluslukkoa.</string>
-    <string name="app_lock_enabled_message">Sovelluslukko on käytössä. KashCal pyytää sinua tunnistautumaan, kun avaat sen seuraavan kerran.</string>
+    <string name="app_lock_enabled_message">Sovelluslukko on käytössä. ChronCal pyytää sinua tunnistautumaan, kun avaat sen seuraavan kerran.</string>
     <string name="app_lock_disable_prompt_title">Avaa lukitus poistaaksesi sovelluslukon käytöstä</string>
 
     <!-- ==================== Backup &amp; Restore Settings ==================== -->
@@ -248,15 +245,15 @@
     <string name="restore_settings_label">Palauta asetukset</string>
     <string name="restore_settings_subtitle">JSON-varmuuskopiotiedostosta</string>
     <string name="restore_confirm_title">Palautetaanko varmuuskopio?</string>
-    <string name="restore_confirm_from">KashCal %1$s -varmuuskopio, %2$s</string>
+    <string name="restore_confirm_from">ChronCal %1$s -varmuuskopio, %2$s</string>
     <string name="restore_confirm_message_prefs_only">Asetuksesi tuodaan.</string>
     <string name="action_restore">Palauta</string>
     <string name="restore_success_title">Palautus valmis</string>
     <string name="restore_success_message_prefs_only">Asetukset tuotu.</string>
     <string name="restore_success_device_calendars_note">Valitse laitteen kalenterit uudelleen, jos käytät tätä toimintoa.</string>
     <string name="restore_error_title">Palautus epäonnistui</string>
-    <string name="restore_error_version_too_new">Tämä varmuuskopio on luotu uudemmalla KashCal-versiolla. Päivitä KashCal ja yritä uudelleen.</string>
-    <string name="restore_error_malformed_json">Tämä tiedosto ei ole kelvollinen KashCal-varmuuskopio.</string>
+    <string name="restore_error_version_too_new">Tämä varmuuskopio on luotu uudemmalla ChronCal-versiolla. Päivitä ChronCal ja yritä uudelleen.</string>
+    <string name="restore_error_malformed_json">Tämä tiedosto ei ole kelvollinen ChronCal-varmuuskopio.</string>
     <string name="restore_error_invalid_value">Varmuuskopiotiedosto sisältää virheellisiä tietoja, eikä sitä voi palauttaa.</string>
     <string name="restore_error_apply_failure">Varmuuskopion käyttöönotossa tapahtui virhe. Muutoksia ei tallennettu.</string>
     <string name="backup_error_build_failed">Varmuuskopiointi epäonnistui</string>
@@ -337,7 +334,7 @@
     <string name="status_failed_to_parse">⚠ %1$d jäsentäminen epäonnistui</string>
     <string name="status_built_with_love">Tehty rakkaudella</string>
     <string name="status_in_austin">Austin</string>
-    <string name="status_version">KashCal v%1$s</string>
+    <string name="status_version">ChronCal v%1$s</string>
 
     <!-- ==================== Success Messages ==================== -->
     <string name="success_sync_complete">Synkronointi valmis</string>
@@ -376,16 +373,16 @@
     <string name="caldav_error_no_calendars">Tältä palvelimelta ei löytynyt kalentereita.</string>
     <string name="caldav_error_unexpected">Odottamaton virhe. Yritä uudelleen.</string>
     <string name="caldav_error_with_lan_hint">%1$s\n\nJos tämä on palvelin lähiverkossasi, salli lähiverkon käyttö yhteyden muodostamiseksi.</string>
-    <string name="caldav_error_connection_refused_insecure">Palvelin ohjasi yhteyden paikkaan, jonne KashCal ei seuraa (salaamattomaan osoitteeseen tai uudelleenohjaussilmukkaan), joten KashCal pysähtyi ennen salasanasi lähettämistä. Tarkista palvelimen osoite.</string>
+    <string name="caldav_error_connection_refused_insecure">Palvelin ohjasi yhteyden paikkaan, jonne ChronCal ei seuraa (salaamattomaan osoitteeseen tai uudelleenohjaussilmukkaan), joten ChronCal pysähtyi ennen salasanasi lähettämistä. Tarkista palvelimen osoite.</string>
     <string name="caldav_error_sign_in_again_mismatch">Tämä on eri tili. Kirjaudu sisään käyttäjänimellä ja palvelimella, joita tämä tili käyttää.</string>
     <string name="local_network_banner_title">Lähiverkon käyttöoikeus tarvitaan</string>
-    <string name="local_network_banner_body">Tämä palvelin näyttää olevan lähiverkossasi. Salli lähiverkon käyttö, jotta KashCal voi muodostaa siihen yhteyden.</string>
+    <string name="local_network_banner_body">Tämä palvelin näyttää olevan lähiverkossasi. Salli lähiverkon käyttö, jotta ChronCal voi muodostaa siihen yhteyden.</string>
     <string name="local_network_banner_allow">Salli käyttö</string>
     <string name="local_network_banner_dismiss">Ei nyt</string>
     <string name="hub_app_permissions">Sovelluksen käyttöoikeudet</string>
     <string name="status_allowed">Sallittu</string>
     <string name="permission_name_notifications">Ilmoitukset</string>
-    <string name="permission_why_notifications">Jotta KashCal voi muistuttaa sinua tapahtumistasi. Ilman sitä muistutukset pysyvät äänettöminä.</string>
+    <string name="permission_why_notifications">Jotta ChronCal voi muistuttaa sinua tapahtumistasi. Ilman sitä muistutukset pysyvät äänettöminä.</string>
     <string name="permission_name_contacts">Yhteystiedot</string>
     <string name="permission_why_contacts">Ehdottaa vieraita, kun lisäät ihmisiä tapahtumaan, ja näyttää yhteystietojen syntymäpäivät. Yhteystietosi pysyvät laitteessasi.</string>
     <string name="permission_name_calendars">Kalenterit</string>
@@ -412,9 +409,9 @@
     <string name="error_migration_title">Päivitysvirhe</string>
     <string name="error_migration_failed">Sovellustietojen päivittäminen epäonnistui. Asenna sovellus uudelleen.</string>
     <string name="error_permission_notification_title">Ota ilmoitukset käyttöön?</string>
-    <string name="error_permission_notification">KashCal tarvitsee ilmoitusluvan muistuttaakseen tulevista tapahtumista.</string>
+    <string name="error_permission_notification">ChronCal tarvitsee ilmoitusluvan muistuttaakseen tulevista tapahtumista.</string>
     <string name="error_permission_alarm_title">Ota tarkat herätykset käyttöön?</string>
-    <string name="error_permission_alarm">KashCal tarvitsee tarkan hälytysluvan tarkkoihin muistutuksiin.</string>
+    <string name="error_permission_alarm">ChronCal tarvitsee tarkan hälytysluvan tarkkoihin muistutuksiin.</string>
     <string name="error_permission_storage">Tallennuslupa tarvitaan tuontiin/vientiin.</string>
     <string name="error_device_calendar_title">Kalenterivirhe</string>
     <string name="error_device_calendar_write_failed">Laitteen kalenteriin tallentaminen epäonnistui. Yritä uudelleen.</string>
@@ -449,7 +446,7 @@
     <string name="cd_time_entry_keyboard">Syötä tarkka aika</string>
     <string name="time_entry_dialog_title">Syötä aika</string>
     <string name="time_entry_tap_to_edit">Muokkaa napauttamalla</string>
-    <string name="cd_version_info">KashCal versio %1$s</string>
+    <string name="cd_version_info">ChronCal versio %1$s</string>
     <string name="cd_about_setting">Tietoja: %1$s</string>
     <string name="cd_color_slider">Väriliukusäädin, tällä hetkellä %1$s</string>
     <string name="cd_color_slider_state">%1$s, %2$d astetta</string>
@@ -529,7 +526,7 @@
     <string name="help_app_password_step_5">5. Napsauta Luo ja kopioi tänne</string>
 
     <!-- ==================== Notification Permission Dialog ==================== -->
-    <string name="dialog_notification_permission_message">KashCal tarvitsee ilmoitusluvan muistuttaakseen tulevista tapahtumista.</string>
+    <string name="dialog_notification_permission_message">ChronCal tarvitsee ilmoitusluvan muistuttaakseen tulevista tapahtumista.</string>
     <string name="dialog_notification_permission_settings_hint">Voit muuttaa tämän myöhemmin asetuksissa.</string>
 
     <!-- ==================== Accounts Screen ==================== -->
@@ -616,7 +613,7 @@
     <string name="account_detail_discover_calendars">Etsi uusia kalentereita</string>
     <string name="account_detail_change_password">Vaihda salasana</string>
     <string name="account_detail_sign_in_again">Kirjaudu uudelleen</string>
-    <string name="account_detail_sign_in_again_subtitle">KashCalilla ei ole enää tämän tilin salasanaa. Kirjaudu sisään, niin synkronointi jatkuu. Kalenterisi ja tapahtumasi säilyvät.</string>
+    <string name="account_detail_sign_in_again_subtitle">ChronCalilla ei ole enää tämän tilin salasanaa. Kirjaudu sisään, niin synkronointi jatkuu. Kalenterisi ja tapahtumasi säilyvät.</string>
     <string name="account_detail_sign_out">Kirjaudu ulos</string>
     <string name="account_detail_never_synced">Ei koskaan synkronoitu</string>
     <string name="account_detail_last_success">Viimeisin onnistuminen: %1$s</string>
@@ -634,8 +631,8 @@
     <string name="change_password_label_default">Salasana</string>
 
     <!-- ==================== System Account ==================== -->
-    <string name="kashcal_account_label">KashCal</string>
-    <string name="kashcal_contacts_account_label">KashCal Yhteystiedot</string>
+    <string name="kashcal_account_label">ChronCal</string>
+    <string name="kashcal_contacts_account_label">ChronCal Yhteystiedot</string>
 
     <!-- ==================== Settings Screen ==================== -->
     <string name="settings_device_calendars">Laitteen kalenterit</string>
@@ -679,7 +676,7 @@
     <string name="calendar_backup_folder">Kansio</string>
     <string name="calendar_backup_change">Vaihda</string>
     <string name="calendar_backup_frequency">Tiheys</string>
-    <string name="calendar_backup_frequency_info">Varmuuskopiointi voi viivästyä: Android rajoittaa taustatoimintoja, kun puhelin on käyttämättä tai KashCalia ei ole avattu vähään aikaan.</string>
+    <string name="calendar_backup_frequency_info">Varmuuskopiointi voi viivästyä: Android rajoittaa taustatoimintoja, kun puhelin on käyttämättä tai ChronCalia ei ole avattu vähään aikaan.</string>
     <string name="calendar_backup_copies">Säilytettävät kopiot</string>
     <string name="calendar_backup_copies_explained">Jokainen varmuuskopiointi säilyttää edellisen tiedoston päivättynä kopiona. Kun kopioita on tätä määrää enemmän, vanhimmat poistetaan. Uusimmalla tiedostolla on aina kalenterin nimi.</string>
     <string name="calendar_backup_copies_fewer">Säilytä vähemmän kopioita</string>
@@ -703,18 +700,18 @@
     </plurals>
     <string name="calendar_backup_now">Varmuuskopioi nyt</string>
     <string name="calendar_backup_running">Varmuuskopioidaan…</string>
-    <string name="calendar_backup_footer_overwrites">KashCal korvaa nämä tiedostot jokaisessa varmuuskopioinnissa, joten muissa sovelluksissa tehdyt muutokset eivät säily. Voit palauttaa kalenterin valitsemalla ”Tuo tapahtumat tiedostosta”.</string>
+    <string name="calendar_backup_footer_overwrites">ChronCal korvaa nämä tiedostot jokaisessa varmuuskopioinnissa, joten muissa sovelluksissa tehdyt muutokset eivät säily. Voit palauttaa kalenterin valitsemalla ”Tuo tapahtumat tiedostosta”.</string>
     <string name="calendar_backup_off_files_stay">Nykyiset tiedostot jäävät tänne: %1$s.</string>
     <string name="calendar_backup_folder_unreachable">Ei tavoiteta: %1$s. Se on ehkä siirretty, poistettu tai irrotettu.</string>
     <string name="calendar_backup_error_unsupported">Tiedostoja ei voi tallentaa: %1$s. Valitse toinen kansio.</string>
     <string name="calendar_backup_choose_again">Valitse uudelleen</string>
-    <string name="calendar_backup_pick_refused">KashCal ei voi käyttää tätä kansiota. Valitse toinen.</string>
-    <string name="calendar_backup_pick_cannot_create">KashCal ei voi luoda tiedostoja tähän kansioon. Valitse toinen.</string>
+    <string name="calendar_backup_pick_refused">ChronCal ei voi käyttää tätä kansiota. Valitse toinen.</string>
+    <string name="calendar_backup_pick_cannot_create">ChronCal ei voi luoda tiedostoja tähän kansioon. Valitse toinen.</string>
     <string name="calendar_backup_failed_title">Kalenterin varmuuskopiointi epäonnistui</string>
     <string name="calendar_backup_folder_unnamed">varmuuskopiokansio</string>
     <string name="calendar_backup_alert_unreachable">Ei tavoiteta: %1$s. Napauta valitaksesi uudelleen.</string>
     <string name="calendar_backup_alert_unsupported">Tiedostoja ei voi tallentaa: %1$s. Napauta valitaksesi toisen kansion.</string>
-    <string name="calendar_backup_alert_file_retry">Tiedostoa %1$s ei voitu tallentaa. KashCal yrittää uudelleen seuraavassa varmuuskopioinnissa.</string>
+    <string name="calendar_backup_alert_file_retry">Tiedostoa %1$s ei voitu tallentaa. ChronCal yrittää uudelleen seuraavassa varmuuskopioinnissa.</string>
     <string name="calendar_backup_every_hour">Joka tunti</string>
     <string name="calendar_backup_every_day">Joka päivä</string>
     <plurals name="calendar_backup_every_hours">
@@ -730,11 +727,11 @@
     <string name="calendar_backup_interval_too_short">Valitse vähintään 1 tunti.</string>
     <string name="calendar_backup_interval_too_long">Valitse enintään 30 päivää.</string>
     <plurals name="calendar_backup_alert_files_retry">
-        <item quantity="one">%d kalenterin tallennus epäonnistui. KashCal yrittää uudelleen seuraavassa varmuuskopioinnissa.</item>
-        <item quantity="other">%d kalenterin tallennus epäonnistui. KashCal yrittää uudelleen seuraavassa varmuuskopioinnissa.</item>
+        <item quantity="one">%d kalenterin tallennus epäonnistui. ChronCal yrittää uudelleen seuraavassa varmuuskopioinnissa.</item>
+        <item quantity="other">%d kalenterin tallennus epäonnistui. ChronCal yrittää uudelleen seuraavassa varmuuskopioinnissa.</item>
     </plurals>
-    <string name="calendar_backup_notifications_app_off">KashCalin ilmoitukset ovat pois päältä, joten se ei voi ilmoittaa, jos varmuuskopiointi epäonnistuu.</string>
-    <string name="calendar_backup_notifications_channel_off">Varmuuskopioinnin ilmoitukset ovat pois päältä, joten KashCal ei voi ilmoittaa, jos varmuuskopiointi epäonnistuu.</string>
+    <string name="calendar_backup_notifications_app_off">ChronCalin ilmoitukset ovat pois päältä, joten se ei voi ilmoittaa, jos varmuuskopiointi epäonnistuu.</string>
+    <string name="calendar_backup_notifications_channel_off">Varmuuskopioinnin ilmoitukset ovat pois päältä, joten ChronCal ei voi ilmoittaa, jos varmuuskopiointi epäonnistuu.</string>
     <string name="calendar_backup_open_settings">Avaa asetukset</string>
     <string name="calendar_backup_not_now">Ei nyt</string>
     <plurals name="calendar_backup_row_calendars_failed">
@@ -771,7 +768,7 @@
     <string name="cd_calendar_notifications_device_info">Tietoja laitteen kalenterien ilmoituksista</string>
     <string name="cd_device_calendar_notifications">Laitteen kalenterien ilmoitukset</string>
     <string name="calendar_notifications_hidden">Piilotettu</string>
-    <string name="calendar_notifications_app_off">Sovelluksen KashCal ilmoitukset ovat pois päältä järjestelmäasetuksissa, joten mikään kalenteri ei voi ilmoittaa sinulle.</string>
+    <string name="calendar_notifications_app_off">Sovelluksen ChronCal ilmoitukset ovat pois päältä järjestelmäasetuksissa, joten mikään kalenteri ei voi ilmoittaa sinulle.</string>
     <string name="calendar_notifications_reminders_off">Tapahtumamuistutukset ovat pois päältä järjestelmäasetuksissa, joten muistutuksia ei näytetä.</string>
     <string name="cd_notifications_off">ilmoitukset pois päältä</string>
     <string name="settings_not_set">Ei asetettu</string>
@@ -851,7 +848,7 @@
     <string name="device_calendars_intro">Googlesta, Outlookista ja muista synkronointisovelluksista tällä laitteella.</string>
     <string name="device_calendars_show_switch">Ota käyttöön</string>
     <string name="cd_device_calendars_switch">Ota käyttöön laitteen kalenterit</string>
-    <string name="device_calendars_access_off">Sovelluksen KashCal kalenterin käyttöoikeus on pois päältä.</string>
+    <string name="device_calendars_access_off">Sovelluksen ChronCal kalenterin käyttöoikeus on pois päältä.</string>
     <string name="device_calendars_pick_hint">Valitse näytettävät kalenterit.</string>
     <string name="device_calendars_empty">Kalentereita ei löytynyt.</string>
     <string name="device_calendars_local">Paikallinen</string>
@@ -1613,7 +1610,7 @@
     <string name="share_availability_block_separator">", "</string>
     <string name="share_availability_time_range">%1$s – %2$s</string>
     <string name="share_availability_empty">Valitulla aikavälillä ei ole vähintään tunnin pituisia vapaita lohkoja.</string>
-    <string name="share_from_kashcal_footer">Jaettu KashCal-sovelluksesta</string>
+    <string name="share_from_kashcal_footer">Jaettu ChronCal-sovelluksesta</string>
     <string name="share_availability_chooser_title">Jaa saatavuus</string>
     <string name="share_availability_share_failed">Ei jakamiseen sopivaa sovellusta</string>
     <string name="share_availability_window_section">Ikkuna</string>
@@ -1628,7 +1625,7 @@
     <string name="share_as_card_chip_standard">Tavallinen</string>
     <string name="share_as_card_chip_celebration">Juhla</string>
     <string name="share_as_card_send">Lähetä</string>
-    <string name="share_as_card_attribution">Tehty KashCal-sovelluksella</string>
+    <string name="share_as_card_attribution">Tehty ChronCal-sovelluksella</string>
     <string name="share_as_card_all_day">Koko päivä</string>
     <string name="share_as_card_chooser_title">Jaa tapahtuma</string>
     <string name="share_as_card_share_failed">Korttia ei voitu jakaa</string>

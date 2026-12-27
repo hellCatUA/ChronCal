@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">KashCal</string>
+    <string name="app_name">ChronCal</string>
 
     <!-- ==================== Widget ==================== -->
     <string name="widget_name">Agenda van vandaag</string>
@@ -171,7 +171,7 @@
     <string name="settings_theme_light_desc">Altijd licht</string>
     <string name="settings_theme_dark_desc">Altijd donker</string>
     <string name="settings_accent_color">Accentkleur</string>
-    <string name="settings_accent_color_brand">KashCal Turquoise</string>
+    <string name="settings_accent_color_brand">ChronCal Turquoise</string>
     <string name="settings_accent_color_dynamic">Automatisch</string>
     <string name="settings_accent_color_dynamic_desc">Volg de Material You-kleuren van je apparaat</string>
     <string name="settings_widgets_section">Widgets</string>
@@ -185,11 +185,8 @@
     <string name="settings_widget_theme_follow_app_desc">De lichte of donkere weergave van de app overnemen</string>
     <string name="settings_app_icon">App-pictogram</string>
     <string name="app_icon_default">Standaard</string>
-    <string name="app_icon_supporter">Donateur</string>
-    <string name="app_icon_supporter_calendar">Donateur, genaamd Agenda</string>
     <string name="app_icon_todays_date">Datum van vandaag</string>
     <string name="app_icon_label_calendar">Agenda</string>
-    <string name="app_icon_support_cta">Steun KashCal</string>
     <string name="app_icon_switch_note">Het wijzigen van het pictogram kan de app opnieuw starten. Meldingen gebruiken altijd het standaardpictogram en de standaardnaam.</string>
     <string name="settings_time_format">Tijdnotatie</string>
     <string name="settings_start_week_on">Week begint op</string>
@@ -219,7 +216,7 @@
     <string name="debug_report_item_exits">Waarom de app onlangs werd afgesloten</string>
     <string name="debug_report_item_exits_detail">Crashes, vastlopers, weinig geheugen</string>
     <string name="debug_report_item_log">App-logboek</string>
-    <string name="debug_report_item_log_detail">KashCals eigen berichten, inclusief crashgegevens</string>
+    <string name="debug_report_item_log_detail">ChronCals eigen berichten, inclusief crashgegevens</string>
     <string name="debug_report_item_sync_detail">Recente synchronisaties, tot 48 uur terug</string>
     <string name="debug_report_item_pending">Wachtende wijzigingen</string>
     <string name="debug_report_item_pending_detail">Wijzigingen die nog niet naar je server zijn verzonden</string>
@@ -232,14 +229,14 @@
 
     <!-- ==================== App Lock (Privacy) ==================== -->
     <string name="app_lock_label">App-vergrendeling</string>
-    <string name="settings_app_lock_info">Vereist apparaatverificatie om KashCal te openen.</string>
+    <string name="settings_app_lock_info">Vereist apparaatverificatie om ChronCal te openen.</string>
     <string name="app_lock_veil_locked">Vergrendeld</string>
     <string name="app_lock_veil_unlock">Ontgrendelen</string>
     <string name="app_lock_veil_footnote">Vingerafdruk, gezicht of schermvergrendeling</string>
     <string name="app_lock_prompt_title">Ontgrendel om je afspraken te zien</string>
     <string name="app_lock_enroll_message">Stel in de systeeminstellingen een vingerafdruk, gezicht of schermvergrendeling in om App-vergrendeling te gebruiken.</string>
     <string name="app_lock_unsupported_message">Dit apparaat kan App-vergrendeling niet gebruiken.</string>
-    <string name="app_lock_enabled_message">App-vergrendeling staat aan. KashCal vraagt je de volgende keer om te verifiëren wanneer je de app opent.</string>
+    <string name="app_lock_enabled_message">App-vergrendeling staat aan. ChronCal vraagt je de volgende keer om te verifiëren wanneer je de app opent.</string>
     <string name="app_lock_disable_prompt_title">Ontgrendel om App-vergrendeling uit te zetten</string>
 
     <!-- ==================== Backup &amp; Restore Settings ==================== -->
@@ -248,15 +245,15 @@
     <string name="restore_settings_label">Instellingen herstellen</string>
     <string name="restore_settings_subtitle">Uit een JSON-back-upbestand</string>
     <string name="restore_confirm_title">Back-up herstellen?</string>
-    <string name="restore_confirm_from">Back-up van KashCal %1$s, %2$s</string>
+    <string name="restore_confirm_from">Back-up van ChronCal %1$s, %2$s</string>
     <string name="restore_confirm_message_prefs_only">Je voorkeuren worden geïmporteerd.</string>
     <string name="action_restore">Herstellen</string>
     <string name="restore_success_title">Herstel voltooid</string>
     <string name="restore_success_message_prefs_only">Voorkeuren geïmporteerd.</string>
     <string name="restore_success_device_calendars_note">Selecteer je apparaatagenda\'s opnieuw als je die functie gebruikt.</string>
     <string name="restore_error_title">Herstel mislukt</string>
-    <string name="restore_error_version_too_new">Deze back-up is gemaakt met een nieuwere versie van KashCal. Werk KashCal bij en probeer het opnieuw.</string>
-    <string name="restore_error_malformed_json">Dit bestand is geen geldige KashCal-back-up.</string>
+    <string name="restore_error_version_too_new">Deze back-up is gemaakt met een nieuwere versie van ChronCal. Werk ChronCal bij en probeer het opnieuw.</string>
+    <string name="restore_error_malformed_json">Dit bestand is geen geldige ChronCal-back-up.</string>
     <string name="restore_error_invalid_value">Dit back-upbestand bevat ongeldige gegevens en kan niet worden hersteld.</string>
     <string name="restore_error_apply_failure">Er ging iets mis bij het toepassen van de back-up. Er zijn geen wijzigingen opgeslagen.</string>
     <string name="backup_error_build_failed">Back-up mislukt</string>
@@ -337,7 +334,7 @@
     <string name="status_failed_to_parse">⚠ %1$d kon niet verwerkt worden</string>
     <string name="status_built_with_love">Gemaakt met liefde</string>
     <string name="status_in_austin">in Austin</string>
-    <string name="status_version">KashCal v%1$s</string>
+    <string name="status_version">ChronCal v%1$s</string>
 
     <!-- ==================== Success Messages ==================== -->
     <string name="success_sync_complete">Synchronisatie voltooid</string>
@@ -376,16 +373,16 @@
     <string name="caldav_error_no_calendars">Geen agenda\'s gevonden op deze server.</string>
     <string name="caldav_error_unexpected">Onverwachte fout. Probeer het opnieuw.</string>
     <string name="caldav_error_with_lan_hint">%1$s\n\nAls dit een server op je lokale netwerk is, sta dan toegang tot het lokale netwerk toe om verbinding te maken.</string>
-    <string name="caldav_error_connection_refused_insecure">De server stuurde de verbinding door naar een plek waar KashCal niet naartoe gaat (een onversleuteld adres of een doorstuurlus), dus KashCal is gestopt voordat je wachtwoord werd verzonden. Controleer het serveradres.</string>
+    <string name="caldav_error_connection_refused_insecure">De server stuurde de verbinding door naar een plek waar ChronCal niet naartoe gaat (een onversleuteld adres of een doorstuurlus), dus ChronCal is gestopt voordat je wachtwoord werd verzonden. Controleer het serveradres.</string>
     <string name="caldav_error_sign_in_again_mismatch">Dit is een ander account. Log in met de gebruikersnaam en server die dit account gebruikt.</string>
     <string name="local_network_banner_title">Toegang tot lokaal netwerk nodig</string>
-    <string name="local_network_banner_body">Deze server lijkt op je lokale netwerk te staan. Sta toegang tot het lokale netwerk toe zodat KashCal er verbinding mee kan maken.</string>
+    <string name="local_network_banner_body">Deze server lijkt op je lokale netwerk te staan. Sta toegang tot het lokale netwerk toe zodat ChronCal er verbinding mee kan maken.</string>
     <string name="local_network_banner_allow">Toegang toestaan</string>
     <string name="local_network_banner_dismiss">Niet nu</string>
     <string name="hub_app_permissions">App-machtigingen</string>
     <string name="status_allowed">Toegestaan</string>
     <string name="permission_name_notifications">Meldingen</string>
-    <string name="permission_why_notifications">Zodat KashCal je aan je afspraken kan herinneren. Zonder deze blijven herinneringen stil.</string>
+    <string name="permission_why_notifications">Zodat ChronCal je aan je afspraken kan herinneren. Zonder deze blijven herinneringen stil.</string>
     <string name="permission_name_contacts">Contacten</string>
     <string name="permission_why_contacts">Stelt gasten voor terwijl je mensen aan een afspraak toevoegt, en toont verjaardagen van contacten. Je contacten blijven op je apparaat.</string>
     <string name="permission_name_calendars">Agenda\'s</string>
@@ -412,9 +409,9 @@
     <string name="error_migration_title">Updatefout</string>
     <string name="error_migration_failed">App-gegevens bijwerken mislukt. Installeer de app opnieuw.</string>
     <string name="error_permission_notification_title">Meldingen inschakelen?</string>
-    <string name="error_permission_notification">KashCal heeft toestemming nodig voor meldingen om je te herinneren aan komende afspraken.</string>
+    <string name="error_permission_notification">ChronCal heeft toestemming nodig voor meldingen om je te herinneren aan komende afspraken.</string>
     <string name="error_permission_alarm_title">Exacte alarmen inschakelen?</string>
-    <string name="error_permission_alarm">KashCal heeft toestemming nodig voor exacte alarmen voor nauwkeurige herinneringen.</string>
+    <string name="error_permission_alarm">ChronCal heeft toestemming nodig voor exacte alarmen voor nauwkeurige herinneringen.</string>
     <string name="error_permission_storage">Opslagtoestemming vereist voor importeren/exporteren.</string>
     <string name="error_device_calendar_title">Agendafout</string>
     <string name="error_device_calendar_write_failed">Opslaan naar apparaatagenda mislukt. Probeer het opnieuw.</string>
@@ -449,7 +446,7 @@
     <string name="cd_time_entry_keyboard">Exacte tijd invoeren</string>
     <string name="time_entry_dialog_title">Tijd invoeren</string>
     <string name="time_entry_tap_to_edit">Tik om te bewerken</string>
-    <string name="cd_version_info">KashCal versie %1$s</string>
+    <string name="cd_version_info">ChronCal versie %1$s</string>
     <string name="cd_about_setting">Over %1$s</string>
     <string name="cd_color_slider">Kleurschuif, momenteel %1$s</string>
     <string name="cd_color_slider_state">%1$s, %2$d graden</string>
@@ -528,7 +525,7 @@
     <string name="help_app_password_step_5">5. Klik op Genereren en kopieer het hier</string>
 
     <!-- ==================== Notification Permission Dialog ==================== -->
-    <string name="dialog_notification_permission_message">KashCal heeft meldingstoestemming nodig om je te herinneren aan komende afspraken.</string>
+    <string name="dialog_notification_permission_message">ChronCal heeft meldingstoestemming nodig om je te herinneren aan komende afspraken.</string>
     <string name="dialog_notification_permission_settings_hint">Je kunt dit later wijzigen in Instellingen.</string>
 
     <!-- ==================== Accounts Screen ==================== -->
@@ -615,7 +612,7 @@
     <string name="account_detail_discover_calendars">Nieuwe agenda\'s ontdekken</string>
     <string name="account_detail_change_password">Wachtwoord wijzigen</string>
     <string name="account_detail_sign_in_again">Opnieuw inloggen</string>
-    <string name="account_detail_sign_in_again_subtitle">KashCal heeft het wachtwoord van dit account niet meer. Log in om weer te synchroniseren. Je agenda\'s en afspraken blijven bewaard.</string>
+    <string name="account_detail_sign_in_again_subtitle">ChronCal heeft het wachtwoord van dit account niet meer. Log in om weer te synchroniseren. Je agenda\'s en afspraken blijven bewaard.</string>
     <string name="account_detail_sign_out">Uitloggen</string>
     <string name="account_detail_never_synced">Nooit gesynchroniseerd</string>
     <string name="account_detail_last_success">Laatst geslaagd: %1$s</string>
@@ -633,8 +630,8 @@
     <string name="change_password_label_default">Wachtwoord</string>
 
     <!-- ==================== System Account ==================== -->
-    <string name="kashcal_account_label">KashCal</string>
-    <string name="kashcal_contacts_account_label">KashCal Contacten</string>
+    <string name="kashcal_account_label">ChronCal</string>
+    <string name="kashcal_contacts_account_label">ChronCal Contacten</string>
 
     <!-- ==================== Settings Screen ==================== -->
     <string name="settings_device_calendars">Apparaatagenda\'s</string>
@@ -678,7 +675,7 @@
     <string name="calendar_backup_folder">Map</string>
     <string name="calendar_backup_change">Wijzigen</string>
     <string name="calendar_backup_frequency">Frequentie</string>
-    <string name="calendar_backup_frequency_info">Back-ups kunnen later plaatsvinden: Android houdt achtergrondtaken tegen als de telefoon inactief is of KashCal een tijd niet is geopend.</string>
+    <string name="calendar_backup_frequency_info">Back-ups kunnen later plaatsvinden: Android houdt achtergrondtaken tegen als de telefoon inactief is of ChronCal een tijd niet is geopend.</string>
     <string name="calendar_backup_copies">Te bewaren kopieën</string>
     <string name="calendar_backup_copies_explained">Bij elke back-up blijft het vorige bestand bewaard als kopie met datum. Zijn er meer dan dit aantal, dan worden de oudste verwijderd. Het nieuwste bestand heeft altijd de naam van de agenda.</string>
     <string name="calendar_backup_copies_fewer">Minder kopieën bewaren</string>
@@ -702,18 +699,18 @@
     </plurals>
     <string name="calendar_backup_now">Nu back-uppen</string>
     <string name="calendar_backup_running">Back-up maken…</string>
-    <string name="calendar_backup_footer_overwrites">KashCal overschrijft deze bestanden bij elke back-up, dus wijzigingen die je in andere apps maakt blijven niet behouden. Gebruik ‘Afspraken uit bestand importeren’ om een agenda te herstellen.</string>
+    <string name="calendar_backup_footer_overwrites">ChronCal overschrijft deze bestanden bij elke back-up, dus wijzigingen die je in andere apps maakt blijven niet behouden. Gebruik ‘Afspraken uit bestand importeren’ om een agenda te herstellen.</string>
     <string name="calendar_backup_off_files_stay">Bestaande bestanden blijven in %1$s.</string>
     <string name="calendar_backup_folder_unreachable">Kan %1$s niet bereiken. De map is mogelijk verplaatst, verwijderd of losgekoppeld.</string>
     <string name="calendar_backup_error_unsupported">Kan geen bestanden opslaan in %1$s. Kies een andere map.</string>
     <string name="calendar_backup_choose_again">Opnieuw kiezen</string>
-    <string name="calendar_backup_pick_refused">KashCal kan die map niet gebruiken. Kies een andere.</string>
-    <string name="calendar_backup_pick_cannot_create">KashCal kan geen bestanden maken in die map. Kies een andere.</string>
+    <string name="calendar_backup_pick_refused">ChronCal kan die map niet gebruiken. Kies een andere.</string>
+    <string name="calendar_backup_pick_cannot_create">ChronCal kan geen bestanden maken in die map. Kies een andere.</string>
     <string name="calendar_backup_failed_title">Agenda-back-up mislukt</string>
     <string name="calendar_backup_folder_unnamed">de back-upmap</string>
     <string name="calendar_backup_alert_unreachable">Kan %1$s niet bereiken. Tik om de map opnieuw te kiezen.</string>
     <string name="calendar_backup_alert_unsupported">Kan geen bestanden opslaan in %1$s. Tik om een andere map te kiezen.</string>
-    <string name="calendar_backup_alert_file_retry">Kan %1$s niet opslaan. KashCal probeert het opnieuw bij de volgende back-up.</string>
+    <string name="calendar_backup_alert_file_retry">Kan %1$s niet opslaan. ChronCal probeert het opnieuw bij de volgende back-up.</string>
     <string name="calendar_backup_every_hour">Elk uur</string>
     <string name="calendar_backup_every_day">Elke dag</string>
     <plurals name="calendar_backup_every_hours">
@@ -729,11 +726,11 @@
     <string name="calendar_backup_interval_too_short">Kies minstens 1 uur.</string>
     <string name="calendar_backup_interval_too_long">Kies 30 dagen of minder.</string>
     <plurals name="calendar_backup_alert_files_retry">
-        <item quantity="one">Kan %d agenda niet opslaan. KashCal probeert het opnieuw bij de volgende back-up.</item>
-        <item quantity="other">Kan %d agenda\'s niet opslaan. KashCal probeert het opnieuw bij de volgende back-up.</item>
+        <item quantity="one">Kan %d agenda niet opslaan. ChronCal probeert het opnieuw bij de volgende back-up.</item>
+        <item quantity="other">Kan %d agenda\'s niet opslaan. ChronCal probeert het opnieuw bij de volgende back-up.</item>
     </plurals>
-    <string name="calendar_backup_notifications_app_off">Meldingen staan uit voor KashCal, dus KashCal kan je niet laten weten als een back-up mislukt.</string>
-    <string name="calendar_backup_notifications_channel_off">Back-upmeldingen staan uit, dus KashCal kan je niet laten weten als een back-up mislukt.</string>
+    <string name="calendar_backup_notifications_app_off">Meldingen staan uit voor ChronCal, dus ChronCal kan je niet laten weten als een back-up mislukt.</string>
+    <string name="calendar_backup_notifications_channel_off">Back-upmeldingen staan uit, dus ChronCal kan je niet laten weten als een back-up mislukt.</string>
     <string name="calendar_backup_open_settings">Instellingen openen</string>
     <string name="calendar_backup_not_now">Niet nu</string>
     <plurals name="calendar_backup_row_calendars_failed">
@@ -770,7 +767,7 @@
     <string name="cd_calendar_notifications_device_info">Over meldingen van apparaatagenda\'s</string>
     <string name="cd_device_calendar_notifications">Meldingen van apparaatagenda\'s</string>
     <string name="calendar_notifications_hidden">Verborgen</string>
-    <string name="calendar_notifications_app_off">Meldingen voor KashCal staan uit in de systeeminstellingen, dus geen enkele agenda kan je een melding sturen.</string>
+    <string name="calendar_notifications_app_off">Meldingen voor ChronCal staan uit in de systeeminstellingen, dus geen enkele agenda kan je een melding sturen.</string>
     <string name="calendar_notifications_reminders_off">Afspraakherinneringen staan uit in de systeeminstellingen, dus er kunnen geen herinneringen verschijnen.</string>
     <string name="cd_notifications_off">meldingen uit</string>
     <string name="settings_not_set">Niet ingesteld</string>
@@ -850,7 +847,7 @@
     <string name="device_calendars_intro">Van Google, Outlook en andere sync-apps op dit apparaat.</string>
     <string name="device_calendars_show_switch">Inschakelen</string>
     <string name="cd_device_calendars_switch">Apparaatagenda\'s inschakelen</string>
-    <string name="device_calendars_access_off">Agendatoegang staat uit voor KashCal.</string>
+    <string name="device_calendars_access_off">Agendatoegang staat uit voor ChronCal.</string>
     <string name="device_calendars_pick_hint">Kies agenda\'s om te tonen.</string>
     <string name="device_calendars_empty">Geen agenda\'s gevonden.</string>
     <string name="device_calendars_local">Lokaal</string>
@@ -1612,7 +1609,7 @@
     <string name="share_availability_block_separator">", "</string>
     <string name="share_availability_time_range">%1$s – %2$s</string>
     <string name="share_availability_empty">Geen vrije blokken van ten minste een uur in het geselecteerde bereik.</string>
-    <string name="share_from_kashcal_footer">Gedeeld vanuit KashCal</string>
+    <string name="share_from_kashcal_footer">Gedeeld vanuit ChronCal</string>
     <string name="share_availability_chooser_title">Beschikbaarheid delen</string>
     <string name="share_availability_share_failed">Geen app beschikbaar om te delen</string>
     <string name="share_availability_window_section">Periode</string>
@@ -1627,7 +1624,7 @@
     <string name="share_as_card_chip_standard">Standaard</string>
     <string name="share_as_card_chip_celebration">Feest</string>
     <string name="share_as_card_send">Verzenden</string>
-    <string name="share_as_card_attribution">Gemaakt met KashCal</string>
+    <string name="share_as_card_attribution">Gemaakt met ChronCal</string>
     <string name="share_as_card_all_day">Hele dag</string>
     <string name="share_as_card_chooser_title">Afspraak delen</string>
     <string name="share_as_card_share_failed">Kan kaart niet delen</string>

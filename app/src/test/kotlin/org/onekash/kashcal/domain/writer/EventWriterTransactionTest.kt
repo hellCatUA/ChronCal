@@ -343,11 +343,11 @@ class EventWriterTransactionTest {
             isLocal = false
         )
 
-        // The writer generates `<uuid>@kashcal.onekash.org`; this checks the two-part shape.
+        // The writer generates `<uuid>@com.hellcatua.chroncal`; this checks the two-part shape.
         assertTrue("UID should contain @", event.uid.contains("@"))
         val parts = event.uid.split("@")
         assertEquals("UID should have two parts", 2, parts.size)
-        assertTrue("Domain part should be kashcal", parts[1].contains("kashcal"))
+        assertEquals("com.hellcatua.chroncal", parts[1])
     }
 
     // ==================== Helper Methods ====================

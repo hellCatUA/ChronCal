@@ -20,7 +20,7 @@ dependencyResolutionManagement {
     }
 }
 
-rootProject.name = "KashCal"
+rootProject.name = "ChronCal"
 include(":app")
 include(":icaldav-core")
 include(":vcard-core")

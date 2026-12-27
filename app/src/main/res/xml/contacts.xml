@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
-    Contacts edit-schema for the org.onekash.kashcal.contacts account type.
+    Contacts edit-schema for the com.hellcatua.chroncal.contacts account type.
 
     Declaring this (referenced from the sync-adapter service via the
     android.provider.CONTACTS_STRUCTURE meta-data) is what makes the account type a

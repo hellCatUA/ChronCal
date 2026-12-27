@@ -115,7 +115,7 @@ class DebugReportExporterTest {
     }
 
     private fun reportFiles(): List<File> =
-        sharedDir.listFiles()?.filter { it.name.startsWith("kashcal-debug-report-") }.orEmpty()
+        sharedDir.listFiles()?.filter { it.name.startsWith("chroncal-debug-report-") }.orEmpty()
 
     private fun session(
         calendarName: String = "Work",
@@ -152,20 +152,20 @@ class DebugReportExporterTest {
         val uri = exporter.export().getOrThrow()
 
         val file = reportFiles().single()
-        assertEquals("kashcal-debug-report-20261022-1403.txt", file.name)
+        assertEquals("chroncal-debug-report-20261022-1403.txt", file.name)
         assertEquals(Uri.fromFile(file), uri)
     }
 
     @Test
     fun `export deletes earlier reports and leaves ICS exports alone`() = runBlocking {
         sharedDir.mkdirs()
-        File(sharedDir, "kashcal-debug-report-20200101-0000.txt").writeText("old")
+        File(sharedDir, "chroncal-debug-report-20200101-0000.txt").writeText("old")
         val ics = File(sharedDir, "Work_20200101.ics").apply { writeText("BEGIN:VCALENDAR") }
 
         exporter.export().getOrThrow()
         exporter.export().getOrThrow()
 
-        assertEquals(listOf("kashcal-debug-report-20261022-1403.txt"), reportFiles().map { it.name })
+        assertEquals(listOf("chroncal-debug-report-20261022-1403.txt"), reportFiles().map { it.name })
         assertTrue(ics.exists())
     }
 
@@ -175,7 +175,7 @@ class DebugReportExporterTest {
     fun `sections appear in order`() {
         val text = exportText()
         val headers = listOf(
-            "KashCal debug report",
+            "ChronCal debug report",
             "== Why the app closed recently ==",
             "== Setup ==",
             "== Waiting changes ==",

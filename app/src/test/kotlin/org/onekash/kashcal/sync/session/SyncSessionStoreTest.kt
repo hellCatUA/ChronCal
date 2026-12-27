@@ -185,7 +185,7 @@ class SyncSessionStoreTest {
         store.add(createSession(calendarName = "Work"))
 
         val text = store.getExportText()
-        assertTrue(text.contains("KashCal Sync History"))
+        assertTrue(text.contains("ChronCal Sync History"))
     }
 
     @Test

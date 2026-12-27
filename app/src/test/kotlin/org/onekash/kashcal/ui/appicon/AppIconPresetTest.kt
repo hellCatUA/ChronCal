@@ -1,7 +1,6 @@
 package org.onekash.kashcal.ui.appicon
 
 import org.junit.Assert.assertEquals
-import org.junit.Assert.assertNotEquals
 import org.junit.Assert.assertTrue
 import org.junit.Test
 import java.time.LocalDate
@@ -30,7 +29,7 @@ class AppIconPresetTest {
     }
 
     @Test
-    fun `the date icon previews today's number and static icons their own artwork`() {
+    fun `the date icon previews today's number and the default icon its own artwork`() {
         sampleDays.forEach { day ->
             assertEquals(
                 DayIcons.foregroundFor(day.dayOfMonth),
@@ -41,26 +40,12 @@ class AppIconPresetTest {
             org.onekash.kashcal.R.mipmap.ic_launcher_foreground,
             AppIconPreset.DEFAULT.previewForegroundFor(sampleDays[0]),
         )
-        assertEquals(
-            org.onekash.kashcal.R.mipmap.ic_launcher_supporter_foreground,
-            AppIconPreset.SUPPORTER.previewForegroundFor(sampleDays[0]),
-        )
-        assertEquals(
-            org.onekash.kashcal.R.mipmap.ic_launcher_kash_foreground,
-            AppIconPreset.KASH.previewForegroundFor(sampleDays[0]),
-        )
     }
 
     @Test
-    fun `static presets resolve to their own fixed alias on any date`() {
-        val expected = mapOf(
-            AppIconPreset.DEFAULT to ".MainActivityDefault",
-            AppIconPreset.KASH to ".MainActivityKash",
-            AppIconPreset.SUPPORTER to ".MainActivitySupporter",
-            AppIconPreset.SUPPORTER_CALENDAR to ".MainActivitySupporterCalendar",
-        )
-        expected.forEach { (preset, suffix) ->
-            sampleDays.forEach { day -> assertEquals(suffix, preset.aliasSuffixFor(day)) }
+    fun `the default preset resolves to its own fixed alias on any date`() {
+        sampleDays.forEach { day ->
+            assertEquals(".MainActivityDefault", AppIconPreset.DEFAULT.aliasSuffixFor(day))
         }
     }
 
@@ -75,25 +60,11 @@ class AppIconPresetTest {
     }
 
     @Test
-    fun `the alias list holds the four static aliases and one per day, all distinct`() {
-        assertEquals(35, LauncherAliases.ALL.size)
-        assertEquals(35, LauncherAliases.ALL.toSet().size)
+    fun `the alias list holds the default alias and one per day, all distinct`() {
+        assertEquals(32, LauncherAliases.ALL.size)
+        assertEquals(32, LauncherAliases.ALL.toSet().size)
         assertTrue(LauncherAliases.ALL.containsAll((1..31).map { ".MainActivityDay$it" }))
         assertTrue(LauncherAliases.ALL.contains(".MainActivityDefault"))
-    }
-
-    @Test
-    fun `the two supporter variants share one icon but differ in label`() {
-        assertEquals(
-            "supporter variants share the same preview icon",
-            AppIconPreset.SUPPORTER.previewForegroundFor(sampleDays[0]),
-            AppIconPreset.SUPPORTER_CALENDAR.previewForegroundFor(sampleDays[0]),
-        )
-        assertNotEquals(
-            "supporter variants differ in picker label",
-            AppIconPreset.SUPPORTER.labelRes,
-            AppIconPreset.SUPPORTER_CALENDAR.labelRes,
-        )
     }
 
     @Test

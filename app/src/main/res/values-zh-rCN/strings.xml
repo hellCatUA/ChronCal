@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">开序历</string>
+    <string name="app_name">ChronCal</string>
 
     <!-- ==================== Widget ==================== -->
     <string name="widget_name">今日日程</string>
@@ -171,7 +171,7 @@
     <string name="settings_theme_light_desc">始终浅色</string>
     <string name="settings_theme_dark_desc">始终深色</string>
     <string name="settings_accent_color">强调色</string>
-    <string name="settings_accent_color_brand">开序历青色</string>
+    <string name="settings_accent_color_brand">ChronCal 青色</string>
     <string name="settings_accent_color_dynamic">自动</string>
     <string name="settings_accent_color_dynamic_desc">跟随设备的 Material You 配色</string>
     <string name="settings_widgets_section">小部件</string>
@@ -185,11 +185,8 @@
     <string name="settings_widget_theme_follow_app_desc">匹配应用的浅色或深色外观</string>
     <string name="settings_app_icon">应用图标</string>
     <string name="app_icon_default">默认</string>
-    <string name="app_icon_supporter">支持者</string>
-    <string name="app_icon_supporter_calendar">支持者（标为“日历”）</string>
     <string name="app_icon_todays_date">今天的日期</string>
     <string name="app_icon_label_calendar">日历</string>
-    <string name="app_icon_support_cta">支持开序历</string>
     <string name="app_icon_switch_note">更改图标可能会重启应用。通知始终使用默认图标和名称。</string>
     <string name="settings_time_format">时间格式</string>
     <string name="settings_start_week_on">每周开始于</string>
@@ -219,7 +216,7 @@
     <string name="debug_report_item_exits">应用最近关闭的原因</string>
     <string name="debug_report_item_exits_detail">崩溃、无响应、内存不足</string>
     <string name="debug_report_item_log">应用日志</string>
-    <string name="debug_report_item_log_detail">KashCal 自身的消息，包括崩溃详情</string>
+    <string name="debug_report_item_log_detail">ChronCal 自身的消息，包括崩溃详情</string>
     <string name="debug_report_item_sync_detail">最近的同步，最多回溯 48 小时</string>
     <string name="debug_report_item_pending">待发送的更改</string>
     <string name="debug_report_item_pending_detail">尚未发送到服务器的编辑</string>
@@ -232,14 +229,14 @@
 
     <!-- ==================== App Lock (Privacy) ==================== -->
     <string name="app_lock_label">应用锁</string>
-    <string name="settings_app_lock_info">打开开序历需要进行设备身份验证。</string>
+    <string name="settings_app_lock_info">打开 ChronCal 需要进行设备身份验证。</string>
     <string name="app_lock_veil_locked">已锁定</string>
     <string name="app_lock_veil_unlock">解锁</string>
     <string name="app_lock_veil_footnote">指纹、面容或屏幕锁</string>
     <string name="app_lock_prompt_title">解锁以查看你的活动</string>
     <string name="app_lock_enroll_message">请在系统设置中设置指纹、面容或屏幕锁，以使用应用锁。</string>
     <string name="app_lock_unsupported_message">此设备无法使用应用锁。</string>
-    <string name="app_lock_enabled_message">应用锁已开启。下次打开开序历时会要求你验证身份。</string>
+    <string name="app_lock_enabled_message">应用锁已开启。下次打开 ChronCal 时会要求你验证身份。</string>
     <string name="app_lock_disable_prompt_title">解锁以关闭应用锁</string>
 
     <!-- ==================== Backup &amp; Restore Settings ==================== -->
@@ -248,15 +245,15 @@
     <string name="restore_settings_label">恢复设置</string>
     <string name="restore_settings_subtitle">来自 JSON 备份文件</string>
     <string name="restore_confirm_title">恢复备份？</string>
-    <string name="restore_confirm_from">来自 KashCal %1$s 的备份，%2$s</string>
+    <string name="restore_confirm_from">来自 ChronCal %1$s 的备份，%2$s</string>
     <string name="restore_confirm_message_prefs_only">将导入您的偏好设置。</string>
     <string name="action_restore">恢复</string>
     <string name="restore_success_title">恢复完成</string>
     <string name="restore_success_message_prefs_only">已导入偏好设置。</string>
     <string name="restore_success_device_calendars_note">如果您使用设备日历功能，请重新选择。</string>
     <string name="restore_error_title">恢复失败</string>
-    <string name="restore_error_version_too_new">此备份是由更高版本的开序历创建的。请更新开序历后重试。</string>
-    <string name="restore_error_malformed_json">此文件不是有效的 KashCal 备份。</string>
+    <string name="restore_error_version_too_new">此备份是由更高版本的 ChronCal 创建的。请更新 ChronCal 后重试。</string>
+    <string name="restore_error_malformed_json">此文件不是有效的 ChronCal 备份。</string>
     <string name="restore_error_invalid_value">此备份文件包含无效数据，无法恢复。</string>
     <string name="restore_error_apply_failure">应用备份时出现问题。未保存任何更改。</string>
     <string name="backup_error_build_failed">备份失败</string>
@@ -289,7 +286,7 @@
     <string name="about_help_detail">设置、同步和常见问题</string>
     <string name="about_source_title">源代码</string>
     <string name="about_source_detail">Apache 2.0，托管于 GitHub</string>
-    <string name="about_support_title">支持开序历</string>
+    <string name="about_support_title">支持 KashCal</string>
     <string name="about_support_detail">感谢每一位已经支持我们的人</string>
     <string name="about_link_failed">没有可以打开此链接的应用。</string>
     <string name="about_built_in_austin">在 Austin 用 ❤️ 打造</string>
@@ -336,7 +333,7 @@
     <string name="status_failed_to_parse">⚠ %1$d 个解析失败</string>
     <string name="status_built_with_love">用心打造</string>
     <string name="status_in_austin">在 Austin</string>
-    <string name="status_version">KashCal v%1$s</string>
+    <string name="status_version">ChronCal v%1$s</string>
 
     <!-- ==================== Success Messages ==================== -->
     <string name="success_sync_complete">同步完成</string>
@@ -375,16 +372,16 @@
     <string name="caldav_error_no_calendars">在此服务器上找不到日历。</string>
     <string name="caldav_error_unexpected">意外错误。请重试。</string>
     <string name="caldav_error_with_lan_hint">%1$s\n\n如果这是本地网络上的服务器，请允许访问本地网络以进行连接。</string>
-    <string name="caldav_error_connection_refused_insecure">服务器将连接重定向到了开序历不会跟随的地方（未加密的地址或重定向循环），因此开序历在发送你的密码之前已停止。请检查服务器地址。</string>
+    <string name="caldav_error_connection_refused_insecure">服务器将连接重定向到了 ChronCal 不会跟随的地方（未加密的地址或重定向循环），因此 ChronCal 在发送你的密码之前已停止。请检查服务器地址。</string>
     <string name="caldav_error_sign_in_again_mismatch">这是另一个账户。请使用此账户的用户名和服务器登录。</string>
     <string name="local_network_banner_title">需要访问本地网络</string>
-    <string name="local_network_banner_body">此服务器似乎位于您的本地网络中。请允许访问本地网络，以便开序历可以连接到它。</string>
+    <string name="local_network_banner_body">此服务器似乎位于您的本地网络中。请允许访问本地网络，以便 ChronCal 可以连接到它。</string>
     <string name="local_network_banner_allow">允许访问</string>
     <string name="local_network_banner_dismiss">暂不</string>
     <string name="hub_app_permissions">应用权限</string>
     <string name="status_allowed">已允许</string>
     <string name="permission_name_notifications">通知</string>
-    <string name="permission_why_notifications">让开序历提醒你即将到来的事件。若未授予，提醒将不会发出提示音。</string>
+    <string name="permission_why_notifications">让 ChronCal 提醒你即将到来的事件。若未授予，提醒将不会发出提示音。</string>
     <string name="permission_name_contacts">联系人</string>
     <string name="permission_why_contacts">在你为事件添加人员时推荐嘉宾，并显示联系人生日。你的联系人始终保留在设备上。</string>
     <string name="permission_name_calendars">日历</string>
@@ -411,9 +408,9 @@
     <string name="error_migration_title">更新错误</string>
     <string name="error_migration_failed">应用数据更新失败。请重新安装应用。</string>
     <string name="error_permission_notification_title">启用通知？</string>
-    <string name="error_permission_notification">开序历需要通知权限以提醒你即将到来的事件。</string>
+    <string name="error_permission_notification">ChronCal 需要通知权限以提醒你即将到来的事件。</string>
     <string name="error_permission_alarm_title">启用精确闹钟？</string>
-    <string name="error_permission_alarm">开序历需要精确闹钟权限以提供准确的提醒。</string>
+    <string name="error_permission_alarm">ChronCal 需要精确闹钟权限以提供准确的提醒。</string>
     <string name="error_permission_storage">导入/导出需要存储权限。</string>
     <string name="error_device_calendar_title">日历错误</string>
     <string name="error_device_calendar_write_failed">保存到设备日历失败。请重试。</string>
@@ -448,7 +445,7 @@
     <string name="cd_time_entry_keyboard">输入精确时间</string>
     <string name="time_entry_dialog_title">输入时间</string>
     <string name="time_entry_tap_to_edit">点按以编辑</string>
-    <string name="cd_version_info">KashCal 版本 %1$s</string>
+    <string name="cd_version_info">ChronCal 版本 %1$s</string>
     <string name="cd_about_setting">关于%1$s</string>
     <string name="cd_color_slider">颜色滑块，当前为 %1$s</string>
     <string name="cd_color_slider_state">%1$s，%2$d 度</string>
@@ -528,7 +525,7 @@
     <string name="help_app_password_step_5">5. 点击生成并复制到此处</string>
 
     <!-- ==================== Notification Permission Dialog ==================== -->
-    <string name="dialog_notification_permission_message">开序历需要通知权限以提醒你即将到来的事件。</string>
+    <string name="dialog_notification_permission_message">ChronCal 需要通知权限以提醒你即将到来的事件。</string>
     <string name="dialog_notification_permission_settings_hint">你可以稍后在设置中更改。</string>
 
     <!-- ==================== Accounts Screen ==================== -->
@@ -615,7 +612,7 @@
     <string name="account_detail_discover_calendars">发现新日历</string>
     <string name="account_detail_change_password">更改密码</string>
     <string name="account_detail_sign_in_again">重新登录</string>
-    <string name="account_detail_sign_in_again_subtitle">开序历中已没有此账户的密码。请登录以重新同步。您的日历和事件将保留。</string>
+    <string name="account_detail_sign_in_again_subtitle">ChronCal 中已没有此账户的密码。请登录以重新同步。您的日历和事件将保留。</string>
     <string name="account_detail_sign_out">退出登录</string>
     <string name="account_detail_never_synced">从未同步</string>
     <string name="account_detail_last_success">上次成功：%1$s</string>
@@ -633,8 +630,8 @@
     <string name="change_password_label_default">密码</string>
 
     <!-- ==================== System Account ==================== -->
-    <string name="kashcal_account_label">开序历</string>
-    <string name="kashcal_contacts_account_label">开序历联系人</string>
+    <string name="kashcal_account_label">ChronCal</string>
+    <string name="kashcal_contacts_account_label">ChronCal 联系人</string>
 
     <!-- ==================== Settings Screen ==================== -->
     <string name="settings_device_calendars">设备日历</string>
@@ -676,7 +673,7 @@
     <string name="calendar_backup_folder">文件夹</string>
     <string name="calendar_backup_change">更改</string>
     <string name="calendar_backup_frequency">频率</string>
-    <string name="calendar_backup_frequency_info">备份可能会延迟运行：手机处于闲置状态或较长时间未打开开序历时，Android 会推迟后台任务。</string>
+    <string name="calendar_backup_frequency_info">备份可能会延迟运行：手机处于闲置状态或较长时间未打开 ChronCal 时，Android 会推迟后台任务。</string>
     <string name="calendar_backup_copies">保留副本数</string>
     <string name="calendar_backup_copies_explained">每次备份都会将上一个文件保留为带日期的副本。副本数超过此数量时，最旧的副本会被删除。最新的文件始终使用日历的名称。</string>
     <string name="calendar_backup_copies_fewer">减少副本</string>
@@ -697,18 +694,18 @@
     </plurals>
     <string name="calendar_backup_now">立即备份</string>
     <string name="calendar_backup_running">正在备份…</string>
-    <string name="calendar_backup_footer_overwrites">开序历每次备份都会覆盖这些文件，因此在其他应用中对它们所做的更改不会保留。要恢复日历，请使用“从文件导入事件”。</string>
+    <string name="calendar_backup_footer_overwrites">ChronCal 每次备份都会覆盖这些文件，因此在其他应用中对它们所做的更改不会保留。要恢复日历，请使用“从文件导入事件”。</string>
     <string name="calendar_backup_off_files_stay">现有文件仍保留在%1$s中。</string>
     <string name="calendar_backup_folder_unreachable">无法访问%1$s。它可能已被移动、删除或断开连接。</string>
     <string name="calendar_backup_error_unsupported">无法在%1$s中保存文件。请选择其他文件夹。</string>
     <string name="calendar_backup_choose_again">重新选择</string>
-    <string name="calendar_backup_pick_refused">开序历无法使用该文件夹。请选择其他文件夹。</string>
-    <string name="calendar_backup_pick_cannot_create">开序历无法在该文件夹中创建文件。请选择其他文件夹。</string>
+    <string name="calendar_backup_pick_refused">ChronCal 无法使用该文件夹。请选择其他文件夹。</string>
+    <string name="calendar_backup_pick_cannot_create">ChronCal 无法在该文件夹中创建文件。请选择其他文件夹。</string>
     <string name="calendar_backup_failed_title">日历备份失败</string>
     <string name="calendar_backup_folder_unnamed">备份文件夹</string>
     <string name="calendar_backup_alert_unreachable">无法访问%1$s。点按重新选择。</string>
     <string name="calendar_backup_alert_unsupported">无法在%1$s中保存文件。点按选择其他文件夹。</string>
-    <string name="calendar_backup_alert_file_retry">无法保存%1$s。开序历将在下次备份时重试。</string>
+    <string name="calendar_backup_alert_file_retry">无法保存%1$s。ChronCal 将在下次备份时重试。</string>
     <string name="calendar_backup_every_hour">每小时</string>
     <string name="calendar_backup_every_day">每天</string>
     <plurals name="calendar_backup_every_hours">
@@ -722,10 +719,10 @@
     <string name="calendar_backup_interval_too_short">请选择至少 1 小时。</string>
     <string name="calendar_backup_interval_too_long">请选择 30 天或更短。</string>
     <plurals name="calendar_backup_alert_files_retry">
-        <item quantity="other">无法保存 %d 个日历。开序历将在下次备份时重试。</item>
+        <item quantity="other">无法保存 %d 个日历。ChronCal 将在下次备份时重试。</item>
     </plurals>
-    <string name="calendar_backup_notifications_app_off">开序历的通知已关闭，因此备份失败时无法通知你。</string>
-    <string name="calendar_backup_notifications_channel_off">备份通知已关闭，因此备份失败时开序历无法通知你。</string>
+    <string name="calendar_backup_notifications_app_off">ChronCal 的通知已关闭，因此备份失败时无法通知你。</string>
+    <string name="calendar_backup_notifications_channel_off">备份通知已关闭，因此备份失败时 ChronCal 无法通知你。</string>
     <string name="calendar_backup_open_settings">打开设置</string>
     <string name="calendar_backup_not_now">暂不</string>
     <plurals name="calendar_backup_row_calendars_failed">
@@ -760,7 +757,7 @@
     <string name="cd_calendar_notifications_device_info">关于设备日历通知</string>
     <string name="cd_device_calendar_notifications">设备日历通知</string>
     <string name="calendar_notifications_hidden">已隐藏</string>
-    <string name="calendar_notifications_app_off">系统设置中已关闭开序历的通知，因此所有日历都无法通知你。</string>
+    <string name="calendar_notifications_app_off">系统设置中已关闭 ChronCal 的通知，因此所有日历都无法通知你。</string>
     <string name="calendar_notifications_reminders_off">系统设置中已关闭事件提醒，因此无法显示任何提醒。</string>
     <string name="cd_notifications_off">通知已关闭</string>
     <string name="settings_not_set">未设置</string>
@@ -840,7 +837,7 @@
     <string name="device_calendars_intro">来自此设备上的 Google、Outlook 和其他同步应用。</string>
     <string name="device_calendars_show_switch">启用</string>
     <string name="cd_device_calendars_switch">启用设备日历</string>
-    <string name="device_calendars_access_off">开序历的日历访问权限已关闭。</string>
+    <string name="device_calendars_access_off">ChronCal 的日历访问权限已关闭。</string>
     <string name="device_calendars_pick_hint">选择要显示的日历。</string>
     <string name="device_calendars_empty">未找到日历。</string>
     <string name="device_calendars_local">本地</string>
@@ -1530,7 +1527,7 @@
     <string name="share_availability_block_separator">", "</string>
     <string name="share_availability_time_range">%1$s – %2$s</string>
     <string name="share_availability_empty">所选范围内没有至少一小时的空闲时段。</string>
-    <string name="share_from_kashcal_footer">来自 KashCal 分享</string>
+    <string name="share_from_kashcal_footer">来自 ChronCal 分享</string>
     <string name="share_availability_chooser_title">分享可用时段</string>
     <string name="share_availability_share_failed">没有可用于分享的应用</string>
     <string name="share_availability_window_section">时段</string>
@@ -1544,7 +1541,7 @@
     <string name="share_as_card_chip_standard">标准</string>
     <string name="share_as_card_chip_celebration">庆祝</string>
     <string name="share_as_card_send">发送</string>
-    <string name="share_as_card_attribution">由 KashCal 制作</string>
+    <string name="share_as_card_attribution">由 ChronCal 制作</string>
     <string name="share_as_card_all_day">全天</string>
     <string name="share_as_card_chooser_title">分享活动</string>
     <string name="share_as_card_share_failed">无法分享卡片</string>

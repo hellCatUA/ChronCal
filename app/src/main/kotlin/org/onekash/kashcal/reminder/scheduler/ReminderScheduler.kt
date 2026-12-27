@@ -181,7 +181,7 @@ class ReminderScheduler @Inject constructor(
     companion object {
         private const val TAG = "ReminderScheduler"
 
-        const val ACTION_REMINDER_ALARM = "org.onekash.kashcal.REMINDER_ALARM"
+        const val ACTION_REMINDER_ALARM = "com.hellcatua.chroncal.REMINDER_ALARM"
 
         const val EXTRA_REMINDER_ID = "reminder_id"
 

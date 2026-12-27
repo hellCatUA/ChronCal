@@ -58,6 +58,7 @@ import org.onekash.kashcal.ui.components.kash.kashUsesDarkFur
 import org.onekash.kashcal.util.DateTimeUtils
 import java.text.NumberFormat
 import java.time.LocalDate
+import org.onekash.kashcal.util.ExternalLinks
 
 /** The Night owl hero is a night sky in both themes. */
 private val NIGHT = Color(0xFF1D2A3A)
@@ -304,15 +305,17 @@ private fun LastPage(recap: YearRecap, actions: RecapPageActions, card: @Composa
         Spacer(Modifier.width(8.dp))
         Text(stringResource(R.string.action_share))
     }
-    InlineRow(
-        icon = { Icon(Icons.Default.Favorite, null, tint = MaterialTheme.colorScheme.primary) },
-        title = stringResource(R.string.recap_support_title),
-        detail = stringResource(R.string.recap_support_detail),
-        trailing = {
-            Icon(Icons.AutoMirrored.Filled.OpenInNew, null, tint = MaterialTheme.colorScheme.onSurfaceVariant)
-        },
-        onClick = actions.onSupport,
-    )
+    if (ExternalLinks.SHOW_KASHCAL_OFFERS) {
+        InlineRow(
+            icon = { Icon(Icons.Default.Favorite, null, tint = MaterialTheme.colorScheme.primary) },
+            title = stringResource(R.string.recap_support_title),
+            detail = stringResource(R.string.recap_support_detail),
+            trailing = {
+                Icon(Icons.AutoMirrored.Filled.OpenInNew, null, tint = MaterialTheme.colorScheme.onSurfaceVariant)
+            },
+            onClick = actions.onSupport,
+        )
+    }
 }
 
 @Composable

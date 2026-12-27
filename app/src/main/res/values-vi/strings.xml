@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">KashCal</string>
+    <string name="app_name">ChronCal</string>
 
     <!-- ==================== Widget ==================== -->
     <string name="widget_name">Lịch trình hôm nay</string>
@@ -171,7 +171,7 @@
     <string name="settings_theme_light_desc">Luôn sáng</string>
     <string name="settings_theme_dark_desc">Luôn tối</string>
     <string name="settings_accent_color">Màu nhấn</string>
-    <string name="settings_accent_color_brand">KashCal Xanh mòng két</string>
+    <string name="settings_accent_color_brand">ChronCal Xanh mòng két</string>
     <string name="settings_accent_color_dynamic">Tự động</string>
     <string name="settings_accent_color_dynamic_desc">Theo màu Material You của thiết bị</string>
     <string name="settings_widgets_section">Widget</string>
@@ -185,11 +185,8 @@
     <string name="settings_widget_theme_follow_app_desc">Khớp với giao diện sáng hoặc tối của ứng dụng</string>
     <string name="settings_app_icon">Biểu tượng ứng dụng</string>
     <string name="app_icon_default">Mặc định</string>
-    <string name="app_icon_supporter">Người ủng hộ</string>
-    <string name="app_icon_supporter_calendar">Người ủng hộ (nhãn là Lịch)</string>
     <string name="app_icon_todays_date">Ngày hôm nay</string>
     <string name="app_icon_label_calendar">Lịch</string>
-    <string name="app_icon_support_cta">Ủng hộ KashCal</string>
     <string name="app_icon_switch_note">Việc thay đổi biểu tượng có thể khiến ứng dụng khởi động lại. Thông báo luôn dùng biểu tượng và tên mặc định.</string>
     <string name="settings_time_format">Định dạng thời gian</string>
     <string name="settings_start_week_on">Bắt đầu tuần vào</string>
@@ -219,7 +216,7 @@
     <string name="debug_report_item_exits">Lý do ứng dụng đóng gần đây</string>
     <string name="debug_report_item_exits_detail">Dừng đột ngột, không phản hồi, thiếu bộ nhớ</string>
     <string name="debug_report_item_log">Nhật ký ứng dụng</string>
-    <string name="debug_report_item_log_detail">Thông báo của chính KashCal, bao gồm chi tiết sự cố</string>
+    <string name="debug_report_item_log_detail">Thông báo của chính ChronCal, bao gồm chi tiết sự cố</string>
     <string name="debug_report_item_sync_detail">Các lần đồng bộ gần đây, tối đa 48 giờ trước</string>
     <string name="debug_report_item_pending">Thay đổi đang chờ</string>
     <string name="debug_report_item_pending_detail">Các chỉnh sửa chưa được gửi lên máy chủ của bạn</string>
@@ -232,14 +229,14 @@
 
     <!-- ==================== App Lock (Privacy) ==================== -->
     <string name="app_lock_label">Khóa ứng dụng</string>
-    <string name="settings_app_lock_info">Yêu cầu xác thực thiết bị để mở KashCal.</string>
+    <string name="settings_app_lock_info">Yêu cầu xác thực thiết bị để mở ChronCal.</string>
     <string name="app_lock_veil_locked">Đã khóa</string>
     <string name="app_lock_veil_unlock">Mở khóa</string>
     <string name="app_lock_veil_footnote">Vân tay, khuôn mặt hoặc khóa màn hình</string>
     <string name="app_lock_prompt_title">Mở khóa để xem sự kiện của bạn</string>
     <string name="app_lock_enroll_message">Thiết lập vân tay, khuôn mặt hoặc khóa màn hình trong cài đặt hệ thống để dùng Khóa ứng dụng.</string>
     <string name="app_lock_unsupported_message">Thiết bị này không thể dùng Khóa ứng dụng.</string>
-    <string name="app_lock_enabled_message">Đã bật Khóa ứng dụng. KashCal sẽ yêu cầu bạn xác thực vào lần mở tiếp theo.</string>
+    <string name="app_lock_enabled_message">Đã bật Khóa ứng dụng. ChronCal sẽ yêu cầu bạn xác thực vào lần mở tiếp theo.</string>
     <string name="app_lock_disable_prompt_title">Mở khóa để tắt Khóa ứng dụng</string>
 
     <!-- ==================== Backup &amp; Restore Settings ==================== -->
@@ -248,15 +245,15 @@
     <string name="restore_settings_label">Khôi phục cài đặt</string>
     <string name="restore_settings_subtitle">Từ tệp sao lưu JSON</string>
     <string name="restore_confirm_title">Khôi phục bản sao lưu?</string>
-    <string name="restore_confirm_from">Bản sao lưu từ KashCal %1$s, %2$s</string>
+    <string name="restore_confirm_from">Bản sao lưu từ ChronCal %1$s, %2$s</string>
     <string name="restore_confirm_message_prefs_only">Tùy chọn của bạn sẽ được nhập.</string>
     <string name="action_restore">Khôi phục</string>
     <string name="restore_success_title">Khôi phục hoàn tất</string>
     <string name="restore_success_message_prefs_only">Đã nhập tùy chọn.</string>
     <string name="restore_success_device_calendars_note">Hãy chọn lại lịch thiết bị nếu bạn dùng tính năng đó.</string>
     <string name="restore_error_title">Khôi phục thất bại</string>
-    <string name="restore_error_version_too_new">Bản sao lưu này được tạo bằng phiên bản KashCal mới hơn. Vui lòng cập nhật KashCal và thử lại.</string>
-    <string name="restore_error_malformed_json">Tệp này không phải là bản sao lưu KashCal hợp lệ.</string>
+    <string name="restore_error_version_too_new">Bản sao lưu này được tạo bằng phiên bản ChronCal mới hơn. Vui lòng cập nhật ChronCal và thử lại.</string>
+    <string name="restore_error_malformed_json">Tệp này không phải là bản sao lưu ChronCal hợp lệ.</string>
     <string name="restore_error_invalid_value">Tệp sao lưu này chứa dữ liệu không hợp lệ và không thể khôi phục.</string>
     <string name="restore_error_apply_failure">Đã xảy ra lỗi khi áp dụng bản sao lưu. Không có thay đổi nào được lưu.</string>
     <string name="backup_error_build_failed">Sao lưu không thành công</string>
@@ -336,7 +333,7 @@
     <string name="status_failed_to_parse">⚠ %1$d không phân tích được</string>
     <string name="status_built_with_love">Được xây dựng với tình yêu</string>
     <string name="status_in_austin">tại Austin</string>
-    <string name="status_version">KashCal v%1$s</string>
+    <string name="status_version">ChronCal v%1$s</string>
 
     <!-- ==================== Success Messages ==================== -->
     <string name="success_sync_complete">Đồng bộ hoàn tất</string>
@@ -375,16 +372,16 @@
     <string name="caldav_error_no_calendars">Không tìm thấy lịch trên máy chủ này.</string>
     <string name="caldav_error_unexpected">Lỗi không mong muốn. Vui lòng thử lại.</string>
     <string name="caldav_error_with_lan_hint">%1$s\n\nNếu đây là máy chủ trên mạng nội bộ của bạn, hãy cho phép truy cập mạng nội bộ để kết nối.</string>
-    <string name="caldav_error_connection_refused_insecure">Máy chủ đã chuyển hướng kết nối đến nơi KashCal không theo (một địa chỉ không mã hóa hoặc một vòng lặp chuyển hướng), nên KashCal đã dừng trước khi gửi mật khẩu của bạn. Hãy kiểm tra địa chỉ máy chủ.</string>
+    <string name="caldav_error_connection_refused_insecure">Máy chủ đã chuyển hướng kết nối đến nơi ChronCal không theo (một địa chỉ không mã hóa hoặc một vòng lặp chuyển hướng), nên ChronCal đã dừng trước khi gửi mật khẩu của bạn. Hãy kiểm tra địa chỉ máy chủ.</string>
     <string name="caldav_error_sign_in_again_mismatch">Đây là tài khoản khác. Hãy đăng nhập bằng tên đăng nhập và máy chủ mà tài khoản này sử dụng.</string>
     <string name="local_network_banner_title">Cần quyền truy cập mạng nội bộ</string>
-    <string name="local_network_banner_body">Máy chủ này có vẻ nằm trên mạng nội bộ của bạn. Hãy cho phép truy cập mạng nội bộ để KashCal có thể kết nối.</string>
+    <string name="local_network_banner_body">Máy chủ này có vẻ nằm trên mạng nội bộ của bạn. Hãy cho phép truy cập mạng nội bộ để ChronCal có thể kết nối.</string>
     <string name="local_network_banner_allow">Cho phép truy cập</string>
     <string name="local_network_banner_dismiss">Để sau</string>
     <string name="hub_app_permissions">Quyền ứng dụng</string>
     <string name="status_allowed">Đã cho phép</string>
     <string name="permission_name_notifications">Thông báo</string>
-    <string name="permission_why_notifications">Để KashCal nhắc bạn về các sự kiện. Nếu không có, các nhắc nhở sẽ im lặng.</string>
+    <string name="permission_why_notifications">Để ChronCal nhắc bạn về các sự kiện. Nếu không có, các nhắc nhở sẽ im lặng.</string>
     <string name="permission_name_contacts">Danh bạ</string>
     <string name="permission_why_contacts">Gợi ý khách khi bạn thêm người vào sự kiện và hiển thị sinh nhật của người liên hệ. Danh bạ của bạn luôn nằm trên thiết bị.</string>
     <string name="permission_name_calendars">Lịch</string>
@@ -411,9 +408,9 @@
     <string name="error_migration_title">Lỗi cập nhật</string>
     <string name="error_migration_failed">Cập nhật dữ liệu ứng dụng thất bại. Vui lòng cài đặt lại ứng dụng.</string>
     <string name="error_permission_notification_title">Bật thông báo?</string>
-    <string name="error_permission_notification">KashCal cần quyền thông báo để nhắc nhở về sự kiện sắp tới.</string>
+    <string name="error_permission_notification">ChronCal cần quyền thông báo để nhắc nhở về sự kiện sắp tới.</string>
     <string name="error_permission_alarm_title">Bật báo thức chính xác?</string>
-    <string name="error_permission_alarm">KashCal cần quyền báo thức chính xác để nhắc nhở đúng giờ.</string>
+    <string name="error_permission_alarm">ChronCal cần quyền báo thức chính xác để nhắc nhở đúng giờ.</string>
     <string name="error_permission_storage">Cần quyền truy cập bộ nhớ để nhập/xuất.</string>
     <string name="error_device_calendar_title">Lỗi lịch</string>
     <string name="error_device_calendar_write_failed">Lưu vào lịch thiết bị thất bại. Vui lòng thử lại.</string>
@@ -448,7 +445,7 @@
     <string name="cd_time_entry_keyboard">Nhập thời gian chính xác</string>
     <string name="time_entry_dialog_title">Nhập thời gian</string>
     <string name="time_entry_tap_to_edit">Nhấn để chỉnh sửa</string>
-    <string name="cd_version_info">KashCal phiên bản %1$s</string>
+    <string name="cd_version_info">ChronCal phiên bản %1$s</string>
     <string name="cd_about_setting">Giới thiệu về %1$s</string>
     <string name="cd_color_slider">Thanh trượt màu, hiện tại %1$s</string>
     <string name="cd_color_slider_state">%1$s, %2$d độ</string>
@@ -528,7 +525,7 @@
     <string name="help_app_password_step_5">5. Nhấn Tạo rồi sao chép vào đây</string>
 
     <!-- ==================== Notification Permission Dialog ==================== -->
-    <string name="dialog_notification_permission_message">KashCal cần quyền thông báo để nhắc nhở về sự kiện sắp tới.</string>
+    <string name="dialog_notification_permission_message">ChronCal cần quyền thông báo để nhắc nhở về sự kiện sắp tới.</string>
     <string name="dialog_notification_permission_settings_hint">Có thể thay đổi sau trong Cài đặt.</string>
 
     <!-- ==================== Accounts Screen ==================== -->
@@ -615,7 +612,7 @@
     <string name="account_detail_discover_calendars">Tìm lịch mới</string>
     <string name="account_detail_change_password">Đổi mật khẩu</string>
     <string name="account_detail_sign_in_again">Đăng nhập lại</string>
-    <string name="account_detail_sign_in_again_subtitle">KashCal không còn mật khẩu của tài khoản này. Hãy đăng nhập để đồng bộ lại. Lịch và sự kiện của bạn vẫn được giữ nguyên.</string>
+    <string name="account_detail_sign_in_again_subtitle">ChronCal không còn mật khẩu của tài khoản này. Hãy đăng nhập để đồng bộ lại. Lịch và sự kiện của bạn vẫn được giữ nguyên.</string>
     <string name="account_detail_sign_out">Đăng xuất</string>
     <string name="account_detail_never_synced">Chưa đồng bộ lần nào</string>
     <string name="account_detail_last_success">Thành công lần cuối: %1$s</string>
@@ -633,8 +630,8 @@
     <string name="change_password_label_default">Mật khẩu</string>
 
     <!-- ==================== System Account ==================== -->
-    <string name="kashcal_account_label">KashCal</string>
-    <string name="kashcal_contacts_account_label">KashCal Danh bạ</string>
+    <string name="kashcal_account_label">ChronCal</string>
+    <string name="kashcal_contacts_account_label">ChronCal Danh bạ</string>
 
     <!-- ==================== Settings Screen ==================== -->
     <string name="settings_device_calendars">Lịch thiết bị</string>
@@ -676,7 +673,7 @@
     <string name="calendar_backup_folder">Thư mục</string>
     <string name="calendar_backup_change">Thay đổi</string>
     <string name="calendar_backup_frequency">Tần suất</string>
-    <string name="calendar_backup_frequency_info">Sao lưu có thể chạy trễ: Android hạn chế tác vụ nền khi điện thoại không được sử dụng hoặc khi bạn chưa mở KashCal trong một thời gian.</string>
+    <string name="calendar_backup_frequency_info">Sao lưu có thể chạy trễ: Android hạn chế tác vụ nền khi điện thoại không được sử dụng hoặc khi bạn chưa mở ChronCal trong một thời gian.</string>
     <string name="calendar_backup_copies">Số bản sao giữ lại</string>
     <string name="calendar_backup_copies_explained">Mỗi lần sao lưu sẽ giữ tệp trước đó dưới dạng bản sao có ghi ngày. Khi số bản sao vượt quá con số này, các bản cũ nhất sẽ bị xóa. Tệp mới nhất luôn mang tên của lịch.</string>
     <string name="calendar_backup_copies_fewer">Giữ ít bản sao hơn</string>
@@ -697,18 +694,18 @@
     </plurals>
     <string name="calendar_backup_now">Sao lưu ngay</string>
     <string name="calendar_backup_running">Đang sao lưu…</string>
-    <string name="calendar_backup_footer_overwrites">KashCal ghi đè các tệp này mỗi lần sao lưu, vì vậy thay đổi thực hiện trong ứng dụng khác sẽ không được giữ lại. Để khôi phục lịch, hãy dùng "Nhập sự kiện từ tệp".</string>
+    <string name="calendar_backup_footer_overwrites">ChronCal ghi đè các tệp này mỗi lần sao lưu, vì vậy thay đổi thực hiện trong ứng dụng khác sẽ không được giữ lại. Để khôi phục lịch, hãy dùng "Nhập sự kiện từ tệp".</string>
     <string name="calendar_backup_off_files_stay">Các tệp hiện có vẫn nằm trong %1$s.</string>
     <string name="calendar_backup_folder_unreachable">Không thể truy cập %1$s. Thư mục có thể đã bị di chuyển, xóa hoặc ngắt kết nối.</string>
     <string name="calendar_backup_error_unsupported">Không thể lưu tệp vào %1$s. Hãy chọn thư mục khác.</string>
     <string name="calendar_backup_choose_again">Chọn lại</string>
-    <string name="calendar_backup_pick_refused">KashCal không thể dùng thư mục đó. Hãy chọn thư mục khác.</string>
-    <string name="calendar_backup_pick_cannot_create">KashCal không thể tạo tệp trong thư mục đó. Hãy chọn thư mục khác.</string>
+    <string name="calendar_backup_pick_refused">ChronCal không thể dùng thư mục đó. Hãy chọn thư mục khác.</string>
+    <string name="calendar_backup_pick_cannot_create">ChronCal không thể tạo tệp trong thư mục đó. Hãy chọn thư mục khác.</string>
     <string name="calendar_backup_failed_title">Sao lưu lịch không thành công</string>
     <string name="calendar_backup_folder_unnamed">thư mục sao lưu</string>
     <string name="calendar_backup_alert_unreachable">Không thể truy cập %1$s. Nhấn để chọn lại.</string>
     <string name="calendar_backup_alert_unsupported">Không thể lưu tệp vào %1$s. Nhấn để chọn thư mục khác.</string>
-    <string name="calendar_backup_alert_file_retry">Không thể lưu %1$s. KashCal sẽ thử lại ở lần sao lưu tiếp theo.</string>
+    <string name="calendar_backup_alert_file_retry">Không thể lưu %1$s. ChronCal sẽ thử lại ở lần sao lưu tiếp theo.</string>
     <string name="calendar_backup_every_hour">Mỗi giờ</string>
     <string name="calendar_backup_every_day">Mỗi ngày</string>
     <plurals name="calendar_backup_every_hours">
@@ -722,10 +719,10 @@
     <string name="calendar_backup_interval_too_short">Hãy chọn ít nhất 1 giờ.</string>
     <string name="calendar_backup_interval_too_long">Hãy chọn tối đa 30 ngày.</string>
     <plurals name="calendar_backup_alert_files_retry">
-        <item quantity="other">Không thể lưu %d lịch. KashCal sẽ thử lại ở lần sao lưu tiếp theo.</item>
+        <item quantity="other">Không thể lưu %d lịch. ChronCal sẽ thử lại ở lần sao lưu tiếp theo.</item>
     </plurals>
-    <string name="calendar_backup_notifications_app_off">Thông báo của KashCal đang tắt nên ứng dụng không thể báo cho bạn khi sao lưu không thành công.</string>
-    <string name="calendar_backup_notifications_channel_off">Thông báo sao lưu đang tắt nên KashCal không thể báo cho bạn khi sao lưu không thành công.</string>
+    <string name="calendar_backup_notifications_app_off">Thông báo của ChronCal đang tắt nên ứng dụng không thể báo cho bạn khi sao lưu không thành công.</string>
+    <string name="calendar_backup_notifications_channel_off">Thông báo sao lưu đang tắt nên ChronCal không thể báo cho bạn khi sao lưu không thành công.</string>
     <string name="calendar_backup_open_settings">Mở cài đặt</string>
     <string name="calendar_backup_not_now">Để sau</string>
     <plurals name="calendar_backup_row_calendars_failed">
@@ -760,7 +757,7 @@
     <string name="cd_calendar_notifications_device_info">Giới thiệu về thông báo lịch thiết bị</string>
     <string name="cd_device_calendar_notifications">Thông báo lịch thiết bị</string>
     <string name="calendar_notifications_hidden">Đã ẩn</string>
-    <string name="calendar_notifications_app_off">Thông báo của KashCal đang tắt trong cài đặt hệ thống, nên không lịch nào có thể thông báo cho bạn.</string>
+    <string name="calendar_notifications_app_off">Thông báo của ChronCal đang tắt trong cài đặt hệ thống, nên không lịch nào có thể thông báo cho bạn.</string>
     <string name="calendar_notifications_reminders_off">Nhắc nhở sự kiện đang tắt trong cài đặt hệ thống, nên không thể hiển thị nhắc nhở nào.</string>
     <string name="cd_notifications_off">đã tắt thông báo</string>
     <string name="settings_not_set">Chưa đặt</string>
@@ -840,7 +837,7 @@
     <string name="device_calendars_intro">Từ Google, Outlook và các ứng dụng đồng bộ khác trên thiết bị này.</string>
     <string name="device_calendars_show_switch">Bật</string>
     <string name="cd_device_calendars_switch">Bật lịch thiết bị</string>
-    <string name="device_calendars_access_off">Quyền truy cập lịch của KashCal đang tắt.</string>
+    <string name="device_calendars_access_off">Quyền truy cập lịch của ChronCal đang tắt.</string>
     <string name="device_calendars_pick_hint">Chọn lịch để hiển thị.</string>
     <string name="device_calendars_empty">Không tìm thấy lịch nào.</string>
     <string name="device_calendars_local">Nội bộ</string>
@@ -1530,7 +1527,7 @@
     <string name="share_availability_block_separator">", "</string>
     <string name="share_availability_time_range">%1$s – %2$s</string>
     <string name="share_availability_empty">Không có khoảng trống ít nhất một giờ trong phạm vi đã chọn.</string>
-    <string name="share_from_kashcal_footer">Chia sẻ từ KashCal</string>
+    <string name="share_from_kashcal_footer">Chia sẻ từ ChronCal</string>
     <string name="share_availability_chooser_title">Chia sẻ thời gian rảnh</string>
     <string name="share_availability_share_failed">Không có ứng dụng để chia sẻ</string>
     <string name="share_availability_window_section">Khoảng thời gian</string>
@@ -1544,7 +1541,7 @@
     <string name="share_as_card_chip_standard">Tiêu chuẩn</string>
     <string name="share_as_card_chip_celebration">Chúc mừng</string>
     <string name="share_as_card_send">Gửi</string>
-    <string name="share_as_card_attribution">Tạo bằng KashCal</string>
+    <string name="share_as_card_attribution">Tạo bằng ChronCal</string>
     <string name="share_as_card_all_day">Cả ngày</string>
     <string name="share_as_card_chooser_title">Chia sẻ sự kiện</string>
     <string name="share_as_card_share_failed">Không thể chia sẻ thẻ</string>

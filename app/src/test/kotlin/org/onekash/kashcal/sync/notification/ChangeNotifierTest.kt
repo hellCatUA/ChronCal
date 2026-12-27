@@ -350,6 +350,6 @@ class ChangeNotifierTest {
     @Test
     fun `parseTap ignores other intents`() {
         assertNull(ChangeNotifier.parseTap(null))
-        assertNull(ChangeNotifier.parseTap(Intent("org.onekash.kashcal.SHOW_REMINDER_EVENT")))
+        assertNull(ChangeNotifier.parseTap(Intent("com.hellcatua.chroncal.SHOW_REMINDER_EVENT")))
     }
 }

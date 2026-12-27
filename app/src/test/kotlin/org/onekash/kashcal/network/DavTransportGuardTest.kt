@@ -322,7 +322,7 @@ class DavTransportGuardTest {
     @Test
     fun `the refusal message names masked hosts only`() {
         val e = DavTransportRefusedException(DavTransportRefusal.INSECURE_REDIRECT, "caldav.example.com", "evil.example.org")
-        assertEquals("Connection refused by KashCal (INSECURE_REDIRECT): cal***.com -> evi***.org", e.message)
+        assertEquals("Connection refused by ChronCal (INSECURE_REDIRECT): cal***.com -> evi***.org", e.message)
     }
 
     // ---- the policy on its own ----

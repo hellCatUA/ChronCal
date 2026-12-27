@@ -12,7 +12,7 @@ object BackupFilename {
 
     fun generate(instant: Instant, zone: ZoneId = ZoneId.systemDefault()): String {
         val stamp = instant.atZone(zone).format(LOCAL_FILENAME_FORMATTER)
-        return "kashcal-backup-$stamp.json"
+        return "chroncal-backup-$stamp.json"
     }
 
     fun generateIsoUtc(instant: Instant): String =

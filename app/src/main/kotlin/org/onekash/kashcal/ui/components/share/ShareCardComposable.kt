@@ -25,7 +25,6 @@ import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.drawscope.withTransform
-import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.graphics.nativeCanvas
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.testTag
@@ -82,53 +81,18 @@ fun ShareCardComposable(
         Brush.verticalGradient(listOf(Palette.brandCream, Palette.brandWarmCream))
     }
 
-    // The capture region is SHARE_CARD_SIZE. It must hold the rotated silhouettes' corners. A
-    // 340 dp wide silhouette rotated 4 degrees has a half-width of
-    // 170·cos(4°) + 212.5·sin(4°) ≈ 184.4 dp, and 208.7 dp with its 24.3 dp translation, so the
-    // 210 dp half-width leaves a 1.3 dp margin, and a 400 dp wide region would clip the corners.
-    //
-    //   - capture region:  420 × 525 (outer Box)
-    //   - silhouettes:     340 × 425, centered, rotated ±4° and translated ±24.3 dp
-    //                      horizontally, corners visible inside the capture
-    //   - main card:       336 × 420, centered, on top
+    // The card is centered in the capture region, SHARE_CARD_SIZE (420 x 525), with a clear margin
+    // that keeps its rounded corners off the picture's edge.
     //
     // requiredSize, not size: a host narrower than the card (other than CardCapture, which
-    // requires the size itself) would otherwise shrink the region and clip the silhouettes.
+    // requires the size itself) would otherwise shrink the region and clip the card.
     Box(
         modifier = modifier.requiredSize(SHARE_CARD_SIZE),
         contentAlignment = Alignment.Center,
     ) {
-        // Stacked-card silhouettes peek past the main card's rounded corners. They are smaller
-        // than the capture region so the GraphicsLayer doesn't clip their rotated corners.
         Box(
             modifier = Modifier
-                .size(width = 340.dp, height = 425.dp)
-                .graphicsLayer {
-                    rotationZ = -4f
-                    translationX = -size.width / 14f
-                    translationY = size.height / 30f
-                    alpha = 0.6f
-                }
-                .clip(RoundedCornerShape(22.dp))
-                .background(Palette.brandBlue),
-        )
-        Box(
-            modifier = Modifier
-                .size(width = 340.dp, height = 425.dp)
-                .graphicsLayer {
-                    rotationZ = 4f
-                    translationX = size.width / 14f
-                    translationY = -size.height / 30f
-                    alpha = 0.6f
-                }
-                .clip(RoundedCornerShape(22.dp))
-                .background(Palette.brandYellow),
-        )
-
-        // The main card, slightly smaller than the silhouettes so their corners show past it.
-        Box(
-            modifier = Modifier
-                .size(width = 336.dp, height = 420.dp)
+                .size(width = 396.dp, height = 495.dp)
                 .clip(RoundedCornerShape(22.dp))
                 .background(
                     Brush.linearGradient(
@@ -163,30 +127,18 @@ fun ShareCardComposable(
                     .fillMaxSize()
                     .padding(PaddingValues(start = 26.dp, top = 24.dp, end = 26.dp, bottom = 22.dp)),
             ) {
-                // ---- Header: date chip, dot, divider ----
+                // ---- Header: date chip, divider ----
                 Row(
                     modifier = Modifier.fillMaxWidth(),
                     verticalAlignment = Alignment.CenterVertically,
                     horizontalArrangement = Arrangement.SpaceBetween,
                 ) {
                     DateChip(text = dateChip, monthColor = monthAccent)
-                    Row(
-                        verticalAlignment = Alignment.CenterVertically,
-                        horizontalArrangement = Arrangement.spacedBy(8.dp),
-                    ) {
-                        if (isCelebration) {
-                            // The party glyph next to the pink dot is the celebration signal
-                            // that stays readable in a chat thumbnail.
-                            Text(
-                                text = "🎉",
-                                style = TextStyle(fontSize = 14.sp),
-                            )
-                        }
-                        Box(
-                            modifier = Modifier
-                                .size(9.dp)
-                                .clip(RoundedCornerShape(50))
-                                .background(Palette.brandPink),
+                    if (isCelebration) {
+                        // The celebration signal that stays readable in a chat thumbnail.
+                        Text(
+                            text = "🎉",
+                            style = TextStyle(fontSize = 14.sp),
                         )
                     }
                 }
@@ -376,7 +328,7 @@ private fun DateChipSingle(text: DateChipText.Single, monthColor: Color) {
 /**
  * Shows the multi-day chip, one label such as "MAY 31 – JUN 3" or "MAY 5 – 8". Bold, 18sp and
  * letter-spaced, it weighs about as much as the single-day chip's 32sp numeral and still fits
- * beside the pink dot.
+ * beside the celebration glyph.
  */
 @Composable
 private fun DateChipRange(text: DateChipText.Range, monthColor: Color) {
@@ -594,7 +546,6 @@ private object Palette {
     val brandTeal = Color(0xFF1F8A78)
     val brandTealMid = Color(0xFF196F60)
     val brandTealDark = Color(0xFF0E4A40)
-    val brandBlue = Color(0xFF5BA3D0)
     val brandYellow = Color(0xFFF0C14B)
     val brandYellowBright = Color(0xFFFFD66B)
     val brandYellowPale = Color(0xFFFFE9B0)

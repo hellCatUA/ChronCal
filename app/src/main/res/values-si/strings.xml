@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">KashCal</string>
+    <string name="app_name">ChronCal</string>
 
     <!-- ==================== Widget ==================== -->
     <string name="widget_name">අද දින කාර්ය සටහන</string>
@@ -171,7 +171,7 @@
     <string name="settings_theme_light_desc">සැමවිටම ආලෝකවත්</string>
     <string name="settings_theme_dark_desc">සැමවිටම අඳුරු</string>
     <string name="settings_accent_color">අවධාරක වර්ණය</string>
-    <string name="settings_accent_color_brand">KashCal නිල්හරිත</string>
+    <string name="settings_accent_color_brand">ChronCal නිල්හරිත</string>
     <string name="settings_accent_color_dynamic">ස්වයංක්‍රීය</string>
     <string name="settings_accent_color_dynamic_desc">ඔබේ උපාංගයේ Material You වර්ණ අනුගමනය කරන්න</string>
     <string name="settings_widgets_section">විජට්</string>
@@ -185,11 +185,8 @@
     <string name="settings_widget_theme_follow_app_desc">යෙදුමේ ආලෝක හෝ අඳුරු පෙනුමට ගළපන්න</string>
     <string name="settings_app_icon">යෙදුම් නිරූපකය</string>
     <string name="app_icon_default">පෙරනිමිය</string>
-    <string name="app_icon_supporter">අනුග්‍රාහක</string>
-    <string name="app_icon_supporter_calendar">අනුග්‍රාහක, දින දර්ශනය ලෙස ලේබල් කළ</string>
     <string name="app_icon_todays_date">අද දිනය</string>
     <string name="app_icon_label_calendar">දින දර්ශනය</string>
-    <string name="app_icon_support_cta">KashCal ට සහාය වන්න</string>
     <string name="app_icon_switch_note">නිරූපකය වෙනස් කිරීමෙන් යෙදුම යළි ආරම්භ විය හැක. දැනුම්දීම් සැමවිටම පෙරනිමි නිරූපකය සහ නම භාවිත කරයි.</string>
     <string name="settings_time_format">කාල ආකෘතිය</string>
     <string name="settings_start_week_on">සතිය ආරම්භ කරන්න</string>
@@ -219,7 +216,7 @@
     <string name="debug_report_item_exits">යෙදුම මෑතකදී වැසුණේ ඇයි</string>
     <string name="debug_report_item_exits_detail">බිඳවැටීම්, ප්‍රතිචාර නොදැක්වීම්, අඩු මතකය</string>
     <string name="debug_report_item_log">යෙදුම් ලොගය</string>
-    <string name="debug_report_item_log_detail">බිඳවැටීම් විස්තර ඇතුළුව KashCal හි ම පණිවිඩ</string>
+    <string name="debug_report_item_log_detail">බිඳවැටීම් විස්තර ඇතුළුව ChronCal හි ම පණිවිඩ</string>
     <string name="debug_report_item_sync_detail">මෑත සමමුහුර්ත, පැය 48ක් දක්වා පෙර</string>
     <string name="debug_report_item_pending">පොරොත්තු වෙනස්කම්</string>
     <string name="debug_report_item_pending_detail">ඔබේ සේවාදායකයට තවම නොයැවූ සංස්කරණ</string>
@@ -232,14 +229,14 @@
 
     <!-- ==================== App Lock (Privacy) ==================== -->
     <string name="app_lock_label">යෙදුම් අගුල</string>
-    <string name="settings_app_lock_info">KashCal විවෘත කිරීමට උපාංග සත්‍යාපනය අවශ්‍ය වේ.</string>
+    <string name="settings_app_lock_info">ChronCal විවෘත කිරීමට උපාංග සත්‍යාපනය අවශ්‍ය වේ.</string>
     <string name="app_lock_veil_locked">අගුළු දමා ඇත</string>
     <string name="app_lock_veil_unlock">අගුළු හරින්න</string>
     <string name="app_lock_veil_footnote">ඇඟිලි සලකුණ, මුහුණ හෝ තිර අගුල</string>
     <string name="app_lock_prompt_title">ඔබේ සිදුවීම් බැලීමට අගුළු හරින්න</string>
     <string name="app_lock_enroll_message">යෙදුම් අගුල භාවිතා කිරීමට පද්ධති සැකසුම් තුළ ඇඟිලි සලකුණක්, මුහුණක් හෝ තිර අගුලක් සකසන්න.</string>
     <string name="app_lock_unsupported_message">මෙම උපාංගයට යෙදුම් අගුල භාවිතා කළ නොහැක.</string>
-    <string name="app_lock_enabled_message">යෙදුම් අගුල සක්‍රියයි. ඔබ ඊළඟ වර KashCal විවෘත කරන විට එය ඔබෙන් සත්‍යාපනය කරන ලෙස ඉල්ලයි.</string>
+    <string name="app_lock_enabled_message">යෙදුම් අගුල සක්‍රියයි. ඔබ ඊළඟ වර ChronCal විවෘත කරන විට එය ඔබෙන් සත්‍යාපනය කරන ලෙස ඉල්ලයි.</string>
     <string name="app_lock_disable_prompt_title">යෙදුම් අගුල අක්‍රිය කිරීමට අගුළු හරින්න</string>
 
     <!-- ==================== Backup &amp; Restore Settings ==================== -->
@@ -248,15 +245,15 @@
     <string name="restore_settings_label">සැකසුම් ප්‍රතිසාධනය කරන්න</string>
     <string name="restore_settings_subtitle">JSON උපස්ථ ගොනුවකින්</string>
     <string name="restore_confirm_title">උපස්ථය ප්‍රතිසාධනය කරන්නද?</string>
-    <string name="restore_confirm_from">KashCal %1$s, %2$s වෙතින් උපස්ථය</string>
+    <string name="restore_confirm_from">ChronCal %1$s, %2$s වෙතින් උපස්ථය</string>
     <string name="restore_confirm_message_prefs_only">ඔබගේ මනාපයන් ආයාත කරනු ලැබේ.</string>
     <string name="action_restore">ප්‍රතිසාධන</string>
     <string name="restore_success_title">ප්‍රතිසාධනය සම්පූර්ණයි</string>
     <string name="restore_success_message_prefs_only">මනාපයන් ආයාත කර ඇත.</string>
     <string name="restore_success_device_calendars_note">ඔබ එම විශේෂාංගය භාවිත කරන්නේ නම් ඔබේ උපාංග දින දර්ශන නැවත තෝරන්න.</string>
     <string name="restore_error_title">ප්‍රතිසාධනය අසාර්ථකයි</string>
-    <string name="restore_error_version_too_new">මෙම උපස්ථය KashCal හි නව අනුවාදයකින් සාදන ලදී. කරුණාකර KashCal යාවත්කාලීන කර නැවත උත්සාහ කරන්න.</string>
-    <string name="restore_error_malformed_json">මෙම ගොනුව වලංගු KashCal උපස්ථයක් නොවේ.</string>
+    <string name="restore_error_version_too_new">මෙම උපස්ථය ChronCal හි නව අනුවාදයකින් සාදන ලදී. කරුණාකර ChronCal යාවත්කාලීන කර නැවත උත්සාහ කරන්න.</string>
+    <string name="restore_error_malformed_json">මෙම ගොනුව වලංගු ChronCal උපස්ථයක් නොවේ.</string>
     <string name="restore_error_invalid_value">මෙම උපස්ථ ගොනුවේ අවලංගු දත්ත අඩංගු වන අතර ප්‍රතිසාධනය කළ නොහැක.</string>
     <string name="restore_error_apply_failure">උපස්ථය යෙදීමේදී යමක් වැරදී ඇත. කිසිදු වෙනසක් සුරකින ලද්දේ නැත.</string>
     <string name="backup_error_build_failed">උපස්ථය අසාර්ථක විය</string>
@@ -337,7 +334,7 @@
     <string name="status_failed_to_parse">⚠ %1$d විග්‍රහ කිරීමට අසමත්</string>
     <string name="status_built_with_love">ආදරයෙන් සාදන ලදි</string>
     <string name="status_in_austin">Austin හි</string>
-    <string name="status_version">KashCal v%1$s</string>
+    <string name="status_version">ChronCal v%1$s</string>
 
     <!-- ==================== Success Messages ==================== -->
     <string name="success_sync_complete">සමමුහුර්තය සම්පූර්ණයි</string>
@@ -376,16 +373,16 @@
     <string name="caldav_error_no_calendars">මෙම සේවාදායකයේ දින දසුන් හමු නොවීය.</string>
     <string name="caldav_error_unexpected">බලාපොරොත්තු නොවූ දෝෂයක්. නැවත උත්සාහ කරන්න.</string>
     <string name="caldav_error_with_lan_hint">%1$s\n\nමෙය ඔබේ ස්ථානීය ජාලයේ සේවාදායකයක් නම්, සම්බන්ධ වීමට ස්ථානීය ජාල ප්‍රවේශයට ඉඩ දෙන්න.</string>
-    <string name="caldav_error_connection_refused_insecure">KashCal නොයන තැනකට (සංකේතනය නොකළ ලිපිනයකට, හෝ නැවත යොමු කිරීමේ ලූපයකට) සේවාදායකය සම්බන්ධතාවය හරවා යැවූ නිසා, ඔබේ මුරපදය යැවීමට පෙර KashCal නැවතුණි. සේවාදායක ලිපිනය පරීක්ෂා කරන්න.</string>
+    <string name="caldav_error_connection_refused_insecure">ChronCal නොයන තැනකට (සංකේතනය නොකළ ලිපිනයකට, හෝ නැවත යොමු කිරීමේ ලූපයකට) සේවාදායකය සම්බන්ධතාවය හරවා යැවූ නිසා, ඔබේ මුරපදය යැවීමට පෙර ChronCal නැවතුණි. සේවාදායක ලිපිනය පරීක්ෂා කරන්න.</string>
     <string name="caldav_error_sign_in_again_mismatch">මෙය වෙනත් ගිණුමකි. මෙම ගිණුම භාවිත කරන පරිශීලක නාමය සහ සේවාදායකය සමඟ පිවිසෙන්න.</string>
     <string name="local_network_banner_title">ස්ථානීය ජාල ප්‍රවේශය අවශ්‍යයි</string>
-    <string name="local_network_banner_body">මෙම සේවාදායකය ඔබේ ස්ථානීය ජාලයේ ඇති බව පෙනේ. KashCal හට එයට සම්බන්ධ විය හැකි වන පරිදි ස්ථානීය ජාල ප්‍රවේශයට ඉඩ දෙන්න.</string>
+    <string name="local_network_banner_body">මෙම සේවාදායකය ඔබේ ස්ථානීය ජාලයේ ඇති බව පෙනේ. ChronCal හට එයට සම්බන්ධ විය හැකි වන පරිදි ස්ථානීය ජාල ප්‍රවේශයට ඉඩ දෙන්න.</string>
     <string name="local_network_banner_allow">ප්‍රවේශයට ඉඩ දෙන්න</string>
     <string name="local_network_banner_dismiss">දැන් නොවේ</string>
     <string name="hub_app_permissions">යෙදුම් අවසර</string>
     <string name="status_allowed">අවසර ඇත</string>
     <string name="permission_name_notifications">දැනුම්දීම්</string>
-    <string name="permission_why_notifications">KashCal ට ඔබේ සිදුවීම් ගැන ඔබට සිහිගැන්වීමට හැකි වන පරිදි. එය නොමැති නම්, සිහිකැඳවීම් නිශ්ශබ්දව පවතී.</string>
+    <string name="permission_why_notifications">ChronCal ට ඔබේ සිදුවීම් ගැන ඔබට සිහිගැන්වීමට හැකි වන පරිදි. එය නොමැති නම්, සිහිකැඳවීම් නිශ්ශබ්දව පවතී.</string>
     <string name="permission_name_contacts">සම්බන්ධතා</string>
     <string name="permission_why_contacts">සිදුවීමකට පුද්ගලයන් එක් කරන විට ආරාධිතයන් යෝජනා කරයි, සහ සම්බන්ධතා උපන්දින පෙන්වයි. ඔබේ සම්බන්ධතා ඔබේ උපාංගයේම පවතී.</string>
     <string name="permission_name_calendars">දින දර්ශන</string>
@@ -412,9 +409,9 @@
     <string name="error_migration_title">යාවත්කාලීන දෝෂය</string>
     <string name="error_migration_failed">යෙදුම් දත්ත යාවත්කාලීන කිරීමට අසමත්. කරුණාකර යෙදුම නැවත ස්ථාපනය කරන්න.</string>
     <string name="error_permission_notification_title">දැනුම්දීම් සක්‍රිය කරන්නද?</string>
-    <string name="error_permission_notification">KashCal සඳහා ඉදිරි සිදුවීම් ගැන මතක් කිරීමට දැනුම්දීම් අවසරය අවශ්‍යයි.</string>
+    <string name="error_permission_notification">ChronCal සඳහා ඉදිරි සිදුවීම් ගැන මතක් කිරීමට දැනුම්දීම් අවසරය අවශ්‍යයි.</string>
     <string name="error_permission_alarm_title">නිරවද්‍ය එලාම සක්‍රිය කරන්නද?</string>
-    <string name="error_permission_alarm">KashCal සඳහා නිරවද්‍ය මතක්කිරීම් සඳහා නිරවද්‍ය එලාම අවසරය අවශ්‍යයි.</string>
+    <string name="error_permission_alarm">ChronCal සඳහා නිරවද්‍ය මතක්කිරීම් සඳහා නිරවද්‍ය එලාම අවසරය අවශ්‍යයි.</string>
     <string name="error_permission_storage">ආයාත/නිර්යාත සඳහා ගබඩා අවසරය අවශ්‍යයි.</string>
     <string name="error_device_calendar_title">දින දර්ශන දෝෂය</string>
     <string name="error_device_calendar_write_failed">උපාංග දින දර්ශනයට සුරැකීමට අසමත්. කරුණාකර නැවත උත්සාහ කරන්න.</string>
@@ -449,7 +446,7 @@
     <string name="cd_time_entry_keyboard">නිශ්චිත වේලාව ඇතුළු කරන්න</string>
     <string name="time_entry_dialog_title">වේලාව ඇතුළු කරන්න</string>
     <string name="time_entry_tap_to_edit">සංස්කරණය කිරීමට තට්ටු කරන්න</string>
-    <string name="cd_version_info">KashCal අනුවාදය %1$s</string>
+    <string name="cd_version_info">ChronCal අනුවාදය %1$s</string>
     <string name="cd_about_setting">%1$s පිළිබඳ</string>
     <string name="cd_color_slider">වර්ණ ස්ලයිඩරය, දැනට %1$s</string>
     <string name="cd_color_slider_state">%1$s, අංශක %2$d</string>
@@ -529,7 +526,7 @@
     <string name="help_app_password_step_5">5. Generate ක්ලික් කර මෙහි පිටපත් කරන්න</string>
 
     <!-- ==================== Notification Permission Dialog ==================== -->
-    <string name="dialog_notification_permission_message">KashCal සඳහා ඉදිරි සිදුවීම් ගැන මතක් කිරීමට දැනුම්දීම් අවසරය අවශ්‍යයි.</string>
+    <string name="dialog_notification_permission_message">ChronCal සඳහා ඉදිරි සිදුවීම් ගැන මතක් කිරීමට දැනුම්දීම් අවසරය අවශ්‍යයි.</string>
     <string name="dialog_notification_permission_settings_hint">ඔබට පසුව සැකසීම්වල මෙය වෙනස් කළ හැක.</string>
 
     <!-- ==================== Accounts Screen ==================== -->
@@ -616,7 +613,7 @@
     <string name="account_detail_discover_calendars">නව දින දර්ශන සොයන්න</string>
     <string name="account_detail_change_password">මුරපදය වෙනස් කරන්න</string>
     <string name="account_detail_sign_in_again">නැවත පිවිසෙන්න</string>
-    <string name="account_detail_sign_in_again_subtitle">KashCal සතුව තවදුරටත් මෙම ගිණුමේ මුරපදය නැත. නැවත සමමුහුර්ත කිරීමට පිවිසෙන්න. ඔබේ දින දර්ශන සහ සිදුවීම් එලෙසම පවතී.</string>
+    <string name="account_detail_sign_in_again_subtitle">ChronCal සතුව තවදුරටත් මෙම ගිණුමේ මුරපදය නැත. නැවත සමමුහුර්ත කිරීමට පිවිසෙන්න. ඔබේ දින දර්ශන සහ සිදුවීම් එලෙසම පවතී.</string>
     <string name="account_detail_sign_out">පිටවන්න</string>
     <string name="account_detail_never_synced">කිසිවිටක සමමුහුර්ත කර නැත</string>
     <string name="account_detail_last_success">අවසන් සාර්ථකත්වය: %1$s</string>
@@ -634,8 +631,8 @@
     <string name="change_password_label_default">මුරපදය</string>
 
     <!-- ==================== System Account ==================== -->
-    <string name="kashcal_account_label">KashCal</string>
-    <string name="kashcal_contacts_account_label">KashCal සම්බන්ධතා</string>
+    <string name="kashcal_account_label">ChronCal</string>
+    <string name="kashcal_contacts_account_label">ChronCal සම්බන්ධතා</string>
 
     <!-- ==================== Settings Screen ==================== -->
     <string name="settings_device_calendars">උපාංග දින දර්ශන</string>
@@ -679,7 +676,7 @@
     <string name="calendar_backup_folder">ෆෝල්ඩරය</string>
     <string name="calendar_backup_change">වෙනස් කරන්න</string>
     <string name="calendar_backup_frequency">සංඛ්‍යාතය</string>
-    <string name="calendar_backup_frequency_info">උපස්ථ ප්‍රමාද විය හැක: දුරකථනය අක්‍රියව ඇති විට හෝ KashCal ටික කලක් විවෘත කර නොමැති විට Android පසුබිම් කාර්යයන් රඳවා තබයි.</string>
+    <string name="calendar_backup_frequency_info">උපස්ථ ප්‍රමාද විය හැක: දුරකථනය අක්‍රියව ඇති විට හෝ ChronCal ටික කලක් විවෘත කර නොමැති විට Android පසුබිම් කාර්යයන් රඳවා තබයි.</string>
     <string name="calendar_backup_copies">තබා ගත යුතු පිටපත්</string>
     <string name="calendar_backup_copies_explained">සෑම උපස්ථයක්ම පෙර ගොනුව දිනයක් සහිත පිටපතක් ලෙස තබා ගනී. මෙම සංඛ්‍යාවට වඩා වැඩි වූ විට, පැරණිතම ඒවා මකා දමයි. නවතම ගොනුවට සැමවිටම දින දර්ශනයේ නම ඇත.</string>
     <string name="calendar_backup_copies_fewer">පිටපත් අඩුවෙන් තබන්න</string>
@@ -703,18 +700,18 @@
     </plurals>
     <string name="calendar_backup_now">දැන් උපස්ථ කරන්න</string>
     <string name="calendar_backup_running">උපස්ථ කරමින්…</string>
-    <string name="calendar_backup_footer_overwrites">KashCal සෑම උපස්ථයකදීම මෙම ගොනු උඩින් ලියයි, එබැවින් වෙනත් යෙදුම්වල ඒවාට කරන වෙනස්කම් රැඳී නොපවතී. දින දර්ශනයක් ප්‍රතිසාධනය කිරීමට, ගොනුවෙන් සිදුවීම් ආයාත භාවිත කරන්න.</string>
+    <string name="calendar_backup_footer_overwrites">ChronCal සෑම උපස්ථයකදීම මෙම ගොනු උඩින් ලියයි, එබැවින් වෙනත් යෙදුම්වල ඒවාට කරන වෙනස්කම් රැඳී නොපවතී. දින දර්ශනයක් ප්‍රතිසාධනය කිරීමට, ගොනුවෙන් සිදුවීම් ආයාත භාවිත කරන්න.</string>
     <string name="calendar_backup_off_files_stay">පවතින ගොනු %1$s තුළම රැඳේ.</string>
     <string name="calendar_backup_folder_unreachable">%1$s වෙත ළඟා විය නොහැක. එය ගෙන ගොස්, මකා දමා හෝ විසන්ධි කර තිබිය හැක.</string>
     <string name="calendar_backup_error_unsupported">%1$s තුළ ගොනු සුරැකිය නොහැක. වෙනත් ෆෝල්ඩරයක් තෝරන්න.</string>
     <string name="calendar_backup_choose_again">නැවත තෝරන්න</string>
-    <string name="calendar_backup_pick_refused">KashCal හට එම ෆෝල්ඩරය භාවිත කළ නොහැක. වෙනත් එකක් තෝරන්න.</string>
-    <string name="calendar_backup_pick_cannot_create">KashCal හට එම ෆෝල්ඩරය තුළ ගොනු සෑදිය නොහැක. වෙනත් එකක් තෝරන්න.</string>
+    <string name="calendar_backup_pick_refused">ChronCal හට එම ෆෝල්ඩරය භාවිත කළ නොහැක. වෙනත් එකක් තෝරන්න.</string>
+    <string name="calendar_backup_pick_cannot_create">ChronCal හට එම ෆෝල්ඩරය තුළ ගොනු සෑදිය නොහැක. වෙනත් එකක් තෝරන්න.</string>
     <string name="calendar_backup_failed_title">දින දර්ශන උපස්ථය අසාර්ථක විය</string>
     <string name="calendar_backup_folder_unnamed">උපස්ථ ෆෝල්ඩරය</string>
     <string name="calendar_backup_alert_unreachable">%1$s වෙත ළඟා විය නොහැක. එය නැවත තේරීමට තට්ටු කරන්න.</string>
     <string name="calendar_backup_alert_unsupported">%1$s තුළ ගොනු සුරැකිය නොහැක. වෙනත් ෆෝල්ඩරයක් තේරීමට තට්ටු කරන්න.</string>
-    <string name="calendar_backup_alert_file_retry">%1$s සුරැකිය නොහැකි විය. KashCal ඊළඟ උපස්ථයේදී නැවත උත්සාහ කරනු ඇත.</string>
+    <string name="calendar_backup_alert_file_retry">%1$s සුරැකිය නොහැකි විය. ChronCal ඊළඟ උපස්ථයේදී නැවත උත්සාහ කරනු ඇත.</string>
     <string name="calendar_backup_every_hour">සෑම පැයකම</string>
     <string name="calendar_backup_every_day">සෑම දිනකම</string>
     <plurals name="calendar_backup_every_hours">
@@ -730,11 +727,11 @@
     <string name="calendar_backup_interval_too_short">අවම වශයෙන් පැය 1ක් තෝරන්න.</string>
     <string name="calendar_backup_interval_too_long">දින 30ක් හෝ ඊට අඩු තෝරන්න.</string>
     <plurals name="calendar_backup_alert_files_retry">
-        <item quantity="one">දින දර්ශන %dක් සුරැකිය නොහැකි විය. KashCal ඊළඟ උපස්ථයේදී නැවත උත්සාහ කරනු ඇත.</item>
-        <item quantity="other">දින දර්ශන %dක් සුරැකිය නොහැකි විය. KashCal ඊළඟ උපස්ථයේදී නැවත උත්සාහ කරනු ඇත.</item>
+        <item quantity="one">දින දර්ශන %dක් සුරැකිය නොහැකි විය. ChronCal ඊළඟ උපස්ථයේදී නැවත උත්සාහ කරනු ඇත.</item>
+        <item quantity="other">දින දර්ශන %dක් සුරැකිය නොහැකි විය. ChronCal ඊළඟ උපස්ථයේදී නැවත උත්සාහ කරනු ඇත.</item>
     </plurals>
-    <string name="calendar_backup_notifications_app_off">KashCal සඳහා දැනුම්දීම් අක්‍රියයි, එබැවින් උපස්ථයක් අසාර්ථක වුවහොත් එයට ඔබට දැනුම් දිය නොහැක.</string>
-    <string name="calendar_backup_notifications_channel_off">උපස්ථ දැනුම්දීම් අක්‍රියයි, එබැවින් උපස්ථයක් අසාර්ථක වුවහොත් KashCal හට ඔබට දැනුම් දිය නොහැක.</string>
+    <string name="calendar_backup_notifications_app_off">ChronCal සඳහා දැනුම්දීම් අක්‍රියයි, එබැවින් උපස්ථයක් අසාර්ථක වුවහොත් එයට ඔබට දැනුම් දිය නොහැක.</string>
+    <string name="calendar_backup_notifications_channel_off">උපස්ථ දැනුම්දීම් අක්‍රියයි, එබැවින් උපස්ථයක් අසාර්ථක වුවහොත් ChronCal හට ඔබට දැනුම් දිය නොහැක.</string>
     <string name="calendar_backup_open_settings">සැකසීම් විවෘත කරන්න</string>
     <string name="calendar_backup_not_now">දැන් නොවේ</string>
     <plurals name="calendar_backup_row_calendars_failed">
@@ -771,7 +768,7 @@
     <string name="cd_calendar_notifications_device_info">උපාංග දින දර්ශන දැනුම්දීම් ගැන</string>
     <string name="cd_device_calendar_notifications">උපාංග දින දර්ශන දැනුම්දීම්</string>
     <string name="calendar_notifications_hidden">සඟවා ඇත</string>
-    <string name="calendar_notifications_app_off">පද්ධති සැකසුම් තුළ KashCal සඳහා දැනුම්දීම් අක්‍රියයි, එබැවින් කිසිදු දින දර්ශනයකට ඔබට දැනුම් දිය නොහැක.</string>
+    <string name="calendar_notifications_app_off">පද්ධති සැකසුම් තුළ ChronCal සඳහා දැනුම්දීම් අක්‍රියයි, එබැවින් කිසිදු දින දර්ශනයකට ඔබට දැනුම් දිය නොහැක.</string>
     <string name="calendar_notifications_reminders_off">පද්ධති සැකසුම් තුළ සිදුවීම් මතක් කිරීම් අක්‍රියයි, එබැවින් කිසිදු මතක් කිරීමක් පෙන්විය නොහැක.</string>
     <string name="cd_notifications_off">දැනුම්දීම් අක්‍රියයි</string>
     <string name="settings_not_set">සකසා නැත</string>
@@ -851,7 +848,7 @@
     <string name="device_calendars_intro">මෙම උපාංගයේ ඇති Google, Outlook සහ වෙනත් සමමුහුර්ත යෙදුම් වලින්.</string>
     <string name="device_calendars_show_switch">සක්‍රිය කරන්න</string>
     <string name="cd_device_calendars_switch">උපාංග දින දර්ශන සක්‍රිය කරන්න</string>
-    <string name="device_calendars_access_off">KashCal සඳහා දින දර්ශන ප්‍රවේශය අක්‍රියයි.</string>
+    <string name="device_calendars_access_off">ChronCal සඳහා දින දර්ශන ප්‍රවේශය අක්‍රියයි.</string>
     <string name="device_calendars_pick_hint">පෙන්වීමට දින දර්ශන තෝරන්න.</string>
     <string name="device_calendars_empty">දින දර්ශන හමු නොවීය.</string>
     <string name="device_calendars_local">දේශීය</string>
@@ -1613,7 +1610,7 @@
     <string name="share_availability_block_separator">", "</string>
     <string name="share_availability_time_range">%1$s – %2$s</string>
     <string name="share_availability_empty">තේරූ පරාසයේ අවම වශයෙන් පැයක නිදහස් කොටස් නැත.</string>
-    <string name="share_from_kashcal_footer">KashCal වෙතින් බෙදාගත්</string>
+    <string name="share_from_kashcal_footer">ChronCal වෙතින් බෙදාගත්</string>
     <string name="share_availability_chooser_title">ලබා ගත හැකි කාලය බෙදාගන්න</string>
     <string name="share_availability_share_failed">බෙදා ගැනීමට යෙදුමක් නැත</string>
     <string name="share_availability_window_section">කාල පරාසය</string>
@@ -1628,7 +1625,7 @@
     <string name="share_as_card_chip_standard">සම්මත</string>
     <string name="share_as_card_chip_celebration">සැමරුම</string>
     <string name="share_as_card_send">යවන්න</string>
-    <string name="share_as_card_attribution">KashCal සමඟ සාදන ලදී</string>
+    <string name="share_as_card_attribution">ChronCal සමඟ සාදන ලදී</string>
     <string name="share_as_card_all_day">මුළු දිනම</string>
     <string name="share_as_card_chooser_title">සිදුවීම බෙදාගන්න</string>
     <string name="share_as_card_share_failed">කාඩ්පත බෙදා ගත නොහැකි විය</string>

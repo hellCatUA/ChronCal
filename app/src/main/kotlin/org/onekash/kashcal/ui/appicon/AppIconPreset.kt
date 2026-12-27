@@ -4,6 +4,7 @@ import android.content.ComponentName
 import android.content.Context
 import androidx.annotation.DrawableRes
 import androidx.annotation.StringRes
+import org.onekash.kashcal.MainActivity
 import org.onekash.kashcal.R
 import java.time.LocalDate
 
@@ -15,13 +16,11 @@ import java.time.LocalDate
  * ([AppIconSwitchPlan], [AppIconUtility]). The component state is the source of truth; no
  * preference is persisted.
  *
- * [DEFAULT] is the only alias enabled at install. [KASH] shows the mascot and has its own themed
- * silhouette. [SUPPORTER] and [SUPPORTER_CALENDAR] share one gold icon and differ only in the
- * launcher label: "KashCal" vs "Calendar". [TODAYS_DATE] has one alias per day of the month, each
- * showing that day's number ([DayIcons]) and labeled "Calendar"; which one it enables depends on
- * the date.
+ * [DEFAULT] is the only alias enabled at install. [TODAYS_DATE] has one alias per day of the month,
+ * each showing that day's number ([DayIcons]) and labeled "Calendar"; which one it enables depends
+ * on the date.
  *
- * @property fixedAliasSuffix the alias class name relative to the application package, or null
+ * @property fixedAliasSuffix the end of the alias class name ([LauncherAliases.className]), or null
  *   for [TODAYS_DATE], whose alias comes from [LauncherAliases.daySuffix].
  * @property fixedPreviewRes the adaptive icon's foreground layer, or null for [TODAYS_DATE], whose
  *   preview is today's ([previewForegroundFor]).
@@ -37,28 +36,13 @@ enum class AppIconPreset(
         fixedPreviewRes = R.mipmap.ic_launcher_foreground,
         labelRes = R.string.app_icon_default,
     ),
-    KASH(
-        fixedAliasSuffix = ".MainActivityKash",
-        fixedPreviewRes = R.mipmap.ic_launcher_kash_foreground,
-        labelRes = R.string.app_icon_kash,
-    ),
-    SUPPORTER(
-        fixedAliasSuffix = ".MainActivitySupporter",
-        fixedPreviewRes = R.mipmap.ic_launcher_supporter_foreground,
-        labelRes = R.string.app_icon_supporter,
-    ),
-    SUPPORTER_CALENDAR(
-        fixedAliasSuffix = ".MainActivitySupporterCalendar",
-        fixedPreviewRes = R.mipmap.ic_launcher_supporter_foreground,
-        labelRes = R.string.app_icon_supporter_calendar,
-    ),
     TODAYS_DATE(
         fixedAliasSuffix = null,
         fixedPreviewRes = null,
         labelRes = R.string.app_icon_todays_date,
     );
 
-    /** Returns the alias this preset enables on [today], relative to the application package. */
+    /** Returns the suffix of the alias this preset enables on [today]. */
     fun aliasSuffixFor(today: LocalDate): String =
         fixedAliasSuffix ?: LauncherAliases.daySuffix(today.dayOfMonth)
 
@@ -85,9 +69,9 @@ enum class AppIconPreset(
 }
 
 /**
- * Every launcher alias in the manifest, relative to the application package: the static
- * presets' aliases and `.MainActivityDay1` to `.MainActivityDay31`. `LauncherAliasManifestTest`
- * checks the manifest against this list.
+ * Every launcher alias in the manifest, as written there: the static preset's alias and
+ * `.MainActivityDay1` to `.MainActivityDay31`. `LauncherAliasManifestTest` checks the manifest
+ * against this list.
  */
 object LauncherAliases {
 
@@ -101,11 +85,17 @@ object LauncherAliases {
 
     val ALL: List<String> = AppIconPreset.entries.mapNotNull { it.fixedAliasSuffix } + DAYS
 
-    /** Returns the component for [suffix], resolved against the application package. */
-    fun componentName(context: Context, suffix: String): ComponentName {
-        val appContext = context.applicationContext
-        return ComponentName(appContext, appContext.packageName + suffix)
-    }
+    /**
+     * Returns the class name the manifest gives the alias [suffix]. The manifest completes a name
+     * that starts with a dot with the build's namespace, the package [MainActivity] is in, and not
+     * with the application id: `Context.getPackageName` returns a different package here.
+     */
+    fun className(suffix: String): String =
+        MainActivity::class.java.name.substringBeforeLast('.') + suffix
+
+    /** Returns the component of the alias [suffix] in this app. */
+    fun componentName(context: Context, suffix: String): ComponentName =
+        ComponentName(context.applicationContext, className(suffix))
 }
 
 /**

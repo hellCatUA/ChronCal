@@ -16,7 +16,7 @@ import org.xmlpull.v1.XmlPullParser
 
 /**
  * Tests [DayIcons]: one launcher icon per day of the month, each an adaptive icon with its own
- * dated themed layer, while the static icons keep the undated [R.drawable.ic_launcher_monochrome].
+ * dated themed layer, while the default icon keeps the undated [R.drawable.ic_launcher_monochrome].
  */
 @RunWith(RobolectricTestRunner::class)
 // AdaptiveIconDrawable.getMonochrome is API 33.
@@ -75,7 +75,7 @@ class DayIconsTest {
     }
 
     @Test
-    fun `every dated themed glyph is the outlined card with its own number`() {
+    fun `every dated themed glyph is the outlined page with its own number`() {
         val numerals = days.map { day ->
             val glyph = vectorElements(themedLayerOf(day))
             val root = glyph.single { it.name == "vector" }
@@ -84,14 +84,11 @@ class DayIconsTest {
             val group = glyph.single { it.name == "group" }
             assertEquals("day $day translateX", "44.0", group.attrs["translateX"])
             assertEquals("day $day translateY", "44.0", group.attrs["translateY"])
-            assertEquals("day $day scaleX", "0.9", group.attrs["scaleX"])
-            assertEquals("day $day scaleY", "0.9", group.attrs["scaleY"])
-            assertEquals("day $day rotation", "-2.0", group.attrs["rotation"])
             val paths = glyph.filter { it.name == "path" }
             val (stroked, filled) = paths.partition { "strokeWidth" in it.attrs }
             assertEquals(
-                "day $day card and tabs",
-                CARD_AND_TABS,
+                "day $day page and rings",
+                PAGE_AND_RINGS,
                 stroked.map { it.attrs["pathData"] },
             )
             stroked.forEach { path ->
@@ -110,8 +107,8 @@ class DayIconsTest {
     }
 
     @Test
-    fun `the default round and supporter icons keep the undated themed glyph`() {
-        listOf(R.mipmap.ic_launcher, R.mipmap.ic_launcher_round, R.mipmap.ic_launcher_supporter)
+    fun `the default and round icons keep the undated themed glyph`() {
+        listOf(R.mipmap.ic_launcher, R.mipmap.ic_launcher_round)
             .forEach { mipmap ->
                 val name = context.resources.getResourceEntryName(mipmap)
                 assertEquals(
@@ -122,21 +119,13 @@ class DayIconsTest {
             }
     }
 
-    @Test
-    fun `the Kash icon has its own themed silhouette`() {
-        assertEquals(
-            R.mipmap.ic_launcher_kash_monochrome,
-            layerDrawables(R.mipmap.ic_launcher_kash)["monochrome"],
-        )
-    }
-
     /**
      * Asserts [themed] is day [day]'s foreground numeral (same digits, font, size and x position)
      * moved down by [THEMED_NUMERAL_DROP], so each themed glyph shows its own day.
      */
     private fun assertSameNumeralMovedDown(day: Int, themed: String) {
         val foreground = vectorElements(DayIcons.foregroundFor(day))
-            .single { it.name == "path" && it.attrs["fillColor"] == FOREGROUND_NUMERAL }
+            .single { it.attrs["name"] == NUMBER }
             .attrs.getValue("pathData")
         val expected = pathCommands(foreground)
         val actual = pathCommands(themed)
@@ -166,19 +155,12 @@ class DayIconsTest {
         }.toList()
 
     @Test
-    fun `every day foreground is three cards side by side`() {
-        days.forEach { day ->
-            val parser = context.resources.getXml(DayIcons.foregroundFor(day))
-            var topLevelGroups = 0
-            while (parser.next() != XmlPullParser.END_DOCUMENT) {
-                // The vector root is depth 1, so its direct children are depth 2.
-                if (parser.eventType == XmlPullParser.START_TAG && parser.depth == 2) {
-                    assertEquals("day $day top-level element", "group", parser.name)
-                    topLevelGroups++
-                }
-            }
-            assertEquals("day $day card groups", 3, topLevelGroups)
+    fun `every day foreground is the same page and road with only the number changed`() {
+        val pages = days.map { day ->
+            vectorElements(DayIcons.foregroundFor(day)).filter { it.attrs["name"] != NUMBER }
         }
+        assertEquals("distinct pages", 1, pages.toSet().size)
+        assertTrue("the road strip is drawn", pages.first().any { it.attrs["pathData"] == ROAD_STRIP })
     }
 
     private fun themedLayerOf(day: Int): Int =
@@ -217,18 +199,20 @@ class DayIconsTest {
         const val ANDROID_NS = "http://schemas.android.com/apk/res/android"
         // Compiled colour attributes read back as #AARRGGBB.
         const val WHITE = "#ffffffff"
-        const val FOREGROUND_NUMERAL = "#fffdf8ec"
+        /** The `android:name` of the path that draws the day's number. */
+        const val NUMBER = "number"
         // Compiled enum attributes read back as their integer value; round is 1 for cap and join.
         const val ROUND = "1"
-        // The card outline, then the two binding tabs.
-        val CARD_AND_TABS = listOf(
-            "M-12,-17H12A6,6 0 0 1 18,-11V15A6,6 0 0 1 12,21" +
-                "H-12A6,6 0 0 1 -18,15V-11A6,6 0 0 1 -12,-17Z",
-            "M-9,-23V-12",
-            "M9,-23V-12",
+        // These shapes are drawn by images/make_launcher_icons.py.
+        const val ROAD_STRIP = "M23.5,58H64.5A8,8 0 0 1 56.5,66H31.5A8,8 0 0 1 23.5,58Z"
+        // The page outline, then the two binding rings.
+        val PAGE_AND_RINGS = listOf(
+            "M-12.5,-19.25H12.5A6.25,6.25 0 0 1 18.75,-13V14A6.25,6.25 0 0 1 12.5,20.25" +
+                "H-12.5A6.25,6.25 0 0 1 -18.75,14V-13A6.25,6.25 0 0 1 -12.5,-19.25Z",
+            "M-9.4,-23V-14",
+            "M9.4,-23V-14",
         )
-        // The themed numeral's baseline (12.354, centring the digits on the card) less the
-        // foreground's (9).
-        const val THEMED_NUMERAL_DROP = 3.354
+        // How much lower the themed number sits than the outline it is copied from.
+        const val THEMED_NUMERAL_DROP = 2.2
     }
 }

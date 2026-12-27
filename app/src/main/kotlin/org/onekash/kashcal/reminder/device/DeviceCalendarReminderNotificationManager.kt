@@ -42,9 +42,9 @@ class DeviceCalendarReminderNotificationManager @Inject constructor(
     companion object {
         const val NOTIFICATION_ID_BASE = 20000
 
-        const val ACTION_DEVICE_SNOOZE = "org.onekash.kashcal.DEVICE_SNOOZE_REMINDER"
-        const val ACTION_DEVICE_DISMISS = "org.onekash.kashcal.DEVICE_DISMISS_REMINDER"
-        const val ACTION_DEVICE_SHOW_EVENT = "org.onekash.kashcal.DEVICE_SHOW_EVENT"
+        const val ACTION_DEVICE_SNOOZE = "com.hellcatua.chroncal.DEVICE_SNOOZE_REMINDER"
+        const val ACTION_DEVICE_DISMISS = "com.hellcatua.chroncal.DEVICE_DISMISS_REMINDER"
+        const val ACTION_DEVICE_SHOW_EVENT = "com.hellcatua.chroncal.DEVICE_SHOW_EVENT"
 
         // Same keys as DeviceCalendarReminderScheduler's extras.
         const val EXTRA_EVENT_ID = "device_event_id"

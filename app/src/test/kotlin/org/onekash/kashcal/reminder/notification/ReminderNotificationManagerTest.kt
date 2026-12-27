@@ -119,7 +119,7 @@ class ReminderNotificationManagerTest {
     @Test
     fun `ACTION_SHOW_EVENT constant is correctly defined`() {
         assertEquals(
-            "org.onekash.kashcal.SHOW_REMINDER_EVENT",
+            "com.hellcatua.chroncal.SHOW_REMINDER_EVENT",
             ReminderNotificationManager.ACTION_SHOW_EVENT
         )
     }

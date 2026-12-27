@@ -47,7 +47,6 @@ class YearRecapSheetTest {
     val composeTestRule = createComposeRule()
 
     private var dismissed = 0
-    private var supported = 0
     private var syncSettings = 0
 
     private fun render(
@@ -64,7 +63,7 @@ class YearRecapSheetTest {
                         timePattern = "h:mm a",
                         renderer = renderer,
                         onDismiss = { dismissed++ },
-                        onSupport = { supported++ },
+                        onSupport = {},
                         onOpenSyncSettings = { syncSettings++ },
                     )
                 }
@@ -237,17 +236,14 @@ class YearRecapSheetTest {
     }
 
     @Test
-    fun `last page has the card, share, the support row and done`() {
+    fun `last page has the card, share and done, and no donation row`() {
         render()
         next(7)
         assertShown("Here's to 2027")
         assertShown("Share")
-        assertShown("Made on your phone, not a server")
-        assertShown("No ads, no tracking. Help keep KashCal that way.")
+        assertNotShown("Made on your phone, not a server")
         // The hidden Skip keeps its space but is cleared from the merged tree, as in What's New.
         composeTestRule.onNodeWithText("Skip").assertDoesNotExist()
-        tap("Made on your phone, not a server")
-        assertEquals(1, supported)
         assertEquals(0, dismissed)
         tap("Done")
         assertEquals(1, dismissed)
@@ -262,12 +258,10 @@ class YearRecapSheetTest {
 
     @Test
     @Config(qualifiers = "en-rUS-w360dp-h400dp-mdpi")
-    fun `share, the support row and done stay reachable on a short screen at large text`() {
+    fun `share and done stay reachable on a short screen at large text`() {
         render(fontScale = 2f)
         next(7)
         composeTestRule.onNode(shown("Share"), useUnmergedTree = true).performScrollTo().assertIsDisplayed()
-        tap("Made on your phone, not a server")
-        assertEquals(1, supported)
         tap("Done")
         assertEquals(1, dismissed)
     }

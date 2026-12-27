@@ -67,7 +67,7 @@ class ReminderAlarmReceiverTest {
     @Test
     fun `ACTION_REMINDER_ALARM constant has correct value`() {
         assertEquals(
-            "org.onekash.kashcal.REMINDER_ALARM",
+            "com.hellcatua.chroncal.REMINDER_ALARM",
             ReminderScheduler.ACTION_REMINDER_ALARM
         )
     }

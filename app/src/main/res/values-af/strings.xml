@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">KashCal</string>
+    <string name="app_name">ChronCal</string>
 
     <!-- ==================== Widget ==================== -->
     <string name="widget_name">Vandag se Agenda</string>
@@ -171,7 +171,7 @@
     <string name="settings_theme_light_desc">Altyd lig</string>
     <string name="settings_theme_dark_desc">Altyd donker</string>
     <string name="settings_accent_color">Aksentkleur</string>
-    <string name="settings_accent_color_brand">KashCal Blougroen</string>
+    <string name="settings_accent_color_brand">ChronCal Blougroen</string>
     <string name="settings_accent_color_dynamic">Outomaties</string>
     <string name="settings_accent_color_dynamic_desc">Volg jou toestel se Material You-kleure</string>
     <string name="settings_widgets_section">Legstukke</string>
@@ -185,11 +185,8 @@
     <string name="settings_widget_theme_follow_app_desc">Pas by die program se lig- of donker voorkoms</string>
     <string name="settings_app_icon">Programikoon</string>
     <string name="app_icon_default">Verstek</string>
-    <string name="app_icon_supporter">Ondersteuner</string>
-    <string name="app_icon_supporter_calendar">Ondersteuner, genaamd Kalender</string>
     <string name="app_icon_todays_date">Vandag se datum</string>
     <string name="app_icon_label_calendar">Kalender</string>
-    <string name="app_icon_support_cta">Ondersteun KashCal</string>
     <string name="app_icon_switch_note">Die verandering van die ikoon kan die program herbegin. Kennisgewings gebruik altyd die verstekikoon en -naam.</string>
     <string name="settings_time_format">Tydformaat</string>
     <string name="settings_start_week_on">Begin Week Op</string>
@@ -219,7 +216,7 @@
     <string name="debug_report_item_exits">Waarom die app onlangs gesluit het</string>
     <string name="debug_report_item_exits_detail">Omvalle, vasvries, min geheue</string>
     <string name="debug_report_item_log">App-logboek</string>
-    <string name="debug_report_item_log_detail">KashCal se eie boodskappe, insluitend omvalbesonderhede</string>
+    <string name="debug_report_item_log_detail">ChronCal se eie boodskappe, insluitend omvalbesonderhede</string>
     <string name="debug_report_item_sync_detail">Onlangse sinkroniserings, tot 48 uur terug</string>
     <string name="debug_report_item_pending">Wagtende veranderinge</string>
     <string name="debug_report_item_pending_detail">Wysigings wat nog nie na jou bediener gestuur is nie</string>
@@ -232,14 +229,14 @@
 
     <!-- ==================== App Lock (Privacy) ==================== -->
     <string name="app_lock_label">Toeslot</string>
-    <string name="settings_app_lock_info">Vereis toestelverifikasie om KashCal oop te maak.</string>
+    <string name="settings_app_lock_info">Vereis toestelverifikasie om ChronCal oop te maak.</string>
     <string name="app_lock_veil_locked">Gesluit</string>
     <string name="app_lock_veil_unlock">Ontsluit</string>
     <string name="app_lock_veil_footnote">Vingerafdruk, gesig of skermslot</string>
     <string name="app_lock_prompt_title">Ontsluit om jou gebeurtenisse te sien</string>
     <string name="app_lock_enroll_message">Stel \'n vingerafdruk, gesig of skermslot in stelselinstellings op om Toeslot te gebruik.</string>
     <string name="app_lock_unsupported_message">Hierdie toestel kan nie Toeslot gebruik nie.</string>
-    <string name="app_lock_enabled_message">Toeslot is aan. KashCal sal jou vra om te verifieer wanneer jy dit volgende keer oopmaak.</string>
+    <string name="app_lock_enabled_message">Toeslot is aan. ChronCal sal jou vra om te verifieer wanneer jy dit volgende keer oopmaak.</string>
     <string name="app_lock_disable_prompt_title">Ontsluit om Toeslot af te skakel</string>
 
     <!-- ==================== Backup &amp; Restore Settings ==================== -->
@@ -248,15 +245,15 @@
     <string name="restore_settings_label">Herstel instellings</string>
     <string name="restore_settings_subtitle">Vanaf \'n JSON-rugsteunlêer</string>
     <string name="restore_confirm_title">Herstel rugsteun?</string>
-    <string name="restore_confirm_from">Rugsteun van KashCal %1$s, %2$s</string>
+    <string name="restore_confirm_from">Rugsteun van ChronCal %1$s, %2$s</string>
     <string name="restore_confirm_message_prefs_only">Jou voorkeure sal ingevoer word.</string>
     <string name="action_restore">Herstel</string>
     <string name="restore_success_title">Herstel voltooi</string>
     <string name="restore_success_message_prefs_only">Voorkeure ingevoer.</string>
     <string name="restore_success_device_calendars_note">Kies weer jou toestelkalenders as jy daardie kenmerk gebruik.</string>
     <string name="restore_error_title">Herstel het misluk</string>
-    <string name="restore_error_version_too_new">Hierdie rugsteun is met \'n nuwer weergawe van KashCal geskep. Werk KashCal op en probeer weer.</string>
-    <string name="restore_error_malformed_json">Hierdie lêer is nie \'n geldige KashCal-rugsteun nie.</string>
+    <string name="restore_error_version_too_new">Hierdie rugsteun is met \'n nuwer weergawe van ChronCal geskep. Werk ChronCal op en probeer weer.</string>
+    <string name="restore_error_malformed_json">Hierdie lêer is nie \'n geldige ChronCal-rugsteun nie.</string>
     <string name="restore_error_invalid_value">Hierdie rugsteunlêer bevat ongeldige data en kan nie herstel word nie.</string>
     <string name="restore_error_apply_failure">Iets het verkeerd gegaan tydens die toepassing van die rugsteun. Geen veranderinge is gestoor nie.</string>
     <string name="backup_error_build_failed">Rugsteun het misluk</string>
@@ -337,7 +334,7 @@
     <string name="status_failed_to_parse">⚠ %1$d kon nie ontleed word nie</string>
     <string name="status_built_with_love">Gebou met Liefde</string>
     <string name="status_in_austin">in Austin</string>
-    <string name="status_version">KashCal v%1$s</string>
+    <string name="status_version">ChronCal v%1$s</string>
 
     <!-- ==================== Success Messages ==================== -->
     <string name="success_sync_complete">Sinkronisering voltooi</string>
@@ -376,16 +373,16 @@
     <string name="caldav_error_no_calendars">Geen kalenders op hierdie bediener gevind nie.</string>
     <string name="caldav_error_unexpected">Onverwagte fout. Probeer asseblief weer.</string>
     <string name="caldav_error_with_lan_hint">%1$s\n\nAs dit \'n bediener op jou plaaslike netwerk is, laat plaaslike netwerktoegang toe om te verbind.</string>
-    <string name="caldav_error_connection_refused_insecure">Die bediener het die verbinding na ’n plek herlei waarheen KashCal nie volg nie (’n onversleutelde adres of ’n herleidingslus), dus het KashCal gestop voordat jou wagwoord gestuur is. Gaan die bedieneradres na.</string>
+    <string name="caldav_error_connection_refused_insecure">Die bediener het die verbinding na ’n plek herlei waarheen ChronCal nie volg nie (’n onversleutelde adres of ’n herleidingslus), dus het ChronCal gestop voordat jou wagwoord gestuur is. Gaan die bedieneradres na.</string>
     <string name="caldav_error_sign_in_again_mismatch">Dit is \'n ander rekening. Meld aan met die gebruikersnaam en bediener wat hierdie rekening gebruik.</string>
     <string name="local_network_banner_title">Plaaslike netwerktoegang benodig</string>
-    <string name="local_network_banner_body">Hierdie bediener lyk of dit op jou plaaslike netwerk is. Laat plaaslike netwerktoegang toe sodat KashCal daaraan kan verbind.</string>
+    <string name="local_network_banner_body">Hierdie bediener lyk of dit op jou plaaslike netwerk is. Laat plaaslike netwerktoegang toe sodat ChronCal daaraan kan verbind.</string>
     <string name="local_network_banner_allow">Laat toegang toe</string>
     <string name="local_network_banner_dismiss">Nie nou nie</string>
     <string name="hub_app_permissions">App-toestemmings</string>
     <string name="status_allowed">Toegelaat</string>
     <string name="permission_name_notifications">Kennisgewings</string>
-    <string name="permission_why_notifications">Sodat KashCal jou aan jou gebeurtenisse kan herinner. Daarsonder bly herinnerings stil.</string>
+    <string name="permission_why_notifications">Sodat ChronCal jou aan jou gebeurtenisse kan herinner. Daarsonder bly herinnerings stil.</string>
     <string name="permission_name_contacts">Kontakte</string>
     <string name="permission_why_contacts">Stel gaste voor terwyl jy mense by \'n gebeurtenis voeg, en wys kontakte se verjaarsdae. Jou kontakte bly op jou toestel.</string>
     <string name="permission_name_calendars">Kalenders</string>
@@ -412,9 +409,9 @@
     <string name="error_migration_title">Opdateringsfout</string>
     <string name="error_migration_failed">Kon nie programdata opdateer nie. Herinstalleer asseblief die program.</string>
     <string name="error_permission_notification_title">Aktiveer Kennisgewings?</string>
-    <string name="error_permission_notification">KashCal benodig kennisgewingstoestemming om jou aan komende gebeurtenisse te herinner.</string>
+    <string name="error_permission_notification">ChronCal benodig kennisgewingstoestemming om jou aan komende gebeurtenisse te herinner.</string>
     <string name="error_permission_alarm_title">Aktiveer Presiese Alarms?</string>
-    <string name="error_permission_alarm">KashCal benodig presiese alarmtoestemming vir presiese herinneringe.</string>
+    <string name="error_permission_alarm">ChronCal benodig presiese alarmtoestemming vir presiese herinneringe.</string>
     <string name="error_permission_storage">Bergingstoestemming benodig vir invoer/uitvoer.</string>
     <string name="error_device_calendar_title">Kalenderfout</string>
     <string name="error_device_calendar_write_failed">Kon nie na toestelkalender stoor nie. Probeer asseblief weer.</string>
@@ -449,7 +446,7 @@
     <string name="cd_time_entry_keyboard">Voer presiese tyd in</string>
     <string name="time_entry_dialog_title">Voer tyd in</string>
     <string name="time_entry_tap_to_edit">Tik om te wysig</string>
-    <string name="cd_version_info">KashCal weergawe %1$s</string>
+    <string name="cd_version_info">ChronCal weergawe %1$s</string>
     <string name="cd_about_setting">Oor %1$s</string>
     <string name="cd_color_slider">Kleurskuifbalk, tans %1$s</string>
     <string name="cd_color_slider_state">%1$s, %2$d grade</string>
@@ -529,7 +526,7 @@
     <string name="help_app_password_step_5">5. Klik Genereer en kopieer hier</string>
 
     <!-- ==================== Notification Permission Dialog ==================== -->
-    <string name="dialog_notification_permission_message">KashCal benodig kennisgewingstoestemming om jou aan komende gebeurtenisse te herinner.</string>
+    <string name="dialog_notification_permission_message">ChronCal benodig kennisgewingstoestemming om jou aan komende gebeurtenisse te herinner.</string>
     <string name="dialog_notification_permission_settings_hint">Jy kan dit later in Instellings verander.</string>
 
     <!-- ==================== Accounts Screen ==================== -->
@@ -616,7 +613,7 @@
     <string name="account_detail_discover_calendars">Ontdek Nuwe Kalenders</string>
     <string name="account_detail_change_password">Verander Wagwoord</string>
     <string name="account_detail_sign_in_again">Meld Weer Aan</string>
-    <string name="account_detail_sign_in_again_subtitle">KashCal het nie meer hierdie rekening se wagwoord nie. Meld aan om weer te sinkroniseer. Jou kalenders en gebeurtenisse bly behoue.</string>
+    <string name="account_detail_sign_in_again_subtitle">ChronCal het nie meer hierdie rekening se wagwoord nie. Meld aan om weer te sinkroniseer. Jou kalenders en gebeurtenisse bly behoue.</string>
     <string name="account_detail_sign_out">Meld Af</string>
     <string name="account_detail_never_synced">Nog nooit gesinkroniseer nie</string>
     <string name="account_detail_last_success">Laaste sukses: %1$s</string>
@@ -634,8 +631,8 @@
     <string name="change_password_label_default">Wagwoord</string>
 
     <!-- ==================== System Account ==================== -->
-    <string name="kashcal_account_label">KashCal</string>
-    <string name="kashcal_contacts_account_label">KashCal Kontakte</string>
+    <string name="kashcal_account_label">ChronCal</string>
+    <string name="kashcal_contacts_account_label">ChronCal Kontakte</string>
 
     <!-- ==================== Settings Screen ==================== -->
     <string name="settings_device_calendars">Toestelkalenders</string>
@@ -679,7 +676,7 @@
     <string name="calendar_backup_folder">Vouer</string>
     <string name="calendar_backup_change">Verander</string>
     <string name="calendar_backup_frequency">Frekwensie</string>
-    <string name="calendar_backup_frequency_info">Rugsteune kan laat loop: Android hou agtergrondwerk terug wanneer die foon ledig is of KashCal \'n ruk lank nie oopgemaak is nie.</string>
+    <string name="calendar_backup_frequency_info">Rugsteune kan laat loop: Android hou agtergrondwerk terug wanneer die foon ledig is of ChronCal \'n ruk lank nie oopgemaak is nie.</string>
     <string name="calendar_backup_copies">Kopieë om te hou</string>
     <string name="calendar_backup_copies_explained">Elke rugsteun hou die vorige lêer as \'n gedateerde kopie. Wanneer daar meer as hierdie getal is, word die oudstes uitgevee. Die nuutste lêer het altyd die kalender se naam.</string>
     <string name="calendar_backup_copies_fewer">Hou minder kopieë</string>
@@ -703,18 +700,18 @@
     </plurals>
     <string name="calendar_backup_now">Rugsteun nou</string>
     <string name="calendar_backup_running">Besig om te rugsteun…</string>
-    <string name="calendar_backup_footer_overwrites">KashCal oorskryf hierdie lêers by elke rugsteun, so veranderinge wat in ander programme daaraan gemaak word, bly nie behoue nie. Gebruik “Voer gebeurtenisse vanaf lêer in” om \'n kalender terug te stel.</string>
+    <string name="calendar_backup_footer_overwrites">ChronCal oorskryf hierdie lêers by elke rugsteun, so veranderinge wat in ander programme daaraan gemaak word, bly nie behoue nie. Gebruik “Voer gebeurtenisse vanaf lêer in” om \'n kalender terug te stel.</string>
     <string name="calendar_backup_off_files_stay">Bestaande lêers bly in %1$s.</string>
     <string name="calendar_backup_folder_unreachable">Kan nie %1$s bereik nie. Dit is dalk geskuif, uitgevee of ontkoppel.</string>
     <string name="calendar_backup_error_unsupported">Kan nie lêers in %1$s stoor nie. Kies \'n ander vouer.</string>
     <string name="calendar_backup_choose_again">Kies weer</string>
-    <string name="calendar_backup_pick_refused">KashCal kan nie daardie vouer gebruik nie. Kies \'n ander een.</string>
-    <string name="calendar_backup_pick_cannot_create">KashCal kan nie lêers in daardie vouer skep nie. Kies \'n ander een.</string>
+    <string name="calendar_backup_pick_refused">ChronCal kan nie daardie vouer gebruik nie. Kies \'n ander een.</string>
+    <string name="calendar_backup_pick_cannot_create">ChronCal kan nie lêers in daardie vouer skep nie. Kies \'n ander een.</string>
     <string name="calendar_backup_failed_title">Kalenderrugsteun het misluk</string>
     <string name="calendar_backup_folder_unnamed">die rugsteunvouer</string>
     <string name="calendar_backup_alert_unreachable">Kan nie %1$s bereik nie. Tik om dit weer te kies.</string>
     <string name="calendar_backup_alert_unsupported">Kan nie lêers in %1$s stoor nie. Tik om \'n ander vouer te kies.</string>
-    <string name="calendar_backup_alert_file_retry">Kon nie %1$s stoor nie. KashCal sal by die volgende rugsteun weer probeer.</string>
+    <string name="calendar_backup_alert_file_retry">Kon nie %1$s stoor nie. ChronCal sal by die volgende rugsteun weer probeer.</string>
     <string name="calendar_backup_every_hour">Elke uur</string>
     <string name="calendar_backup_every_day">Elke dag</string>
     <plurals name="calendar_backup_every_hours">
@@ -730,11 +727,11 @@
     <string name="calendar_backup_interval_too_short">Kies minstens 1 uur.</string>
     <string name="calendar_backup_interval_too_long">Kies 30 dae of minder.</string>
     <plurals name="calendar_backup_alert_files_retry">
-        <item quantity="one">Kon nie %d kalender stoor nie. KashCal sal by die volgende rugsteun weer probeer.</item>
-        <item quantity="other">Kon nie %d kalenders stoor nie. KashCal sal by die volgende rugsteun weer probeer.</item>
+        <item quantity="one">Kon nie %d kalender stoor nie. ChronCal sal by die volgende rugsteun weer probeer.</item>
+        <item quantity="other">Kon nie %d kalenders stoor nie. ChronCal sal by die volgende rugsteun weer probeer.</item>
     </plurals>
-    <string name="calendar_backup_notifications_app_off">Kennisgewings is af vir KashCal, so dit kan jou nie laat weet as \'n rugsteun misluk nie.</string>
-    <string name="calendar_backup_notifications_channel_off">Rugsteunkennisgewings is af, so KashCal kan jou nie laat weet as \'n rugsteun misluk nie.</string>
+    <string name="calendar_backup_notifications_app_off">Kennisgewings is af vir ChronCal, so dit kan jou nie laat weet as \'n rugsteun misluk nie.</string>
+    <string name="calendar_backup_notifications_channel_off">Rugsteunkennisgewings is af, so ChronCal kan jou nie laat weet as \'n rugsteun misluk nie.</string>
     <string name="calendar_backup_open_settings">Open instellings</string>
     <string name="calendar_backup_not_now">Nie nou nie</string>
     <plurals name="calendar_backup_row_calendars_failed">
@@ -771,7 +768,7 @@
     <string name="cd_calendar_notifications_device_info">Oor toestelkalenderkennisgewings</string>
     <string name="cd_device_calendar_notifications">Toestelkalenderkennisgewings</string>
     <string name="calendar_notifications_hidden">Versteek</string>
-    <string name="calendar_notifications_app_off">Kennisgewings is af vir KashCal in stelselinstellings, so geen kalender kan jou in kennis stel nie.</string>
+    <string name="calendar_notifications_app_off">Kennisgewings is af vir ChronCal in stelselinstellings, so geen kalender kan jou in kennis stel nie.</string>
     <string name="calendar_notifications_reminders_off">Gebeurtenisherinneringe is af in stelselinstellings, so geen herinneringe kan verskyn nie.</string>
     <string name="cd_notifications_off">kennisgewings af</string>
     <string name="settings_not_set">Nie gestel nie</string>
@@ -851,7 +848,7 @@
     <string name="device_calendars_intro">Van Google, Outlook en ander sinkroniseerprogramme op hierdie toestel.</string>
     <string name="device_calendars_show_switch">Aktiveer</string>
     <string name="cd_device_calendars_switch">Aktiveer toestelkalenders</string>
-    <string name="device_calendars_access_off">Kalendertoegang is af vir KashCal.</string>
+    <string name="device_calendars_access_off">Kalendertoegang is af vir ChronCal.</string>
     <string name="device_calendars_pick_hint">Kies kalenders om te wys.</string>
     <string name="device_calendars_empty">Geen kalenders gevind nie.</string>
     <string name="device_calendars_local">Plaaslik</string>
@@ -1613,7 +1610,7 @@
     <string name="share_availability_block_separator">", "</string>
     <string name="share_availability_time_range">%1$s – %2$s</string>
     <string name="share_availability_empty">Geen vry blokke van ten minste een uur in die geselekteerde reeks nie.</string>
-    <string name="share_from_kashcal_footer">Gedeel vanaf KashCal</string>
+    <string name="share_from_kashcal_footer">Gedeel vanaf ChronCal</string>
     <string name="share_availability_chooser_title">Deel beskikbaarheid</string>
     <string name="share_availability_share_failed">Geen app beskikbaar om te deel nie</string>
     <string name="share_availability_window_section">Venster</string>
@@ -1628,7 +1625,7 @@
     <string name="share_as_card_chip_standard">Standaard</string>
     <string name="share_as_card_chip_celebration">Viering</string>
     <string name="share_as_card_send">Stuur</string>
-    <string name="share_as_card_attribution">Gemaak met KashCal</string>
+    <string name="share_as_card_attribution">Gemaak met ChronCal</string>
     <string name="share_as_card_all_day">Heeldag</string>
     <string name="share_as_card_chooser_title">Deel gebeurtenis</string>
     <string name="share_as_card_share_failed">Kon nie kaart deel nie</string>

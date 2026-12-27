@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">KashCal</string>
+    <string name="app_name">ChronCal</string>
 
     <!-- ==================== Widget ==================== -->
     <string name="widget_name">Бүгінгі күн тәртібі</string>
@@ -171,7 +171,7 @@
     <string name="settings_theme_light_desc">Әрдайым ашық</string>
     <string name="settings_theme_dark_desc">Әрдайым қараңғы</string>
     <string name="settings_accent_color">Акцент түсі</string>
-    <string name="settings_accent_color_brand">KashCal Көгілдір-жасыл</string>
+    <string name="settings_accent_color_brand">ChronCal Көгілдір-жасыл</string>
     <string name="settings_accent_color_dynamic">Автоматты</string>
     <string name="settings_accent_color_dynamic_desc">Құрылғыңыздың Material You түстерін ұстаныңыз</string>
     <string name="settings_widgets_section">Виджеттер</string>
@@ -185,11 +185,8 @@
     <string name="settings_widget_theme_follow_app_desc">Қолданбаның ашық не қараңғы келбетіне сәйкестендіру</string>
     <string name="settings_app_icon">Қолданба белгішесі</string>
     <string name="app_icon_default">Әдепкі</string>
-    <string name="app_icon_supporter">Қолдаушы</string>
-    <string name="app_icon_supporter_calendar">Қолдаушы, Күнтізбе деп аталған</string>
     <string name="app_icon_todays_date">Бүгінгі күн</string>
     <string name="app_icon_label_calendar">Күнтізбе</string>
-    <string name="app_icon_support_cta">KashCal қолдау</string>
     <string name="app_icon_switch_note">Белгішені өзгерту қолданбаны қайта іске қосуы мүмкін. Хабарландырулар әрқашан әдепкі белгіше мен атауды пайдаланады.</string>
     <string name="settings_time_format">Уақыт пішімі</string>
     <string name="settings_start_week_on">Апта басталады</string>
@@ -219,7 +216,7 @@
     <string name="debug_report_item_exits">Қолданба жақында неге жабылды</string>
     <string name="debug_report_item_exits_detail">Құлаулар, қатып қалу, жадтың аздығы</string>
     <string name="debug_report_item_log">Қолданба журналы</string>
-    <string name="debug_report_item_log_detail">KashCal-дың өз хабарлары, соның ішінде құлау мәліметтері</string>
+    <string name="debug_report_item_log_detail">ChronCal-дың өз хабарлары, соның ішінде құлау мәліметтері</string>
     <string name="debug_report_item_sync_detail">Соңғы синхрондаулар, 48 сағатқа дейін</string>
     <string name="debug_report_item_pending">Күтудегі өзгерістер</string>
     <string name="debug_report_item_pending_detail">Серверіңізге әлі жіберілмеген өзгертулер</string>
@@ -232,14 +229,14 @@
 
     <!-- ==================== App Lock (Privacy) ==================== -->
     <string name="app_lock_label">Қолданба құлпы</string>
-    <string name="settings_app_lock_info">KashCal ашу үшін құрылғыны растау қажет.</string>
+    <string name="settings_app_lock_info">ChronCal ашу үшін құрылғыны растау қажет.</string>
     <string name="app_lock_veil_locked">Құлыпталған</string>
     <string name="app_lock_veil_unlock">Ашу</string>
     <string name="app_lock_veil_footnote">Саусақ ізі, бет немесе экран құлпы</string>
     <string name="app_lock_prompt_title">Оқиғаларды көру үшін құлыпты ашыңыз</string>
     <string name="app_lock_enroll_message">Қолданба құлпын пайдалану үшін жүйе параметрлерінде саусақ ізін, бетті немесе экран құлпын орнатыңыз.</string>
     <string name="app_lock_unsupported_message">Бұл құрылғы Қолданба құлпын пайдалана алмайды.</string>
-    <string name="app_lock_enabled_message">Қолданба құлпы қосулы. KashCal оны келесі жолы ашқанда сізден аутентификациядан өтуді сұрайды.</string>
+    <string name="app_lock_enabled_message">Қолданба құлпы қосулы. ChronCal оны келесі жолы ашқанда сізден аутентификациядан өтуді сұрайды.</string>
     <string name="app_lock_disable_prompt_title">Қолданба құлпын өшіру үшін құлыпты ашыңыз</string>
 
     <!-- ==================== Backup &amp; Restore Settings ==================== -->
@@ -248,15 +245,15 @@
     <string name="restore_settings_label">Параметрлерді қалпына келтіру</string>
     <string name="restore_settings_subtitle">JSON сақтық көшірме файлынан</string>
     <string name="restore_confirm_title">Сақтық көшірмені қалпына келтіру керек пе?</string>
-    <string name="restore_confirm_from">KashCal %1$s, %2$s нұсқасынан жасалған сақтық көшірме</string>
+    <string name="restore_confirm_from">ChronCal %1$s, %2$s нұсқасынан жасалған сақтық көшірме</string>
     <string name="restore_confirm_message_prefs_only">Теңшеулеріңіз импортталады.</string>
     <string name="action_restore">Қалпына келтіру</string>
     <string name="restore_success_title">Қалпына келтіру аяқталды</string>
     <string name="restore_success_message_prefs_only">Теңшеулер импортталды.</string>
     <string name="restore_success_device_calendars_note">Егер құрылғы күнтізбелерін пайдалансаңыз, оларды қайта таңдаңыз.</string>
     <string name="restore_error_title">Қалпына келтіру сәтсіз аяқталды</string>
-    <string name="restore_error_version_too_new">Бұл сақтық көшірме KashCal-дың жаңарақ нұсқасымен жасалған. KashCal-ды жаңартып, қайталап көріңіз.</string>
-    <string name="restore_error_malformed_json">Бұл файл жарамды KashCal сақтық көшірмесі емес.</string>
+    <string name="restore_error_version_too_new">Бұл сақтық көшірме ChronCal-дың жаңарақ нұсқасымен жасалған. ChronCal-ды жаңартып, қайталап көріңіз.</string>
+    <string name="restore_error_malformed_json">Бұл файл жарамды ChronCal сақтық көшірмесі емес.</string>
     <string name="restore_error_invalid_value">Бұл сақтық көшірме файлында жарамсыз деректер бар, қалпына келтіру мүмкін емес.</string>
     <string name="restore_error_apply_failure">Сақтық көшірмені қолдану кезінде бір нәрсе бұзылды. Ешқандай өзгерістер сақталмады.</string>
     <string name="backup_error_build_failed">Сақтық көшірме сәтсіз аяқталды</string>
@@ -337,7 +334,7 @@
     <string name="status_failed_to_parse">⚠ %1$d талдау сәтсіз болды</string>
     <string name="status_built_with_love">Сүйіспеншілікпен жасалды</string>
     <string name="status_in_austin">Austin-да</string>
-    <string name="status_version">KashCal v%1$s</string>
+    <string name="status_version">ChronCal v%1$s</string>
 
     <!-- ==================== Success Messages ==================== -->
     <string name="success_sync_complete">Синхрондау аяқталды</string>
@@ -376,16 +373,16 @@
     <string name="caldav_error_no_calendars">Бұл серверде күнтізбелер табылмады.</string>
     <string name="caldav_error_unexpected">Күтпеген қате. Қайталап көріңіз.</string>
     <string name="caldav_error_with_lan_hint">%1$s\n\nЕгер бұл жергілікті желідегі сервер болса, қосылу үшін жергілікті желіге кіруге рұқсат етіңіз.</string>
-    <string name="caldav_error_connection_refused_insecure">Сервер қосылымды KashCal бармайтын жерге бағыттады (шифрланбаған мекенжайға немесе қайта бағыттау циклына), сондықтан KashCal құпия сөзіңізді жібермей тұрып тоқтады. Сервер мекенжайын тексеріңіз.</string>
+    <string name="caldav_error_connection_refused_insecure">Сервер қосылымды ChronCal бармайтын жерге бағыттады (шифрланбаған мекенжайға немесе қайта бағыттау циклына), сондықтан ChronCal құпия сөзіңізді жібермей тұрып тоқтады. Сервер мекенжайын тексеріңіз.</string>
     <string name="caldav_error_sign_in_again_mismatch">Бұл басқа есептік жазба. Осы есептік жазба пайдаланатын пайдаланушы аты мен сервер арқылы кіріңіз.</string>
     <string name="local_network_banner_title">Жергілікті желіге кіру қажет</string>
-    <string name="local_network_banner_body">Бұл сервер жергілікті желіде тұрған сияқты. KashCal оған қосыла алуы үшін жергілікті желіге кіруге рұқсат етіңіз.</string>
+    <string name="local_network_banner_body">Бұл сервер жергілікті желіде тұрған сияқты. ChronCal оған қосыла алуы үшін жергілікті желіге кіруге рұқсат етіңіз.</string>
     <string name="local_network_banner_allow">Кіруге рұқсат ету</string>
     <string name="local_network_banner_dismiss">Қазір емес</string>
     <string name="hub_app_permissions">Қолданба рұқсаттары</string>
     <string name="status_allowed">Рұқсат етілген</string>
     <string name="permission_name_notifications">Хабарландырулар</string>
-    <string name="permission_why_notifications">KashCal саған оқиғаларың туралы еске сала алуы үшін. Онсыз еске салғыштар үнсіз қалады.</string>
+    <string name="permission_why_notifications">ChronCal саған оқиғаларың туралы еске сала алуы үшін. Онсыз еске салғыштар үнсіз қалады.</string>
     <string name="permission_name_contacts">Контактілер</string>
     <string name="permission_why_contacts">Оқиғаға адамдарды қосқанда қонақтарды ұсынады және контактілердің туған күндерін көрсетеді. Контактілерің құрылғыңда қалады.</string>
     <string name="permission_name_calendars">Күнтізбелер</string>
@@ -412,9 +409,9 @@
     <string name="error_migration_title">Жаңарту қатесі</string>
     <string name="error_migration_failed">Деректерді жаңарту сәтсіз болды. Қолданбаны қайта орнатыңыз.</string>
     <string name="error_permission_notification_title">Хабарландыруларды қосу керек пе?</string>
-    <string name="error_permission_notification">KashCal алдағы оқиғалар туралы еске салу үшін хабарландыру рұқсатын қажет етеді.</string>
+    <string name="error_permission_notification">ChronCal алдағы оқиғалар туралы еске салу үшін хабарландыру рұқсатын қажет етеді.</string>
     <string name="error_permission_alarm_title">Дәл дабылдарды қосу керек пе?</string>
-    <string name="error_permission_alarm">KashCal дәл еске салғыштар үшін дабыл рұқсатын қажет етеді.</string>
+    <string name="error_permission_alarm">ChronCal дәл еске салғыштар үшін дабыл рұқсатын қажет етеді.</string>
     <string name="error_permission_storage">Импорттау/экспорттау үшін жад рұқсаты қажет.</string>
     <string name="error_device_calendar_title">Күнтізбе қатесі</string>
     <string name="error_device_calendar_write_failed">Құрылғы күнтізбесіне сақтау сәтсіз болды. Қайта байқап көріңіз.</string>
@@ -449,7 +446,7 @@
     <string name="cd_time_entry_keyboard">Нақты уақытты енгізу</string>
     <string name="time_entry_dialog_title">Уақытты енгізу</string>
     <string name="time_entry_tap_to_edit">Өзгерту үшін түртіңіз</string>
-    <string name="cd_version_info">KashCal нұсқасы %1$s</string>
+    <string name="cd_version_info">ChronCal нұсқасы %1$s</string>
     <string name="cd_about_setting">%1$s туралы</string>
     <string name="cd_color_slider">Түс жүгірткісі, қазіргі %1$s</string>
     <string name="cd_color_slider_state">%1$s, %2$d градус</string>
@@ -529,7 +526,7 @@
     <string name="help_app_password_step_5">5. Жасау батырмасын басып, мұнда қойыңыз</string>
 
     <!-- ==================== Notification Permission Dialog ==================== -->
-    <string name="dialog_notification_permission_message">KashCal алдағы оқиғалар туралы еске салу үшін хабарландыру рұқсатын қажет етеді.</string>
+    <string name="dialog_notification_permission_message">ChronCal алдағы оқиғалар туралы еске салу үшін хабарландыру рұқсатын қажет етеді.</string>
     <string name="dialog_notification_permission_settings_hint">Мұны кейінірек Параметрлерден өзгертуге болады.</string>
 
     <!-- ==================== Accounts Screen ==================== -->
@@ -616,7 +613,7 @@
     <string name="account_detail_discover_calendars">Жаңа күнтізбелерді табу</string>
     <string name="account_detail_change_password">Құпия сөзді өзгерту</string>
     <string name="account_detail_sign_in_again">Қайта кіру</string>
-    <string name="account_detail_sign_in_again_subtitle">KashCal-да бұл есептік жазбаның құпия сөзі енді жоқ. Қайта синхрондау үшін кіріңіз. Күнтізбелеріңіз бен оқиғаларыңыз сақталады.</string>
+    <string name="account_detail_sign_in_again_subtitle">ChronCal-да бұл есептік жазбаның құпия сөзі енді жоқ. Қайта синхрондау үшін кіріңіз. Күнтізбелеріңіз бен оқиғаларыңыз сақталады.</string>
     <string name="account_detail_sign_out">Шығу</string>
     <string name="account_detail_never_synced">Ешқашан синхрондалмаған</string>
     <string name="account_detail_last_success">Соңғы сәтті: %1$s</string>
@@ -634,8 +631,8 @@
     <string name="change_password_label_default">Құпия сөз</string>
 
     <!-- ==================== System Account ==================== -->
-    <string name="kashcal_account_label">KashCal</string>
-    <string name="kashcal_contacts_account_label">KashCal Контактілер</string>
+    <string name="kashcal_account_label">ChronCal</string>
+    <string name="kashcal_contacts_account_label">ChronCal Контактілер</string>
 
     <!-- ==================== Settings Screen ==================== -->
     <string name="settings_device_calendars">Құрылғы күнтізбелері</string>
@@ -679,7 +676,7 @@
     <string name="calendar_backup_folder">Қалта</string>
     <string name="calendar_backup_change">Өзгерту</string>
     <string name="calendar_backup_frequency">Жиілік</string>
-    <string name="calendar_backup_frequency_info">Сақтық көшірмелер кешігуі мүмкін: телефон бос тұрғанда немесе KashCal біраз уақыт ашылмағанда Android фондық жұмысты кейінге қалдырады.</string>
+    <string name="calendar_backup_frequency_info">Сақтық көшірмелер кешігуі мүмкін: телефон бос тұрғанда немесе ChronCal біраз уақыт ашылмағанда Android фондық жұмысты кейінге қалдырады.</string>
     <string name="calendar_backup_copies">Сақталатын көшірмелер</string>
     <string name="calendar_backup_copies_explained">Әр сақтық көшірме алдыңғы файлды күні көрсетілген көшірме ретінде сақтайды. Көшірмелер осы саннан асқанда, ең ескілері жойылады. Ең жаңа файл әрқашан күнтізбенің атымен аталады.</string>
     <string name="calendar_backup_copies_fewer">Азырақ көшірме сақтау</string>
@@ -703,18 +700,18 @@
     </plurals>
     <string name="calendar_backup_now">Қазір сақтық көшірме жасау</string>
     <string name="calendar_backup_running">Сақтық көшірме жасалуда…</string>
-    <string name="calendar_backup_footer_overwrites">KashCal әр сақтық көшірме кезінде бұл файлдарды қайта жазады, сондықтан басқа қолданбаларда оларға енгізілген өзгерістер сақталмайды. Күнтізбені қалпына келтіру үшін «Файлдан оқиғаларды импорттау» пәрменін пайдаланыңыз.</string>
+    <string name="calendar_backup_footer_overwrites">ChronCal әр сақтық көшірме кезінде бұл файлдарды қайта жазады, сондықтан басқа қолданбаларда оларға енгізілген өзгерістер сақталмайды. Күнтізбені қалпына келтіру үшін «Файлдан оқиғаларды импорттау» пәрменін пайдаланыңыз.</string>
     <string name="calendar_backup_off_files_stay">Бар файлдар %1$s ішінде қалады.</string>
     <string name="calendar_backup_folder_unreachable">%1$s қолжетімсіз. Ол жылжытылған, жойылған немесе ажыратылған болуы мүмкін.</string>
     <string name="calendar_backup_error_unsupported">%1$s ішінде файлдарды сақтау мүмкін емес. Басқа қалта таңдаңыз.</string>
     <string name="calendar_backup_choose_again">Қайта таңдау</string>
-    <string name="calendar_backup_pick_refused">KashCal бұл қалтаны пайдалана алмайды. Басқасын таңдаңыз.</string>
-    <string name="calendar_backup_pick_cannot_create">KashCal бұл қалтада файл жасай алмайды. Басқасын таңдаңыз.</string>
+    <string name="calendar_backup_pick_refused">ChronCal бұл қалтаны пайдалана алмайды. Басқасын таңдаңыз.</string>
+    <string name="calendar_backup_pick_cannot_create">ChronCal бұл қалтада файл жасай алмайды. Басқасын таңдаңыз.</string>
     <string name="calendar_backup_failed_title">Күнтізбенің сақтық көшірмесі жасалмады</string>
     <string name="calendar_backup_folder_unnamed">сақтық көшірме қалтасы</string>
     <string name="calendar_backup_alert_unreachable">%1$s қолжетімсіз. Қайта таңдау үшін түртіңіз.</string>
     <string name="calendar_backup_alert_unsupported">%1$s ішінде файлдарды сақтау мүмкін емес. Басқа қалта таңдау үшін түртіңіз.</string>
-    <string name="calendar_backup_alert_file_retry">%1$s сақталмады. KashCal келесі сақтық көшірме кезінде қайта әрекет жасайды.</string>
+    <string name="calendar_backup_alert_file_retry">%1$s сақталмады. ChronCal келесі сақтық көшірме кезінде қайта әрекет жасайды.</string>
     <string name="calendar_backup_every_hour">Сағат сайын</string>
     <string name="calendar_backup_every_day">Күн сайын</string>
     <plurals name="calendar_backup_every_hours">
@@ -730,11 +727,11 @@
     <string name="calendar_backup_interval_too_short">Кемінде 1 сағат таңдаңыз.</string>
     <string name="calendar_backup_interval_too_long">30 күн немесе одан аз таңдаңыз.</string>
     <plurals name="calendar_backup_alert_files_retry">
-        <item quantity="one">%d күнтізбені сақтау мүмкін болмады. KashCal келесі сақтық көшірме кезінде қайта әрекет жасайды.</item>
-        <item quantity="other">%d күнтізбені сақтау мүмкін болмады. KashCal келесі сақтық көшірме кезінде қайта әрекет жасайды.</item>
+        <item quantity="one">%d күнтізбені сақтау мүмкін болмады. ChronCal келесі сақтық көшірме кезінде қайта әрекет жасайды.</item>
+        <item quantity="other">%d күнтізбені сақтау мүмкін болмады. ChronCal келесі сақтық көшірме кезінде қайта әрекет жасайды.</item>
     </plurals>
-    <string name="calendar_backup_notifications_app_off">KashCal үшін хабарламалар өшірулі, сондықтан сақтық көшірме жасалмаса, ол сізге хабарлай алмайды.</string>
-    <string name="calendar_backup_notifications_channel_off">Сақтық көшірме хабарламалары өшірулі, сондықтан сақтық көшірме жасалмаса, KashCal сізге хабарлай алмайды.</string>
+    <string name="calendar_backup_notifications_app_off">ChronCal үшін хабарламалар өшірулі, сондықтан сақтық көшірме жасалмаса, ол сізге хабарлай алмайды.</string>
+    <string name="calendar_backup_notifications_channel_off">Сақтық көшірме хабарламалары өшірулі, сондықтан сақтық көшірме жасалмаса, ChronCal сізге хабарлай алмайды.</string>
     <string name="calendar_backup_open_settings">Параметрлерді ашу</string>
     <string name="calendar_backup_not_now">Қазір емес</string>
     <plurals name="calendar_backup_row_calendars_failed">
@@ -771,7 +768,7 @@
     <string name="cd_calendar_notifications_device_info">Құрылғы күнтізбелерінің хабарландырулары туралы</string>
     <string name="cd_device_calendar_notifications">Құрылғы күнтізбелерінің хабарландырулары</string>
     <string name="calendar_notifications_hidden">Жасырылған</string>
-    <string name="calendar_notifications_app_off">Жүйе параметрлерінде KashCal хабарландырулары өшірулі, сондықтан ешбір күнтізбе сізге хабарлай алмайды.</string>
+    <string name="calendar_notifications_app_off">Жүйе параметрлерінде ChronCal хабарландырулары өшірулі, сондықтан ешбір күнтізбе сізге хабарлай алмайды.</string>
     <string name="calendar_notifications_reminders_off">Жүйе параметрлерінде оқиға еске салулары өшірулі, сондықтан ешбір еске салу көрсетілмейді.</string>
     <string name="cd_notifications_off">хабарландырулар өшірулі</string>
     <string name="settings_not_set">Орнатылмаған</string>
@@ -851,7 +848,7 @@
     <string name="device_calendars_intro">Осы құрылғыдағы Google, Outlook және басқа синхрондау қолданбаларынан.</string>
     <string name="device_calendars_show_switch">Қосу</string>
     <string name="cd_device_calendars_switch">Құрылғы күнтізбелерін қосу</string>
-    <string name="device_calendars_access_off">KashCal үшін күнтізбеге кіру рұқсаты өшірулі.</string>
+    <string name="device_calendars_access_off">ChronCal үшін күнтізбеге кіру рұқсаты өшірулі.</string>
     <string name="device_calendars_pick_hint">Көрсетілетін күнтізбелерді таңдаңыз.</string>
     <string name="device_calendars_empty">Күнтізбелер табылмады.</string>
     <string name="device_calendars_local">Жергілікті</string>
@@ -1613,7 +1610,7 @@
     <string name="share_availability_block_separator">", "</string>
     <string name="share_availability_time_range">%1$s – %2$s</string>
     <string name="share_availability_empty">Таңдалған аралықта кемінде бір сағаттық бос блоктар жоқ.</string>
-    <string name="share_from_kashcal_footer">KashCal-дан бөлісілді</string>
+    <string name="share_from_kashcal_footer">ChronCal-дан бөлісілді</string>
     <string name="share_availability_chooser_title">Қолжетімділікті бөлісу</string>
     <string name="share_availability_share_failed">Бөлісу үшін қолданба жоқ</string>
     <string name="share_availability_window_section">Терезе</string>
@@ -1628,7 +1625,7 @@
     <string name="share_as_card_chip_standard">Стандартты</string>
     <string name="share_as_card_chip_celebration">Мерекелік</string>
     <string name="share_as_card_send">Жіберу</string>
-    <string name="share_as_card_attribution">KashCal көмегімен жасалған</string>
+    <string name="share_as_card_attribution">ChronCal көмегімен жасалған</string>
     <string name="share_as_card_all_day">Күні бойы</string>
     <string name="share_as_card_chooser_title">Оқиғаны бөлісу</string>
     <string name="share_as_card_share_failed">Картамен бөлісу мүмкін болмады</string>

@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">KashCal</string>
+    <string name="app_name">ChronCal</string>
 
     <!-- ==================== Widget ==================== -->
     <string name="widget_name">Viðburðir dagsins</string>
@@ -171,7 +171,7 @@
     <string name="settings_theme_light_desc">Alltaf ljóst</string>
     <string name="settings_theme_dark_desc">Alltaf dökkt</string>
     <string name="settings_accent_color">Áherslulitur</string>
-    <string name="settings_accent_color_brand">KashCal blágrænt</string>
+    <string name="settings_accent_color_brand">ChronCal blágrænt</string>
     <string name="settings_accent_color_dynamic">Sjálfvirkt</string>
     <string name="settings_accent_color_dynamic_desc">Fylgdu Material You-litum tækisins þíns</string>
     <string name="settings_widgets_section">Widgets</string>
@@ -185,11 +185,8 @@
     <string name="settings_widget_theme_follow_app_desc">Fylgja ljósu eða dökku útliti forritsins</string>
     <string name="settings_app_icon">Forritstákn</string>
     <string name="app_icon_default">Sjálfgefið</string>
-    <string name="app_icon_supporter">Stuðningsaðili</string>
-    <string name="app_icon_supporter_calendar">Stuðningsaðili, kallað Dagatal</string>
     <string name="app_icon_todays_date">Dagsetning dagsins</string>
     <string name="app_icon_label_calendar">Dagatal</string>
-    <string name="app_icon_support_cta">Styðja KashCal</string>
     <string name="app_icon_switch_note">Að breyta tákninu getur endurræst forritið. Tilkynningar nota alltaf sjálfgefna táknið og heitið.</string>
     <string name="settings_time_format">Tímasnið</string>
     <string name="settings_start_week_on">Vika byrjar á</string>
@@ -219,7 +216,7 @@
     <string name="debug_report_item_exits">Hvers vegna forritið lokaðist nýlega</string>
     <string name="debug_report_item_exits_detail">Hrun, forritið hættir að svara, lítið minni</string>
     <string name="debug_report_item_log">Atvikaskrá forritsins</string>
-    <string name="debug_report_item_log_detail">Eigin skilaboð KashCal, þar á meðal upplýsingar um hrun</string>
+    <string name="debug_report_item_log_detail">Eigin skilaboð ChronCal, þar á meðal upplýsingar um hrun</string>
     <string name="debug_report_item_sync_detail">Nýlegar samstillingar, allt að 48 klukkustundir aftur í tímann</string>
     <string name="debug_report_item_pending">Breytingar í bið</string>
     <string name="debug_report_item_pending_detail">Breytingar sem hafa ekki enn verið sendar á þjóninn þinn</string>
@@ -232,14 +229,14 @@
 
     <!-- ==================== App Lock (Privacy) ==================== -->
     <string name="app_lock_label">Forritslæsing</string>
-    <string name="settings_app_lock_info">Krefst auðkenningar tækis til að opna KashCal.</string>
+    <string name="settings_app_lock_info">Krefst auðkenningar tækis til að opna ChronCal.</string>
     <string name="app_lock_veil_locked">Læst</string>
     <string name="app_lock_veil_unlock">Aflæsa</string>
     <string name="app_lock_veil_footnote">Fingrafar, andlit eða skjálæsing</string>
     <string name="app_lock_prompt_title">Aflæstu til að sjá viðburðina þína</string>
     <string name="app_lock_enroll_message">Settu upp fingrafar, andlit eða skjálæsingu í kerfisstillingum til að nota Forritslæsingu.</string>
     <string name="app_lock_unsupported_message">Þetta tæki getur ekki notað Forritslæsingu.</string>
-    <string name="app_lock_enabled_message">Forritslæsing er virk. KashCal biður þig um að auðkenna þig næst þegar þú opnar forritið.</string>
+    <string name="app_lock_enabled_message">Forritslæsing er virk. ChronCal biður þig um að auðkenna þig næst þegar þú opnar forritið.</string>
     <string name="app_lock_disable_prompt_title">Aflæstu til að slökkva á Forritslæsingu</string>
 
     <!-- ==================== Backup &amp; Restore Settings ==================== -->
@@ -248,15 +245,15 @@
     <string name="restore_settings_label">Endurheimta stillingar</string>
     <string name="restore_settings_subtitle">Úr JSON-öryggisafritaskrá</string>
     <string name="restore_confirm_title">Endurheimta öryggisafrit?</string>
-    <string name="restore_confirm_from">Öryggisafrit úr KashCal %1$s, %2$s</string>
+    <string name="restore_confirm_from">Öryggisafrit úr ChronCal %1$s, %2$s</string>
     <string name="restore_confirm_message_prefs_only">Stillingarnar þínar verða fluttar inn.</string>
     <string name="action_restore">Endurheimta</string>
     <string name="restore_success_title">Endurheimt lokið</string>
     <string name="restore_success_message_prefs_only">Stillingar fluttar inn.</string>
     <string name="restore_success_device_calendars_note">Veldu dagatöl tækisins þíns aftur ef þú notar þá aðgerð.</string>
     <string name="restore_error_title">Endurheimt mistókst</string>
-    <string name="restore_error_version_too_new">Þetta öryggisafrit var búið til með nýrri útgáfu af KashCal. Uppfærðu KashCal og reyndu aftur.</string>
-    <string name="restore_error_malformed_json">Þessi skrá er ekki gilt KashCal-öryggisafrit.</string>
+    <string name="restore_error_version_too_new">Þetta öryggisafrit var búið til með nýrri útgáfu af ChronCal. Uppfærðu ChronCal og reyndu aftur.</string>
+    <string name="restore_error_malformed_json">Þessi skrá er ekki gilt ChronCal-öryggisafrit.</string>
     <string name="restore_error_invalid_value">Öryggisafritaskráin inniheldur ógild gögn og er ekki hægt að endurheimta.</string>
     <string name="restore_error_apply_failure">Eitthvað fór úrskeiðis þegar öryggisafritið var notað. Engar breytingar voru vistaðar.</string>
     <string name="backup_error_build_failed">Afritun mistókst</string>
@@ -337,7 +334,7 @@
     <string name="status_failed_to_parse">⚠ %1$d tókst ekki að þátta</string>
     <string name="status_built_with_love">Byggt af ástríki</string>
     <string name="status_in_austin">í Austin</string>
-    <string name="status_version">KashCal v%1$s</string>
+    <string name="status_version">ChronCal v%1$s</string>
 
     <!-- ==================== Success Messages ==================== -->
     <string name="success_sync_complete">Samstilling lokið</string>
@@ -376,16 +373,16 @@
     <string name="caldav_error_no_calendars">Engin dagatöl fundust á þessum þjóni.</string>
     <string name="caldav_error_unexpected">Óvænt villa. Reyndu aftur.</string>
     <string name="caldav_error_with_lan_hint">%1$s\n\nEf þetta er þjónn á staðarnetinu þínu skaltu leyfa aðgang að staðarneti til að tengjast.</string>
-    <string name="caldav_error_connection_refused_insecure">Þjónninn vísaði tengingunni eitthvert sem KashCal fylgir ekki (á ódulkóðað vistfang eða í endurvísunarlykkju), svo KashCal hætti áður en lykilorðið þitt var sent. Athugaðu vistfang þjónsins.</string>
+    <string name="caldav_error_connection_refused_insecure">Þjónninn vísaði tengingunni eitthvert sem ChronCal fylgir ekki (á ódulkóðað vistfang eða í endurvísunarlykkju), svo ChronCal hætti áður en lykilorðið þitt var sent. Athugaðu vistfang þjónsins.</string>
     <string name="caldav_error_sign_in_again_mismatch">Þetta er annar reikningur. Skráðu þig inn með notandanafninu og þjóninum sem þessi reikningur notar.</string>
     <string name="local_network_banner_title">Aðgangur að staðarneti nauðsynlegur</string>
-    <string name="local_network_banner_body">Þessi þjónn virðist vera á staðarnetinu þínu. Leyfðu aðgang að staðarneti svo KashCal geti tengst honum.</string>
+    <string name="local_network_banner_body">Þessi þjónn virðist vera á staðarnetinu þínu. Leyfðu aðgang að staðarneti svo ChronCal geti tengst honum.</string>
     <string name="local_network_banner_allow">Leyfa aðgang</string>
     <string name="local_network_banner_dismiss">Ekki núna</string>
     <string name="hub_app_permissions">Forritsheimildir</string>
     <string name="status_allowed">Leyft</string>
     <string name="permission_name_notifications">Tilkynningar</string>
-    <string name="permission_why_notifications">Svo KashCal geti minnt þig á viðburðina þína. Án hennar haldast áminningar þöglar.</string>
+    <string name="permission_why_notifications">Svo ChronCal geti minnt þig á viðburðina þína. Án hennar haldast áminningar þöglar.</string>
     <string name="permission_name_contacts">Tengiliðir</string>
     <string name="permission_why_contacts">Stingur upp á gestum þegar þú bætir fólki við viðburð og sýnir afmæli tengiliða. Tengiliðirnir þínir haldast í tækinu þínu.</string>
     <string name="permission_name_calendars">Dagatöl</string>
@@ -412,9 +409,9 @@
     <string name="error_migration_title">Uppfærsluvilla</string>
     <string name="error_migration_failed">Uppfærsla á forritagögnum mistókst. Settu forritið upp aftur.</string>
     <string name="error_permission_notification_title">Virkja tilkynningar?</string>
-    <string name="error_permission_notification">KashCal þarf tilkynningaheimild til að minna þig á komandi viðburði.</string>
+    <string name="error_permission_notification">ChronCal þarf tilkynningaheimild til að minna þig á komandi viðburði.</string>
     <string name="error_permission_alarm_title">Virkja nákvæma vekjara?</string>
-    <string name="error_permission_alarm">KashCal þarf heimild fyrir nákvæma vekjara fyrir nákvæmar áminningar.</string>
+    <string name="error_permission_alarm">ChronCal þarf heimild fyrir nákvæma vekjara fyrir nákvæmar áminningar.</string>
     <string name="error_permission_storage">Geymsluheimild nauðsynleg fyrir inn-/útflutning.</string>
     <string name="error_device_calendar_title">Dagatalsvilla</string>
     <string name="error_device_calendar_write_failed">Mistókst að vista í dagatal tækis. Reyndu aftur.</string>
@@ -449,7 +446,7 @@
     <string name="cd_time_entry_keyboard">Slá inn nákvæman tíma</string>
     <string name="time_entry_dialog_title">Slá inn tíma</string>
     <string name="time_entry_tap_to_edit">Ýttu til að breyta</string>
-    <string name="cd_version_info">KashCal útgáfa %1$s</string>
+    <string name="cd_version_info">ChronCal útgáfa %1$s</string>
     <string name="cd_about_setting">Um %1$s</string>
     <string name="cd_color_slider">Litasleði, núna %1$s</string>
     <string name="cd_color_slider_state">%1$s, %2$d gráður</string>
@@ -528,7 +525,7 @@
     <string name="help_app_password_step_5">5. Smelltu á Búa til og afritaðu hingað</string>
 
     <!-- ==================== Notification Permission Dialog ==================== -->
-    <string name="dialog_notification_permission_message">KashCal þarf tilkynningaheimild til að minna þig á komandi viðburði.</string>
+    <string name="dialog_notification_permission_message">ChronCal þarf tilkynningaheimild til að minna þig á komandi viðburði.</string>
     <string name="dialog_notification_permission_settings_hint">Þú getur breytt þessu síðar í Stillingum.</string>
 
     <!-- ==================== Accounts Screen ==================== -->
@@ -615,7 +612,7 @@
     <string name="account_detail_discover_calendars">Uppgötva ný dagatöl</string>
     <string name="account_detail_change_password">Breyta lykilorði</string>
     <string name="account_detail_sign_in_again">Skrá inn aftur</string>
-    <string name="account_detail_sign_in_again_subtitle">KashCal er ekki lengur með lykilorð þessa reiknings. Skráðu þig inn til að samstilla aftur. Dagatölin þín og viðburðir haldast óbreytt.</string>
+    <string name="account_detail_sign_in_again_subtitle">ChronCal er ekki lengur með lykilorð þessa reiknings. Skráðu þig inn til að samstilla aftur. Dagatölin þín og viðburðir haldast óbreytt.</string>
     <string name="account_detail_sign_out">Skrá út</string>
     <string name="account_detail_never_synced">Aldrei samstillt</string>
     <string name="account_detail_last_success">Síðast heppnaðist: %1$s</string>
@@ -633,8 +630,8 @@
     <string name="change_password_label_default">Lykilorð</string>
 
     <!-- ==================== System Account ==================== -->
-    <string name="kashcal_account_label">KashCal</string>
-    <string name="kashcal_contacts_account_label">KashCal Tengiliðir</string>
+    <string name="kashcal_account_label">ChronCal</string>
+    <string name="kashcal_contacts_account_label">ChronCal Tengiliðir</string>
 
     <!-- ==================== Settings Screen ==================== -->
     <string name="settings_device_calendars">Dagatöl tækis</string>
@@ -678,7 +675,7 @@
     <string name="calendar_backup_folder">Mappa</string>
     <string name="calendar_backup_change">Breyta</string>
     <string name="calendar_backup_frequency">Tíðni</string>
-    <string name="calendar_backup_frequency_info">Afritun getur tafist: Android heldur aftur af bakgrunnsvinnslu þegar síminn er í hvíld eða KashCal hefur ekki verið opnað í nokkurn tíma.</string>
+    <string name="calendar_backup_frequency_info">Afritun getur tafist: Android heldur aftur af bakgrunnsvinnslu þegar síminn er í hvíld eða ChronCal hefur ekki verið opnað í nokkurn tíma.</string>
     <string name="calendar_backup_copies">Fjöldi afrita</string>
     <string name="calendar_backup_copies_explained">Við hverja afritun er fyrri skráin geymd sem dagsett afrit. Þegar afritin eru fleiri en þessi fjöldi er þeim elstu eytt. Nýjasta skráin ber alltaf heiti dagatalsins.</string>
     <string name="calendar_backup_copies_fewer">Geyma færri afrit</string>
@@ -702,18 +699,18 @@
     </plurals>
     <string name="calendar_backup_now">Taka afrit núna</string>
     <string name="calendar_backup_running">Tekur afrit…</string>
-    <string name="calendar_backup_footer_overwrites">KashCal skrifar yfir þessar skrár við hverja afritun, svo breytingar sem gerðar eru í öðrum forritum haldast ekki. Notaðu „Flytja viðburði inn úr skrá“ til að endurheimta dagatal.</string>
+    <string name="calendar_backup_footer_overwrites">ChronCal skrifar yfir þessar skrár við hverja afritun, svo breytingar sem gerðar eru í öðrum forritum haldast ekki. Notaðu „Flytja viðburði inn úr skrá“ til að endurheimta dagatal.</string>
     <string name="calendar_backup_off_files_stay">Fyrirliggjandi skrár verða áfram í möppu: %1$s.</string>
     <string name="calendar_backup_folder_unreachable">Næst ekki í möppu: %1$s. Hún gæti hafa verið færð, fjarlægð eða aftengd.</string>
     <string name="calendar_backup_error_unsupported">Ekki hægt að vista skrár í möppu: %1$s. Veldu aðra möppu.</string>
     <string name="calendar_backup_choose_again">Velja aftur</string>
-    <string name="calendar_backup_pick_refused">KashCal getur ekki notað þessa möppu. Veldu aðra.</string>
-    <string name="calendar_backup_pick_cannot_create">KashCal getur ekki búið til skrár í þessari möppu. Veldu aðra.</string>
+    <string name="calendar_backup_pick_refused">ChronCal getur ekki notað þessa möppu. Veldu aðra.</string>
+    <string name="calendar_backup_pick_cannot_create">ChronCal getur ekki búið til skrár í þessari möppu. Veldu aðra.</string>
     <string name="calendar_backup_failed_title">Afritun dagatala mistókst</string>
     <string name="calendar_backup_folder_unnamed">afritunarmappan</string>
     <string name="calendar_backup_alert_unreachable">Næst ekki í möppu: %1$s. Ýttu til að velja möppuna aftur.</string>
     <string name="calendar_backup_alert_unsupported">Ekki hægt að vista skrár í möppu: %1$s. Ýttu til að velja aðra möppu.</string>
-    <string name="calendar_backup_alert_file_retry">Ekki tókst að vista %1$s. KashCal reynir aftur við næstu afritun.</string>
+    <string name="calendar_backup_alert_file_retry">Ekki tókst að vista %1$s. ChronCal reynir aftur við næstu afritun.</string>
     <string name="calendar_backup_every_hour">Á klukkustundar fresti</string>
     <string name="calendar_backup_every_day">Daglega</string>
     <plurals name="calendar_backup_every_hours">
@@ -729,11 +726,11 @@
     <string name="calendar_backup_interval_too_short">Veldu að minnsta kosti 1 klukkustund.</string>
     <string name="calendar_backup_interval_too_long">Veldu 30 daga eða minna.</string>
     <plurals name="calendar_backup_alert_files_retry">
-        <item quantity="one">Ekki tókst að vista %d dagatal. KashCal reynir aftur við næstu afritun.</item>
-        <item quantity="other">Ekki tókst að vista %d dagatöl. KashCal reynir aftur við næstu afritun.</item>
+        <item quantity="one">Ekki tókst að vista %d dagatal. ChronCal reynir aftur við næstu afritun.</item>
+        <item quantity="other">Ekki tókst að vista %d dagatöl. ChronCal reynir aftur við næstu afritun.</item>
     </plurals>
-    <string name="calendar_backup_notifications_app_off">Slökkt er á tilkynningum fyrir KashCal, svo KashCal getur ekki látið þig vita ef afritun mistekst.</string>
-    <string name="calendar_backup_notifications_channel_off">Slökkt er á tilkynningum um afritun, svo KashCal getur ekki látið þig vita ef afritun mistekst.</string>
+    <string name="calendar_backup_notifications_app_off">Slökkt er á tilkynningum fyrir ChronCal, svo ChronCal getur ekki látið þig vita ef afritun mistekst.</string>
+    <string name="calendar_backup_notifications_channel_off">Slökkt er á tilkynningum um afritun, svo ChronCal getur ekki látið þig vita ef afritun mistekst.</string>
     <string name="calendar_backup_open_settings">Opna stillingar</string>
     <string name="calendar_backup_not_now">Ekki núna</string>
     <plurals name="calendar_backup_row_calendars_failed">
@@ -770,7 +767,7 @@
     <string name="cd_calendar_notifications_device_info">Um tilkynningar frá dagatölum tækis</string>
     <string name="cd_device_calendar_notifications">Tilkynningar frá dagatölum tækis</string>
     <string name="calendar_notifications_hidden">Falið</string>
-    <string name="calendar_notifications_app_off">Slökkt er á tilkynningum fyrir KashCal í kerfisstillingum, svo ekkert dagatal getur látið þig vita.</string>
+    <string name="calendar_notifications_app_off">Slökkt er á tilkynningum fyrir ChronCal í kerfisstillingum, svo ekkert dagatal getur látið þig vita.</string>
     <string name="calendar_notifications_reminders_off">Slökkt er á viðburðaáminningum í kerfisstillingum, svo engar áminningar geta birst.</string>
     <string name="cd_notifications_off">slökkt á tilkynningum</string>
     <string name="settings_not_set">Ekki stillt</string>
@@ -850,7 +847,7 @@
     <string name="device_calendars_intro">Frá Google, Outlook og öðrum samstillingarforritum á þessu tæki.</string>
     <string name="device_calendars_show_switch">Virkja</string>
     <string name="cd_device_calendars_switch">Virkja dagatöl tækis</string>
-    <string name="device_calendars_access_off">Slökkt er á aðgangi KashCal að dagatali.</string>
+    <string name="device_calendars_access_off">Slökkt er á aðgangi ChronCal að dagatali.</string>
     <string name="device_calendars_pick_hint">Veldu dagatöl til að sýna.</string>
     <string name="device_calendars_empty">Engin dagatöl fundust.</string>
     <string name="device_calendars_local">Staðbundið</string>
@@ -1612,7 +1609,7 @@
     <string name="share_availability_block_separator">", "</string>
     <string name="share_availability_time_range">%1$s – %2$s</string>
     <string name="share_availability_empty">Engar lausar lotur sem eru að minnsta kosti klukkustund á völdu tímabili.</string>
-    <string name="share_from_kashcal_footer">Deilt frá KashCal</string>
+    <string name="share_from_kashcal_footer">Deilt frá ChronCal</string>
     <string name="share_availability_chooser_title">Deila stöðu</string>
     <string name="share_availability_share_failed">Ekkert forrit til staðar fyrir deilingu</string>
     <string name="share_availability_window_section">Tímabil</string>
@@ -1627,7 +1624,7 @@
     <string name="share_as_card_chip_standard">Staðlað</string>
     <string name="share_as_card_chip_celebration">Hátíð</string>
     <string name="share_as_card_send">Senda</string>
-    <string name="share_as_card_attribution">Búið til með KashCal</string>
+    <string name="share_as_card_attribution">Búið til með ChronCal</string>
     <string name="share_as_card_all_day">Allan daginn</string>
     <string name="share_as_card_chooser_title">Deila viðburði</string>
     <string name="share_as_card_share_failed">Ekki tókst að deila kortinu</string>

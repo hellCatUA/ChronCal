@@ -13,7 +13,7 @@ import org.robolectric.annotation.Config
 /**
  * Tests [DateIconRefresher] over Robolectric's PackageManager with fixed dates, a fake in-use flag
  * and a fake list of the app's tasks (base and top activity): it follows the date,
- * leaves the static icons alone, lands on the right day across month ends, and waits while a
+ * leaves the default icon alone, lands on the right day across month ends, and waits while a
  * KashCal screen is up or another app's screen sits in KashCal's task.
  */
 @RunWith(RobolectricTestRunner::class)
@@ -26,11 +26,12 @@ class DateIconRefresherTest {
     private var tasks: List<DateIconRefresher.OwnTask> = emptyList()
     private val refresher = DateIconRefresher(context, { anyActivityStarted }) { tasks }
 
-    private val launcherBase = ComponentName(context, context.packageName + ".MainActivityDay7")
+    private val launcherBase = alias(".MainActivityDay7")
 
     private fun launcherTask(top: ComponentName?) = DateIconRefresher.OwnTask(launcherBase, top)
 
-    private fun alias(suffix: String) = ComponentName(context, context.packageName + suffix)
+    // Spelled out instead of asking LauncherAliases, so a wrong name there fails here.
+    private fun alias(suffix: String) = ComponentName(context, "org.onekash.kashcal$suffix")
 
     private fun enabledAliases(): List<String> = LauncherAliases.ALL.filter {
         val state = pm.getComponentEnabledSetting(alias(it))
@@ -51,13 +52,13 @@ class DateIconRefresherTest {
     }
 
     @Test
-    fun `a single static icon is left alone`() {
+    fun `the default icon is left alone`() {
         refresher.refresh(LocalDate.of(2026, 10, 8))
         assertEquals(listOf(".MainActivityDefault"), enabledAliases())
 
-        AppIconUtility(context).setAppIcon(AppIconPreset.SUPPORTER, LocalDate.of(2026, 10, 8))
+        AppIconUtility(context).setAppIcon(AppIconPreset.DEFAULT, LocalDate.of(2026, 10, 8))
         refresher.refresh(LocalDate.of(2026, 10, 9))
-        assertEquals(listOf(".MainActivitySupporter"), enabledAliases())
+        assertEquals(listOf(".MainActivityDefault"), enabledAliases())
     }
 
     @Test

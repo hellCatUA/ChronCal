@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">KashCal</string>
+    <string name="app_name">ChronCal</string>
 
     <!-- ==================== Widget ==================== -->
     <string name="widget_name">Današnji raspored</string>
@@ -171,7 +171,7 @@
     <string name="settings_theme_light_desc">Uvek svetla</string>
     <string name="settings_theme_dark_desc">Uvek tamna</string>
     <string name="settings_accent_color">Boja naglaska</string>
-    <string name="settings_accent_color_brand">KashCal tirkizna</string>
+    <string name="settings_accent_color_brand">ChronCal tirkizna</string>
     <string name="settings_accent_color_dynamic">Automatski</string>
     <string name="settings_accent_color_dynamic_desc">Prati Material You boje tvog uređaja</string>
     <string name="settings_widgets_section">Vidžeti</string>
@@ -185,11 +185,8 @@
     <string name="settings_widget_theme_follow_app_desc">Uskladi sa svetlim ili tamnim izgledom aplikacije</string>
     <string name="settings_app_icon">Ikona aplikacije</string>
     <string name="app_icon_default">Podrazumevano</string>
-    <string name="app_icon_supporter">Podržavalac</string>
-    <string name="app_icon_supporter_calendar">Podržavalac, s nazivom Kalendar</string>
     <string name="app_icon_todays_date">Današnji datum</string>
     <string name="app_icon_label_calendar">Kalendar</string>
-    <string name="app_icon_support_cta">Podrži KashCal</string>
     <string name="app_icon_switch_note">Promena ikone može ponovo pokrenuti aplikaciju. Obaveštenja uvek koriste podrazumevanu ikonu i naziv.</string>
     <string name="settings_time_format">Format vremena</string>
     <string name="settings_start_week_on">Nedelja počinje</string>
@@ -219,7 +216,7 @@
     <string name="debug_report_item_exits">Zašto se aplikacija nedavno zatvorila</string>
     <string name="debug_report_item_exits_detail">Padovi, zamrzavanja, nedostatak memorije</string>
     <string name="debug_report_item_log">Dnevnik aplikacije</string>
-    <string name="debug_report_item_log_detail">Sopstvene poruke aplikacije KashCal, uključujući detalje o padovima</string>
+    <string name="debug_report_item_log_detail">Sopstvene poruke aplikacije ChronCal, uključujući detalje o padovima</string>
     <string name="debug_report_item_sync_detail">Nedavne sinhronizacije, do 48 sati unazad</string>
     <string name="debug_report_item_pending">Promene na čekanju</string>
     <string name="debug_report_item_pending_detail">Izmene koje još nisu poslate na tvoj server</string>
@@ -232,14 +229,14 @@
 
     <!-- ==================== App Lock (Privacy) ==================== -->
     <string name="app_lock_label">Zaključavanje aplikacije</string>
-    <string name="settings_app_lock_info">Zahtevaj autentifikaciju uređaja za otvaranje KashCal.</string>
+    <string name="settings_app_lock_info">Zahtevaj autentifikaciju uređaja za otvaranje ChronCal.</string>
     <string name="app_lock_veil_locked">Zaključano</string>
     <string name="app_lock_veil_unlock">Otključaj</string>
     <string name="app_lock_veil_footnote">Otisak prsta, lice ili zaključavanje ekrana</string>
     <string name="app_lock_prompt_title">Otključajte da biste videli svoje događaje</string>
     <string name="app_lock_enroll_message">Podesite otisak prsta, lice ili zaključavanje ekrana u sistemskim podešavanjima da biste koristili zaključavanje aplikacije.</string>
     <string name="app_lock_unsupported_message">Ovaj uređaj ne može da koristi zaključavanje aplikacije.</string>
-    <string name="app_lock_enabled_message">Zaključavanje aplikacije uključeno. KashCal će zatražiti autentifikaciju pri sledećem otvaranju.</string>
+    <string name="app_lock_enabled_message">Zaključavanje aplikacije uključeno. ChronCal će zatražiti autentifikaciju pri sledećem otvaranju.</string>
     <string name="app_lock_disable_prompt_title">Otključajte da biste isključili zaključavanje aplikacije</string>
 
     <!-- ==================== Backup &amp; Restore Settings ==================== -->
@@ -248,15 +245,15 @@
     <string name="restore_settings_label">Vrati podešavanja</string>
     <string name="restore_settings_subtitle">Iz JSON fajla rezervne kopije</string>
     <string name="restore_confirm_title">Vratiti rezervnu kopiju?</string>
-    <string name="restore_confirm_from">Rezervna kopija iz KashCal %1$s, %2$s</string>
+    <string name="restore_confirm_from">Rezervna kopija iz ChronCal %1$s, %2$s</string>
     <string name="restore_confirm_message_prefs_only">Vaše postavke bit će uvezene.</string>
     <string name="action_restore">Vrati</string>
     <string name="restore_success_title">Vraćanje završeno</string>
     <string name="restore_success_message_prefs_only">Postavke uvezene.</string>
     <string name="restore_success_device_calendars_note">Ponovo izaberite kalendare uređaja ako koristite tu funkciju.</string>
     <string name="restore_error_title">Vraćanje nije uspelo</string>
-    <string name="restore_error_version_too_new">Ova rezervna kopija napravljena je u novijoj verziji KashCal. Ažurirajte KashCal i pokušajte ponovo.</string>
-    <string name="restore_error_malformed_json">Ovaj fajl nije važeća rezervna kopija KashCal.</string>
+    <string name="restore_error_version_too_new">Ova rezervna kopija napravljena je u novijoj verziji ChronCal. Ažurirajte ChronCal i pokušajte ponovo.</string>
+    <string name="restore_error_malformed_json">Ovaj fajl nije važeća rezervna kopija ChronCal.</string>
     <string name="restore_error_invalid_value">Ovaj fajl rezervne kopije sadrži nevažeće podatke i ne može se vratiti.</string>
     <string name="restore_error_apply_failure">Došlo je do greške pri primeni rezervne kopije. Nikakve promene nisu sačuvane.</string>
     <string name="backup_error_build_failed">Pravljenje rezervne kopije nije uspelo</string>
@@ -338,7 +335,7 @@
     <string name="status_failed_to_parse">⚠ %1$d neuspešno parsiranih</string>
     <string name="status_built_with_love">Napravljeno s ljubavlju</string>
     <string name="status_in_austin">u Austin</string>
-    <string name="status_version">KashCal v%1$s</string>
+    <string name="status_version">ChronCal v%1$s</string>
 
     <!-- ==================== Success Messages ==================== -->
     <string name="success_sync_complete">Sinhronizacija završena</string>
@@ -377,16 +374,16 @@
     <string name="caldav_error_no_calendars">Nijedan kalendar nije pronađen na ovom serveru.</string>
     <string name="caldav_error_unexpected">Neočekivana greška. Pokušajte ponovo.</string>
     <string name="caldav_error_with_lan_hint">%1$s\n\nAko je ovo server na tvojoj lokalnoj mreži, dozvoli pristup lokalnoj mreži za povezivanje.</string>
-    <string name="caldav_error_connection_refused_insecure">Server je preusmerio vezu na mesto na koje KashCal ne ide (nešifrovanu adresu ili petlju preusmeravanja), pa je KashCal stao pre slanja tvoje lozinke. Proveri adresu servera.</string>
+    <string name="caldav_error_connection_refused_insecure">Server je preusmerio vezu na mesto na koje ChronCal ne ide (nešifrovanu adresu ili petlju preusmeravanja), pa je ChronCal stao pre slanja tvoje lozinke. Proveri adresu servera.</string>
     <string name="caldav_error_sign_in_again_mismatch">Ovo je drugi nalog. Prijavi se korisničkim imenom i serverom koje ovaj nalog koristi.</string>
     <string name="local_network_banner_title">Potreban pristup lokalnoj mreži</string>
-    <string name="local_network_banner_body">Ovaj server izgleda kao da je na tvojoj lokalnoj mreži. Dozvoli pristup lokalnoj mreži kako bi KashCal mogao da se poveže s njim.</string>
+    <string name="local_network_banner_body">Ovaj server izgleda kao da je na tvojoj lokalnoj mreži. Dozvoli pristup lokalnoj mreži kako bi ChronCal mogao da se poveže s njim.</string>
     <string name="local_network_banner_allow">Dozvoli pristup</string>
     <string name="local_network_banner_dismiss">Ne sada</string>
     <string name="hub_app_permissions">Dozvole aplikacije</string>
     <string name="status_allowed">Dozvoljeno</string>
     <string name="permission_name_notifications">Obaveštenja</string>
-    <string name="permission_why_notifications">Da bi te KashCal mogao podsetiti na tvoje događaje. Bez toga podsetnici ostaju tihi.</string>
+    <string name="permission_why_notifications">Da bi te ChronCal mogao podsetiti na tvoje događaje. Bez toga podsetnici ostaju tihi.</string>
     <string name="permission_name_contacts">Kontakti</string>
     <string name="permission_why_contacts">Predlaže goste dok dodaješ ljude u događaj i prikazuje rođendane kontakata. Tvoji kontakti ostaju na tvom uređaju.</string>
     <string name="permission_name_calendars">Kalendari</string>
@@ -413,9 +410,9 @@
     <string name="error_migration_title">Greška ažuriranja</string>
     <string name="error_migration_failed">Ažuriranje podataka aplikacije neuspešno. Ponovo instaliraj aplikaciju.</string>
     <string name="error_permission_notification_title">Omogućiti obaveštenja?</string>
-    <string name="error_permission_notification">KashCal treba dozvolu za obaveštenja kako bi te podsetio na predstojeće događaje.</string>
+    <string name="error_permission_notification">ChronCal treba dozvolu za obaveštenja kako bi te podsetio na predstojeće događaje.</string>
     <string name="error_permission_alarm_title">Omogućiti tačne alarme?</string>
-    <string name="error_permission_alarm">KashCal treba dozvolu za tačne alarme radi preciznih podsetnika.</string>
+    <string name="error_permission_alarm">ChronCal treba dozvolu za tačne alarme radi preciznih podsetnika.</string>
     <string name="error_permission_storage">Potrebna dozvola za skladište za uvoz/izvoz.</string>
     <string name="error_device_calendar_title">Greška kalendara</string>
     <string name="error_device_calendar_write_failed">Čuvanje u kalendar uređaja neuspešno. Pokušaj ponovo.</string>
@@ -450,7 +447,7 @@
     <string name="cd_time_entry_keyboard">Unesite tačno vreme</string>
     <string name="time_entry_dialog_title">Unesite vreme</string>
     <string name="time_entry_tap_to_edit">Dodirnite za izmenu</string>
-    <string name="cd_version_info">KashCal verzija %1$s</string>
+    <string name="cd_version_info">ChronCal verzija %1$s</string>
     <string name="cd_about_setting">O: %1$s</string>
     <string name="cd_color_slider">Klizač boja, trenutno %1$s</string>
     <string name="cd_color_slider_state">%1$s, %2$d stepeni</string>
@@ -530,7 +527,7 @@
     <string name="help_app_password_step_5">5. Klikni Generiši i kopiraj ovde</string>
 
     <!-- ==================== Notification Permission Dialog ==================== -->
-    <string name="dialog_notification_permission_message">KashCal treba dozvolu za obaveštenja kako bi te podsetio na predstojeće događaje.</string>
+    <string name="dialog_notification_permission_message">ChronCal treba dozvolu za obaveštenja kako bi te podsetio na predstojeće događaje.</string>
     <string name="dialog_notification_permission_settings_hint">Ovo možeš promeniti kasnije u Podešavanjima.</string>
 
     <!-- ==================== Accounts Screen ==================== -->
@@ -617,7 +614,7 @@
     <string name="account_detail_discover_calendars">Otkrij nove kalendare</string>
     <string name="account_detail_change_password">Promeni lozinku</string>
     <string name="account_detail_sign_in_again">Ponovo se prijavi</string>
-    <string name="account_detail_sign_in_again_subtitle">KashCal više nema lozinku za ovaj nalog. Prijavi se da bi se sinhronizacija nastavila. Tvoji kalendari i događaji ostaju.</string>
+    <string name="account_detail_sign_in_again_subtitle">ChronCal više nema lozinku za ovaj nalog. Prijavi se da bi se sinhronizacija nastavila. Tvoji kalendari i događaji ostaju.</string>
     <string name="account_detail_sign_out">Odjavi se</string>
     <string name="account_detail_never_synced">Nikad sinhronizovano</string>
     <string name="account_detail_last_success">Poslednji uspeh: %1$s</string>
@@ -635,8 +632,8 @@
     <string name="change_password_label_default">Lozinka</string>
 
     <!-- ==================== System Account ==================== -->
-    <string name="kashcal_account_label">KashCal</string>
-    <string name="kashcal_contacts_account_label">KashCal Kontakti</string>
+    <string name="kashcal_account_label">ChronCal</string>
+    <string name="kashcal_contacts_account_label">ChronCal Kontakti</string>
 
     <!-- ==================== Settings Screen ==================== -->
     <string name="settings_device_calendars">Kalendari uređaja</string>
@@ -682,7 +679,7 @@
     <string name="calendar_backup_folder">Folder</string>
     <string name="calendar_backup_change">Promeni</string>
     <string name="calendar_backup_frequency">Učestalost</string>
-    <string name="calendar_backup_frequency_info">Kopije mogu da kasne: Android zadržava rad u pozadini kad telefon miruje ili KashCal neko vreme nije otvaran.</string>
+    <string name="calendar_backup_frequency_info">Kopije mogu da kasne: Android zadržava rad u pozadini kad telefon miruje ili ChronCal neko vreme nije otvaran.</string>
     <string name="calendar_backup_copies">Broj kopija</string>
     <string name="calendar_backup_copies_explained">Svaka kopija čuva prethodni fajl kao kopiju sa datumom. Kad ih ima više od ovog broja, najstarije se brišu. Najnoviji fajl uvek ima naziv kalendara.</string>
     <string name="calendar_backup_copies_fewer">Zadrži manje kopija</string>
@@ -709,18 +706,18 @@
     </plurals>
     <string name="calendar_backup_now">Napravi kopiju sada</string>
     <string name="calendar_backup_running">Pravljenje kopije…</string>
-    <string name="calendar_backup_footer_overwrites">KashCal zamenjuje ove fajlove pri svakoj kopiji, pa izmene napravljene u drugim aplikacijama ne ostaju. Da vratiš kalendar, koristi Uvezi događaje iz fajla.</string>
+    <string name="calendar_backup_footer_overwrites">ChronCal zamenjuje ove fajlove pri svakoj kopiji, pa izmene napravljene u drugim aplikacijama ne ostaju. Da vratiš kalendar, koristi Uvezi događaje iz fajla.</string>
     <string name="calendar_backup_off_files_stay">Postojeći fajlovi ostaju u folderu %1$s.</string>
     <string name="calendar_backup_folder_unreachable">Folder %1$s nije dostupan. Možda je premešten, obrisan ili isključen.</string>
     <string name="calendar_backup_error_unsupported">Ovde ne mogu da se čuvaju fajlovi: %1$s. Izaberi drugi folder.</string>
     <string name="calendar_backup_choose_again">Izaberi ponovo</string>
-    <string name="calendar_backup_pick_refused">KashCal ne može da koristi taj folder. Izaberi drugi.</string>
-    <string name="calendar_backup_pick_cannot_create">KashCal ne može da pravi fajlove u tom folderu. Izaberi drugi.</string>
+    <string name="calendar_backup_pick_refused">ChronCal ne može da koristi taj folder. Izaberi drugi.</string>
+    <string name="calendar_backup_pick_cannot_create">ChronCal ne može da pravi fajlove u tom folderu. Izaberi drugi.</string>
     <string name="calendar_backup_failed_title">Rezervna kopija kalendara nije uspela</string>
     <string name="calendar_backup_folder_unnamed">folder rezervnih kopija</string>
     <string name="calendar_backup_alert_unreachable">Nedostupno: %1$s. Dodirni da izabereš ponovo.</string>
     <string name="calendar_backup_alert_unsupported">Ovde ne mogu da se čuvaju fajlovi: %1$s. Dodirni da izabereš drugi folder.</string>
-    <string name="calendar_backup_alert_file_retry">Čuvanje fajla %1$s nije uspelo. KashCal će pokušati ponovo pri sledećoj kopiji.</string>
+    <string name="calendar_backup_alert_file_retry">Čuvanje fajla %1$s nije uspelo. ChronCal će pokušati ponovo pri sledećoj kopiji.</string>
     <string name="calendar_backup_every_hour">Svaki sat</string>
     <string name="calendar_backup_every_day">Svaki dan</string>
     <plurals name="calendar_backup_every_hours">
@@ -738,12 +735,12 @@
     <string name="calendar_backup_interval_too_short">Izaberi bar 1 sat.</string>
     <string name="calendar_backup_interval_too_long">Izaberi najviše 30 dana.</string>
     <plurals name="calendar_backup_alert_files_retry">
-        <item quantity="one">Čuvanje %d kalendara nije uspelo. KashCal će pokušati ponovo pri sledećoj kopiji.</item>
-        <item quantity="few">Čuvanje %d kalendara nije uspelo. KashCal će pokušati ponovo pri sledećoj kopiji.</item>
-        <item quantity="other">Čuvanje %d kalendara nije uspelo. KashCal će pokušati ponovo pri sledećoj kopiji.</item>
+        <item quantity="one">Čuvanje %d kalendara nije uspelo. ChronCal će pokušati ponovo pri sledećoj kopiji.</item>
+        <item quantity="few">Čuvanje %d kalendara nije uspelo. ChronCal će pokušati ponovo pri sledećoj kopiji.</item>
+        <item quantity="other">Čuvanje %d kalendara nije uspelo. ChronCal će pokušati ponovo pri sledećoj kopiji.</item>
     </plurals>
-    <string name="calendar_backup_notifications_app_off">Obaveštenja za KashCal su isključena, pa ne može da vas obavesti ako kopija ne uspe.</string>
-    <string name="calendar_backup_notifications_channel_off">Obaveštenja o rezervnim kopijama su isključena, pa KashCal ne može da vas obavesti ako kopija ne uspe.</string>
+    <string name="calendar_backup_notifications_app_off">Obaveštenja za ChronCal su isključena, pa ne može da vas obavesti ako kopija ne uspe.</string>
+    <string name="calendar_backup_notifications_channel_off">Obaveštenja o rezervnim kopijama su isključena, pa ChronCal ne može da vas obavesti ako kopija ne uspe.</string>
     <string name="calendar_backup_open_settings">Otvori podešavanja</string>
     <string name="calendar_backup_not_now">Ne sada</string>
     <plurals name="calendar_backup_row_calendars_failed">
@@ -782,7 +779,7 @@
     <string name="cd_calendar_notifications_device_info">O obaveštenjima kalendara uređaja</string>
     <string name="cd_device_calendar_notifications">Obaveštenja kalendara uređaja</string>
     <string name="calendar_notifications_hidden">Sakriven</string>
-    <string name="calendar_notifications_app_off">Obaveštenja za KashCal su isključena u sistemskim podešavanjima, pa vas nijedan kalendar ne može obavestiti.</string>
+    <string name="calendar_notifications_app_off">Obaveštenja za ChronCal su isključena u sistemskim podešavanjima, pa vas nijedan kalendar ne može obavestiti.</string>
     <string name="calendar_notifications_reminders_off">Podsetnici za događaje su isključeni u sistemskim podešavanjima, pa se nijedan podsetnik ne može prikazati.</string>
     <string name="cd_notifications_off">obaveštenja isključena</string>
     <string name="settings_not_set">Nije podešeno</string>
@@ -862,7 +859,7 @@
     <string name="device_calendars_intro">Iz Google, Outlook i drugih aplikacija za sinhronizaciju na ovom uređaju.</string>
     <string name="device_calendars_show_switch">Omogući</string>
     <string name="cd_device_calendars_switch">Omogući kalendare uređaja</string>
-    <string name="device_calendars_access_off">Pristup kalendaru za KashCal je isključen.</string>
+    <string name="device_calendars_access_off">Pristup kalendaru za ChronCal je isključen.</string>
     <string name="device_calendars_pick_hint">Izaberi kalendare za prikaz.</string>
     <string name="device_calendars_empty">Nije pronađen nijedan kalendar.</string>
     <string name="device_calendars_local">Lokalni</string>
@@ -1695,7 +1692,7 @@
     <string name="share_availability_block_separator">", "</string>
     <string name="share_availability_time_range">%1$s – %2$s</string>
     <string name="share_availability_empty">Nema slobodnih blokova od najmanje sat vremena u odabranom opsegu.</string>
-    <string name="share_from_kashcal_footer">Podeljeno iz KashCal</string>
+    <string name="share_from_kashcal_footer">Podeljeno iz ChronCal</string>
     <string name="share_availability_chooser_title">Podeli dostupnost</string>
     <string name="share_availability_share_failed">Nema aplikacije za deljenje</string>
     <string name="share_availability_window_section">Okvir</string>
@@ -1711,7 +1708,7 @@
     <string name="share_as_card_chip_standard">Standardno</string>
     <string name="share_as_card_chip_celebration">Proslava</string>
     <string name="share_as_card_send">Pošalji</string>
-    <string name="share_as_card_attribution">Napravljeno u KashCal</string>
+    <string name="share_as_card_attribution">Napravljeno u ChronCal</string>
     <string name="share_as_card_all_day">Ceo dan</string>
     <string name="share_as_card_chooser_title">Podeli događaj</string>
     <string name="share_as_card_share_failed">Karticu nije moguće podeliti</string>

@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">KashCal</string>
+    <string name="app_name">ChronCal</string>
 
     <!-- ==================== Widget ==================== -->
     <string name="widget_name">የዛሬ አጀንዳ</string>
@@ -171,7 +171,7 @@
     <string name="settings_theme_light_desc">ሁልጊዜ ብሩህ</string>
     <string name="settings_theme_dark_desc">ሁልጊዜ ጨለማ</string>
     <string name="settings_accent_color">የማድመቂያ ቀለም</string>
-    <string name="settings_accent_color_brand">KashCal አረንጓዴ-ሰማያዊ</string>
+    <string name="settings_accent_color_brand">ChronCal አረንጓዴ-ሰማያዊ</string>
     <string name="settings_accent_color_dynamic">ራስ-ሰር</string>
     <string name="settings_accent_color_dynamic_desc">የመሣሪያዎን የ Material You ቀለሞች ይከተሉ</string>
     <string name="settings_widgets_section">ዊጀቶች</string>
@@ -185,11 +185,8 @@
     <string name="settings_widget_theme_follow_app_desc">ከመተግበሪያው ብሩህ ወይም ጨለማ መልክ ጋር አዛምድ</string>
     <string name="settings_app_icon">የመተግበሪያ አዶ</string>
     <string name="app_icon_default">ነባሪ</string>
-    <string name="app_icon_supporter">ደጋፊ</string>
-    <string name="app_icon_supporter_calendar">ደጋፊ፣ ቀን መቁጠሪያ ተብሎ የተሰየመ</string>
     <string name="app_icon_todays_date">የዛሬ ቀን</string>
     <string name="app_icon_label_calendar">ቀን መቁጠሪያ</string>
-    <string name="app_icon_support_cta">KashCal ይደግፉ</string>
     <string name="app_icon_switch_note">አዶውን መቀየር መተግበሪያውን እንደገና ሊያስጀምረው ይችላል። ማሳወቂያዎች ሁልጊዜ ነባሪውን አዶና ስም ይጠቀማሉ።</string>
     <string name="settings_time_format">የሰዓት ቅርጸት</string>
     <string name="settings_start_week_on">ሳምንት ይጀምር</string>
@@ -219,7 +216,7 @@
     <string name="debug_report_item_exits">መተግበሪያው በቅርቡ ለምን እንደተዘጋ</string>
     <string name="debug_report_item_exits_detail">ብልሽቶች፣ ምላሽ አለመስጠት፣ ዝቅተኛ ማህደረ ትውስታ</string>
     <string name="debug_report_item_log">የመተግበሪያ ምዝግብ ማስታወሻ</string>
-    <string name="debug_report_item_log_detail">የKashCal የራሱ መልዕክቶች፣ የብልሽት ዝርዝሮችን ጨምሮ</string>
+    <string name="debug_report_item_log_detail">የChronCal የራሱ መልዕክቶች፣ የብልሽት ዝርዝሮችን ጨምሮ</string>
     <string name="debug_report_item_sync_detail">የቅርብ ጊዜ ማመሳሰሎች፣ እስከ 48 ሰዓታት ወደኋላ</string>
     <string name="debug_report_item_pending">በመጠባበቅ ላይ ያሉ ለውጦች</string>
     <string name="debug_report_item_pending_detail">ገና ወደ አገልጋይዎ ያልተላኩ አርትዖቶች</string>
@@ -232,14 +229,14 @@
 
     <!-- ==================== App Lock (Privacy) ==================== -->
     <string name="app_lock_label">የመተግበሪያ መቆለፊያ</string>
-    <string name="settings_app_lock_info">KashCal ን ለመክፈት የመሣሪያ ማረጋገጫ ያስፈልጋል።</string>
+    <string name="settings_app_lock_info">ChronCal ን ለመክፈት የመሣሪያ ማረጋገጫ ያስፈልጋል።</string>
     <string name="app_lock_veil_locked">ተቆልፏል</string>
     <string name="app_lock_veil_unlock">ክፈት</string>
     <string name="app_lock_veil_footnote">የጣት አሻራ፣ ፊት ወይም የማያ ገጽ መቆለፊያ</string>
     <string name="app_lock_prompt_title">ዝግጅቶችዎን ለማየት ይክፈቱ</string>
     <string name="app_lock_enroll_message">የመተግበሪያ መቆለፊያን ለመጠቀም በስርዓት ቅንብሮች ውስጥ የጣት አሻራ፣ ፊት ወይም የማያ ገጽ መቆለፊያ ያዋቅሩ።</string>
     <string name="app_lock_unsupported_message">ይህ መሣሪያ የመተግበሪያ መቆለፊያን መጠቀም አይችልም።</string>
-    <string name="app_lock_enabled_message">የመተግበሪያ መቆለፊያ በርቷል። በሚቀጥለው ጊዜ KashCalን ሲከፍቱ እንዲያረጋግጡ ይጠይቅዎታል።</string>
+    <string name="app_lock_enabled_message">የመተግበሪያ መቆለፊያ በርቷል። በሚቀጥለው ጊዜ ChronCalን ሲከፍቱ እንዲያረጋግጡ ይጠይቅዎታል።</string>
     <string name="app_lock_disable_prompt_title">የመተግበሪያ መቆለፊያን ለማጥፋት ይክፈቱ</string>
 
     <!-- ==================== Backup &amp; Restore Settings ==================== -->
@@ -248,15 +245,15 @@
     <string name="restore_settings_label">ቅንብሮችን መልስ</string>
     <string name="restore_settings_subtitle">ከ JSON ምትኬ ፋይል</string>
     <string name="restore_confirm_title">ምትኬውን መልስ?</string>
-    <string name="restore_confirm_from">ከKashCal %1$s, %2$s የተገኘ ምትኬ</string>
+    <string name="restore_confirm_from">ከChronCal %1$s, %2$s የተገኘ ምትኬ</string>
     <string name="restore_confirm_message_prefs_only">ምርጫዎችዎ ይገባሉ።</string>
     <string name="action_restore">መልስ</string>
     <string name="restore_success_title">መልሶ ማስቀመጥ ተጠናቋል</string>
     <string name="restore_success_message_prefs_only">ምርጫዎች ተመጥነዋል።</string>
     <string name="restore_success_device_calendars_note">ያንን ባህሪ የሚጠቀሙ ከሆነ የመሣሪያ ቀን መቁጠሪያዎችዎን እንደገና ይምረጡ።</string>
     <string name="restore_error_title">መልሶ ማስቀመጥ አልተሳካም</string>
-    <string name="restore_error_version_too_new">ይህ ምትኬ በአዲስ የKashCal ስሪት ተፈጥሯል። እባክዎ KashCalን ያዘምኑ እና እንደገና ይሞክሩ።</string>
-    <string name="restore_error_malformed_json">ይህ ፋይል ትክክለኛ የKashCal ምትኬ አይደለም።</string>
+    <string name="restore_error_version_too_new">ይህ ምትኬ በአዲስ የChronCal ስሪት ተፈጥሯል። እባክዎ ChronCalን ያዘምኑ እና እንደገና ይሞክሩ።</string>
+    <string name="restore_error_malformed_json">ይህ ፋይል ትክክለኛ የChronCal ምትኬ አይደለም።</string>
     <string name="restore_error_invalid_value">ይህ የምትኬ ፋይል ልክ ያልሆነ ውሂብ ይዟል እና መመለስ አይቻልም።</string>
     <string name="restore_error_apply_failure">ምትኬውን በመተግበር ላይ ሳለ አንድ ችግር ተከስቷል። ምንም ለውጦች አልተቀመጡም።</string>
     <string name="backup_error_build_failed">ምትኬ አልተሳካም</string>
@@ -337,7 +334,7 @@
     <string name="status_failed_to_parse">⚠ %1$d መተንተን አልተቻለም</string>
     <string name="status_built_with_love">በፍቅር የተሰራ</string>
     <string name="status_in_austin">በ Austin</string>
-    <string name="status_version">KashCal v%1$s</string>
+    <string name="status_version">ChronCal v%1$s</string>
 
     <!-- ==================== Success Messages ==================== -->
     <string name="success_sync_complete">ማመሳሰል ተጠናቀቀ</string>
@@ -376,16 +373,16 @@
     <string name="caldav_error_no_calendars">በዚህ አገልጋይ ላይ የቀን መቁጠሪያዎች አልተገኙም።</string>
     <string name="caldav_error_unexpected">ያልተጠበቀ ስህተት። እባክዎ እንደገና ይሞክሩ።</string>
     <string name="caldav_error_with_lan_hint">%1$s\n\nይህ በአካባቢዎ አውታረ መረብ ላይ ያለ አገልጋይ ከሆነ፣ ለመገናኘት የአካባቢ አውታረ መረብ መዳረሻን ይፍቀዱ።</string>
-    <string name="caldav_error_connection_refused_insecure">አገልጋዩ ግንኙነቱን KashCal ወደማይከተለው ቦታ አዙሮታል (ያልተመሰጠረ አድራሻ ወይም የማዞሪያ ዑደት)፣ ስለዚህ KashCal የይለፍ ቃልዎን ከመላኩ በፊት ቆሟል። የአገልጋዩን አድራሻ ያረጋግጡ።</string>
+    <string name="caldav_error_connection_refused_insecure">አገልጋዩ ግንኙነቱን ChronCal ወደማይከተለው ቦታ አዙሮታል (ያልተመሰጠረ አድራሻ ወይም የማዞሪያ ዑደት)፣ ስለዚህ ChronCal የይለፍ ቃልዎን ከመላኩ በፊት ቆሟል። የአገልጋዩን አድራሻ ያረጋግጡ።</string>
     <string name="caldav_error_sign_in_again_mismatch">ይህ የተለየ መለያ ነው። ይህ መለያ በሚጠቀመው የተጠቃሚ ስም እና አገልጋይ ይግቡ።</string>
     <string name="local_network_banner_title">የአካባቢ አውታረ መረብ መዳረሻ ያስፈልጋል</string>
-    <string name="local_network_banner_body">ይህ አገልጋይ በአካባቢዎ አውታረ መረብ ላይ ያለ ይመስላል። KashCal ከእሱ ጋር መገናኘት እንዲችል የአካባቢ አውታረ መረብ መዳረሻን ይፍቀዱ።</string>
+    <string name="local_network_banner_body">ይህ አገልጋይ በአካባቢዎ አውታረ መረብ ላይ ያለ ይመስላል። ChronCal ከእሱ ጋር መገናኘት እንዲችል የአካባቢ አውታረ መረብ መዳረሻን ይፍቀዱ።</string>
     <string name="local_network_banner_allow">መዳረሻ ፍቀድ</string>
     <string name="local_network_banner_dismiss">አሁን አይደለም</string>
     <string name="hub_app_permissions">የመተግበሪያ ፈቃዶች</string>
     <string name="status_allowed">ተፈቅዷል</string>
     <string name="permission_name_notifications">ማሳወቂያዎች</string>
-    <string name="permission_why_notifications">KashCal ስለ ክስተቶችዎ እንዲያስታውስዎ ነው። ያለ እሱ አስታዋሾች ጸጥ ብለው ይቆያሉ።</string>
+    <string name="permission_why_notifications">ChronCal ስለ ክስተቶችዎ እንዲያስታውስዎ ነው። ያለ እሱ አስታዋሾች ጸጥ ብለው ይቆያሉ።</string>
     <string name="permission_name_contacts">እውቂያዎች</string>
     <string name="permission_why_contacts">ወደ ክስተት ሰዎችን ሲጨምሩ እንግዶችን ይጠቁማል፣ እና የእውቂያ የልደት ቀኖችን ያሳያል። እውቂያዎችዎ በመሣሪያዎ ላይ ይቆያሉ።</string>
     <string name="permission_name_calendars">የቀን መቁጠሪያዎች</string>
@@ -412,9 +409,9 @@
     <string name="error_migration_title">የማዘመን ስህተት</string>
     <string name="error_migration_failed">የመተግበሪያ ውሂብ ማዘመን አልተሳካም። እባክዎ መተግበሪያውን እንደገና ይጫኑ።</string>
     <string name="error_permission_notification_title">ማሳወቂያዎችን ያንቁ?</string>
-    <string name="error_permission_notification">KashCal ስለ መጪ ክስተቶች ለማስታወስ የማሳወቂያ ፈቃድ ያስፈልገዋል።</string>
+    <string name="error_permission_notification">ChronCal ስለ መጪ ክስተቶች ለማስታወስ የማሳወቂያ ፈቃድ ያስፈልገዋል።</string>
     <string name="error_permission_alarm_title">ትክክለኛ ማንቂያዎችን ያንቁ?</string>
-    <string name="error_permission_alarm">KashCal ለትክክለኛ ማስታወሻዎች ትክክለኛ ማንቂያ ፈቃድ ያስፈልገዋል።</string>
+    <string name="error_permission_alarm">ChronCal ለትክክለኛ ማስታወሻዎች ትክክለኛ ማንቂያ ፈቃድ ያስፈልገዋል።</string>
     <string name="error_permission_storage">ለማስገባት/ለመላክ የማከማቻ ፈቃድ ያስፈልጋል።</string>
     <string name="error_device_calendar_title">የቀን መቁጠሪያ ስህተት</string>
     <string name="error_device_calendar_write_failed">ወደ የመሳሪያ ቀን መቁጠሪያ ማስቀመጥ አልተሳካም። እባክዎ እንደገና ይሞክሩ።</string>
@@ -449,7 +446,7 @@
     <string name="cd_time_entry_keyboard">ትክክለኛውን ሰዓት ያስገቡ</string>
     <string name="time_entry_dialog_title">ሰዓት ያስገቡ</string>
     <string name="time_entry_tap_to_edit">ለማስተካከል ይንኩ</string>
-    <string name="cd_version_info">KashCal ስሪት %1$s</string>
+    <string name="cd_version_info">ChronCal ስሪት %1$s</string>
     <string name="cd_about_setting">ስለ %1$s</string>
     <string name="cd_color_slider">የቀለም ተንሸራታች፣ አሁን %1$s</string>
     <string name="cd_color_slider_state">%1$s፣ %2$d ዲግሪ</string>
@@ -529,7 +526,7 @@
     <string name="help_app_password_step_5">5. ፍጠር የሚለውን ጠቅ ያድርጉ እና እዚህ ቅዱ</string>
 
     <!-- ==================== Notification Permission Dialog ==================== -->
-    <string name="dialog_notification_permission_message">KashCal ስለ መጪ ክስተቶች ለማስታወስ የማሳወቂያ ፈቃድ ያስፈልገዋል።</string>
+    <string name="dialog_notification_permission_message">ChronCal ስለ መጪ ክስተቶች ለማስታወስ የማሳወቂያ ፈቃድ ያስፈልገዋል።</string>
     <string name="dialog_notification_permission_settings_hint">ይህንን በኋላ በቅንብሮች ውስጥ ማቀያየር ይችላሉ።</string>
 
     <!-- ==================== Accounts Screen ==================== -->
@@ -616,7 +613,7 @@
     <string name="account_detail_discover_calendars">አዲስ ቀን መቁጠሪያዎችን ፈልግ</string>
     <string name="account_detail_change_password">የይለፍ ቃል ቀይር</string>
     <string name="account_detail_sign_in_again">እንደገና ግባ</string>
-    <string name="account_detail_sign_in_again_subtitle">KashCal የዚህን መለያ የይለፍ ቃል ከአሁን በኋላ የለውም። እንደገና ለማመሳሰል ይግቡ። የቀን መቁጠሪያዎችዎ እና ክስተቶችዎ ይቆያሉ።</string>
+    <string name="account_detail_sign_in_again_subtitle">ChronCal የዚህን መለያ የይለፍ ቃል ከአሁን በኋላ የለውም። እንደገና ለማመሳሰል ይግቡ። የቀን መቁጠሪያዎችዎ እና ክስተቶችዎ ይቆያሉ።</string>
     <string name="account_detail_sign_out">ውጣ</string>
     <string name="account_detail_never_synced">ፈጽሞ አልተመሳሰለም</string>
     <string name="account_detail_last_success">የመጨረሻ ስኬት: %1$s</string>
@@ -634,8 +631,8 @@
     <string name="change_password_label_default">የይለፍ ቃል</string>
 
     <!-- ==================== System Account ==================== -->
-    <string name="kashcal_account_label">KashCal</string>
-    <string name="kashcal_contacts_account_label">KashCal እውቂያዎች</string>
+    <string name="kashcal_account_label">ChronCal</string>
+    <string name="kashcal_contacts_account_label">ChronCal እውቂያዎች</string>
 
     <!-- ==================== Settings Screen ==================== -->
     <string name="settings_device_calendars">የመሳሪያ ቀን መቁጠሪያዎች</string>
@@ -679,7 +676,7 @@
     <string name="calendar_backup_folder">አቃፊ</string>
     <string name="calendar_backup_change">ቀይር</string>
     <string name="calendar_backup_frequency">ድግግሞሽ</string>
-    <string name="calendar_backup_frequency_info">ምትኬዎች ሊዘገዩ ይችላሉ፦ ስልኩ ስራ ፈት ሲሆን ወይም KashCal ለተወሰነ ጊዜ ካልተከፈተ Android የጀርባ ስራን ያዘገያል።</string>
+    <string name="calendar_backup_frequency_info">ምትኬዎች ሊዘገዩ ይችላሉ፦ ስልኩ ስራ ፈት ሲሆን ወይም ChronCal ለተወሰነ ጊዜ ካልተከፈተ Android የጀርባ ስራን ያዘገያል።</string>
     <string name="calendar_backup_copies">የሚቀመጡ ቅጂዎች</string>
     <string name="calendar_backup_copies_explained">እያንዳንዱ ምትኬ የቀደመውን ፋይል ቀን የተጻፈበት ቅጂ አድርጎ ያቆየዋል። ቅጂዎቹ ከዚህ ቁጥር በላይ ሲሆኑ በጣም የቆዩት ይሰረዛሉ። አዲሱ ፋይል ሁልጊዜ የቀን መቁጠሪያውን ስም ይይዛል።</string>
     <string name="calendar_backup_copies_fewer">ያነሱ ቅጂዎችን አቆይ</string>
@@ -703,18 +700,18 @@
     </plurals>
     <string name="calendar_backup_now">አሁን ምትኬ አስቀምጥ</string>
     <string name="calendar_backup_running">ምትኬ በማስቀመጥ ላይ…</string>
-    <string name="calendar_backup_footer_overwrites">KashCal በእያንዳንዱ ምትኬ እነዚህን ፋይሎች ይተካቸዋል፣ ስለዚህ በሌሎች መተግበሪያዎች የተደረጉባቸው ለውጦች አይቆዩም። የቀን መቁጠሪያን ወደነበረበት ለመመለስ “ከፋይል ክስተቶችን አስገባ”ን ይጠቀሙ።</string>
+    <string name="calendar_backup_footer_overwrites">ChronCal በእያንዳንዱ ምትኬ እነዚህን ፋይሎች ይተካቸዋል፣ ስለዚህ በሌሎች መተግበሪያዎች የተደረጉባቸው ለውጦች አይቆዩም። የቀን መቁጠሪያን ወደነበረበት ለመመለስ “ከፋይል ክስተቶችን አስገባ”ን ይጠቀሙ።</string>
     <string name="calendar_backup_off_files_stay">ያሉት ፋይሎች በ%1$s ውስጥ ይቆያሉ።</string>
     <string name="calendar_backup_folder_unreachable">%1$s ሊደረስበት አልተቻለም። ተንቀሳቅሶ፣ ተሰርዞ ወይም ተቋርጦ ሊሆን ይችላል።</string>
     <string name="calendar_backup_error_unsupported">በ%1$s ውስጥ ፋይሎችን ማስቀመጥ አልተቻለም። ሌላ አቃፊ ይምረጡ።</string>
     <string name="calendar_backup_choose_again">እንደገና ምረጥ</string>
-    <string name="calendar_backup_pick_refused">KashCal ያንን አቃፊ መጠቀም አይችልም። ሌላ ይምረጡ።</string>
-    <string name="calendar_backup_pick_cannot_create">KashCal በዚያ አቃፊ ውስጥ ፋይሎችን መፍጠር አይችልም። ሌላ ይምረጡ።</string>
+    <string name="calendar_backup_pick_refused">ChronCal ያንን አቃፊ መጠቀም አይችልም። ሌላ ይምረጡ።</string>
+    <string name="calendar_backup_pick_cannot_create">ChronCal በዚያ አቃፊ ውስጥ ፋይሎችን መፍጠር አይችልም። ሌላ ይምረጡ።</string>
     <string name="calendar_backup_failed_title">የቀን መቁጠሪያ ምትኬ አልተሳካም</string>
     <string name="calendar_backup_folder_unnamed">የምትኬ አቃፊው</string>
     <string name="calendar_backup_alert_unreachable">%1$s ሊደረስበት አልተቻለም። እንደገና ለመምረጥ መታ ያድርጉ።</string>
     <string name="calendar_backup_alert_unsupported">በ%1$s ውስጥ ፋይሎችን ማስቀመጥ አልተቻለም። ሌላ አቃፊ ለመምረጥ መታ ያድርጉ።</string>
-    <string name="calendar_backup_alert_file_retry">%1$s ማስቀመጥ አልተቻለም። KashCal በሚቀጥለው ምትኬ እንደገና ይሞክራል።</string>
+    <string name="calendar_backup_alert_file_retry">%1$s ማስቀመጥ አልተቻለም። ChronCal በሚቀጥለው ምትኬ እንደገና ይሞክራል።</string>
     <string name="calendar_backup_every_hour">በየሰዓቱ</string>
     <string name="calendar_backup_every_day">በየቀኑ</string>
     <plurals name="calendar_backup_every_hours">
@@ -730,11 +727,11 @@
     <string name="calendar_backup_interval_too_short">ቢያንስ 1 ሰዓት ይምረጡ።</string>
     <string name="calendar_backup_interval_too_long">30 ቀናት ወይም ከዚያ ያነሰ ይምረጡ።</string>
     <plurals name="calendar_backup_alert_files_retry">
-        <item quantity="one">%d የቀን መቁጠሪያ ማስቀመጥ አልተቻለም። KashCal በሚቀጥለው ምትኬ እንደገና ይሞክራል።</item>
-        <item quantity="other">%d የቀን መቁጠሪያዎችን ማስቀመጥ አልተቻለም። KashCal በሚቀጥለው ምትኬ እንደገና ይሞክራል።</item>
+        <item quantity="one">%d የቀን መቁጠሪያ ማስቀመጥ አልተቻለም። ChronCal በሚቀጥለው ምትኬ እንደገና ይሞክራል።</item>
+        <item quantity="other">%d የቀን መቁጠሪያዎችን ማስቀመጥ አልተቻለም። ChronCal በሚቀጥለው ምትኬ እንደገና ይሞክራል።</item>
     </plurals>
-    <string name="calendar_backup_notifications_app_off">ለKashCal ማሳወቂያዎች ጠፍተዋል፣ ስለዚህ ምትኬ ካልተሳካ ሊያሳውቅዎ አይችልም።</string>
-    <string name="calendar_backup_notifications_channel_off">የምትኬ ማሳወቂያዎች ጠፍተዋል፣ ስለዚህ KashCal ምትኬ ካልተሳካ ሊያሳውቅዎ አይችልም።</string>
+    <string name="calendar_backup_notifications_app_off">ለChronCal ማሳወቂያዎች ጠፍተዋል፣ ስለዚህ ምትኬ ካልተሳካ ሊያሳውቅዎ አይችልም።</string>
+    <string name="calendar_backup_notifications_channel_off">የምትኬ ማሳወቂያዎች ጠፍተዋል፣ ስለዚህ ChronCal ምትኬ ካልተሳካ ሊያሳውቅዎ አይችልም።</string>
     <string name="calendar_backup_open_settings">ቅንብሮችን ክፈት</string>
     <string name="calendar_backup_not_now">አሁን አይደለም</string>
     <plurals name="calendar_backup_row_calendars_failed">
@@ -771,7 +768,7 @@
     <string name="cd_calendar_notifications_device_info">ስለ የመሳሪያ ቀን መቁጠሪያ ማሳወቂያዎች</string>
     <string name="cd_device_calendar_notifications">የመሳሪያ ቀን መቁጠሪያ ማሳወቂያዎች</string>
     <string name="calendar_notifications_hidden">ተደብቋል</string>
-    <string name="calendar_notifications_app_off">በስርዓት ቅንብሮች ውስጥ የKashCal ማሳወቂያዎች ጠፍተዋል፣ ስለዚህ ምንም የቀን መቁጠሪያ ሊያሳውቅዎት አይችልም።</string>
+    <string name="calendar_notifications_app_off">በስርዓት ቅንብሮች ውስጥ የChronCal ማሳወቂያዎች ጠፍተዋል፣ ስለዚህ ምንም የቀን መቁጠሪያ ሊያሳውቅዎት አይችልም።</string>
     <string name="calendar_notifications_reminders_off">በስርዓት ቅንብሮች ውስጥ የክስተት አስታዋሾች ጠፍተዋል፣ ስለዚህ ምንም አስታዋሽ ሊታይ አይችልም።</string>
     <string name="cd_notifications_off">ማሳወቂያዎች ጠፍተዋል</string>
     <string name="settings_not_set">አልተዋቀረም</string>
@@ -851,7 +848,7 @@
     <string name="device_calendars_intro">ከGoogle፣ Outlook እና በዚህ መሳሪያ ላይ ካሉ ሌሎች የማመሳሰያ መተግበሪያዎች።</string>
     <string name="device_calendars_show_switch">አንቃ</string>
     <string name="cd_device_calendars_switch">የመሳሪያ ቀን መቁጠሪያዎችን አንቃ</string>
-    <string name="device_calendars_access_off">ለKashCal የቀን መቁጠሪያ መዳረሻ ጠፍቷል።</string>
+    <string name="device_calendars_access_off">ለChronCal የቀን መቁጠሪያ መዳረሻ ጠፍቷል።</string>
     <string name="device_calendars_pick_hint">የሚታዩ የቀን መቁጠሪያዎችን ይምረጡ።</string>
     <string name="device_calendars_empty">ምንም የቀን መቁጠሪያ አልተገኘም።</string>
     <string name="device_calendars_local">አካባቢያዊ</string>
@@ -1613,7 +1610,7 @@
     <string name="share_availability_block_separator">", "</string>
     <string name="share_availability_time_range">%1$s – %2$s</string>
     <string name="share_availability_empty">በተመረጠው ክልል ውስጥ ቢያንስ የአንድ ሰዓት ነፃ ብሎኮች የሉም።</string>
-    <string name="share_from_kashcal_footer">ከKashCal ተጋርቷል</string>
+    <string name="share_from_kashcal_footer">ከChronCal ተጋርቷል</string>
     <string name="share_availability_chooser_title">ተገኝነትን አጋራ</string>
     <string name="share_availability_share_failed">ለማጋራት መተግበሪያ የለም</string>
     <string name="share_availability_window_section">መስኮት</string>
@@ -1628,7 +1625,7 @@
     <string name="share_as_card_chip_standard">መደበኛ</string>
     <string name="share_as_card_chip_celebration">በዓል</string>
     <string name="share_as_card_send">ላክ</string>
-    <string name="share_as_card_attribution">በKashCal የተሰራ</string>
+    <string name="share_as_card_attribution">በChronCal የተሰራ</string>
     <string name="share_as_card_all_day">ሙሉ ቀን</string>
     <string name="share_as_card_chooser_title">ክስተት አጋራ</string>
     <string name="share_as_card_share_failed">ካርዱን ማጋራት አልተቻለም</string>

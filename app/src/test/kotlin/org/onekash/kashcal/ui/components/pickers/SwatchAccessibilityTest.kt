@@ -33,7 +33,7 @@ import java.util.Locale
 /**
  * A screen reader reads every color swatch as a named radio choice in one group: the tag color
  * sheet, the calendar color panel, the event form's panel and both accent sheets name each color
- * ("Tomato") or default ("Calendar default", "KashCal Teal"), and report whether it is selected.
+ * ("Tomato") or default ("Calendar default", "ChronCal Teal"), and report whether it is selected.
 The grid keeps its centered layout.
  * Run the class alone: Robolectric runs of more than one class hit a native crash.
  */
@@ -136,13 +136,13 @@ class SwatchAccessibilityTest {
     @Test
     fun `app accent sheet names its default swatch`() {
         render { accentSheet() }
-        defaultSwatch().assert(hasContentDescription("KashCal Teal"))
+        defaultSwatch().assert(hasContentDescription("ChronCal Teal"))
     }
 
     @Test
     fun `widget accent sheet names its default swatch`() {
         render { widgetSheet() }
-        defaultSwatch().assert(hasContentDescription("KashCal Teal"))
+        defaultSwatch().assert(hasContentDescription("ChronCal Teal"))
     }
 
     @Test

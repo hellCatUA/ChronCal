@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">KashCal</string>
+    <string name="app_name">ChronCal</string>
 
     <!-- ==================== Widget ==================== -->
     <string name="widget_name">Tänane päevakord</string>
@@ -171,7 +171,7 @@
     <string name="settings_theme_light_desc">Alati hele</string>
     <string name="settings_theme_dark_desc">Alati tume</string>
     <string name="settings_accent_color">Rõhuvärv</string>
-    <string name="settings_accent_color_brand">KashCali türkiissinine</string>
+    <string name="settings_accent_color_brand">ChronCali türkiissinine</string>
     <string name="settings_accent_color_dynamic">Automaatne</string>
     <string name="settings_accent_color_dynamic_desc">Järgi oma seadme Material You värve</string>
     <string name="settings_widgets_section">Vidinad</string>
@@ -185,11 +185,8 @@
     <string name="settings_widget_theme_follow_app_desc">Järgi rakenduse heledat või tumedat välimust</string>
     <string name="settings_app_icon">Rakenduse ikoon</string>
     <string name="app_icon_default">Vaikimisi</string>
-    <string name="app_icon_supporter">Toetaja</string>
-    <string name="app_icon_supporter_calendar">Toetaja, nimega Kalender</string>
     <string name="app_icon_todays_date">Tänane kuupäev</string>
     <string name="app_icon_label_calendar">Kalender</string>
-    <string name="app_icon_support_cta">Toeta KashCali</string>
     <string name="app_icon_switch_note">Ikooni muutmine võib rakenduse taaskäivitada. Teavitused kasutavad alati vaikimisi ikooni ja nime.</string>
     <string name="settings_time_format">Kellaaja vorming</string>
     <string name="settings_start_week_on">Nädal algab</string>
@@ -219,7 +216,7 @@
     <string name="debug_report_item_exits">Miks rakendus hiljuti sulgus</string>
     <string name="debug_report_item_exits_detail">Krahhid, hangumised, vähene mälu</string>
     <string name="debug_report_item_log">Rakenduse logi</string>
-    <string name="debug_report_item_log_detail">KashCali enda teated, sealhulgas krahhide üksikasjad</string>
+    <string name="debug_report_item_log_detail">ChronCali enda teated, sealhulgas krahhide üksikasjad</string>
     <string name="debug_report_item_sync_detail">Hiljutised sünkroonimised, kuni 48 tundi tagasi</string>
     <string name="debug_report_item_pending">Ootel muudatused</string>
     <string name="debug_report_item_pending_detail">Muudatused, mida pole veel su serverisse saadetud</string>
@@ -232,14 +229,14 @@
 
     <!-- ==================== App Lock (Privacy) ==================== -->
     <string name="app_lock_label">Rakenduse lukk</string>
-    <string name="settings_app_lock_info">Nõua KashCali avamiseks seadme autentimist.</string>
+    <string name="settings_app_lock_info">Nõua ChronCali avamiseks seadme autentimist.</string>
     <string name="app_lock_veil_locked">Lukus</string>
     <string name="app_lock_veil_unlock">Ava</string>
     <string name="app_lock_veil_footnote">Sõrmejälg, nägu või ekraanilukk</string>
     <string name="app_lock_prompt_title">Ava, et näha oma sündmusi</string>
     <string name="app_lock_enroll_message">Rakenduse luku kasutamiseks seadista süsteemi seadetes sõrmejälg, nägu või ekraanilukk.</string>
     <string name="app_lock_unsupported_message">See seade ei saa rakenduse lukku kasutada.</string>
-    <string name="app_lock_enabled_message">Rakenduse lukk on sees. KashCal palub sul järgmisel avamisel autentida.</string>
+    <string name="app_lock_enabled_message">Rakenduse lukk on sees. ChronCal palub sul järgmisel avamisel autentida.</string>
     <string name="app_lock_disable_prompt_title">Ava, et rakenduse lukk välja lülitada</string>
 
     <!-- ==================== Backup &amp; Restore Settings ==================== -->
@@ -248,15 +245,15 @@
     <string name="restore_settings_label">Taasta sätted</string>
     <string name="restore_settings_subtitle">JSON-varundusfailist</string>
     <string name="restore_confirm_title">Kas taastada varukoopia?</string>
-    <string name="restore_confirm_from">KashCali %1$s varukoopia, %2$s</string>
+    <string name="restore_confirm_from">ChronCali %1$s varukoopia, %2$s</string>
     <string name="restore_confirm_message_prefs_only">Sinu eelistused imporditakse.</string>
     <string name="action_restore">Taasta</string>
     <string name="restore_success_title">Taastamine lõpetatud</string>
     <string name="restore_success_message_prefs_only">Eelistused imporditi.</string>
     <string name="restore_success_device_calendars_note">Vali seadme kalendrid uuesti, kui kasutad seda funktsiooni.</string>
     <string name="restore_error_title">Taastamine ebaõnnestus</string>
-    <string name="restore_error_version_too_new">See varukoopia on loodud uuema KashCali versiooniga. Uuenda KashCal ja proovi uuesti.</string>
-    <string name="restore_error_malformed_json">See fail ei ole kehtiv KashCali varukoopia.</string>
+    <string name="restore_error_version_too_new">See varukoopia on loodud uuema ChronCali versiooniga. Uuenda ChronCal ja proovi uuesti.</string>
+    <string name="restore_error_malformed_json">See fail ei ole kehtiv ChronCali varukoopia.</string>
     <string name="restore_error_invalid_value">Varundusfail sisaldab vigaseid andmeid ja seda ei saa taastada.</string>
     <string name="restore_error_apply_failure">Varukoopia rakendamisel tekkis tõrge. Muudatusi ei salvestatud.</string>
     <string name="backup_error_build_failed">Varukoopia ebaõnnestus</string>
@@ -337,7 +334,7 @@
     <string name="status_failed_to_parse">⚠ %1$d parsimine ebaõnnestus</string>
     <string name="status_built_with_love">Loodud armastusega</string>
     <string name="status_in_austin">Austin</string>
-    <string name="status_version">KashCal v%1$s</string>
+    <string name="status_version">ChronCal v%1$s</string>
 
     <!-- ==================== Success Messages ==================== -->
     <string name="success_sync_complete">Sünkroonimine lõpetatud</string>
@@ -376,16 +373,16 @@
     <string name="caldav_error_no_calendars">Sellel serveril kalendreid ei leitud.</string>
     <string name="caldav_error_unexpected">Ootamatu viga. Proovige uuesti.</string>
     <string name="caldav_error_with_lan_hint">%1$s\n\nKui see on server sinu kohtvõrgus, luba juurdepääs kohtvõrgule, et ühendus luua.</string>
-    <string name="caldav_error_connection_refused_insecure">Server suunas ühenduse kohta, kuhu KashCal ei järgne (krüptimata aadressile või ümbersuunamiste tsüklisse), seega peatus KashCal enne sinu parooli saatmist. Kontrolli serveri aadressi.</string>
+    <string name="caldav_error_connection_refused_insecure">Server suunas ühenduse kohta, kuhu ChronCal ei järgne (krüptimata aadressile või ümbersuunamiste tsüklisse), seega peatus ChronCal enne sinu parooli saatmist. Kontrolli serveri aadressi.</string>
     <string name="caldav_error_sign_in_again_mismatch">See on teine konto. Logi sisse kasutajanime ja serveriga, mida see konto kasutab.</string>
     <string name="local_network_banner_title">Vajalik on juurdepääs kohtvõrgule</string>
-    <string name="local_network_banner_body">Tundub, et see server on sinu kohtvõrgus. Luba juurdepääs kohtvõrgule, et KashCal saaks sellega ühenduse luua.</string>
+    <string name="local_network_banner_body">Tundub, et see server on sinu kohtvõrgus. Luba juurdepääs kohtvõrgule, et ChronCal saaks sellega ühenduse luua.</string>
     <string name="local_network_banner_allow">Luba juurdepääs</string>
     <string name="local_network_banner_dismiss">Mitte praegu</string>
     <string name="hub_app_permissions">Rakenduse load</string>
     <string name="status_allowed">Lubatud</string>
     <string name="permission_name_notifications">Teavitused</string>
-    <string name="permission_why_notifications">Et KashCal saaks sulle sündmusi meelde tuletada. Ilma selleta jäävad meeldetuletused vaikseks.</string>
+    <string name="permission_why_notifications">Et ChronCal saaks sulle sündmusi meelde tuletada. Ilma selleta jäävad meeldetuletused vaikseks.</string>
     <string name="permission_name_contacts">Kontaktid</string>
     <string name="permission_why_contacts">Soovitab külalisi, kui lisad sündmusele inimesi, ja kuvab kontaktide sünnipäevi. Su kontaktid jäävad sinu seadmesse.</string>
     <string name="permission_name_calendars">Kalendrid</string>
@@ -412,9 +409,9 @@
     <string name="error_migration_title">Värskenduse viga</string>
     <string name="error_migration_failed">Rakenduse andmete värskendamine ebaõnnestus. Palun installige rakendus uuesti.</string>
     <string name="error_permission_notification_title">Luba teavitused?</string>
-    <string name="error_permission_notification">KashCal vajab teavituste luba, et teavitada tulevastest sündmustest.</string>
+    <string name="error_permission_notification">ChronCal vajab teavituste luba, et teavitada tulevastest sündmustest.</string>
     <string name="error_permission_alarm_title">Luba täpsed äratused?</string>
-    <string name="error_permission_alarm">KashCal vajab täpsete äratuste luba täpseteks meeldetuletusteks.</string>
+    <string name="error_permission_alarm">ChronCal vajab täpsete äratuste luba täpseteks meeldetuletusteks.</string>
     <string name="error_permission_storage">Impordi/ekspordi jaoks on vaja mälu luba.</string>
     <string name="error_device_calendar_title">Kalendri viga</string>
     <string name="error_device_calendar_write_failed">Seadme kalendrisse salvestamine ebaõnnestus. Palun proovige uuesti.</string>
@@ -449,7 +446,7 @@
     <string name="cd_time_entry_keyboard">Sisesta täpne aeg</string>
     <string name="time_entry_dialog_title">Sisesta aeg</string>
     <string name="time_entry_tap_to_edit">Puuduta muutmiseks</string>
-    <string name="cd_version_info">KashCal versioon %1$s</string>
+    <string name="cd_version_info">ChronCal versioon %1$s</string>
     <string name="cd_about_setting">Teave: %1$s</string>
     <string name="cd_color_slider">Värvi liugur, praegu %1$s</string>
     <string name="cd_color_slider_state">%1$s, %2$d kraadi</string>
@@ -529,7 +526,7 @@
     <string name="help_app_password_step_5">5. Klõpsake Loo ja kopeerige siia</string>
 
     <!-- ==================== Notification Permission Dialog ==================== -->
-    <string name="dialog_notification_permission_message">KashCal vajab teavituste luba, et teavitada tulevastest sündmustest.</string>
+    <string name="dialog_notification_permission_message">ChronCal vajab teavituste luba, et teavitada tulevastest sündmustest.</string>
     <string name="dialog_notification_permission_settings_hint">Seda saab hiljem seadetes muuta.</string>
 
     <!-- ==================== Accounts Screen ==================== -->
@@ -616,7 +613,7 @@
     <string name="account_detail_discover_calendars">Avasta uued kalendrid</string>
     <string name="account_detail_change_password">Muuda parooli</string>
     <string name="account_detail_sign_in_again">Logi uuesti sisse</string>
-    <string name="account_detail_sign_in_again_subtitle">KashCalil pole enam selle konto parooli. Logi sisse, et uuesti sünkroonida. Sinu kalendrid ja sündmused jäävad alles.</string>
+    <string name="account_detail_sign_in_again_subtitle">ChronCalil pole enam selle konto parooli. Logi sisse, et uuesti sünkroonida. Sinu kalendrid ja sündmused jäävad alles.</string>
     <string name="account_detail_sign_out">Logi välja</string>
     <string name="account_detail_never_synced">Pole kunagi sünkroonitud</string>
     <string name="account_detail_last_success">Viimane õnnestumine: %1$s</string>
@@ -634,8 +631,8 @@
     <string name="change_password_label_default">Parool</string>
 
     <!-- ==================== System Account ==================== -->
-    <string name="kashcal_account_label">KashCal</string>
-    <string name="kashcal_contacts_account_label">KashCal Kontaktid</string>
+    <string name="kashcal_account_label">ChronCal</string>
+    <string name="kashcal_contacts_account_label">ChronCal Kontaktid</string>
 
     <!-- ==================== Settings Screen ==================== -->
     <string name="settings_device_calendars">Seadme kalendrid</string>
@@ -679,7 +676,7 @@
     <string name="calendar_backup_folder">Kaust</string>
     <string name="calendar_backup_change">Muuda</string>
     <string name="calendar_backup_frequency">Sagedus</string>
-    <string name="calendar_backup_frequency_info">Varundamine võib hilineda: Android lükkab taustatööd edasi, kui telefon on jõude või KashCali pole mõnda aega avatud.</string>
+    <string name="calendar_backup_frequency_info">Varundamine võib hilineda: Android lükkab taustatööd edasi, kui telefon on jõude või ChronCali pole mõnda aega avatud.</string>
     <string name="calendar_backup_copies">Säilitatavad koopiad</string>
     <string name="calendar_backup_copies_explained">Iga varundamine säilitab eelmise faili kuupäevaga koopiana. Kui koopiaid on rohkem kui see arv, kustutatakse vanimad. Uusim fail kannab alati kalendri nime.</string>
     <string name="calendar_backup_copies_fewer">Säilita vähem koopiaid</string>
@@ -703,18 +700,18 @@
     </plurals>
     <string name="calendar_backup_now">Varunda kohe</string>
     <string name="calendar_backup_running">Varundamine…</string>
-    <string name="calendar_backup_footer_overwrites">KashCal kirjutab need failid igal varundamisel üle, nii et teistes rakendustes tehtud muudatused ei säili. Kalendri taastamiseks kasuta valikut „Impordi sündmused failist“.</string>
+    <string name="calendar_backup_footer_overwrites">ChronCal kirjutab need failid igal varundamisel üle, nii et teistes rakendustes tehtud muudatused ei säili. Kalendri taastamiseks kasuta valikut „Impordi sündmused failist“.</string>
     <string name="calendar_backup_off_files_stay">Olemasolevad failid jäävad siia: %1$s.</string>
     <string name="calendar_backup_folder_unreachable">Pole kättesaadav: %1$s. See võib olla teisaldatud, kustutatud või lahti ühendatud.</string>
     <string name="calendar_backup_error_unsupported">Faile ei saa salvestada: %1$s. Vali teine kaust.</string>
     <string name="calendar_backup_choose_again">Vali uuesti</string>
-    <string name="calendar_backup_pick_refused">KashCal ei saa seda kausta kasutada. Vali mõni teine.</string>
-    <string name="calendar_backup_pick_cannot_create">KashCal ei saa selles kaustas faile luua. Vali mõni teine.</string>
+    <string name="calendar_backup_pick_refused">ChronCal ei saa seda kausta kasutada. Vali mõni teine.</string>
+    <string name="calendar_backup_pick_cannot_create">ChronCal ei saa selles kaustas faile luua. Vali mõni teine.</string>
     <string name="calendar_backup_failed_title">Kalendri varundamine ebaõnnestus</string>
     <string name="calendar_backup_folder_unnamed">varukoopiate kaust</string>
     <string name="calendar_backup_alert_unreachable">Pole kättesaadav: %1$s. Puuduta, et see uuesti valida.</string>
     <string name="calendar_backup_alert_unsupported">Faile ei saa salvestada: %1$s. Puuduta, et valida teine kaust.</string>
-    <string name="calendar_backup_alert_file_retry">Faili %1$s ei saanud salvestada. KashCal proovib uuesti järgmisel varundamisel.</string>
+    <string name="calendar_backup_alert_file_retry">Faili %1$s ei saanud salvestada. ChronCal proovib uuesti järgmisel varundamisel.</string>
     <string name="calendar_backup_every_hour">Iga tund</string>
     <string name="calendar_backup_every_day">Iga päev</string>
     <plurals name="calendar_backup_every_hours">
@@ -730,11 +727,11 @@
     <string name="calendar_backup_interval_too_short">Vali vähemalt 1 tund.</string>
     <string name="calendar_backup_interval_too_long">Vali kuni 30 päeva.</string>
     <plurals name="calendar_backup_alert_files_retry">
-        <item quantity="one">%d kalendrit ei saanud salvestada. KashCal proovib uuesti järgmisel varundamisel.</item>
-        <item quantity="other">%d kalendrit ei saanud salvestada. KashCal proovib uuesti järgmisel varundamisel.</item>
+        <item quantity="one">%d kalendrit ei saanud salvestada. ChronCal proovib uuesti järgmisel varundamisel.</item>
+        <item quantity="other">%d kalendrit ei saanud salvestada. ChronCal proovib uuesti järgmisel varundamisel.</item>
     </plurals>
-    <string name="calendar_backup_notifications_app_off">KashCali teavitused on väljas, seega ei saa see sulle teada anda, kui varundamine ebaõnnestub.</string>
-    <string name="calendar_backup_notifications_channel_off">Varundamise teavitused on väljas, seega ei saa KashCal sulle teada anda, kui varundamine ebaõnnestub.</string>
+    <string name="calendar_backup_notifications_app_off">ChronCali teavitused on väljas, seega ei saa see sulle teada anda, kui varundamine ebaõnnestub.</string>
+    <string name="calendar_backup_notifications_channel_off">Varundamise teavitused on väljas, seega ei saa ChronCal sulle teada anda, kui varundamine ebaõnnestub.</string>
     <string name="calendar_backup_open_settings">Ava seaded</string>
     <string name="calendar_backup_not_now">Mitte praegu</string>
     <plurals name="calendar_backup_row_calendars_failed">
@@ -771,7 +768,7 @@
     <string name="cd_calendar_notifications_device_info">Seadme kalendrite teavitustest</string>
     <string name="cd_device_calendar_notifications">Seadme kalendrite teavitused</string>
     <string name="calendar_notifications_hidden">Peidetud</string>
-    <string name="calendar_notifications_app_off">Rakenduse KashCal teavitused on süsteemi seadetes välja lülitatud, seega ükski kalender ei saa sind teavitada.</string>
+    <string name="calendar_notifications_app_off">Rakenduse ChronCal teavitused on süsteemi seadetes välja lülitatud, seega ükski kalender ei saa sind teavitada.</string>
     <string name="calendar_notifications_reminders_off">Sündmuste meeldetuletused on süsteemi seadetes välja lülitatud, seega meeldetuletusi ei kuvata.</string>
     <string name="cd_notifications_off">teavitused väljas</string>
     <string name="settings_not_set">Pole seatud</string>
@@ -851,7 +848,7 @@
     <string name="device_calendars_intro">Google\'ist, Outlookist ja teistest sünkroonimisrakendustest selles seadmes.</string>
     <string name="device_calendars_show_switch">Luba</string>
     <string name="cd_device_calendars_switch">Luba seadme kalendrid</string>
-    <string name="device_calendars_access_off">Rakenduse KashCal kalendriligipääs on välja lülitatud.</string>
+    <string name="device_calendars_access_off">Rakenduse ChronCal kalendriligipääs on välja lülitatud.</string>
     <string name="device_calendars_pick_hint">Vali kalendrid, mida näidata.</string>
     <string name="device_calendars_empty">Kalendreid ei leitud.</string>
     <string name="device_calendars_local">Kohalik</string>
@@ -1613,7 +1610,7 @@
     <string name="share_availability_block_separator">", "</string>
     <string name="share_availability_time_range">%1$s – %2$s</string>
     <string name="share_availability_empty">Valitud vahemikus pole vähemalt tunniseid vabu plokke.</string>
-    <string name="share_from_kashcal_footer">Jagatud rakendusest KashCal</string>
+    <string name="share_from_kashcal_footer">Jagatud rakendusest ChronCal</string>
     <string name="share_availability_chooser_title">Jaga saadavust</string>
     <string name="share_availability_share_failed">Pole rakendust jagamiseks</string>
     <string name="share_availability_window_section">Aken</string>
@@ -1628,7 +1625,7 @@
     <string name="share_as_card_chip_standard">Tavaline</string>
     <string name="share_as_card_chip_celebration">Pidulik</string>
     <string name="share_as_card_send">Saada</string>
-    <string name="share_as_card_attribution">Tehtud rakendusega KashCal</string>
+    <string name="share_as_card_attribution">Tehtud rakendusega ChronCal</string>
     <string name="share_as_card_all_day">Terve päev</string>
     <string name="share_as_card_chooser_title">Jaga sündmust</string>
     <string name="share_as_card_share_failed">Kaarti ei saanud jagada</string>

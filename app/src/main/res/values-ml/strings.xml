@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">KashCal</string>
+    <string name="app_name">ChronCal</string>
 
     <!-- ==================== Widget ==================== -->
     <string name="widget_name">ഇന്നത്തെ അജണ്ട</string>
@@ -171,7 +171,7 @@
     <string name="settings_theme_light_desc">എപ്പോഴും ലൈറ്റ്</string>
     <string name="settings_theme_dark_desc">എപ്പോഴും ഡാർക്ക്</string>
     <string name="settings_accent_color">ആക്സന്റ് നിറം</string>
-    <string name="settings_accent_color_brand">KashCal ടീൽ</string>
+    <string name="settings_accent_color_brand">ChronCal ടീൽ</string>
     <string name="settings_accent_color_dynamic">സ്വയമേവ</string>
     <string name="settings_accent_color_dynamic_desc">നിങ്ങളുടെ ഉപകരണത്തിന്റെ Material You നിറങ്ങൾ പിന്തുടരുക</string>
     <string name="settings_widgets_section">വിജറ്റുകൾ</string>
@@ -185,11 +185,8 @@
     <string name="settings_widget_theme_follow_app_desc">ആപ്പിന്റെ ലൈറ്റ് അല്ലെങ്കിൽ ഡാർക്ക് രൂപവുമായി പൊരുത്തപ്പെടുത്തുക</string>
     <string name="settings_app_icon">ആപ്പ് ഐക്കൺ</string>
     <string name="app_icon_default">ഡിഫോൾട്ട്</string>
-    <string name="app_icon_supporter">പിന്തുണക്കാരൻ</string>
-    <string name="app_icon_supporter_calendar">പിന്തുണക്കാരൻ, പേര് കലണ്ടർ</string>
     <string name="app_icon_todays_date">ഇന്നത്തെ തീയതി</string>
     <string name="app_icon_label_calendar">കലണ്ടർ</string>
-    <string name="app_icon_support_cta">KashCal-നെ പിന്തുണയ്ക്കുക</string>
     <string name="app_icon_switch_note">ഐക്കൺ മാറ്റുമ്പോൾ ആപ്പ് പുനരാരംഭിച്ചേക്കാം. അറിയിപ്പുകൾ എപ്പോഴും ഡിഫോൾട്ട് ഐക്കണും പേരും ഉപയോഗിക്കുന്നു.</string>
     <string name="settings_time_format">സമയ ഫോർമാറ്റ്</string>
     <string name="settings_start_week_on">ആഴ്ച ആരംഭിക്കുന്നത്</string>
@@ -219,7 +216,7 @@
     <string name="debug_report_item_exits">ആപ്പ് അടുത്തിടെ അടഞ്ഞത് എന്തുകൊണ്ട്</string>
     <string name="debug_report_item_exits_detail">ക്രാഷുകൾ, ആപ്പ് പ്രതികരിക്കാതാകൽ, കുറഞ്ഞ മെമ്മറി</string>
     <string name="debug_report_item_log">ആപ്പ് ലോഗ്</string>
-    <string name="debug_report_item_log_detail">KashCal-ന്റെ സ്വന്തം സന്ദേശങ്ങൾ, ക്രാഷ് വിവരങ്ങൾ ഉൾപ്പെടെ</string>
+    <string name="debug_report_item_log_detail">ChronCal-ന്റെ സ്വന്തം സന്ദേശങ്ങൾ, ക്രാഷ് വിവരങ്ങൾ ഉൾപ്പെടെ</string>
     <string name="debug_report_item_sync_detail">സമീപകാല സിങ്കുകൾ, 48 മണിക്കൂർ വരെ പിന്നോട്ട്</string>
     <string name="debug_report_item_pending">അയയ്ക്കാനുള്ള മാറ്റങ്ങൾ</string>
     <string name="debug_report_item_pending_detail">ഇതുവരെ നിങ്ങളുടെ സർവറിലേക്ക് അയയ്ക്കാത്ത എഡിറ്റുകൾ</string>
@@ -232,14 +229,14 @@
 
     <!-- ==================== App Lock (Privacy) ==================== -->
     <string name="app_lock_label">ആപ്പ് ലോക്ക്</string>
-    <string name="settings_app_lock_info">KashCal തുറക്കാൻ ഉപകരണ പ്രാമാണീകരണം ആവശ്യമാണ്.</string>
+    <string name="settings_app_lock_info">ChronCal തുറക്കാൻ ഉപകരണ പ്രാമാണീകരണം ആവശ്യമാണ്.</string>
     <string name="app_lock_veil_locked">ലോക്ക് ചെയ്തു</string>
     <string name="app_lock_veil_unlock">അൺലോക്ക് ചെയ്യുക</string>
     <string name="app_lock_veil_footnote">വിരലടയാളം, മുഖം അല്ലെങ്കിൽ സ്ക്രീൻ ലോക്ക്</string>
     <string name="app_lock_prompt_title">നിങ്ങളുടെ ഇവന്റുകൾ കാണാൻ അൺലോക്ക് ചെയ്യുക</string>
     <string name="app_lock_enroll_message">ആപ്പ് ലോക്ക് ഉപയോഗിക്കാൻ സിസ്റ്റം ക്രമീകരണങ്ങളിൽ വിരലടയാളം, മുഖം അല്ലെങ്കിൽ സ്ക്രീൻ ലോക്ക് സജ്ജമാക്കുക.</string>
     <string name="app_lock_unsupported_message">ഈ ഉപകരണത്തിന് ആപ്പ് ലോക്ക് ഉപയോഗിക്കാനാകില്ല.</string>
-    <string name="app_lock_enabled_message">ആപ്പ് ലോക്ക് ഓണാണ്. അടുത്ത തവണ തുറക്കുമ്പോൾ KashCal നിങ്ങളോട് പ്രാമാണീകരിക്കാൻ ആവശ്യപ്പെടും.</string>
+    <string name="app_lock_enabled_message">ആപ്പ് ലോക്ക് ഓണാണ്. അടുത്ത തവണ തുറക്കുമ്പോൾ ChronCal നിങ്ങളോട് പ്രാമാണീകരിക്കാൻ ആവശ്യപ്പെടും.</string>
     <string name="app_lock_disable_prompt_title">ആപ്പ് ലോക്ക് ഓഫാക്കാൻ അൺലോക്ക് ചെയ്യുക</string>
 
     <!-- ==================== Backup &amp; Restore Settings ==================== -->
@@ -248,15 +245,15 @@
     <string name="restore_settings_label">ക്രമീകരണങ്ങൾ പുനഃസ്ഥാപിക്കുക</string>
     <string name="restore_settings_subtitle">JSON ബാക്കപ്പ് ഫയലിൽ നിന്ന്</string>
     <string name="restore_confirm_title">ബാക്കപ്പ് പുനഃസ്ഥാപിക്കണോ?</string>
-    <string name="restore_confirm_from">KashCal %1$s-ൽ നിന്നുള്ള ബാക്കപ്പ്, %2$s</string>
+    <string name="restore_confirm_from">ChronCal %1$s-ൽ നിന്നുള്ള ബാക്കപ്പ്, %2$s</string>
     <string name="restore_confirm_message_prefs_only">നിങ്ങളുടെ മുൻഗണനകൾ ഇറക്കുമതി ചെയ്യും.</string>
     <string name="action_restore">പുനഃസ്ഥാപിക്കുക</string>
     <string name="restore_success_title">പുനഃസ്ഥാപനം പൂർത്തിയായി</string>
     <string name="restore_success_message_prefs_only">മുൻഗണനകൾ ഇറക്കുമതി ചെയ്തു.</string>
     <string name="restore_success_device_calendars_note">നിങ്ങൾ ഉപകരണ കലണ്ടർ സവിശേഷത ഉപയോഗിക്കുന്നെങ്കിൽ, അവ വീണ്ടും തിരഞ്ഞെടുക്കുക.</string>
     <string name="restore_error_title">പുനഃസ്ഥാപനം പരാജയപ്പെട്ടു</string>
-    <string name="restore_error_version_too_new">ഈ ബാക്കപ്പ് KashCal-ന്റെ പുതിയ പതിപ്പിൽ സൃഷ്ടിച്ചതാണ്. ദയവായി KashCal അപ്ഡേറ്റ് ചെയ്ത് വീണ്ടും ശ്രമിക്കുക.</string>
-    <string name="restore_error_malformed_json">ഈ ഫയൽ സാധുവായ ഒരു KashCal ബാക്കപ്പ് അല്ല.</string>
+    <string name="restore_error_version_too_new">ഈ ബാക്കപ്പ് ChronCal-ന്റെ പുതിയ പതിപ്പിൽ സൃഷ്ടിച്ചതാണ്. ദയവായി ChronCal അപ്ഡേറ്റ് ചെയ്ത് വീണ്ടും ശ്രമിക്കുക.</string>
+    <string name="restore_error_malformed_json">ഈ ഫയൽ സാധുവായ ഒരു ChronCal ബാക്കപ്പ് അല്ല.</string>
     <string name="restore_error_invalid_value">ഈ ബാക്കപ്പ് ഫയലിൽ അസാധുവായ ഡാറ്റയുണ്ട്, പുനഃസ്ഥാപിക്കാൻ കഴിയില്ല.</string>
     <string name="restore_error_apply_failure">ബാക്കപ്പ് പ്രയോഗിക്കുമ്പോൾ എന്തോ തെറ്റ് സംഭവിച്ചു. മാറ്റങ്ങളൊന്നും സേവ് ചെയ്തിട്ടില്ല.</string>
     <string name="backup_error_build_failed">ബാക്കപ്പ് പരാജയപ്പെട്ടു</string>
@@ -337,7 +334,7 @@
     <string name="status_failed_to_parse">⚠ %1$d പാഴ്സ് ചെയ്യൽ പരാജയപ്പെട്ടു</string>
     <string name="status_built_with_love">സ്നേഹത്തോടെ നിർമ്മിച്ചത്</string>
     <string name="status_in_austin">Austin ൽ</string>
-    <string name="status_version">KashCal v%1$s</string>
+    <string name="status_version">ChronCal v%1$s</string>
 
     <!-- ==================== Success Messages ==================== -->
     <string name="success_sync_complete">സിങ്ക് പൂർത്തിയായി</string>
@@ -376,16 +373,16 @@
     <string name="caldav_error_no_calendars">ഈ സെർവറിൽ കലണ്ടറുകൾ കണ്ടെത്തിയില്ല.</string>
     <string name="caldav_error_unexpected">അപ്രതീക്ഷിത പിശക്. വീണ്ടും ശ്രമിക്കുക.</string>
     <string name="caldav_error_with_lan_hint">%1$s\n\nഇത് നിങ്ങളുടെ ലോക്കൽ നെറ്റ്‌വർക്കിലുള്ള ഒരു സെർവർ ആണെങ്കിൽ, കണക്റ്റ് ചെയ്യാൻ ലോക്കൽ നെറ്റ്‌വർക്ക് ആക്‌സസ് അനുവദിക്കുക.</string>
-    <string name="caldav_error_connection_refused_insecure">KashCal പിന്തുടരാത്ത ഒരിടത്തേക്ക് (എൻക്രിപ്റ്റ് ചെയ്യാത്ത വിലാസം, അല്ലെങ്കിൽ റീഡയറക്ട് ലൂപ്പ്) സെർവർ കണക്ഷൻ തിരിച്ചുവിട്ടു, അതിനാൽ നിങ്ങളുടെ പാസ്‌വേഡ് അയയ്ക്കുന്നതിന് മുമ്പ് KashCal നിർത്തി. സെർവർ വിലാസം പരിശോധിക്കുക.</string>
+    <string name="caldav_error_connection_refused_insecure">ChronCal പിന്തുടരാത്ത ഒരിടത്തേക്ക് (എൻക്രിപ്റ്റ് ചെയ്യാത്ത വിലാസം, അല്ലെങ്കിൽ റീഡയറക്ട് ലൂപ്പ്) സെർവർ കണക്ഷൻ തിരിച്ചുവിട്ടു, അതിനാൽ നിങ്ങളുടെ പാസ്‌വേഡ് അയയ്ക്കുന്നതിന് മുമ്പ് ChronCal നിർത്തി. സെർവർ വിലാസം പരിശോധിക്കുക.</string>
     <string name="caldav_error_sign_in_again_mismatch">ഇത് മറ്റൊരു അക്കൗണ്ടാണ്. ഈ അക്കൗണ്ട് ഉപയോഗിക്കുന്ന ഉപയോക്തൃനാമവും സെർവറും ഉപയോഗിച്ച് സൈൻ ഇൻ ചെയ്യുക.</string>
     <string name="local_network_banner_title">ലോക്കൽ നെറ്റ്‌വർക്ക് ആക്‌സസ് ആവശ്യമാണ്</string>
-    <string name="local_network_banner_body">ഈ സെർവർ നിങ്ങളുടെ ലോക്കൽ നെറ്റ്‌വർക്കിൽ ഉള്ളതായി തോന്നുന്നു. KashCal-ന് ഇതിലേക്ക് കണക്റ്റ് ചെയ്യാൻ ലോക്കൽ നെറ്റ്‌വർക്ക് ആക്‌സസ് അനുവദിക്കുക.</string>
+    <string name="local_network_banner_body">ഈ സെർവർ നിങ്ങളുടെ ലോക്കൽ നെറ്റ്‌വർക്കിൽ ഉള്ളതായി തോന്നുന്നു. ChronCal-ന് ഇതിലേക്ക് കണക്റ്റ് ചെയ്യാൻ ലോക്കൽ നെറ്റ്‌വർക്ക് ആക്‌സസ് അനുവദിക്കുക.</string>
     <string name="local_network_banner_allow">ആക്‌സസ് അനുവദിക്കുക</string>
     <string name="local_network_banner_dismiss">ഇപ്പോൾ വേണ്ട</string>
     <string name="hub_app_permissions">ആപ്പ് അനുമതികൾ</string>
     <string name="status_allowed">അനുവദിച്ചു</string>
     <string name="permission_name_notifications">അറിയിപ്പുകൾ</string>
-    <string name="permission_why_notifications">നിങ്ങളുടെ ഇവന്റുകളെക്കുറിച്ച് KashCal-ന് നിങ്ങളെ ഓർമ്മിപ്പിക്കാൻ. ഇതില്ലാതെ റിമൈൻഡറുകൾ നിശ്ശബ്ദമായി തുടരും.</string>
+    <string name="permission_why_notifications">നിങ്ങളുടെ ഇവന്റുകളെക്കുറിച്ച് ChronCal-ന് നിങ്ങളെ ഓർമ്മിപ്പിക്കാൻ. ഇതില്ലാതെ റിമൈൻഡറുകൾ നിശ്ശബ്ദമായി തുടരും.</string>
     <string name="permission_name_contacts">കോൺടാക്ട്സ്</string>
     <string name="permission_why_contacts">ഒരു ഇവന്റിലേക്ക് ആളുകളെ ചേർക്കുമ്പോൾ അതിഥികളെ നിർദ്ദേശിക്കുന്നു, കൂടാതെ കോൺടാക്റ്റുകളുടെ ജന്മദിനങ്ങൾ കാണിക്കുന്നു. നിങ്ങളുടെ കോൺടാക്റ്റുകൾ നിങ്ങളുടെ ഉപകരണത്തിൽ തന്നെ തുടരും.</string>
     <string name="permission_name_calendars">കലണ്ടറുകൾ</string>
@@ -412,9 +409,9 @@
     <string name="error_migration_title">അപ്ഡേറ്റ് പിശക്</string>
     <string name="error_migration_failed">ആപ്പ് ഡാറ്റ അപ്ഡേറ്റ് ചെയ്യൽ പരാജയപ്പെട്ടു. ദയവായി ആപ്പ് വീണ്ടും ഇൻസ്റ്റാൾ ചെയ്യുക.</string>
     <string name="error_permission_notification_title">അറിയിപ്പുകൾ ഓൺ ആക്കണോ?</string>
-    <string name="error_permission_notification">വരാനിരിക്കുന്ന ഇവന്റുകൾ ഓർമ്മിപ്പിക്കാൻ KashCal ന് നോട്ടിഫിക്കേഷൻ അനുമതി ആവശ്യമാണ്.</string>
+    <string name="error_permission_notification">വരാനിരിക്കുന്ന ഇവന്റുകൾ ഓർമ്മിപ്പിക്കാൻ ChronCal ന് നോട്ടിഫിക്കേഷൻ അനുമതി ആവശ്യമാണ്.</string>
     <string name="error_permission_alarm_title">കൃത്യമായ അലാറങ്ങൾ ഓൺ ആക്കണോ?</string>
-    <string name="error_permission_alarm">കൃത്യമായ റിമൈൻഡറുകൾക്ക് KashCal ന് എക്സാക്ട് അലാറം അനുമതി ആവശ്യമാണ്.</string>
+    <string name="error_permission_alarm">കൃത്യമായ റിമൈൻഡറുകൾക്ക് ChronCal ന് എക്സാക്ട് അലാറം അനുമതി ആവശ്യമാണ്.</string>
     <string name="error_permission_storage">ഇമ്പോർട്ട്/എക്സ്‌പോർട്ടിന് സ്റ്റോറേജ് അനുമതി ആവശ്യമാണ്.</string>
     <string name="error_device_calendar_title">കലണ്ടർ പിശക്</string>
     <string name="error_device_calendar_write_failed">ഉപകരണ കലണ്ടറിൽ സേവ് ചെയ്യൽ പരാജയപ്പെട്ടു. ദയവായി വീണ്ടും ശ്രമിക്കുക.</string>
@@ -449,7 +446,7 @@
     <string name="cd_time_entry_keyboard">കൃത്യമായ സമയം നൽകുക</string>
     <string name="time_entry_dialog_title">സമയം നൽകുക</string>
     <string name="time_entry_tap_to_edit">എഡിറ്റ് ചെയ്യാൻ ടാപ്പ് ചെയ്യുക</string>
-    <string name="cd_version_info">KashCal പതിപ്പ് %1$s</string>
+    <string name="cd_version_info">ChronCal പതിപ്പ് %1$s</string>
     <string name="cd_about_setting">%1$s സംബന്ധിച്ച്</string>
     <string name="cd_color_slider">നിറ സ്ലൈഡർ, ഇപ്പോൾ %1$s</string>
     <string name="cd_color_slider_state">%1$s, %2$d ഡിഗ്രി</string>
@@ -529,7 +526,7 @@
     <string name="help_app_password_step_5">5. ജനറേറ്റ് ക്ലിക്ക് ചെയ്ത് ഇവിടെ കോപ്പി ചെയ്യുക</string>
 
     <!-- ==================== Notification Permission Dialog ==================== -->
-    <string name="dialog_notification_permission_message">വരാനിരിക്കുന്ന ഇവന്റുകൾ ഓർമ്മിപ്പിക്കാൻ KashCal ന് നോട്ടിഫിക്കേഷൻ അനുമതി ആവശ്യമാണ്.</string>
+    <string name="dialog_notification_permission_message">വരാനിരിക്കുന്ന ഇവന്റുകൾ ഓർമ്മിപ്പിക്കാൻ ChronCal ന് നോട്ടിഫിക്കേഷൻ അനുമതി ആവശ്യമാണ്.</string>
     <string name="dialog_notification_permission_settings_hint">ഇത് പിന്നീട് ക്രമീകരണങ്ങളിൽ മാറ്റാവുന്നതാണ്.</string>
 
     <!-- ==================== Accounts Screen ==================== -->
@@ -616,7 +613,7 @@
     <string name="account_detail_discover_calendars">പുതിയ കലണ്ടറുകൾ കണ്ടെത്തുക</string>
     <string name="account_detail_change_password">പാസ്‌വേഡ് മാറ്റുക</string>
     <string name="account_detail_sign_in_again">വീണ്ടും സൈൻ ഇൻ ചെയ്യുക</string>
-    <string name="account_detail_sign_in_again_subtitle">ഈ അക്കൗണ്ടിന്റെ പാസ്‌വേഡ് ഇനി KashCal-ൽ ഇല്ല. വീണ്ടും സിങ്ക് ചെയ്യാൻ സൈൻ ഇൻ ചെയ്യുക. നിങ്ങളുടെ കലണ്ടറുകളും ഇവന്റുകളും അതേപടി നിലനിൽക്കും.</string>
+    <string name="account_detail_sign_in_again_subtitle">ഈ അക്കൗണ്ടിന്റെ പാസ്‌വേഡ് ഇനി ChronCal-ൽ ഇല്ല. വീണ്ടും സിങ്ക് ചെയ്യാൻ സൈൻ ഇൻ ചെയ്യുക. നിങ്ങളുടെ കലണ്ടറുകളും ഇവന്റുകളും അതേപടി നിലനിൽക്കും.</string>
     <string name="account_detail_sign_out">സൈൻ ഔട്ട്</string>
     <string name="account_detail_never_synced">ഒരിക്കലും സിങ്ക് ചെയ്തിട്ടില്ല</string>
     <string name="account_detail_last_success">അവസാന വിജയം: %1$s</string>
@@ -634,8 +631,8 @@
     <string name="change_password_label_default">പാസ്‌വേഡ്</string>
 
     <!-- ==================== System Account ==================== -->
-    <string name="kashcal_account_label">KashCal</string>
-    <string name="kashcal_contacts_account_label">KashCal കോൺടാക്റ്റുകൾ</string>
+    <string name="kashcal_account_label">ChronCal</string>
+    <string name="kashcal_contacts_account_label">ChronCal കോൺടാക്റ്റുകൾ</string>
 
     <!-- ==================== Settings Screen ==================== -->
     <string name="settings_device_calendars">ഉപകരണ കലണ്ടറുകൾ</string>
@@ -679,7 +676,7 @@
     <string name="calendar_backup_folder">ഫോൾഡർ</string>
     <string name="calendar_backup_change">മാറ്റുക</string>
     <string name="calendar_backup_frequency">എത്ര തവണ</string>
-    <string name="calendar_backup_frequency_info">ബാക്കപ്പുകൾ വൈകി പ്രവർത്തിച്ചേക്കാം: ഫോൺ നിഷ്‌ക്രിയമായിരിക്കുമ്പോഴോ കുറച്ചുകാലമായി KashCal തുറക്കാതിരിക്കുമ്പോഴോ Android പശ്ചാത്തല ജോലികൾ തടഞ്ഞുവയ്ക്കുന്നു.</string>
+    <string name="calendar_backup_frequency_info">ബാക്കപ്പുകൾ വൈകി പ്രവർത്തിച്ചേക്കാം: ഫോൺ നിഷ്‌ക്രിയമായിരിക്കുമ്പോഴോ കുറച്ചുകാലമായി ChronCal തുറക്കാതിരിക്കുമ്പോഴോ Android പശ്ചാത്തല ജോലികൾ തടഞ്ഞുവയ്ക്കുന്നു.</string>
     <string name="calendar_backup_copies">സൂക്ഷിക്കേണ്ട പകർപ്പുകൾ</string>
     <string name="calendar_backup_copies_explained">ഓരോ ബാക്കപ്പും മുമ്പത്തെ ഫയൽ തീയതിയുള്ള ഒരു പകർപ്പായി സൂക്ഷിക്കുന്നു. പകർപ്പുകൾ ഈ എണ്ണത്തേക്കാൾ കൂടുതലാകുമ്പോൾ, ഏറ്റവും പഴയവ ഇല്ലാതാക്കുന്നു. ഏറ്റവും പുതിയ ഫയലിന് എപ്പോഴും കലണ്ടറിന്റെ പേരായിരിക്കും.</string>
     <string name="calendar_backup_copies_fewer">കുറച്ച് പകർപ്പുകൾ സൂക്ഷിക്കുക</string>
@@ -703,18 +700,18 @@
     </plurals>
     <string name="calendar_backup_now">ഇപ്പോൾ ബാക്കപ്പ് ചെയ്യുക</string>
     <string name="calendar_backup_running">ബാക്കപ്പ് ചെയ്യുന്നു…</string>
-    <string name="calendar_backup_footer_overwrites">ഓരോ ബാക്കപ്പിലും KashCal ഈ ഫയലുകൾ ഓവർറൈറ്റ് ചെയ്യുന്നു, അതിനാൽ മറ്റ് ആപ്പുകളിൽ ഇവയിൽ വരുത്തുന്ന മാറ്റങ്ങൾ നിലനിൽക്കില്ല. ഒരു കലണ്ടർ പുനഃസ്ഥാപിക്കാൻ \"ഫയലിൽ നിന്ന് ഇവന്റുകൾ ഇമ്പോർട്ട് ചെയ്യുക\" ഉപയോഗിക്കുക.</string>
+    <string name="calendar_backup_footer_overwrites">ഓരോ ബാക്കപ്പിലും ChronCal ഈ ഫയലുകൾ ഓവർറൈറ്റ് ചെയ്യുന്നു, അതിനാൽ മറ്റ് ആപ്പുകളിൽ ഇവയിൽ വരുത്തുന്ന മാറ്റങ്ങൾ നിലനിൽക്കില്ല. ഒരു കലണ്ടർ പുനഃസ്ഥാപിക്കാൻ \"ഫയലിൽ നിന്ന് ഇവന്റുകൾ ഇമ്പോർട്ട് ചെയ്യുക\" ഉപയോഗിക്കുക.</string>
     <string name="calendar_backup_off_files_stay">നിലവിലുള്ള ഫയലുകൾ %1$s-ൽ തുടരും.</string>
     <string name="calendar_backup_folder_unreachable">%1$s ആക്‌സസ് ചെയ്യാനാകുന്നില്ല. അത് നീക്കുകയോ ഇല്ലാതാക്കുകയോ വിച്ഛേദിക്കുകയോ ചെയ്തിരിക്കാം.</string>
     <string name="calendar_backup_error_unsupported">%1$s എന്നതിൽ ഫയലുകൾ സേവ് ചെയ്യാനാകില്ല. മറ്റൊരു ഫോൾഡർ തിരഞ്ഞെടുക്കുക.</string>
     <string name="calendar_backup_choose_again">വീണ്ടും തിരഞ്ഞെടുക്കുക</string>
-    <string name="calendar_backup_pick_refused">KashCal-ന് ആ ഫോൾഡർ ഉപയോഗിക്കാനാകില്ല. മറ്റൊന്ന് തിരഞ്ഞെടുക്കുക.</string>
-    <string name="calendar_backup_pick_cannot_create">KashCal-ന് ആ ഫോൾഡറിൽ ഫയലുകൾ സൃഷ്ടിക്കാനാകില്ല. മറ്റൊന്ന് തിരഞ്ഞെടുക്കുക.</string>
+    <string name="calendar_backup_pick_refused">ChronCal-ന് ആ ഫോൾഡർ ഉപയോഗിക്കാനാകില്ല. മറ്റൊന്ന് തിരഞ്ഞെടുക്കുക.</string>
+    <string name="calendar_backup_pick_cannot_create">ChronCal-ന് ആ ഫോൾഡറിൽ ഫയലുകൾ സൃഷ്ടിക്കാനാകില്ല. മറ്റൊന്ന് തിരഞ്ഞെടുക്കുക.</string>
     <string name="calendar_backup_failed_title">കലണ്ടർ ബാക്കപ്പ് പരാജയപ്പെട്ടു</string>
     <string name="calendar_backup_folder_unnamed">ബാക്കപ്പ് ഫോൾഡർ</string>
     <string name="calendar_backup_alert_unreachable">%1$s ആക്‌സസ് ചെയ്യാനാകുന്നില്ല. വീണ്ടും തിരഞ്ഞെടുക്കാൻ ടാപ്പ് ചെയ്യുക.</string>
     <string name="calendar_backup_alert_unsupported">%1$s എന്നതിൽ ഫയലുകൾ സേവ് ചെയ്യാനാകില്ല. മറ്റൊരു ഫോൾഡർ തിരഞ്ഞെടുക്കാൻ ടാപ്പ് ചെയ്യുക.</string>
-    <string name="calendar_backup_alert_file_retry">%1$s സേവ് ചെയ്യാനായില്ല. അടുത്ത ബാക്കപ്പിൽ KashCal വീണ്ടും ശ്രമിക്കും.</string>
+    <string name="calendar_backup_alert_file_retry">%1$s സേവ് ചെയ്യാനായില്ല. അടുത്ത ബാക്കപ്പിൽ ChronCal വീണ്ടും ശ്രമിക്കും.</string>
     <string name="calendar_backup_every_hour">ഓരോ മണിക്കൂറിലും</string>
     <string name="calendar_backup_every_day">എല്ലാ ദിവസവും</string>
     <plurals name="calendar_backup_every_hours">
@@ -730,11 +727,11 @@
     <string name="calendar_backup_interval_too_short">കുറഞ്ഞത് 1 മണിക്കൂർ തിരഞ്ഞെടുക്കുക.</string>
     <string name="calendar_backup_interval_too_long">30 ദിവസമോ അതിൽ കുറവോ തിരഞ്ഞെടുക്കുക.</string>
     <plurals name="calendar_backup_alert_files_retry">
-        <item quantity="one">%d കലണ്ടർ സേവ് ചെയ്യാനായില്ല. അടുത്ത ബാക്കപ്പിൽ KashCal വീണ്ടും ശ്രമിക്കും.</item>
-        <item quantity="other">%d കലണ്ടറുകൾ സേവ് ചെയ്യാനായില്ല. അടുത്ത ബാക്കപ്പിൽ KashCal വീണ്ടും ശ്രമിക്കും.</item>
+        <item quantity="one">%d കലണ്ടർ സേവ് ചെയ്യാനായില്ല. അടുത്ത ബാക്കപ്പിൽ ChronCal വീണ്ടും ശ്രമിക്കും.</item>
+        <item quantity="other">%d കലണ്ടറുകൾ സേവ് ചെയ്യാനായില്ല. അടുത്ത ബാക്കപ്പിൽ ChronCal വീണ്ടും ശ്രമിക്കും.</item>
     </plurals>
-    <string name="calendar_backup_notifications_app_off">KashCal-ന്റെ അറിയിപ്പുകൾ ഓഫാണ്, അതിനാൽ ബാക്കപ്പ് പരാജയപ്പെട്ടാൽ അതിന് നിങ്ങളെ അറിയിക്കാനാകില്ല.</string>
-    <string name="calendar_backup_notifications_channel_off">ബാക്കപ്പ് അറിയിപ്പുകൾ ഓഫാണ്, അതിനാൽ ബാക്കപ്പ് പരാജയപ്പെട്ടാൽ KashCal-ന് നിങ്ങളെ അറിയിക്കാനാകില്ല.</string>
+    <string name="calendar_backup_notifications_app_off">ChronCal-ന്റെ അറിയിപ്പുകൾ ഓഫാണ്, അതിനാൽ ബാക്കപ്പ് പരാജയപ്പെട്ടാൽ അതിന് നിങ്ങളെ അറിയിക്കാനാകില്ല.</string>
+    <string name="calendar_backup_notifications_channel_off">ബാക്കപ്പ് അറിയിപ്പുകൾ ഓഫാണ്, അതിനാൽ ബാക്കപ്പ് പരാജയപ്പെട്ടാൽ ChronCal-ന് നിങ്ങളെ അറിയിക്കാനാകില്ല.</string>
     <string name="calendar_backup_open_settings">ക്രമീകരണങ്ങൾ തുറക്കുക</string>
     <string name="calendar_backup_not_now">ഇപ്പോൾ വേണ്ട</string>
     <plurals name="calendar_backup_row_calendars_failed">
@@ -771,7 +768,7 @@
     <string name="cd_calendar_notifications_device_info">ഉപകരണ കലണ്ടർ അറിയിപ്പുകളെക്കുറിച്ച്</string>
     <string name="cd_device_calendar_notifications">ഉപകരണ കലണ്ടർ അറിയിപ്പുകൾ</string>
     <string name="calendar_notifications_hidden">മറച്ചിരിക്കുന്നു</string>
-    <string name="calendar_notifications_app_off">സിസ്റ്റം ക്രമീകരണങ്ങളിൽ KashCal-ന്റെ അറിയിപ്പുകൾ ഓഫാണ്, അതിനാൽ ഒരു കലണ്ടറിനും നിങ്ങളെ അറിയിക്കാനാവില്ല.</string>
+    <string name="calendar_notifications_app_off">സിസ്റ്റം ക്രമീകരണങ്ങളിൽ ChronCal-ന്റെ അറിയിപ്പുകൾ ഓഫാണ്, അതിനാൽ ഒരു കലണ്ടറിനും നിങ്ങളെ അറിയിക്കാനാവില്ല.</string>
     <string name="calendar_notifications_reminders_off">സിസ്റ്റം ക്രമീകരണങ്ങളിൽ ഇവന്റ് റിമൈൻഡറുകൾ ഓഫാണ്, അതിനാൽ റിമൈൻഡറുകളൊന്നും കാണിക്കാനാവില്ല.</string>
     <string name="cd_notifications_off">അറിയിപ്പുകൾ ഓഫ്</string>
     <string name="settings_not_set">സെറ്റ് ചെയ്തിട്ടില്ല</string>
@@ -851,7 +848,7 @@
     <string name="device_calendars_intro">Google, Outlook, ഈ ഉപകരണത്തിലെ മറ്റ് സിങ്ക് ആപ്പുകൾ എന്നിവയിൽ നിന്ന്.</string>
     <string name="device_calendars_show_switch">ഓൺ ആക്കുക</string>
     <string name="cd_device_calendars_switch">ഉപകരണ കലണ്ടറുകൾ ഓൺ ആക്കുക</string>
-    <string name="device_calendars_access_off">KashCal-ന്റെ കലണ്ടർ ആക്‌സസ് ഓഫാണ്.</string>
+    <string name="device_calendars_access_off">ChronCal-ന്റെ കലണ്ടർ ആക്‌സസ് ഓഫാണ്.</string>
     <string name="device_calendars_pick_hint">കാണിക്കേണ്ട കലണ്ടറുകൾ തിരഞ്ഞെടുക്കുക.</string>
     <string name="device_calendars_empty">കലണ്ടറുകളൊന്നും കണ്ടെത്തിയില്ല.</string>
     <string name="device_calendars_local">ലോക്കൽ</string>
@@ -1613,7 +1610,7 @@
     <string name="share_availability_block_separator">", "</string>
     <string name="share_availability_time_range">%1$s – %2$s</string>
     <string name="share_availability_empty">തിരഞ്ഞെടുത്ത ശ്രേണിയിൽ ഒരു മണിക്കൂറെങ്കിലുമുള്ള ഒഴിവുകൾ ഇല്ല.</string>
-    <string name="share_from_kashcal_footer">KashCal-ൽ നിന്ന് പങ്കിട്ടു</string>
+    <string name="share_from_kashcal_footer">ChronCal-ൽ നിന്ന് പങ്കിട്ടു</string>
     <string name="share_availability_chooser_title">ലഭ്യത പങ്കിടുക</string>
     <string name="share_availability_share_failed">പങ്കിടാൻ ആപ്പ് ലഭ്യമല്ല</string>
     <string name="share_availability_window_section">വിൻഡോ</string>
@@ -1628,7 +1625,7 @@
     <string name="share_as_card_chip_standard">സ്റ്റാൻഡേർഡ്</string>
     <string name="share_as_card_chip_celebration">ആഘോഷം</string>
     <string name="share_as_card_send">അയയ്ക്കുക</string>
-    <string name="share_as_card_attribution">KashCal ഉപയോഗിച്ച് നിർമ്മിച്ചത്</string>
+    <string name="share_as_card_attribution">ChronCal ഉപയോഗിച്ച് നിർമ്മിച്ചത്</string>
     <string name="share_as_card_all_day">മുഴുവൻ ദിവസം</string>
     <string name="share_as_card_chooser_title">ഇവന്റ് പങ്കിടുക</string>
     <string name="share_as_card_share_failed">കാർഡ് പങ്കിടാൻ കഴിഞ്ഞില്ല</string>

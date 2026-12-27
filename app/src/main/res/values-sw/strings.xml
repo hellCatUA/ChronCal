@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">KashCal</string>
+    <string name="app_name">ChronCal</string>
 
     <!-- ==================== Widget ==================== -->
     <string name="widget_name">Ratiba ya Leo</string>
@@ -171,7 +171,7 @@
     <string name="settings_theme_light_desc">Mwanga kila wakati</string>
     <string name="settings_theme_dark_desc">Giza kila wakati</string>
     <string name="settings_accent_color">Rangi ya lafudhi</string>
-    <string name="settings_accent_color_brand">KashCal Teal</string>
+    <string name="settings_accent_color_brand">ChronCal Teal</string>
     <string name="settings_accent_color_dynamic">Kiotomatiki</string>
     <string name="settings_accent_color_dynamic_desc">Fuata rangi za Material You za kifaa chako</string>
     <string name="settings_widgets_section">Wijeti</string>
@@ -185,11 +185,8 @@
     <string name="settings_widget_theme_follow_app_desc">Oanisha na muonekano wa mwanga au giza wa programu</string>
     <string name="settings_app_icon">Aikoni ya Programu</string>
     <string name="app_icon_default">Chaguo-msingi</string>
-    <string name="app_icon_supporter">Mfadhili</string>
-    <string name="app_icon_supporter_calendar">Mfadhili, yenye lebo Kalenda</string>
     <string name="app_icon_todays_date">Tarehe ya leo</string>
     <string name="app_icon_label_calendar">Kalenda</string>
-    <string name="app_icon_support_cta">Saidia KashCal</string>
     <string name="app_icon_switch_note">Kubadilisha aikoni kunaweza kuanzisha upya programu. Arifa hutumia aikoni na jina la chaguo-msingi kila wakati.</string>
     <string name="settings_time_format">Muundo wa Saa</string>
     <string name="settings_start_week_on">Anza Wiki Siku ya</string>
@@ -219,7 +216,7 @@
     <string name="debug_report_item_exits">Kwa nini programu ilifungwa hivi karibuni</string>
     <string name="debug_report_item_exits_detail">Kuacha kufanya kazi, kukwama, upungufu wa RAM</string>
     <string name="debug_report_item_log">Kumbukumbu za programu</string>
-    <string name="debug_report_item_log_detail">Ujumbe wa KashCal wenyewe, ikijumuisha maelezo ya kuacha kufanya kazi</string>
+    <string name="debug_report_item_log_detail">Ujumbe wa ChronCal wenyewe, ikijumuisha maelezo ya kuacha kufanya kazi</string>
     <string name="debug_report_item_sync_detail">Usawazishaji wa hivi karibuni, hadi saa 48 zilizopita</string>
     <string name="debug_report_item_pending">Mabadiliko yanayosubiri</string>
     <string name="debug_report_item_pending_detail">Marekebisho ambayo bado hayajatumwa kwenye seva yako</string>
@@ -232,14 +229,14 @@
 
     <!-- ==================== App Lock (Privacy) ==================== -->
     <string name="app_lock_label">Kufuli ya programu</string>
-    <string name="settings_app_lock_info">Hitaji uthibitishaji wa kifaa ili kufungua KashCal.</string>
+    <string name="settings_app_lock_info">Hitaji uthibitishaji wa kifaa ili kufungua ChronCal.</string>
     <string name="app_lock_veil_locked">Imefungwa</string>
     <string name="app_lock_veil_unlock">Fungua</string>
     <string name="app_lock_veil_footnote">Alama ya kidole, uso, au kufuli ya skrini</string>
     <string name="app_lock_prompt_title">Fungua ili kuona matukio yako</string>
     <string name="app_lock_enroll_message">Weka alama ya kidole, uso, au kufuli ya skrini katika mipangilio ya mfumo ili kutumia Kufuli ya programu.</string>
     <string name="app_lock_unsupported_message">Kifaa hiki hakiwezi kutumia Kufuli ya programu.</string>
-    <string name="app_lock_enabled_message">Kufuli ya programu imewashwa. KashCal itakuomba uthibitishe utambulisho wakati ujao utakapoifungua.</string>
+    <string name="app_lock_enabled_message">Kufuli ya programu imewashwa. ChronCal itakuomba uthibitishe utambulisho wakati ujao utakapoifungua.</string>
     <string name="app_lock_disable_prompt_title">Fungua ili kuzima Kufuli ya programu</string>
 
     <!-- ==================== Backup &amp; Restore Settings ==================== -->
@@ -248,15 +245,15 @@
     <string name="restore_settings_label">Rejesha mipangilio</string>
     <string name="restore_settings_subtitle">Kutoka faili ya nakala rudufu ya JSON</string>
     <string name="restore_confirm_title">Rejesha nakala rudufu?</string>
-    <string name="restore_confirm_from">Nakala rudufu kutoka KashCal %1$s, %2$s</string>
+    <string name="restore_confirm_from">Nakala rudufu kutoka ChronCal %1$s, %2$s</string>
     <string name="restore_confirm_message_prefs_only">Mapendeleo yako yataingizwa.</string>
     <string name="action_restore">Rejesha</string>
     <string name="restore_success_title">Urejesho umekamilika</string>
     <string name="restore_success_message_prefs_only">Mapendeleo yameingizwa.</string>
     <string name="restore_success_device_calendars_note">Chagua tena kalenda za kifaa chako ikiwa unatumia kipengele hicho.</string>
     <string name="restore_error_title">Urejesho umeshindikana</string>
-    <string name="restore_error_version_too_new">Nakala rudufu hii iliundwa na toleo jipya la KashCal. Tafadhali sasisha KashCal na ujaribu tena.</string>
-    <string name="restore_error_malformed_json">Faili hii si nakala rudufu halali ya KashCal.</string>
+    <string name="restore_error_version_too_new">Nakala rudufu hii iliundwa na toleo jipya la ChronCal. Tafadhali sasisha ChronCal na ujaribu tena.</string>
+    <string name="restore_error_malformed_json">Faili hii si nakala rudufu halali ya ChronCal.</string>
     <string name="restore_error_invalid_value">Faili hii ya nakala rudufu ina data batili na haiwezi kurejeshwa.</string>
     <string name="restore_error_apply_failure">Kitu kimekwenda vibaya wakati wa kutumia nakala rudufu. Hakuna mabadiliko yaliyohifadhiwa.</string>
     <string name="backup_error_build_failed">Hifadhi rudufu imeshindikana</string>
@@ -337,7 +334,7 @@
     <string name="status_failed_to_parse">⚠ %1$d hazikuweza kuchambuliwa</string>
     <string name="status_built_with_love">Imejengwa kwa Upendo</string>
     <string name="status_in_austin">huko Austin</string>
-    <string name="status_version">KashCal v%1$s</string>
+    <string name="status_version">ChronCal v%1$s</string>
 
     <!-- ==================== Success Messages ==================== -->
     <string name="success_sync_complete">Kusawazisha kumekamilika</string>
@@ -376,16 +373,16 @@
     <string name="caldav_error_no_calendars">Hakuna kalenda zilizopatikana kwenye seva hii.</string>
     <string name="caldav_error_unexpected">Hitilafu isiyotarajiwa. Jaribu tena.</string>
     <string name="caldav_error_with_lan_hint">%1$s\n\nKama hii ni seva iliyo kwenye mtandao wako wa ndani, ruhusu ufikiaji wa mtandao wa ndani ili kuunganisha.</string>
-    <string name="caldav_error_connection_refused_insecure">Seva ilielekeza muunganisho mahali ambapo KashCal haiendi (anwani isiyosimbwa, au mzunguko wa kuelekeza upya), kwa hivyo KashCal ilisimama kabla ya kutuma nenosiri lako. Kagua anwani ya seva.</string>
+    <string name="caldav_error_connection_refused_insecure">Seva ilielekeza muunganisho mahali ambapo ChronCal haiendi (anwani isiyosimbwa, au mzunguko wa kuelekeza upya), kwa hivyo ChronCal ilisimama kabla ya kutuma nenosiri lako. Kagua anwani ya seva.</string>
     <string name="caldav_error_sign_in_again_mismatch">Hii ni akaunti tofauti. Ingia kwa jina la mtumiaji na seva ambayo akaunti hii inatumia.</string>
     <string name="local_network_banner_title">Ufikiaji wa mtandao wa ndani unahitajika</string>
-    <string name="local_network_banner_body">Seva hii inaonekana iko kwenye mtandao wako wa ndani. Ruhusu ufikiaji wa mtandao wa ndani ili KashCal iweze kuiunganisha.</string>
+    <string name="local_network_banner_body">Seva hii inaonekana iko kwenye mtandao wako wa ndani. Ruhusu ufikiaji wa mtandao wa ndani ili ChronCal iweze kuiunganisha.</string>
     <string name="local_network_banner_allow">Ruhusu ufikiaji</string>
     <string name="local_network_banner_dismiss">Si sasa</string>
     <string name="hub_app_permissions">Ruhusa za programu</string>
     <string name="status_allowed">Imeruhusiwa</string>
     <string name="permission_name_notifications">Arifa</string>
-    <string name="permission_why_notifications">Ili KashCal iweze kukukumbusha kuhusu matukio yako. Bila hiyo, vikumbusho hubaki kimya.</string>
+    <string name="permission_why_notifications">Ili ChronCal iweze kukukumbusha kuhusu matukio yako. Bila hiyo, vikumbusho hubaki kimya.</string>
     <string name="permission_name_contacts">Anwani</string>
     <string name="permission_why_contacts">Hupendekeza wageni unapoongeza watu kwenye tukio, na huonyesha siku za kuzaliwa za anwani. Anwani zako hubaki kwenye kifaa chako.</string>
     <string name="permission_name_calendars">Kalenda</string>
@@ -412,9 +409,9 @@
     <string name="error_migration_title">Hitilafu ya Usasishaji</string>
     <string name="error_migration_failed">Imeshindwa kusasisha data ya programu. Tafadhali sakinisha programu upya.</string>
     <string name="error_permission_notification_title">Washa Arifa?</string>
-    <string name="error_permission_notification">KashCal inahitaji ruhusa ya arifa ili kukukumbusha kuhusu matukio yanayokuja.</string>
+    <string name="error_permission_notification">ChronCal inahitaji ruhusa ya arifa ili kukukumbusha kuhusu matukio yanayokuja.</string>
     <string name="error_permission_alarm_title">Washa Kengele Sahihi?</string>
-    <string name="error_permission_alarm">KashCal inahitaji ruhusa ya kengele sahihi kwa vikumbusho vya wakati sahihi.</string>
+    <string name="error_permission_alarm">ChronCal inahitaji ruhusa ya kengele sahihi kwa vikumbusho vya wakati sahihi.</string>
     <string name="error_permission_storage">Ruhusa ya hifadhi inahitajika kwa kuingiza/kuhamisha.</string>
     <string name="error_device_calendar_title">Hitilafu ya Kalenda</string>
     <string name="error_device_calendar_write_failed">Imeshindwa kuhifadhi kwenye kalenda ya kifaa. Tafadhali jaribu tena.</string>
@@ -449,7 +446,7 @@
     <string name="cd_time_entry_keyboard">Weka saa kamili</string>
     <string name="time_entry_dialog_title">Weka saa</string>
     <string name="time_entry_tap_to_edit">Gusa ili kuhariri</string>
-    <string name="cd_version_info">KashCal toleo %1$s</string>
+    <string name="cd_version_info">ChronCal toleo %1$s</string>
     <string name="cd_about_setting">Kuhusu %1$s</string>
     <string name="cd_color_slider">Kitelezi cha rangi, sasa hivi %1$s</string>
     <string name="cd_color_slider_state">%1$s, digrii %2$d</string>
@@ -529,7 +526,7 @@
     <string name="help_app_password_step_5">5. Bofya Generate na unakili hapa</string>
 
     <!-- ==================== Notification Permission Dialog ==================== -->
-    <string name="dialog_notification_permission_message">KashCal inahitaji ruhusa ya arifa ili kukukumbusha kuhusu matukio yanayokuja.</string>
+    <string name="dialog_notification_permission_message">ChronCal inahitaji ruhusa ya arifa ili kukukumbusha kuhusu matukio yanayokuja.</string>
     <string name="dialog_notification_permission_settings_hint">Unaweza kubadilisha hili baadaye katika Mipangilio.</string>
 
     <!-- ==================== Accounts Screen ==================== -->
@@ -616,7 +613,7 @@
     <string name="account_detail_discover_calendars">Gundua Kalenda Mpya</string>
     <string name="account_detail_change_password">Badilisha Nenosiri</string>
     <string name="account_detail_sign_in_again">Ingia Tena</string>
-    <string name="account_detail_sign_in_again_subtitle">KashCal haina tena nenosiri la akaunti hii. Ingia ili kusawazisha tena. Kalenda na matukio yako yatabaki.</string>
+    <string name="account_detail_sign_in_again_subtitle">ChronCal haina tena nenosiri la akaunti hii. Ingia ili kusawazisha tena. Kalenda na matukio yako yatabaki.</string>
     <string name="account_detail_sign_out">Ondoka</string>
     <string name="account_detail_never_synced">Haijawahi kusawazishwa</string>
     <string name="account_detail_last_success">Mafanikio ya mwisho: %1$s</string>
@@ -634,8 +631,8 @@
     <string name="change_password_label_default">Nenosiri</string>
 
     <!-- ==================== System Account ==================== -->
-    <string name="kashcal_account_label">KashCal</string>
-    <string name="kashcal_contacts_account_label">KashCal Anwani</string>
+    <string name="kashcal_account_label">ChronCal</string>
+    <string name="kashcal_contacts_account_label">ChronCal Anwani</string>
 
     <!-- ==================== Settings Screen ==================== -->
     <string name="settings_device_calendars">Kalenda za Kifaa</string>
@@ -679,7 +676,7 @@
     <string name="calendar_backup_folder">Folda</string>
     <string name="calendar_backup_change">Badilisha</string>
     <string name="calendar_backup_frequency">Marudio</string>
-    <string name="calendar_backup_frequency_info">Nakala rudufu zinaweza kuchelewa: Android huzuia kazi za chinichini simu isipotumika au KashCal isipofunguliwa kwa muda.</string>
+    <string name="calendar_backup_frequency_info">Nakala rudufu zinaweza kuchelewa: Android huzuia kazi za chinichini simu isipotumika au ChronCal isipofunguliwa kwa muda.</string>
     <string name="calendar_backup_copies">Nakala za kubakiza</string>
     <string name="calendar_backup_copies_explained">Kila nakala rudufu huhifadhi faili iliyotangulia kama nakala yenye tarehe. Zinapozidi idadi hii, za zamani zaidi hufutwa. Faili mpya zaidi huwa na jina la kalenda kila wakati.</string>
     <string name="calendar_backup_copies_fewer">Bakiza nakala chache</string>
@@ -703,18 +700,18 @@
     </plurals>
     <string name="calendar_backup_now">Hifadhi nakala sasa</string>
     <string name="calendar_backup_running">Inahifadhi nakala…</string>
-    <string name="calendar_backup_footer_overwrites">KashCal huandika upya faili hizi kila inapohifadhi nakala rudufu, kwa hivyo mabadiliko yanayofanywa kwenye programu nyingine hayadumu. Ili kurejesha kalenda, tumia Ingiza matukio kutoka faili.</string>
+    <string name="calendar_backup_footer_overwrites">ChronCal huandika upya faili hizi kila inapohifadhi nakala rudufu, kwa hivyo mabadiliko yanayofanywa kwenye programu nyingine hayadumu. Ili kurejesha kalenda, tumia Ingiza matukio kutoka faili.</string>
     <string name="calendar_backup_off_files_stay">Faili zilizopo zinabaki katika %1$s.</string>
     <string name="calendar_backup_folder_unreachable">Haiwezi kufikia %1$s. Huenda imehamishwa, imefutwa au imetenganishwa.</string>
     <string name="calendar_backup_error_unsupported">Haiwezi kuhifadhi faili katika %1$s. Chagua folda nyingine.</string>
     <string name="calendar_backup_choose_again">Chagua tena</string>
-    <string name="calendar_backup_pick_refused">KashCal haiwezi kutumia folda hiyo. Chagua nyingine.</string>
-    <string name="calendar_backup_pick_cannot_create">KashCal haiwezi kuunda faili katika folda hiyo. Chagua nyingine.</string>
+    <string name="calendar_backup_pick_refused">ChronCal haiwezi kutumia folda hiyo. Chagua nyingine.</string>
+    <string name="calendar_backup_pick_cannot_create">ChronCal haiwezi kuunda faili katika folda hiyo. Chagua nyingine.</string>
     <string name="calendar_backup_failed_title">Nakala rudufu ya kalenda imeshindwa</string>
     <string name="calendar_backup_folder_unnamed">folda ya nakala rudufu</string>
     <string name="calendar_backup_alert_unreachable">Haiwezi kufikia %1$s. Gusa ili uichague tena.</string>
     <string name="calendar_backup_alert_unsupported">Haiwezi kuhifadhi faili katika %1$s. Gusa ili uchague folda nyingine.</string>
-    <string name="calendar_backup_alert_file_retry">Imeshindwa kuhifadhi %1$s. KashCal itajaribu tena kwenye nakala rudufu inayofuata.</string>
+    <string name="calendar_backup_alert_file_retry">Imeshindwa kuhifadhi %1$s. ChronCal itajaribu tena kwenye nakala rudufu inayofuata.</string>
     <string name="calendar_backup_every_hour">Kila saa</string>
     <string name="calendar_backup_every_day">Kila siku</string>
     <plurals name="calendar_backup_every_hours">
@@ -730,11 +727,11 @@
     <string name="calendar_backup_interval_too_short">Chagua angalau saa 1.</string>
     <string name="calendar_backup_interval_too_long">Chagua siku 30 au chini.</string>
     <plurals name="calendar_backup_alert_files_retry">
-        <item quantity="one">Imeshindwa kuhifadhi kalenda %d. KashCal itajaribu tena kwenye nakala rudufu inayofuata.</item>
-        <item quantity="other">Imeshindwa kuhifadhi kalenda %d. KashCal itajaribu tena kwenye nakala rudufu inayofuata.</item>
+        <item quantity="one">Imeshindwa kuhifadhi kalenda %d. ChronCal itajaribu tena kwenye nakala rudufu inayofuata.</item>
+        <item quantity="other">Imeshindwa kuhifadhi kalenda %d. ChronCal itajaribu tena kwenye nakala rudufu inayofuata.</item>
     </plurals>
-    <string name="calendar_backup_notifications_app_off">Arifa za KashCal zimezimwa, kwa hivyo haiwezi kukujulisha nakala rudufu ikishindwa.</string>
-    <string name="calendar_backup_notifications_channel_off">Arifa za nakala rudufu zimezimwa, kwa hivyo KashCal haiwezi kukujulisha nakala rudufu ikishindwa.</string>
+    <string name="calendar_backup_notifications_app_off">Arifa za ChronCal zimezimwa, kwa hivyo haiwezi kukujulisha nakala rudufu ikishindwa.</string>
+    <string name="calendar_backup_notifications_channel_off">Arifa za nakala rudufu zimezimwa, kwa hivyo ChronCal haiwezi kukujulisha nakala rudufu ikishindwa.</string>
     <string name="calendar_backup_open_settings">Fungua mipangilio</string>
     <string name="calendar_backup_not_now">Si sasa</string>
     <plurals name="calendar_backup_row_calendars_failed">
@@ -771,7 +768,7 @@
     <string name="cd_calendar_notifications_device_info">Kuhusu arifa za kalenda za kifaa</string>
     <string name="cd_device_calendar_notifications">Arifa za kalenda za kifaa</string>
     <string name="calendar_notifications_hidden">Imefichwa</string>
-    <string name="calendar_notifications_app_off">Arifa za KashCal zimezimwa katika mipangilio ya mfumo, kwa hivyo hakuna kalenda inayoweza kukuarifu.</string>
+    <string name="calendar_notifications_app_off">Arifa za ChronCal zimezimwa katika mipangilio ya mfumo, kwa hivyo hakuna kalenda inayoweza kukuarifu.</string>
     <string name="calendar_notifications_reminders_off">Vikumbusho vya matukio vimezimwa katika mipangilio ya mfumo, kwa hivyo hakuna vikumbusho vinavyoweza kuonyeshwa.</string>
     <string name="cd_notifications_off">arifa zimezimwa</string>
     <string name="settings_not_set">Haijawekwa</string>
@@ -851,7 +848,7 @@
     <string name="device_calendars_intro">Kutoka Google, Outlook na programu zingine za kusawazisha kwenye kifaa hiki.</string>
     <string name="device_calendars_show_switch">Washa</string>
     <string name="cd_device_calendars_switch">Washa kalenda za kifaa</string>
-    <string name="device_calendars_access_off">Ufikiaji wa kalenda umezimwa kwa KashCal.</string>
+    <string name="device_calendars_access_off">Ufikiaji wa kalenda umezimwa kwa ChronCal.</string>
     <string name="device_calendars_pick_hint">Chagua kalenda za kuonyesha.</string>
     <string name="device_calendars_empty">Hakuna kalenda zilizopatikana.</string>
     <string name="device_calendars_local">Ndani</string>
@@ -1613,7 +1610,7 @@
     <string name="share_availability_block_separator">", "</string>
     <string name="share_availability_time_range">%1$s – %2$s</string>
     <string name="share_availability_empty">Hakuna vizuizi vya bure vya angalau saa moja katika kipindi kilichochaguliwa.</string>
-    <string name="share_from_kashcal_footer">Imeshirikiwa kutoka KashCal</string>
+    <string name="share_from_kashcal_footer">Imeshirikiwa kutoka ChronCal</string>
     <string name="share_availability_chooser_title">Shiriki upatikanaji</string>
     <string name="share_availability_share_failed">Hakuna programu ya kushiriki</string>
     <string name="share_availability_window_section">Kipindi</string>
@@ -1628,7 +1625,7 @@
     <string name="share_as_card_chip_standard">Kawaida</string>
     <string name="share_as_card_chip_celebration">Sherehe</string>
     <string name="share_as_card_send">Tuma</string>
-    <string name="share_as_card_attribution">Imetengenezwa kwa KashCal</string>
+    <string name="share_as_card_attribution">Imetengenezwa kwa ChronCal</string>
     <string name="share_as_card_all_day">Siku nzima</string>
     <string name="share_as_card_chooser_title">Shiriki tukio</string>
     <string name="share_as_card_share_failed">Imeshindwa kushiriki kadi</string>

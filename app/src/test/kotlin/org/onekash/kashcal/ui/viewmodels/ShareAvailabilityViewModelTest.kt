@@ -42,6 +42,8 @@ import java.io.IOException
 import java.time.LocalDate
 import java.time.ZoneId
 import java.util.Locale
+import org.junit.Assume.assumeTrue
+import org.onekash.kashcal.util.ExternalLinks
 
 /**
  * Tests [ShareAvailabilityViewModel] through its public surface: loading persisted settings, the
@@ -276,16 +278,18 @@ class ShareAvailabilityViewModelTest {
     // ========== Booking card ==========
 
     @Test
-    fun `the booking card shows only once the saved choice is read`() = runTest(testDispatcher) {
+    fun `the card for KashCal Booking doesn't show`() = runTest(testDispatcher) {
         val vm = createViewModel()
         assertFalse(vm.uiState.value.showBookingCard)
 
         advanceUntilIdle()
-        assertTrue(vm.uiState.value.showBookingCard)
+        assertFalse(vm.uiState.value.showBookingCard)
     }
 
     @Test
     fun `a dismissed booking card stays away after a refresh and in a new ViewModel`() = runTest(testDispatcher) {
+        // The card is off in ChronCal, so this checks nothing until it is switched on again.
+        assumeTrue(ExternalLinks.SHOW_KASHCAL_OFFERS)
         val vm = createViewModel()
         advanceUntilIdle()
 
@@ -303,6 +307,8 @@ class ShareAvailabilityViewModelTest {
 
     @Test
     fun `dismissing the booking card during a refresh keeps it away`() = runTest(testDispatcher) {
+        // The card is off in ChronCal, so this checks nothing until it is switched on again.
+        assumeTrue(ExternalLinks.SHOW_KASHCAL_OFFERS)
         val savedChoiceRead = CompletableDeferred<Unit>()
         dataStore = spyk(dataStore)
         val vm = createViewModel()
@@ -324,6 +330,8 @@ class ShareAvailabilityViewModelTest {
 
     @Test
     fun `the booking card goes away even when the choice can't be saved`() = runTest(testDispatcher) {
+        // The card is off in ChronCal, so this checks nothing until it is switched on again.
+        assumeTrue(ExternalLinks.SHOW_KASHCAL_OFFERS)
         dataStore = spyk(dataStore)
         coEvery { dataStore.setBookingCardDismissed(any()) } throws IOException("disk full")
         val vm = createViewModel()

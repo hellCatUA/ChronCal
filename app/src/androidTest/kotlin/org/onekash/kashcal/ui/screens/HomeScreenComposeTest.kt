@@ -106,7 +106,7 @@ class HomeScreenComposeTest {
             )
         }
 
-        composeTestRule.onNodeWithText("KashCal").assertIsDisplayed()
+        composeTestRule.onNodeWithText("ChronCal").assertIsDisplayed()
     }
 
     @Test

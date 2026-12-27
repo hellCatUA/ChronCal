@@ -235,7 +235,7 @@ class DeviceCalendarsScreenTest {
     }
 
     private companion object {
-        const val ACCESS_NOTE = "Calendar access is off for KashCal."
+        const val ACCESS_NOTE = "Calendar access is off for ChronCal."
         const val ALLOW = "Allow"
         const val INTRO = "From Google, Outlook, and other sync apps on this device."
     }

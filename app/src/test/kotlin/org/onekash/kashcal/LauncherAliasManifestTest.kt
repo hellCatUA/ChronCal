@@ -4,6 +4,7 @@ import android.content.ComponentName
 import android.content.Intent
 import android.content.pm.PackageManager
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertNotEquals
 import org.junit.Assert.assertTrue
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -15,9 +16,9 @@ import org.robolectric.annotation.Config
 
 /**
  * Checks the launcher activity-aliases in the manifest: every alias the icon switch toggles
- * exists, only the default one is enabled at install, each carries the long-press shortcuts,
- * the day aliases and the labeled supporter alias read "Calendar" while the rest keep the app
- * label, and each day alias shows its own day icon.
+ * exists under the component name the switch uses, only the default one is enabled at install,
+ * each carries the long-press shortcuts, the day aliases read "Calendar" while the default one
+ * keeps the app label, and each day alias shows its own day icon.
  */
 @RunWith(RobolectricTestRunner::class)
 @Config(sdk = [34])
@@ -28,7 +29,16 @@ class LauncherAliasManifestTest {
     private val flags = PackageManager.MATCH_DISABLED_COMPONENTS or PackageManager.GET_META_DATA
 
     private fun info(suffix: String) =
-        pm.getActivityInfo(ComponentName(context, context.packageName + suffix), flags)
+        pm.getActivityInfo(LauncherAliases.componentName(context, suffix), flags)
+
+    @Test
+    fun `alias components pair the application id with the package the classes are in`() {
+        assertNotEquals("the two packages differ", CODE_PACKAGE, context.packageName)
+        assertEquals(
+            ComponentName(context.packageName, "$CODE_PACKAGE.MainActivityDay7"),
+            LauncherAliases.componentName(context, ".MainActivityDay7"),
+        )
+    }
 
     @Test
     fun `every alias exists and only the default alias is enabled at install`() {
@@ -53,12 +63,11 @@ class LauncherAliasManifestTest {
     }
 
     @Test
-    fun `day aliases and the labeled supporter alias read Calendar, the rest the app name`() {
+    fun `day aliases read Calendar, the default one the app name`() {
         val appName = context.getString(R.string.app_name)
         val calendar = context.getString(R.string.app_icon_label_calendar)
-        val calendarLabeled = LauncherAliases.DAYS + ".MainActivitySupporterCalendar"
         LauncherAliases.ALL.forEach { suffix ->
-            val expected = if (suffix in calendarLabeled) calendar else appName
+            val expected = if (suffix in LauncherAliases.DAYS) calendar else appName
             assertEquals("$suffix label", expected, info(suffix).loadLabel(pm).toString())
         }
     }
@@ -71,11 +80,6 @@ class LauncherAliasManifestTest {
     }
 
     @Test
-    fun `the Kash alias shows the Kash icon`() {
-        assertEquals(R.mipmap.ic_launcher_kash, info(".MainActivityKash").icon)
-    }
-
-    @Test
     fun `every alias is a launcher entry once enabled`() {
         val intent = Intent(Intent.ACTION_MAIN).addCategory(Intent.CATEGORY_LAUNCHER)
         val names = pm.queryIntentActivities(intent, PackageManager.MATCH_DISABLED_COMPONENTS)
@@ -83,7 +87,12 @@ class LauncherAliasManifestTest {
             .map { it.activityInfo.name }
             .toSet()
         LauncherAliases.ALL.forEach { suffix ->
-            assertTrue("$suffix resolves MAIN + LAUNCHER", context.packageName + suffix in names)
+            assertTrue("$suffix resolves MAIN + LAUNCHER", CODE_PACKAGE + suffix in names)
         }
+    }
+
+    private companion object {
+        /** The namespace, which the manifest puts before a name that starts with a dot. */
+        const val CODE_PACKAGE = "org.onekash.kashcal"
     }
 }

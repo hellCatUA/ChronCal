@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">KashCal</string>
+    <string name="app_name">ChronCal</string>
 
     <!-- ==================== Widget ==================== -->
     <string name="widget_name">Dnešní program</string>
@@ -171,7 +171,7 @@
     <string name="settings_theme_light_desc">Vždy světlý</string>
     <string name="settings_theme_dark_desc">Vždy tmavý</string>
     <string name="settings_accent_color">Barva zvýraznění</string>
-    <string name="settings_accent_color_brand">KashCal tyrkysový</string>
+    <string name="settings_accent_color_brand">ChronCal tyrkysový</string>
     <string name="settings_accent_color_dynamic">Automaticky</string>
     <string name="settings_accent_color_dynamic_desc">Řiď se barvami Material You tvého zařízení</string>
     <string name="settings_widgets_section">Widgety</string>
@@ -185,11 +185,8 @@
     <string name="settings_widget_theme_follow_app_desc">Přizpůsobit světlému nebo tmavému vzhledu aplikace</string>
     <string name="settings_app_icon">Ikona aplikace</string>
     <string name="app_icon_default">Výchozí</string>
-    <string name="app_icon_supporter">Podporovatel</string>
-    <string name="app_icon_supporter_calendar">Podporovatel, s názvem Kalendář</string>
     <string name="app_icon_todays_date">Dnešní datum</string>
     <string name="app_icon_label_calendar">Kalendář</string>
-    <string name="app_icon_support_cta">Podpořit KashCal</string>
     <string name="app_icon_switch_note">Změna ikony může restartovat aplikaci. Oznámení vždy používají výchozí ikonu a název.</string>
     <string name="settings_time_format">Formát času</string>
     <string name="settings_start_week_on">Týden začíná</string>
@@ -219,7 +216,7 @@
     <string name="debug_report_item_exits">Proč se aplikace nedávno zavřela</string>
     <string name="debug_report_item_exits_detail">Pády, zamrznutí, nedostatek paměti</string>
     <string name="debug_report_item_log">Protokol aplikace</string>
-    <string name="debug_report_item_log_detail">Vlastní zprávy aplikace KashCal včetně podrobností o pádech</string>
+    <string name="debug_report_item_log_detail">Vlastní zprávy aplikace ChronCal včetně podrobností o pádech</string>
     <string name="debug_report_item_sync_detail">Nedávné synchronizace, až 48 hodin zpět</string>
     <string name="debug_report_item_pending">Čekající změny</string>
     <string name="debug_report_item_pending_detail">Úpravy dosud neodeslané na váš server</string>
@@ -232,14 +229,14 @@
 
     <!-- ==================== App Lock (Privacy) ==================== -->
     <string name="app_lock_label">Zámek aplikace</string>
-    <string name="settings_app_lock_info">Vyžadovat ověření zařízení k otevření KashCal.</string>
+    <string name="settings_app_lock_info">Vyžadovat ověření zařízení k otevření ChronCal.</string>
     <string name="app_lock_veil_locked">Uzamčeno</string>
     <string name="app_lock_veil_unlock">Odemknout</string>
     <string name="app_lock_veil_footnote">Otisk prstu, obličej nebo zámek obrazovky</string>
     <string name="app_lock_prompt_title">Odemkněte pro zobrazení svých událostí</string>
     <string name="app_lock_enroll_message">Nastavte v systémových nastaveních otisk prstu, obličej nebo zámek obrazovky, abyste mohli použít zámek aplikace.</string>
     <string name="app_lock_unsupported_message">Toto zařízení nemůže použít zámek aplikace.</string>
-    <string name="app_lock_enabled_message">Zámek aplikace zapnut. KashCal vás při příštím otevření požádá o ověření.</string>
+    <string name="app_lock_enabled_message">Zámek aplikace zapnut. ChronCal vás při příštím otevření požádá o ověření.</string>
     <string name="app_lock_disable_prompt_title">Odemkněte pro vypnutí zámku aplikace</string>
 
     <!-- ==================== Backup &amp; Restore Settings ==================== -->
@@ -248,15 +245,15 @@
     <string name="restore_settings_label">Obnovit nastavení</string>
     <string name="restore_settings_subtitle">Ze záložního souboru JSON</string>
     <string name="restore_confirm_title">Obnovit zálohu?</string>
-    <string name="restore_confirm_from">Záloha z KashCal %1$s, %2$s</string>
+    <string name="restore_confirm_from">Záloha z ChronCal %1$s, %2$s</string>
     <string name="restore_confirm_message_prefs_only">Vaše předvolby budou importovány.</string>
     <string name="action_restore">Obnovit</string>
     <string name="restore_success_title">Obnova dokončena</string>
     <string name="restore_success_message_prefs_only">Předvolby importovány.</string>
     <string name="restore_success_device_calendars_note">Pokud používáte tuto funkci, znovu vyberte kalendáře zařízení.</string>
     <string name="restore_error_title">Obnova selhala</string>
-    <string name="restore_error_version_too_new">Tato záloha byla vytvořena v novější verzi KashCal. Aktualizujte KashCal a zkuste to znovu.</string>
-    <string name="restore_error_malformed_json">Tento soubor není platnou zálohou KashCal.</string>
+    <string name="restore_error_version_too_new">Tato záloha byla vytvořena v novější verzi ChronCal. Aktualizujte ChronCal a zkuste to znovu.</string>
+    <string name="restore_error_malformed_json">Tento soubor není platnou zálohou ChronCal.</string>
     <string name="restore_error_invalid_value">Tento záložní soubor obsahuje neplatná data a nelze ho obnovit.</string>
     <string name="restore_error_apply_failure">Při použití zálohy došlo k chybě. Žádné změny nebyly uloženy.</string>
     <string name="backup_error_build_failed">Záloha se nezdařila</string>
@@ -339,7 +336,7 @@
     <string name="status_failed_to_parse">⚠ %1$d se nepodařilo zpracovat</string>
     <string name="status_built_with_love">Vytvořeno s láskou</string>
     <string name="status_in_austin">v Austin</string>
-    <string name="status_version">KashCal v%1$s</string>
+    <string name="status_version">ChronCal v%1$s</string>
 
     <!-- ==================== Success Messages ==================== -->
     <string name="success_sync_complete">Synchronizace dokončena</string>
@@ -378,16 +375,16 @@
     <string name="caldav_error_no_calendars">Na tomto serveru nebyly nalezeny žádné kalendáře.</string>
     <string name="caldav_error_unexpected">Neočekávaná chyba. Zkuste to znovu.</string>
     <string name="caldav_error_with_lan_hint">%1$s\n\nPokud je to server ve vaší místní síti, povolte přístup k místní síti, abyste se mohli připojit.</string>
-    <string name="caldav_error_connection_refused_insecure">Server přesměroval připojení tam, kam KashCal nepokračuje (na nešifrovanou adresu nebo do smyčky přesměrování), takže KashCal skončil dřív, než odeslal tvé heslo. Zkontroluj adresu serveru.</string>
+    <string name="caldav_error_connection_refused_insecure">Server přesměroval připojení tam, kam ChronCal nepokračuje (na nešifrovanou adresu nebo do smyčky přesměrování), takže ChronCal skončil dřív, než odeslal tvé heslo. Zkontroluj adresu serveru.</string>
     <string name="caldav_error_sign_in_again_mismatch">Tohle je jiný účet. Přihlas se uživatelským jménem a serverem, které tento účet používá.</string>
     <string name="local_network_banner_title">Je potřeba přístup k místní síti</string>
-    <string name="local_network_banner_body">Tento server vypadá, že je ve vaší místní síti. Povolte přístup k místní síti, aby se k němu KashCal mohl připojit.</string>
+    <string name="local_network_banner_body">Tento server vypadá, že je ve vaší místní síti. Povolte přístup k místní síti, aby se k němu ChronCal mohl připojit.</string>
     <string name="local_network_banner_allow">Povolit přístup</string>
     <string name="local_network_banner_dismiss">Teď ne</string>
     <string name="hub_app_permissions">Oprávnění aplikace</string>
     <string name="status_allowed">Povoleno</string>
     <string name="permission_name_notifications">Oznámení</string>
-    <string name="permission_why_notifications">Aby ti KashCal mohl připomínat tvé události. Bez toho zůstanou připomínky tiché.</string>
+    <string name="permission_why_notifications">Aby ti ChronCal mohl připomínat tvé události. Bez toho zůstanou připomínky tiché.</string>
     <string name="permission_name_contacts">Kontakty</string>
     <string name="permission_why_contacts">Navrhuje hosty, když k události přidáváš lidi, a zobrazuje narozeniny kontaktů. Tvé kontakty zůstávají v tvém zařízení.</string>
     <string name="permission_name_calendars">Kalendáře</string>
@@ -414,9 +411,9 @@
     <string name="error_migration_title">Chyba aktualizace</string>
     <string name="error_migration_failed">Aktualizace dat aplikace selhala. Přeinstalujte aplikaci.</string>
     <string name="error_permission_notification_title">Povolit oznámení?</string>
-    <string name="error_permission_notification">KashCal potřebuje oprávnění k oznámením, aby vás upozornil na nadcházející události.</string>
+    <string name="error_permission_notification">ChronCal potřebuje oprávnění k oznámením, aby vás upozornil na nadcházející události.</string>
     <string name="error_permission_alarm_title">Povolit přesné budíky?</string>
-    <string name="error_permission_alarm">KashCal potřebuje oprávnění k přesným budíkům pro přesné připomínky.</string>
+    <string name="error_permission_alarm">ChronCal potřebuje oprávnění k přesným budíkům pro přesné připomínky.</string>
     <string name="error_permission_storage">Pro import/export je vyžadováno oprávnění k úložišti.</string>
     <string name="error_device_calendar_title">Chyba kalendáře</string>
     <string name="error_device_calendar_write_failed">Uložení do kalendáře zařízení selhalo. Zkuste to znovu.</string>
@@ -451,7 +448,7 @@
     <string name="cd_time_entry_keyboard">Zadat přesný čas</string>
     <string name="time_entry_dialog_title">Zadat čas</string>
     <string name="time_entry_tap_to_edit">Klepnutím upravíte</string>
-    <string name="cd_version_info">KashCal verze %1$s</string>
+    <string name="cd_version_info">ChronCal verze %1$s</string>
     <string name="cd_about_setting">O položce %1$s</string>
     <string name="cd_color_slider">Posuvník barvy, aktuálně %1$s</string>
     <string name="cd_color_slider_state">%1$s, %2$d stupňů</string>
@@ -531,7 +528,7 @@
     <string name="help_app_password_step_5">5. Klikněte na Vygenerovat a zkopírujte sem</string>
 
     <!-- ==================== Notification Permission Dialog ==================== -->
-    <string name="dialog_notification_permission_message">KashCal potřebuje oprávnění k oznámením, aby vás upozornil na nadcházející události.</string>
+    <string name="dialog_notification_permission_message">ChronCal potřebuje oprávnění k oznámením, aby vás upozornil na nadcházející události.</string>
     <string name="dialog_notification_permission_settings_hint">Toto můžete později změnit v Nastavení.</string>
 
     <!-- ==================== Accounts Screen ==================== -->
@@ -618,7 +615,7 @@
     <string name="account_detail_discover_calendars">Zjistit nové kalendáře</string>
     <string name="account_detail_change_password">Změnit heslo</string>
     <string name="account_detail_sign_in_again">Přihlásit se znovu</string>
-    <string name="account_detail_sign_in_again_subtitle">KashCal už nemá heslo k tomuto účtu. Přihlas se a synchronizace znovu poběží. Tvoje kalendáře a události zůstanou.</string>
+    <string name="account_detail_sign_in_again_subtitle">ChronCal už nemá heslo k tomuto účtu. Přihlas se a synchronizace znovu poběží. Tvoje kalendáře a události zůstanou.</string>
     <string name="account_detail_sign_out">Odhlásit se</string>
     <string name="account_detail_never_synced">Nikdy nesynchronizováno</string>
     <string name="account_detail_last_success">Poslední úspěch: %1$s</string>
@@ -636,8 +633,8 @@
     <string name="change_password_label_default">Heslo</string>
 
     <!-- ==================== System Account ==================== -->
-    <string name="kashcal_account_label">KashCal</string>
-    <string name="kashcal_contacts_account_label">KashCal Kontakty</string>
+    <string name="kashcal_account_label">ChronCal</string>
+    <string name="kashcal_contacts_account_label">ChronCal Kontakty</string>
 
     <!-- ==================== Settings Screen ==================== -->
     <string name="settings_device_calendars">Kalendáře zařízení</string>
@@ -685,7 +682,7 @@
     <string name="calendar_backup_folder">Složka</string>
     <string name="calendar_backup_change">Změnit</string>
     <string name="calendar_backup_frequency">Frekvence</string>
-    <string name="calendar_backup_frequency_info">Zálohy se mohou zpozdit: Android omezuje práci na pozadí, když je telefon nečinný nebo když jste KashCal delší dobu neotevřeli.</string>
+    <string name="calendar_backup_frequency_info">Zálohy se mohou zpozdit: Android omezuje práci na pozadí, když je telefon nečinný nebo když jste ChronCal delší dobu neotevřeli.</string>
     <string name="calendar_backup_copies">Počet kopií</string>
     <string name="calendar_backup_copies_explained">Každá záloha uchová předchozí soubor jako kopii s datem. Když je jich víc než tento počet, nejstarší se smažou. Nejnovější soubor má vždy název kalendáře.</string>
     <string name="calendar_backup_copies_fewer">Uchovat méně kopií</string>
@@ -715,18 +712,18 @@
     </plurals>
     <string name="calendar_backup_now">Zálohovat nyní</string>
     <string name="calendar_backup_running">Zálohování…</string>
-    <string name="calendar_backup_footer_overwrites">KashCal tyto soubory při každé záloze přepíše, takže změny provedené v jiných aplikacích nevydrží. Kalendář obnovíte pomocí Importovat události ze souboru.</string>
+    <string name="calendar_backup_footer_overwrites">ChronCal tyto soubory při každé záloze přepíše, takže změny provedené v jiných aplikacích nevydrží. Kalendář obnovíte pomocí Importovat události ze souboru.</string>
     <string name="calendar_backup_off_files_stay">Stávající soubory zůstanou ve složce %1$s.</string>
     <string name="calendar_backup_folder_unreachable">Složka %1$s je nedostupná. Mohla být přesunuta, smazána nebo odpojena.</string>
     <string name="calendar_backup_error_unsupported">Sem nelze ukládat soubory: %1$s. Vyberte jinou složku.</string>
     <string name="calendar_backup_choose_again">Vybrat znovu</string>
-    <string name="calendar_backup_pick_refused">KashCal tuto složku nemůže použít. Vyberte jinou.</string>
-    <string name="calendar_backup_pick_cannot_create">KashCal v této složce nemůže vytvářet soubory. Vyberte jinou.</string>
+    <string name="calendar_backup_pick_refused">ChronCal tuto složku nemůže použít. Vyberte jinou.</string>
+    <string name="calendar_backup_pick_cannot_create">ChronCal v této složce nemůže vytvářet soubory. Vyberte jinou.</string>
     <string name="calendar_backup_failed_title">Záloha kalendářů selhala</string>
     <string name="calendar_backup_folder_unnamed">složka záloh</string>
     <string name="calendar_backup_alert_unreachable">Nedostupné: %1$s. Klepnutím vyberte znovu.</string>
     <string name="calendar_backup_alert_unsupported">Sem nelze ukládat soubory: %1$s. Klepnutím vyberte jinou složku.</string>
-    <string name="calendar_backup_alert_file_retry">Soubor %1$s se nepodařilo uložit. KashCal to zkusí znovu při další záloze.</string>
+    <string name="calendar_backup_alert_file_retry">Soubor %1$s se nepodařilo uložit. ChronCal to zkusí znovu při další záloze.</string>
     <string name="calendar_backup_every_hour">Každou hodinu</string>
     <string name="calendar_backup_every_day">Každý den</string>
     <plurals name="calendar_backup_every_hours">
@@ -746,13 +743,13 @@
     <string name="calendar_backup_interval_too_short">Vyberte alespoň 1 hodinu.</string>
     <string name="calendar_backup_interval_too_long">Vyberte nejvýše 30 dní.</string>
     <plurals name="calendar_backup_alert_files_retry">
-        <item quantity="one">Nepodařilo se uložit %d kalendář. KashCal to zkusí znovu při další záloze.</item>
-        <item quantity="few">Nepodařilo se uložit %d kalendáře. KashCal to zkusí znovu při další záloze.</item>
-        <item quantity="many">Nepodařilo se uložit %d kalendáře. KashCal to zkusí znovu při další záloze.</item>
-        <item quantity="other">Nepodařilo se uložit %d kalendářů. KashCal to zkusí znovu při další záloze.</item>
+        <item quantity="one">Nepodařilo se uložit %d kalendář. ChronCal to zkusí znovu při další záloze.</item>
+        <item quantity="few">Nepodařilo se uložit %d kalendáře. ChronCal to zkusí znovu při další záloze.</item>
+        <item quantity="many">Nepodařilo se uložit %d kalendáře. ChronCal to zkusí znovu při další záloze.</item>
+        <item quantity="other">Nepodařilo se uložit %d kalendářů. ChronCal to zkusí znovu při další záloze.</item>
     </plurals>
-    <string name="calendar_backup_notifications_app_off">Oznámení pro KashCal jsou vypnutá, takže vás neupozorní, když záloha selže.</string>
-    <string name="calendar_backup_notifications_channel_off">Oznámení o zálohách jsou vypnutá, takže vás KashCal neupozorní, když záloha selže.</string>
+    <string name="calendar_backup_notifications_app_off">Oznámení pro ChronCal jsou vypnutá, takže vás neupozorní, když záloha selže.</string>
+    <string name="calendar_backup_notifications_channel_off">Oznámení o zálohách jsou vypnutá, takže vás ChronCal neupozorní, když záloha selže.</string>
     <string name="calendar_backup_open_settings">Otevřít nastavení</string>
     <string name="calendar_backup_not_now">Teď ne</string>
     <plurals name="calendar_backup_row_calendars_failed">
@@ -793,7 +790,7 @@
     <string name="cd_calendar_notifications_device_info">O oznámeních kalendářů zařízení</string>
     <string name="cd_device_calendar_notifications">Oznámení kalendářů zařízení</string>
     <string name="calendar_notifications_hidden">Skrytý</string>
-    <string name="calendar_notifications_app_off">Oznámení pro KashCal jsou v systémových nastaveních vypnutá, takže vás žádný kalendář nemůže upozornit.</string>
+    <string name="calendar_notifications_app_off">Oznámení pro ChronCal jsou v systémových nastaveních vypnutá, takže vás žádný kalendář nemůže upozornit.</string>
     <string name="calendar_notifications_reminders_off">Připomínky událostí jsou v systémových nastaveních vypnuté, takže se nemohou zobrazit žádné připomínky.</string>
     <string name="cd_notifications_off">oznámení vypnuta</string>
     <string name="settings_not_set">Nenastaveno</string>
@@ -873,7 +870,7 @@
     <string name="device_calendars_intro">Z Google, Outlook a dalších synchronizačních aplikací v tomto zařízení.</string>
     <string name="device_calendars_show_switch">Povolit</string>
     <string name="cd_device_calendars_switch">Povolit kalendáře zařízení</string>
-    <string name="device_calendars_access_off">Přístup ke kalendáři je pro KashCal vypnutý.</string>
+    <string name="device_calendars_access_off">Přístup ke kalendáři je pro ChronCal vypnutý.</string>
     <string name="device_calendars_pick_hint">Vyberte kalendáře k zobrazení.</string>
     <string name="device_calendars_empty">Nebyly nalezeny žádné kalendáře.</string>
     <string name="device_calendars_local">Místní</string>
@@ -1777,7 +1774,7 @@
     <string name="share_availability_block_separator">", "</string>
     <string name="share_availability_time_range">%1$s – %2$s</string>
     <string name="share_availability_empty">Ve vybraném rozsahu nejsou žádné volné bloky alespoň hodinové.</string>
-    <string name="share_from_kashcal_footer">Sdíleno z KashCal</string>
+    <string name="share_from_kashcal_footer">Sdíleno z ChronCal</string>
     <string name="share_availability_chooser_title">Sdílet dostupnost</string>
     <string name="share_availability_share_failed">Žádná aplikace pro sdílení</string>
     <string name="share_availability_window_section">Okno</string>
@@ -1794,7 +1791,7 @@
     <string name="share_as_card_chip_standard">Standardní</string>
     <string name="share_as_card_chip_celebration">Oslava</string>
     <string name="share_as_card_send">Odeslat</string>
-    <string name="share_as_card_attribution">Vytvořeno v KashCal</string>
+    <string name="share_as_card_attribution">Vytvořeno v ChronCal</string>
     <string name="share_as_card_all_day">Celý den</string>
     <string name="share_as_card_chooser_title">Sdílet událost</string>
     <string name="share_as_card_share_failed">Kartu se nepodařilo sdílet</string>

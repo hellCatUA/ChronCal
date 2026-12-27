@@ -92,8 +92,6 @@ private val placeholderExamples = listOf(
     "Nap aggressively Sunday afternoon",
     "Pretend to be productive Monday morning",
     "Regret skipping gym tonight",
-    // Easter egg
-    "Buy Kash a coffee tomorrow",
 )
 
 /**

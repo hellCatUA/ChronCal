@@ -116,7 +116,7 @@ class DefaultQuirks(
 
     override fun getAdditionalHeaders(): Map<String, String> {
         return mapOf(
-            "User-Agent" to "KashCal/2.0 (Android)"
+            "User-Agent" to "ChronCal/2.0 (Android)"
         )
     }
 

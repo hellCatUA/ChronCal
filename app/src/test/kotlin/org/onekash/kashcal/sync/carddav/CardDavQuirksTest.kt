@@ -43,6 +43,11 @@ class CardDavQuirksTest {
         unmockkAll()
     }
 
+    @Test
+    fun `requests name this app, not KashCal`() {
+        assertEquals("ChronCal/2.0 (Android)", default.getAdditionalHeaders()["User-Agent"])
+    }
+
     // ---- provider identity ----
 
     @Test

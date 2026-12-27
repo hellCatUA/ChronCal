@@ -230,11 +230,13 @@ fun AccountHubScreen(
                 icon = Icons.Default.Share,
                 onClick = onShareAvailabilityClick,
             )
-            HubLinkRow(
-                label = stringResource(R.string.hub_booking_waitlist),
-                icon = Icons.Default.Link,
-                url = ExternalLinks.BOOKING,
-            )
+            if (ExternalLinks.SHOW_KASHCAL_OFFERS) {
+                HubLinkRow(
+                    label = stringResource(R.string.hub_booking_waitlist),
+                    icon = Icons.Default.Link,
+                    url = ExternalLinks.BOOKING,
+                )
+            }
             HubDrawerItem(
                 label = stringResource(R.string.print_your_week),
                 icon = Icons.Default.Print,
@@ -268,11 +270,13 @@ fun AccountHubScreen(
 
             HorizontalDivider(modifier = Modifier.padding(horizontal = 28.dp, vertical = 8.dp))
 
-            HubDrawerItem(
-                label = stringResource(R.string.hub_more_from, stringResource(R.string.onekash_labs)),
-                icon = Icons.Default.Apps,
-                onClick = onMoreAppsClick,
-            )
+            if (ExternalLinks.SHOW_KASHCAL_OFFERS) {
+                HubDrawerItem(
+                    label = stringResource(R.string.hub_more_from, stringResource(R.string.onekash_labs)),
+                    icon = Icons.Default.Apps,
+                    onClick = onMoreAppsClick,
+                )
+            }
             HubDrawerItem(
                 label = stringResource(R.string.menu_about),
                 icon = Icons.Default.Info,
@@ -529,7 +533,7 @@ private fun MakeItYoursSection() {
     }
     if (showAppIconSheet) {
         AppIconSheet(
-            // Fully expanded so the icon options, support link and note show without a drag.
+            // Fully expanded so the icon options and the note show without a drag.
             sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true),
             currentPreset = currentAppIcon,
             onPresetSelect = { preset ->
@@ -541,7 +545,6 @@ private fun MakeItYoursSection() {
                     currentAppIcon = preset
                 }
             },
-            onSupportClick = { ExternalLinks.openUrl(context, ExternalLinks.DONATE) },
             onDismiss = { showAppIconSheet = false },
         )
     }
