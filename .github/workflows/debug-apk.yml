@@ -1,0 +1,72 @@
+name: Debug APK
+
+# Builds an installable APK from every push to any branch, except pushes that change only the files
+# in paths-ignore. To get it, open the run on the Actions tab and download the file under Artifacts.
+on:
+  push:
+    branches: [ "**" ]
+    paths-ignore:
+      - "**.md"
+      - "images/**"
+      - "fastlane/**"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+# A newer push to the same branch replaces the build still running.
+concurrency:
+  group: debug-apk-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  apk:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+
+    steps:
+    - name: Checkout
+      uses: actions/checkout@v4
+
+    - name: Set up JDK 21
+      uses: actions/setup-java@v4
+      with:
+        java-version: '21'
+        distribution: 'temurin'
+        cache: gradle
+
+    # Android installs an update only if it is signed with the same key as the installed app. A
+    # runner creates a new debug key every time, so without this secret each APK needs the old one
+    # uninstalled first, which erases its local calendars, accounts and settings. The secret holds
+    # a keystore in base64 with the standard debug alias and passwords (androiddebugkey, android).
+    - name: Use the saved debug key
+      env:
+        DEBUG_KEYSTORE_BASE64: ${{ secrets.DEBUG_KEYSTORE_BASE64 }}
+      run: |
+        mkdir -p "$RUNNER_TEMP/android"
+        echo "ANDROID_USER_HOME=$RUNNER_TEMP/android" >> "$GITHUB_ENV"
+        if [ -n "$DEBUG_KEYSTORE_BASE64" ]; then
+          echo "$DEBUG_KEYSTORE_BASE64" | base64 -d > "$RUNNER_TEMP/android/debug.keystore"
+        else
+          echo "No DEBUG_KEYSTORE_BASE64 secret: this APK has a one-time key and cannot update an installed ChronCal." >> "$GITHUB_STEP_SUMMARY"
+        fi
+
+    - name: Build
+      run: ./gradlew assembleDebug --no-daemon
+
+    - name: Name the APK
+      id: apk
+      run: |
+        version=$(grep '^VERSION_NAME=' version.properties | cut -d= -f2)
+        name="ChronCal-$version-${GITHUB_SHA::7}-debug"
+        mkdir out
+        cp app/build/outputs/apk/debug/app-debug.apk "out/$name.apk"
+        echo "name=$name" >> "$GITHUB_OUTPUT"
+
+    - name: Upload
+      uses: actions/upload-artifact@v4
+      with:
+        name: ${{ steps.apk.outputs.name }}
+        path: out/*.apk
+        if-no-files-found: error
+        retention-days: 30
