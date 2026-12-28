@@ -15,6 +15,7 @@ import org.onekash.kashcal.reminder.notification.ReminderNotificationManager
 import org.onekash.kashcal.reminder.scheduler.ReminderScheduler
 import org.onekash.kashcal.sync.adapter.KashCalAuthenticator
 import org.onekash.kashcal.sync.adapter.KashCalContactsAuthenticator
+import org.onekash.kashcal.testutil.KotlinSourceText
 import org.onekash.kashcal.testutil.resolveProjectRoot
 import org.robolectric.RobolectricTestRunner
 import org.robolectric.RuntimeEnvironment
@@ -104,6 +105,31 @@ class AppIdentityTest {
         assertEquals("KashCal's own identifiers are back", emptyList<String>(), found)
     }
 
+    @Test
+    fun `no class name is built from the application id`() {
+        // KashCal writes packageName + ".SomeActivity". The classes here keep KashCal's package, so
+        // that names a class this app doesn't have.
+        val found = codeLines { NAME_FROM_APP_ID in it && "AUTHORITY_SUFFIX" !in it }
+        assertEquals("Take the name from the class, as LauncherAliases.className does", emptyList<String>(), found)
+    }
+
+    @Test
+    fun `no text in the code calls this app KashCal`() {
+        val found = codeLines { KASHCAL_TEXT in it && NOT_SHOWN.none(it::contains) }
+        assertEquals("Write ChronCal, or list the text in NOT_SHOWN", emptyList<String>(), found)
+    }
+
+    /** The lines of the app's Kotlin sources, without comments, that fit [test]. */
+    private fun codeLines(test: (String) -> Boolean): List<String> {
+        val files = File(resolveProjectRoot(), "app/src/main/kotlin").walk().filter { it.extension == "kt" }.toList()
+        assertTrue("reads the sources, found ${files.size}", files.size > 500)
+        return files.flatMap { file ->
+            KotlinSourceText.commentFreeLines(file.readText()).withIndex()
+                .filter { test(it.value) }
+                .map { "${file.name}:${it.index + 1}: ${it.value.trim()}" }
+        }
+    }
+
     private fun accountTypeIn(xml: Int): String =
         listOf("account-authenticator", "sync-adapter")
             .flatMap { tag -> attributesOf(xml, tag) { it.getAttributeValue(ANDROID_NS, "accountType") } }
@@ -128,5 +154,16 @@ class AppIdentityTest {
             """KashCal/\d|-//KashCal|@kashcal\.onekash\.org|org\.onekash\.kashcal\.[A-Z][A-Z_]{2,}""" +
                 """|ACCOUNT_TYPE = "org\.|ACCOUNT_NAME = "KashCal|github\.com/KashCal""",
         )
+
+        /** The application id with more text joined to it, by + or inside a string. */
+        val NAME_FROM_APP_ID = Regex(
+            """(packageName|APPLICATION_ID)\s*\+|\$\{[^}]*(packageName|APPLICATION_ID)\}[.$]|[$](packageName|APPLICATION_ID)[.$]""",
+        )
+
+        /** KashCal's name as a word, or at the start of a file name. */
+        val KASHCAL_TEXT = Regex("""\bKashCal\b|"kashcal-""")
+
+        /** The sample text of the share card's previews, and an id used only while a rule is expanded. */
+        val NOT_SHOWN = listOf("\"Made with KashCal\"", "\"kashcal-expand\"")
     }
 }

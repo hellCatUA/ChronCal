@@ -6,6 +6,9 @@ import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Test
 import org.onekash.kashcal.data.db.entity.Event
+import java.time.Instant
+import java.time.LocalDate
+import java.time.ZoneOffset
 import java.util.Calendar
 import java.util.TimeZone
 
@@ -298,35 +301,25 @@ class ContactEventUtilsTest {
     // ---------------------------------------------------------------
 
     @Test
-    fun `getNextEventTimestamp - past month returns next year`() {
-        // Assumes Jan 10 has passed this year; the test fails if run Jan 1-10.
-        val ts = ContactEventUtils.getNextEventTimestamp(1, 10)
+    fun `getNextEventTimestamp - yesterday's date comes next in a year`() {
+        val yesterday = dayFromToday(-1)
+        val ts = ContactEventUtils.getNextEventTimestamp(yesterday.monthValue, yesterday.dayOfMonth)
 
-        val cal = Calendar.getInstance(TimeZone.getTimeZone("UTC"))
-        cal.timeInMillis = ts
-
-        val now = Calendar.getInstance()
-        val expectedYear = now.get(Calendar.YEAR) + 1
-
-        assertEquals(expectedYear, cal.get(Calendar.YEAR))
-        assertEquals(Calendar.JANUARY, cal.get(Calendar.MONTH))
-        assertEquals(10, cal.get(Calendar.DAY_OF_MONTH))
+        assertEquals(yesterday.plusYears(1), Instant.ofEpochMilli(ts).atZone(ZoneOffset.UTC).toLocalDate())
     }
 
     @Test
-    fun `getNextEventTimestamp - future month returns current year`() {
-        // Assumes Dec 25 is still ahead; the test fails if run Dec 26-31.
-        val ts = ContactEventUtils.getNextEventTimestamp(12, 25)
+    fun `getNextEventTimestamp - tomorrow's date comes next tomorrow`() {
+        val tomorrow = dayFromToday(1)
+        val ts = ContactEventUtils.getNextEventTimestamp(tomorrow.monthValue, tomorrow.dayOfMonth)
 
-        val cal = Calendar.getInstance(TimeZone.getTimeZone("UTC"))
-        cal.timeInMillis = ts
+        assertEquals(tomorrow, Instant.ofEpochMilli(ts).atZone(ZoneOffset.UTC).toLocalDate())
+    }
 
-        val now = Calendar.getInstance()
-        val expectedYear = now.get(Calendar.YEAR)
-
-        assertEquals(expectedYear, cal.get(Calendar.YEAR))
-        assertEquals(Calendar.DECEMBER, cal.get(Calendar.MONTH))
-        assertEquals(25, cal.get(Calendar.DAY_OF_MONTH))
+    /** The day [offset] days from today, one step further when it is February 29, which most years lack. */
+    private fun dayFromToday(offset: Long): LocalDate {
+        val day = LocalDate.now().plusDays(offset)
+        return if (day.monthValue == 2 && day.dayOfMonth == 29) day.plusDays(offset) else day
     }
 
     // ---------------------------------------------------------------

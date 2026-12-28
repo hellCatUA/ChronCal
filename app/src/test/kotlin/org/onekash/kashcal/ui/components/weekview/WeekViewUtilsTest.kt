@@ -320,12 +320,13 @@ class WeekViewUtilsTest {
 
     @Test
     fun `formatCompactRange shows year when not current year`() {
-        val start = LocalDate.of(2027, 6, 15)
-        val end = LocalDate.of(2027, 6, 17)
+        val otherYear = LocalDate.now().year + 1
+        val start = LocalDate.of(otherYear, 6, 15)
+        val end = LocalDate.of(otherYear, 6, 17)
 
         val result = WeekViewUtils.formatCompactRange(start, end)
 
-        assertTrue(result.contains("2027"))
+        assertTrue(result.contains(otherYear.toString()))
     }
 
     // ==================== Time Snapping Tests ====================
@@ -498,7 +499,8 @@ class WeekViewUtilsTest {
 
     @Test
     fun `formatIndividualDate returns month day and year for different year`() {
-        val weekStart = LocalDate.of(2027, 6, 13)  // Sunday Jun 13, 2027
+        val otherYear = LocalDate.now().year + 1
+        val weekStart = LocalDate.of(otherYear, 6, 13)
             .atStartOfDay(ZoneId.systemDefault())
             .toInstant()
             .toEpochMilli()
@@ -507,7 +509,7 @@ class WeekViewUtilsTest {
 
         assertTrue(result.contains("Jun"))
         assertTrue(result.contains("13"))
-        assertTrue(result.contains("2027"))
+        assertTrue(result.contains(otherYear.toString()))
     }
 
     @Test
