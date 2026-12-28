@@ -527,7 +527,7 @@ class IcsInvitationImportTest {
     }
 
     @Test
-    fun `a cancelled event no import touched keeps its reminders`() = runBlocking {
+    fun `an event cancelled on the server keeps every reminder off like an imported CANCEL`() = runBlocking {
         val scheduler = realReminderScheduler()
         val calendarId = caldavCalendarId()
         val masterId = seedSyncedCopy(calendarId, message("REQUEST", vevent(0, "20261001T100000Z", status = "CANCELLED")))
@@ -535,9 +535,8 @@ class IcsInvitationImportTest {
 
         scheduler.scheduleUpcomingReminders()
 
-        val armed = db.scheduledRemindersDao().getPendingForEvent(masterId)
-        assertFalse(armed.isEmpty())
-        assertTrue(armed.all { scheduler.shouldFireReminder(it.eventId) })
+        assertTrue(db.scheduledRemindersDao().getPendingForEvent(masterId).isEmpty())
+        assertFalse(scheduler.shouldFireReminder(masterId))
     }
 
     @Test

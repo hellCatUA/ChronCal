@@ -157,7 +157,14 @@ class ReminderAlarmReceiver : BroadcastReceiver() {
         //   suspend, so a timeout there costs the new notification, not the one already on
         //   screen.
         val details = findEventDetails(reminderScheduler, reminder)
-        val shown = details?.title?.let { reminder.copy(eventTitle = it) } ?: reminder
+        val titled = details?.title?.let { reminder.copy(eventTitle = it) } ?: reminder
+        // An all-day reminder says how far its day is from the day it rings. One rung late
+        // (MissedReminders) must not count from the day it was due: "Tomorrow" on the day itself.
+        val shown = if (reminder.isAllDay) {
+            titled.copy(triggerTime = maxOf(reminder.triggerTime, System.currentTimeMillis()))
+        } else {
+            titled
+        }
         val notification = notificationManager.buildNotification(shown, details?.meeting)
         val siblingIds = findSiblingIds(reminderScheduler, reminder)
 

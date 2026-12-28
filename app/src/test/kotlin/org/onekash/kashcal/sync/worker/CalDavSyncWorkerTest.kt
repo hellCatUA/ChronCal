@@ -944,6 +944,146 @@ class CalDavSyncWorkerTest {
     }
 
     @Test
+    fun `a later sync rings at once for a new or moved event whose reminder time has passed`() = runTest {
+        val worker = createWorker(CalDavSyncWorker.createFullSyncInput())
+        val testAccount = createTestAccount()
+        val first = createTestSyncChange(ChangeType.NEW, 100L).copy(isFirstPull = true)
+        val later = createTestSyncChange(ChangeType.NEW, 101L)
+        val moved = createTestSyncChange(ChangeType.MODIFIED, 102L).copy(previousStartTs = 1L)
+        val renamed = createTestSyncChange(ChangeType.MODIFIED, 103L)
+        coEvery { accountRepository.getEnabledAccounts() } returns listOf(testAccount)
+        coEvery { syncEngine.syncAccountWithQuirks(testAccount, any(), false, any(), any(), any()) } returns
+            SyncResult.Success(
+                calendarsSynced = 1, eventsPulledAdded = 2, eventsPulledUpdated = 2, durationMs = 100,
+                changes = listOf(first, later, moved, renamed)
+            )
+        for (id in 100L..103L) {
+            coEvery { eventReader.getEventById(id) } returns createTestEvent(id, 1L, reminders = listOf("-PT15M"))
+            coEvery { eventReader.getOccurrencesForEventInScheduleWindow(id, any(), any()) } returns
+                listOf(createTestOccurrence(id, 1L))
+        }
+        coEvery { eventReader.getCalendarById(1L) } returns createTestCalendar(1L)
+
+        worker.doWork()
+
+        coVerify(exactly = 0) { reminderScheduler.ringPassedReminders(match { it.id == 100L || it.id == 103L }, any(), any()) }
+        coVerify(exactly = 1) { reminderScheduler.ringPassedReminders(match { it.id == 102L }, any(), any()) }
+        // Before the usual step, which would give the event a reminder at its start instead.
+        coVerifyOrder {
+            reminderScheduler.scheduleRemindersForEvent(match { it.id == 100L }, any(), any())
+            reminderScheduler.ringPassedReminders(match { it.id == 101L }, any(), any())
+            reminderScheduler.scheduleRemindersForEvent(match { it.id == 101L }, any(), any())
+        }
+    }
+
+    @Test
+    fun `a series split off elsewhere takes over what rang before the old one is reconciled`() = runTest {
+        val worker = createWorker(CalDavSyncWorker.createFullSyncInput())
+        val testAccount = createTestAccount()
+        val old = createTestSyncChange(ChangeType.MODIFIED, 100L).copy(isRecurring = true)
+        val split = createTestSyncChange(ChangeType.NEW, 101L).copy(isRecurring = true)
+        coEvery { accountRepository.getEnabledAccounts() } returns listOf(testAccount)
+        coEvery { syncEngine.syncAccountWithQuirks(testAccount, any(), false, any(), any(), any()) } returns
+            SyncResult.Success(
+                calendarsSynced = 1, durationMs = 100,
+                changes = listOf(old, split, split.copy(eventId = 102L, calendarId = 9L), split.copy(eventId = 103L, isFirstPull = true))
+            )
+        coEvery { eventReader.getEventById(any()) } answers { createTestEvent(firstArg(), 1L, reminders = listOf("-PT15M")) }
+        coEvery { reminderScheduler.handOverSplitSeries(any(), any()) } throws IllegalStateException("best effort")
+
+        val result = worker.doWork()
+
+        assertTrue("got $result", result is ListenableWorker.Result.Success)
+        coVerifyOrder {
+            reminderScheduler.handOverSplitSeries(100L, 101L)
+            reminderScheduler.reconcileRemindersForEvent(match { it.id == 100L })
+        }
+        coVerify(exactly = 1) { reminderScheduler.handOverSplitSeries(any(), any()) }
+    }
+
+    @Test
+    fun `a changed occurrence stored without a reminder is left to its series`() = runTest {
+        val worker = createWorker(CalDavSyncWorker.createFullSyncInput())
+        val testAccount = createTestAccount()
+        coEvery { accountRepository.getEnabledAccounts() } returns listOf(testAccount)
+        coEvery { syncEngine.syncAccountWithQuirks(testAccount, any(), false, any(), any(), any()) } returns
+            SyncResult.Success(
+                calendarsSynced = 1, eventsPulledAdded = 1, durationMs = 100,
+                changes = listOf(createTestSyncChange(ChangeType.NEW, 100L))
+            )
+        coEvery { eventReader.getEventById(100L) } returns createTestEvent(100L, 1L, originalEventId = 50L)
+
+        worker.doWork()
+
+        coVerify(exactly = 0) { eventsDao.updateReminders(any(), any(), any()) }
+    }
+
+    @Test
+    fun `a new changed occurrence takes its reminders over from its series before it rings`() = runTest {
+        // One that rang under the series would ring again, and one still ahead would ring twice.
+        val worker = createWorker(CalDavSyncWorker.createFullSyncInput())
+        val testAccount = createTestAccount()
+        val changed = createTestEvent(100L, 1L, originalEventId = 50L, reminders = listOf("-PT15M"))
+        coEvery { accountRepository.getEnabledAccounts() } returns listOf(testAccount)
+        coEvery { syncEngine.syncAccountWithQuirks(testAccount, any(), false, any(), any(), any()) } returns
+            SyncResult.Success(
+                calendarsSynced = 1, eventsPulledAdded = 1, durationMs = 100,
+                changes = listOf(createTestSyncChange(ChangeType.NEW, 100L))
+            )
+        coEvery { eventReader.getEventById(100L) } returns changed
+        coEvery { eventReader.getCalendarById(1L) } returns createTestCalendar(1L)
+        coEvery { eventReader.getOccurrenceByExceptionEventId(100L) } returns createTestOccurrence(50L, 1L)
+
+        worker.doWork()
+
+        coVerifyOrder {
+            reminderScheduler.reconcileRemindersForEvent(changed)
+            reminderScheduler.ringPassedReminders(changed, any(), any())
+            reminderScheduler.scheduleRemindersForEvent(changed, any(), any())
+        }
+    }
+
+    @Test
+    fun `a sync that finds nothing new still arms what an interrupted one left out`() = runTest {
+        val worker = createWorker(CalDavSyncWorker.createFullSyncInput())
+        val testAccount = createTestAccount()
+        coEvery { accountRepository.getEnabledAccounts() } returns listOf(testAccount)
+        coEvery { syncEngine.syncAccountWithQuirks(testAccount, any(), false, any(), any(), any()) } returns
+            SyncResult.Success(calendarsSynced = 1, durationMs = 100)
+
+        worker.doWork()
+
+        coVerify(exactly = 1) { reminderScheduler.scheduleUpcomingReminders() }
+    }
+
+    @Test
+    fun `a sync whose account failed still arms the reminders of what it stored`() = runTest {
+        val worker = createWorker(CalDavSyncWorker.createFullSyncInput())
+        val testAccount = createTestAccount()
+        coEvery { accountRepository.getEnabledAccounts() } returns listOf(testAccount)
+        coEvery { syncEngine.syncAccountWithQuirks(testAccount, any(), false, any(), any(), any()) } returns
+            SyncResult.AuthError(message = "Signed out", calendarId = 2L)
+
+        worker.doWork()
+
+        coVerify(exactly = 1) { reminderScheduler.scheduleUpcomingReminders() }
+    }
+
+    @Test
+    fun `failing to arm missed reminders doesn't fail the sync`() = runTest {
+        val worker = createWorker(CalDavSyncWorker.createFullSyncInput())
+        val testAccount = createTestAccount()
+        coEvery { accountRepository.getEnabledAccounts() } returns listOf(testAccount)
+        coEvery { syncEngine.syncAccountWithQuirks(testAccount, any(), false, any(), any(), any()) } returns
+            SyncResult.Success(calendarsSynced = 1, durationMs = 100)
+        coEvery { reminderScheduler.scheduleUpcomingReminders() } throws IllegalStateException("database closed")
+
+        val result = worker.doWork()
+
+        assertTrue("got $result", result is ListenableWorker.Result.Success)
+    }
+
+    @Test
     fun `sync skips reminder scheduling for DELETED events`() = runTest {
         // Given
         val inputData = CalDavSyncWorker.createFullSyncInput()

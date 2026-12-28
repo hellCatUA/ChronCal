@@ -26,8 +26,9 @@ import org.onekash.kashcal.util.AddressNormalizer
  * case, times by instant and all-day flag plus the zone for a timed series (a missing zone and the
  * spellings of UTC as one), the rule parsed, reminders and categories as sets, EXDATE and RDATE as
  * sets of instants. A group the user changed takes the local value, even when the server changed
- * it too; every other group takes the server's. EXDATE and RDATE merge as sets: the server's,
- * plus what the user added, minus what the user removed. SEQUENCE never drops below the server's,
+ * it too (reminders also keep an alarm added on the server since); every other group takes the
+ * server's. EXDATE and RDATE merge as sets: the server's, plus what the user added, minus what the
+ * user removed. SEQUENCE never drops below the server's,
  * and a bump over the stored copy ends above it. ORGANIZER and everything KashCal doesn't model
  * stay as the server holds them on the series VEVENT, because the merged series is patched onto
  * the server body.
@@ -177,6 +178,9 @@ internal object ServerChangeMerge {
 
     private fun text(value: String?) = value?.takeIf { it.isNotEmpty() }
 
+    /** Whether [event]'s reminders are all of its copy's alarms, not the ones a row can hold. */
+    private fun holdsAllAlarms(event: Event): Boolean = event.alarmCount <= event.reminders.orEmpty().size
+
     /** Returns the zone id, with a missing zone and the spellings of UTC as one. */
     private fun zone(id: String?) = id?.takeUnless { it in UTC_IDS } ?: "UTC"
     private val UTC_IDS = setOf("UTC", "Etc/UTC", "Z", "GMT", "Etc/GMT")
@@ -258,6 +262,14 @@ internal object ServerChangeMerge {
                 exdate = mergeSet(local.exdate, stored.exdate, current.exdate),
                 rdate = mergeSet(local.rdate, stored.rdate, current.rdate),
             )
+            if (Group.REMINDERS in changed && holdsAllAlarms(stored) && holdsAllAlarms(current)) {
+                // The phone's own default counts as the user's change here, so an alarm set on
+                // another device meanwhile stays beside it instead of being deleted. Not past the
+                // alarms a row can hold: one that moved into view would look as if it was added.
+                val known = reminders(stored.reminders) + reminders(local.reminders)
+                val addedElsewhere = current.reminders.orEmpty().filter { reminders(listOf(it)).single() !in known }
+                merged = merged.copy(reminders = (local.reminders.orEmpty() + addedElsewhere).ifEmpty { null })
+            }
         }
         val sequence = when {
             stored != null && local.sequence > stored.sequence -> maxOf(local.sequence, current.sequence + 1)

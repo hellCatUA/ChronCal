@@ -268,15 +268,16 @@ class ReminderCalendarMuteArmingTest {
     }
 
     @Test
-    fun `unmuting doesn't bring back a reminder whose time passed while muted`() = runTest {
+    fun `unmuting doesn't bring back a reminder whose time passed while muted, only one at the start`() = runTest {
         // The reminder time was 5 minutes ago; the event starts in 10.
-        fixture.insertEvent("Soon", now + 10 * MINUTE, listOf("-PT15M"))
+        val start = now + 10 * MINUTE
+        fixture.insertEvent("Soon", start, listOf("-PT15M"))
         fixture.setMuted(fixture.calendarId, true)
 
         coordinator().setCalendarMuted(fixture.calendarId, false)
 
-        assertEquals(0, fixture.reminderRowCount())
-        assertTrue(fixture.armedReminders().isEmpty())
+        assertEquals(listOf(start), fixture.armedReminders().values.toList())
+        assertEquals("PT0M", fixture.reminderRow(fixture.armedReminders().keys.single())?.reminderOffset)
     }
 
     @Test

@@ -174,6 +174,14 @@ interface ScheduledRemindersDao {
     @Query("UPDATE OR IGNORE scheduled_reminders SET reminder_offset = :reminderOffset WHERE id = :id")
     suspend fun updateOffset(id: Long, reminderOffset: String): Int
 
+    /**
+     * Gives a reminder to [eventId], the event that took its occurrence over (a changed occurrence,
+     * or a series split off). Returns 0 and changes nothing if that event already has a row for
+     * the same occurrence and offset.
+     */
+    @Query("UPDATE OR IGNORE scheduled_reminders SET event_id = :eventId WHERE id = :id")
+    suspend fun updateEventId(id: Long, eventId: Long): Int
+
     // ========== Delete Operations ==========
 
     /** Deletes a reminder whose alarm couldn't be set, so the refresh scan retries it. */
@@ -206,10 +214,14 @@ interface ScheduledRemindersDao {
     """)
     suspend fun deleteForOccurrencesAfter(eventId: Long, fromTimeMs: Long)
 
-    /** Deletes FIRED and DISMISSED reminders that triggered before [beforeTime]. */
+    /**
+     * Deletes FIRED and DISMISSED reminders that triggered before [beforeTime] and whose occurrence
+     * started before it: until then the row tells that a reminder set weeks before has rung.
+     */
     @Query("""
         DELETE FROM scheduled_reminders
         WHERE trigger_time < :beforeTime
+        AND occurrence_time < :beforeTime
         AND status IN ('FIRED', 'DISMISSED')
     """)
     suspend fun deleteOldReminders(beforeTime: Long)

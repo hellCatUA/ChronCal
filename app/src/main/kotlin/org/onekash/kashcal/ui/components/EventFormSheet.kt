@@ -273,16 +273,24 @@ internal fun showSchedulingUnavailable(
 
 /**
  * Swaps [currentDefault] for [newDefault] in [reminders] when all-day is toggled,
- * keeping every other value, then dedupes and sorts.
+ * keeping every other value, then dedupes and sorts. A reminder on the day of an
+ * all-day event (9 AM is -540) goes too when the event gets a time: counted from
+ * its start it would ring hours after it. With the new default off nothing takes
+ * their place.
  */
 private fun migrateRemindersForAllDayToggle(
     reminders: List<Int>,
     currentDefault: Int,
-    newDefault: Int
+    newDefault: Int,
+    newIsAllDay: Boolean
 ): List<Int> {
     if (reminders.isEmpty()) return reminders
-    return reminders.map { minutes ->
-        if (minutes == currentDefault) newDefault else minutes
+    return reminders.mapNotNull { minutes ->
+        if (minutes == currentDefault || (!newIsAllDay && minutes < 0)) {
+            newDefault.takeUnless { it == REMINDER_OFF }
+        } else {
+            minutes
+        }
     }.let { deduplicateAndSortReminders(it) }
 }
 
@@ -374,6 +382,9 @@ data class EventFormState(
     // original exactly, so on-then-off never rewrites it. Not user-editable.
     val repeatRuleBeforeAllDayToggle: String? = null,
     val repeatRuleAfterAllDayToggle: String? = null,
+    // The same for the reminders.
+    val remindersBeforeAllDayToggle: List<Int>? = null,
+    val remindersAfterAllDayToggle: List<Int>? = null,
 )
 
 /**
@@ -754,7 +765,8 @@ internal fun EventFormState.withZonePick(pick: ZonePick, deviceZone: String): Ev
 }
 
 /**
- * Turns all-day on or off, swapping the default reminder. Turning it on keeps
+ * Turns all-day on or off, swapping the default reminder; the flip back restores
+ * the reminders if they weren't edited in between. Turning it on keeps
  * the form's dates (already device-local midnights) and turning it off keeps the
  * clock times, so on-then-off leaves the event where it was. A repeat end date
  * is kept on the same day in the new form.
@@ -777,11 +789,16 @@ internal fun EventFormState.withAllDay(
     // Remember the rule on every flip, even one that leaves it unchanged, so the
     // flip back restores it instead of re-expressing it.
     val rewritten = !restoring && newIsAllDay != isAllDay && rrule != null
+    val restoredReminders = remindersBeforeAllDayToggle?.takeIf { newIsAllDay != isAllDay && reminders == remindersAfterAllDayToggle }
+    val newReminders = restoredReminders ?: migrateRemindersForAllDayToggle(reminders, currentDefault, newDefault, newIsAllDay)
+    val swapped = restoredReminders == null && newIsAllDay != isAllDay
     return copy(
         isAllDay = newIsAllDay,
         dateMillis = if (newIsAllDay) normalizeToLocalMidnight(dateMillis) else dateMillis,
         endDateMillis = if (newIsAllDay) normalizeToLocalMidnight(endDateMillis) else endDateMillis,
-        reminders = migrateRemindersForAllDayToggle(reminders, currentDefault, newDefault),
+        reminders = newReminders,
+        remindersBeforeAllDayToggle = if (swapped) reminders else null,
+        remindersAfterAllDayToggle = if (swapped) newReminders else null,
         rrule = newRrule,
         repeatRuleBeforeAllDayToggle = if (rewritten) rrule else null,
         repeatRuleAfterAllDayToggle = if (rewritten) newRrule else null,
@@ -1670,6 +1687,11 @@ fun EventFormContent(
                     location = calendarIntentData.location.orEmpty(),
                     description = fullDescription,
                     isAllDay = calendarIntentData.isAllDay,
+                    reminders = if (calendarIntentData.isAllDay) {
+                        listOf(defaultReminderAllDay).filter { it != REMINDER_OFF }
+                    } else {
+                        newState.reminders
+                    },
                     dateMillis = displayStartTs,
                     endDateMillis = displayEndTs,
                     startHour = startCal.get(JavaCalendar.HOUR_OF_DAY),

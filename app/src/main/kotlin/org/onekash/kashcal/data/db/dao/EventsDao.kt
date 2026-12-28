@@ -750,14 +750,15 @@ interface EventsDao {
      *
      * An occurrence with an exception loads the exception (COALESCE(exception_event_id,
      * event_id)), so the notification shows the exception's title and location. The UNION
-     * covers an exception without reminders, which inherits the master's:
+     * covers an exception without reminders, which inherits the master's unless the user removed
+     * them ([org.onekash.kashcal.data.db.entity.REMINDERS_REMOVED]):
      * 1. an exception with its own reminders, or an occurrence with the master's (first
      *    SELECT);
      * 2. an exception without reminders whose master has some, returned as the master's row
      *    with the exception as target (second SELECT).
      *
-     * A row an ICS import created or cancelled ([Event.importSource], or its master's) that is
-     * CANCELLED is left out, so an imported CANCEL keeps its reminders off.
+     * A CANCELLED row is left out, and so is an exception that would inherit the reminders of a
+     * CANCELLED master, so a cancelled event keeps its reminders off.
      */
     @Query("""
         SELECT e.*, o.start_ts as occurrence_start_ts, o.end_ts as occurrence_end_ts,
@@ -772,8 +773,7 @@ interface EventsDao {
           AND o.start_ts <= :toTime
           AND o.is_cancelled = 0
           AND c.is_notification_muted = 0
-          AND NOT (e.status = 'CANCELLED' AND (e.import_source IS NOT NULL OR EXISTS (
-              SELECT 1 FROM events m WHERE m.id = e.original_event_id AND m.import_source IS NOT NULL)))
+          AND e.status != 'CANCELLED'
         UNION
         SELECT master.*, o.start_ts as occurrence_start_ts, o.end_ts as occurrence_end_ts,
                c.color as calendar_color,
@@ -784,14 +784,15 @@ interface EventsDao {
         JOIN calendars c ON exc.calendar_id = c.id
         WHERE o.exception_event_id IS NOT NULL
           AND (exc.reminders IS NULL OR exc.reminders = '[]')
+          AND exc.alarm_count >= 0
           AND master.reminders IS NOT NULL
           AND master.reminders != '[]'
           AND o.start_ts >= :fromTime
           AND o.start_ts <= :toTime
           AND o.is_cancelled = 0
           AND c.is_notification_muted = 0
-          AND NOT (exc.status = 'CANCELLED' AND (exc.import_source IS NOT NULL OR master.import_source IS NOT NULL))
-          AND NOT (master.status = 'CANCELLED' AND master.import_source IS NOT NULL)
+          AND exc.status != 'CANCELLED'
+          AND master.status != 'CANCELLED'
         ORDER BY occurrence_start_ts ASC
     """)
     suspend fun getEventsWithRemindersInRange(

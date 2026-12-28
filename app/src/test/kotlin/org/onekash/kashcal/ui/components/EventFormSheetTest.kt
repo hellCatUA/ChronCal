@@ -1183,6 +1183,38 @@ class EventFormSheetTest {
     }
 
     @Test
+    fun `turning all-day off swaps a reminder on the day for the timed default`() = withDeviceTimeZone("America/Los_Angeles") {
+        // "9AM" on the day is 9 hours after midnight; from a 14:00 start it would ring at 23:00.
+        val state = EventFormState(reminders = listOf(-540, 2880), isAllDay = true)
+        val timed = state.withAllDay(false, defaultReminderTimed = 15, defaultReminderAllDay = 900)
+        assertEquals(listOf(15, 2880), timed.reminders)
+    }
+
+    @Test
+    fun `switching all-day with the new default off leaves no reminder in its place`() = withDeviceTimeZone("America/Los_Angeles") {
+        // -1 stands for "off"; saved as minutes it would ring a minute after the start.
+        val off = org.onekash.kashcal.ui.shared.REMINDER_OFF
+        val timed = EventFormState(reminders = listOf(-540, 2880), isAllDay = true)
+            .withAllDay(false, defaultReminderTimed = off, defaultReminderAllDay = 900)
+        assertEquals(listOf(2880), timed.reminders)
+
+        val allDay = EventFormState(reminders = listOf(15)).withAllDay(true, defaultReminderTimed = 15, defaultReminderAllDay = off)
+        assertEquals(emptyList<Int>(), allDay.reminders)
+        assertEquals(listOf(15), allDay.withAllDay(false, defaultReminderTimed = 15, defaultReminderAllDay = off).reminders)
+    }
+
+    @Test
+    fun `switching all-day off and on again brings the reminders back`() = withDeviceTimeZone("America/Los_Angeles") {
+        val opened = EventFormState(reminders = listOf(-540, 2880), isAllDay = true)
+        val timed = opened.withAllDay(false, defaultReminderTimed = 15, defaultReminderAllDay = 900)
+
+        assertEquals(opened.reminders, timed.withAllDay(true, defaultReminderTimed = 15, defaultReminderAllDay = 900).reminders)
+        // Not over a pick made in between.
+        val picked = timed.copy(reminders = listOf(30)).withAllDay(true, defaultReminderTimed = 15, defaultReminderAllDay = 900)
+        assertEquals(listOf(30), picked.reminders)
+    }
+
+    @Test
     fun `re-picking the end on a phone ahead of the event keeps a one-hour event`() = withDeviceTimeZone("Asia/Tokyo") {
         // New York 2024-03-05 09:00-10:00 is 23:00 Mar 5 to 00:00 Mar 6 in Tokyo.
         val start = 1_709_647_200_000L

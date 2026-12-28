@@ -4,6 +4,7 @@ import android.app.AlarmManager
 import android.app.PendingIntent
 import android.content.Context
 import android.content.Intent
+import android.net.Uri
 import android.os.Build
 import android.util.Log
 import dagger.hilt.android.qualifiers.ApplicationContext
@@ -15,12 +16,14 @@ import org.onekash.kashcal.data.contacts.isContactEvent
 import org.onekash.kashcal.data.db.dao.AccountsDao
 import org.onekash.kashcal.data.db.dao.AttendeesDao
 import org.onekash.kashcal.data.db.dao.CalendarsDao
+import org.onekash.kashcal.data.db.dao.EventWithOccurrenceAndColor
 import org.onekash.kashcal.data.db.dao.OccurrencesDao
 import org.onekash.kashcal.data.db.dao.ScheduledRemindersDao
 import org.onekash.kashcal.data.db.entity.Event
 import org.onekash.kashcal.data.db.entity.Occurrence
 import org.onekash.kashcal.data.db.entity.ReminderStatus
 import org.onekash.kashcal.data.db.entity.ScheduledReminder
+import org.onekash.kashcal.data.db.entity.ringsBySeries
 import org.onekash.kashcal.domain.reader.EventReader
 import org.onekash.kashcal.domain.reader.selfDeclinedEventIds
 import org.onekash.kashcal.reminder.notification.ReminderNotificationChannels
@@ -225,6 +228,12 @@ class ReminderScheduler @Inject constructor(
 
         // A trigger closer to now than this is skipped as past
         private const val MIN_TRIGGER_FUTURE_MS = 5_000L
+
+        // How long after its time a reminder's alarm may still be on its way
+        private const val ALARM_UNDER_WAY_MS = 60_000L
+
+        /** The alarms an event's [Event.reminders] can hold; past that only its stored ICS has them all. */
+        private const val MAX_STORED_REMINDERS = 5
     }
 
     private val alarmManager: AlarmManager by lazy {
@@ -249,15 +258,17 @@ class ReminderScheduler @Inject constructor(
         triggerTime >= now + MIN_TRIGGER_FUTURE_MS && triggerTime <= windowEnd(now)
 
     /**
-     * Returns the event's alarm offsets: every VALARM in its stored ICS when it has over 3
-     * alarms, since [Event.reminders] holds at most 5; [Event.reminders] for a file's copy
+     * Returns the event's alarm offsets: every VALARM in its stored ICS when it has more alarms
+     * than [Event.reminders] can hold ([MAX_STORED_REMINDERS]); [Event.reminders] for an event
+     * edited here and not yet sent, whose stored ICS still has the old ones, for a file's copy
      * ([Event.holdsFileCopy]), whose alarms are the file's, not the user's, and when the stored
-     * ICS can't be read ([EventReader.getStoredIcsOrNull]), so one event can't stop a scan. The
-     * stored ICS is read only past 3 alarms.
+     * ICS can't be read ([EventReader.getStoredIcsOrNull]), so one event can't stop a scan.
      */
     private suspend fun reminderOffsetsFor(event: Event): List<String> {
         // Any stored ICS of an unsynced import is a file's ([Event.holdsFileCopy]).
-        if (event.alarmCount <= 3 || event.isUnsyncedImport) return event.reminders.orEmpty()
+        if (event.alarmCount <= MAX_STORED_REMINDERS || event.isUnsyncedImport || event.hasPendingChanges()) {
+            return event.reminders.orEmpty()
+        }
         val ics = eventReader.getStoredIcsOrNull(event) ?: return event.reminders.orEmpty()
         return RawIcsParser.getAllAlarmTriggers(ics).takeIf { it.isNotEmpty() } ?: event.reminders.orEmpty()
     }
@@ -269,9 +280,14 @@ class ReminderScheduler @Inject constructor(
      * Schedules [event]'s reminders for its [occurrences] within [STARTED_LOOKBACK_MS], arming
      * each reminder whose own time falls due within the window.
      *
-     * A reminder that already has a row is left alone. Nothing is scheduled when the event's
-     * calendar is muted ([org.onekash.kashcal.data.db.entity.Calendar.isNotificationMuted]); the
+     * A reminder that already has a row is left alone. Nothing is scheduled, and what was is
+     * cancelled, when the event is cancelled or the user declined it; the event keeps its reminders,
+     * so one that is restored rings again. Nothing is scheduled either when the event's calendar is
+     * muted ([org.onekash.kashcal.data.db.entity.Calendar.isNotificationMuted]); the
      * check lives here so every save and sync caller gets it.
+     *
+     * An occurrence whose reminders have all passed gets one at its start instead
+     * ([PassedReminder.atStart]), so an event saved too late for its reminder isn't silent.
      *
      * @param calendarColor the calendar color shown on the notification
      */
@@ -294,6 +310,12 @@ class ReminderScheduler @Inject constructor(
             return
         }
 
+        if (isCalledOff(event)) {
+            Log.d(TAG, "Event ${event.id} is cancelled or declined, scheduling nothing")
+            cancelRemindersForEvent(event.id)
+            return
+        }
+
         // An exception carries its master's calendarId, so this covers it too
         if (calendarsDao.getById(event.calendarId)?.isNotificationMuted == true) {
             Log.d(TAG, "Calendar of event ${event.id} is muted, scheduling nothing")
@@ -307,6 +329,11 @@ class ReminderScheduler @Inject constructor(
             // own time
             if (occurrence.startTs < now - STARTED_LOOKBACK_MS) continue
 
+            // A changed occurrence with reminders of its own, or whose reminders the user removed,
+            // is left to its own step, as in the window scan
+            val changedId = occurrence.exceptionEventId?.takeIf { it != event.id }
+            if (changedId != null && eventReader.getEventById(changedId)?.ringsBySeries == false) continue
+
             for (reminderOffset in reminderOffsets) {
                 scheduleReminderForOccurrence(
                     event = event,
@@ -315,7 +342,80 @@ class ReminderScheduler @Inject constructor(
                     calendarColor = calendarColor
                 )
             }
+            if (lastPassedOffset(event, occurrence, reminderOffsets) != null) {
+                scheduleReminderForOccurrence(event, occurrence, PassedReminder.atStart(event.isAllDay), calendarColor)
+            }
         }
+    }
+
+    /**
+     * Rings [event] at once for each of its [occurrences] ahead whose reminders have all passed, for
+     * an event that a sync brings: the user may not know about it yet. Call it before
+     * [scheduleRemindersForEvent], which gives such an occurrence a reminder at its start unless
+     * this rang it, and cancels both for a cancelled or declined event. An all-day event, and at
+     * night one that isn't about to start ([PassedReminder.mayRingAt]), are left to that.
+     */
+    suspend fun ringPassedReminders(event: Event, occurrences: List<Occurrence>, calendarColor: Int) {
+        if (event.isAllDay || calendarsDao.getById(event.calendarId)?.isNotificationMuted == true) return
+        val offsets = reminderOffsetsFor(event)
+        val now = System.currentTimeMillis()
+        for (occurrence in occurrences.filter { it.startTs > now && PassedReminder.mayRingAt(now, it.startTs) }) {
+            val offset = lastPassedOffset(event, occurrence, offsets, PassedReminder.RING_NOW_MS) ?: continue
+            scheduleReminderForOccurrence(event, occurrence, offset, calendarColor, ringNow = true)
+        }
+    }
+
+    /**
+     * Returns the reminder of [occurrence] that passed last, if it never rang; null also when it is
+     * a changed one and [event] its series, whose reminders may not be the ones it rings by.
+     */
+    private suspend fun lastPassedOffset(
+        event: Event,
+        occurrence: Occurrence,
+        reminderOffsets: List<String>,
+        withinMs: Long = Long.MAX_VALUE
+    ): String? {
+        if (occurrence.exceptionEventId != null && occurrence.exceptionEventId != event.id) return null
+        val eventIds = listOfNotNull(event.id, event.originalEventId)
+        return lastPassedOffset(eventIds, occurrence.startTs, event.isAllDay, reminderOffsets, withinMs)
+    }
+
+    /**
+     * Returns the reminder that passed last ([PassedReminder.last]) for the occurrence at [startTs];
+     * null also when one of [eventIds], the occurrence's own event and its series, has a row for it:
+     * it rang, was dismissed, or waits for its own alarm. [cleanupOldReminders] keeps such a row for
+     * as long as it counts here.
+     */
+    private suspend fun lastPassedOffset(
+        eventIds: List<Long>,
+        startTs: Long,
+        isAllDay: Boolean,
+        reminderOffsets: List<String>,
+        withinMs: Long = Long.MAX_VALUE
+    ): String? {
+        val offset = PassedReminder.last(
+            triggers = reminderOffsets.mapNotNull { offset ->
+                parseReminderOffset(offset)?.let { offset to triggerTimeFor(startTs, it, isAllDay) }
+            }.toMap(),
+            armableFrom = System.currentTimeMillis() + MIN_TRIGGER_FUTURE_MS,
+            withinMs = withinMs
+        ) ?: return null
+        val hasRow = eventIds.any { id -> scheduledRemindersDao.getAllForEvent(id).any { it.occurrenceTime == startTs } }
+        return offset.takeUnless { hasRow }
+    }
+
+    /** Returns whether [event] must stay silent: cancelled, by whomever, or declined by the user. */
+    private suspend fun isCalledOff(event: Event): Boolean = event.status == "CANCELLED" || isSelfDeclined(event)
+
+    private suspend fun isSelfDeclined(event: Event): Boolean {
+        val declined = attendeesDao.getDeclinedAttendeesForEvents(listOf(event.id))
+        if (declined.isEmpty()) return false
+        return event.id in selfDeclinedEventIds(
+            declinedAttendees = declined,
+            accountsById = accountsDao.getAllOnce().associateBy { it.id },
+            eventIdToCalendarId = mapOf(event.id to event.calendarId),
+            calendarsById = calendarsDao.getAllOnce().associateBy { it.id }
+        )
     }
 
     /**
@@ -323,13 +423,18 @@ class ReminderScheduler @Inject constructor(
      * re-arms pending ones whose row already exists (a reboot re-arms only rows inside the
      * window, so a row can be left without an alarm until it comes into range). Re-arming
      * replaces the alarm already set for that row, so running this again adds nothing.
-     * Occurrences are read from [STARTED_LOOKBACK_MS] ago.
+     * Occurrences are read from [STARTED_LOOKBACK_MS] ago. One whose reminders all passed before it
+     * had a row gets one at its start, as in [scheduleRemindersForEvent]: the sync that stored it
+     * was cut off, the app was stopped for days, or its reminder is longer than it was known.
+     * A waiting row that no longer matches its event, which such a sync changed, is brought in line
+     * ([reconcileRemindersForEvent]), or it would ring at the old time, or twice.
      *
      * Muted calendars get nothing: the scan first sweeps any alarm still armed for one
      * ([sweepMutedCalendars]), and the occurrence query leaves them out.
      *
      * Called by ReminderRefreshWorker (daily, and once after boot, app update or a time or
-     * time-zone change) and by ReminderAlarmReceiver after each reminder fires.
+     * time-zone change), by ReminderAlarmReceiver after each reminder fires, by CalDavSyncWorker
+     * after each sync and by ReminderAlarmReconciler at each process start.
      *
      * @return the number of new reminders scheduled
      */
@@ -337,6 +442,8 @@ class ReminderScheduler @Inject constructor(
         sweepMutedCalendars()
 
         val now = System.currentTimeMillis()
+        // Read before the events, so a row that a save writes meanwhile is not taken for a stale one
+        val waiting = scheduledRemindersDao.getPendingInRange(now, windowEnd(now))
 
         val offsetsByEventId = mutableMapOf<Long, List<String>>()
         suspend fun offsetsOf(event: Event) = offsetsByEventId.getOrPut(event.id) { reminderOffsetsFor(event) }
@@ -347,13 +454,15 @@ class ReminderScheduler @Inject constructor(
         val eventsWithReminders = eventReader.getEventsWithRemindersInRange(
             now - STARTED_LOOKBACK_MS, now + OCCURRENCE_LOOKAHEAD_DAYS * DAY_MS
         ).filter { eventData ->
-            offsetsOf(eventData.event).any { offset ->
+            (offsetsOf(eventData.event) + PassedReminder.atStart(false) + PassedReminder.atStart(true)).any { offset ->
                 val offsetMs = parseReminderOffset(offset) ?: return@any false
                 listOf(false, true).any { allDay ->
                     isArmable(triggerTimeFor(eventData.occurrenceStartTs, offsetMs, allDay), now)
                 }
             }
         }
+
+        reconcileStale(waiting, eventsWithReminders, ::offsetsOf)
 
         if (eventsWithReminders.isEmpty()) {
             Log.i(TAG, "No reminders due in the $SCHEDULE_WINDOW_DAYS-day window")
@@ -394,7 +503,12 @@ class ReminderScheduler @Inject constructor(
                 eventData.event
             }
 
-            for (reminderOffset in offsetsOf(eventData.event)) {
+            val ownOffsets = offsetsOf(eventData.event)
+            val eventIds = listOfNotNull(targetEventId, eventData.event.id, eventData.event.originalEventId).distinct()
+            val passed = lastPassedOffset(eventIds, eventData.occurrenceStartTs, displayEvent.isAllDay, ownOffsets)
+            val offsets = if (passed == null) ownOffsets else ownOffsets + PassedReminder.atStart(displayEvent.isAllDay)
+
+            for (reminderOffset in offsets) {
                 val wasScheduled = scheduleReminderForOccurrenceIfMissing(
                     displayEvent = displayEvent,
                     targetEventId = targetEventId,
@@ -408,6 +522,39 @@ class ReminderScheduler @Inject constructor(
 
         Log.i(TAG, "Scheduled $scheduled missing reminders in the $SCHEDULE_WINDOW_DAYS-day window")
         return scheduled
+    }
+
+    /**
+     * Reconciles each event with a row in [waiting] that isn't the reminder of an occurrence in
+     * [current], the ones just read, under its present title. A row of a muted calendar or of an
+     * occurrence that started long ago isn't there either; the reconcile finds it valid and keeps
+     * it. A failure is logged: one event must not cost the others their alarms.
+     */
+    private suspend fun reconcileStale(
+        waiting: List<ScheduledReminder>,
+        current: List<EventWithOccurrenceAndColor>,
+        offsetsOf: suspend (Event) -> List<String>
+    ) {
+        val valid = HashSet<List<Any?>>()
+        for (data in current) {
+            val target = data.targetEventId ?: data.event.id
+            val title = (if (target == data.event.id) data.event else eventReader.getEventById(target))?.title
+            for (offset in offsetsOf(data.event) + PassedReminder.atStart(false) + PassedReminder.atStart(true)) {
+                valid += listOf(target, data.occurrenceStartTs, parseReminderOffset(offset), title)
+            }
+        }
+        waiting
+            .filterNot { listOf(it.eventId, it.occurrenceTime, parseReminderOffset(it.reminderOffset), it.eventTitle) in valid }
+            .map { it.eventId }.distinct()
+            .forEach { id ->
+                try {
+                    eventReader.getEventById(id)?.let { reconcileRemindersForEvent(it) }
+                } catch (e: CancellationException) {
+                    throw e
+                } catch (e: Exception) {
+                    Log.w(TAG, "Could not reconcile the reminders of event $id", e)
+                }
+            }
     }
 
     /**
@@ -524,12 +671,14 @@ class ReminderScheduler @Inject constructor(
      * data, so a notification tap opens the exception.
      *
      * @param reminderOffset the reminder offset, e.g. "-PT15M"
+     * @param ringNow rings it at once though its time has passed; its row keeps the real time
      */
     private suspend fun scheduleReminderForOccurrence(
         event: Event,
         occurrence: Occurrence,
         reminderOffset: String,
-        calendarColor: Int
+        calendarColor: Int,
+        ringNow: Boolean = false
     ) {
         val offsetMs = parseReminderOffset(reminderOffset)
         if (offsetMs == null) {
@@ -541,7 +690,7 @@ class ReminderScheduler @Inject constructor(
         val now = System.currentTimeMillis()
 
         // Skip a past or immediate trigger
-        if (triggerTime < now + MIN_TRIGGER_FUTURE_MS) {
+        if (triggerTime < now + MIN_TRIGGER_FUTURE_MS && !ringNow) {
             Log.d(TAG, "Skipping past/immediate reminder for event ${event.id}")
             return
         }
@@ -587,7 +736,7 @@ class ReminderScheduler @Inject constructor(
 
         // Schedule the alarm. If it can't be set, drop the row, so the refresh
         // scan writes it again from the event once alarms have freed up.
-        if (!scheduleAlarm(reminderId, triggerTime)) {
+        if (!scheduleAlarm(reminderId, if (ringNow) now + MIN_TRIGGER_FUTURE_MS else triggerTime)) {
             scheduledRemindersDao.deleteById(reminderId)
         }
     }
@@ -598,10 +747,12 @@ class ReminderScheduler @Inject constructor(
      * Uses an exact alarm if allowed, and falls back to an inexact one if exact alarms aren't
      * allowed or throw SecurityException. Inexact alarms may drift 5-15 minutes on some devices.
      *
+     * @param late sets the second alarm a missed reminder is rung by ([MissedReminders]) and leaves
+     *   its own, or a snooze's, alone
      * @return true if an exact or inexact alarm was set, false if the platform refused it
      */
-    fun scheduleAlarm(reminderId: Long, triggerTime: Long): Boolean {
-        val pendingIntent = createAlarmPendingIntent(reminderId)
+    fun scheduleAlarm(reminderId: Long, triggerTime: Long, late: Boolean = false): Boolean {
+        val pendingIntent = createAlarmPendingIntent(reminderId, late)
 
         return try {
             if (canScheduleExactAlarms()) {
@@ -661,9 +812,9 @@ class ReminderScheduler @Inject constructor(
         Log.d(TAG, "Scheduled inexact alarm for reminder $reminderId (may drift 5-15 min)")
     }
 
-    /** Cancels [reminderId]'s alarm; its row is left alone. */
-    fun cancelAlarm(reminderId: Long) {
-        val pendingIntent = createAlarmPendingIntent(reminderId)
+    /** Cancels [reminderId]'s alarm, or its [late] one ([scheduleAlarm]); its row is left alone. */
+    fun cancelAlarm(reminderId: Long, late: Boolean = false) {
+        val pendingIntent = createAlarmPendingIntent(reminderId, late)
         alarmManager.cancel(pendingIntent)
         Log.d(TAG, "Cancelled alarm for reminder $reminderId")
     }
@@ -711,10 +862,13 @@ class ReminderScheduler @Inject constructor(
      * snoozed row needs only that: a snooze is the user's own alarm (RFC 9074 §7) and outlives
      * the offset it came from. Any other row also needs its offset among the event's, compared
      * by value and respelled to the event's string so [scheduleRemindersForEvent] finds it; an
-     * exception's rows are written with its own offsets and with its master's (the master's
-     * step covers every occurrence, and the window scan uses the master's when the exception
-     * has none), so both count. Every other row is deleted with its alarm and, if it fired, its
+     * exception's rows are written with its own offsets, or with its master's when it has none
+     * ([ringsBySeries]), and one that rang may have been the master's before the change, so for
+     * those both count. Every other row is deleted with its alarm and, if it fired, its
      * notification.
+     *
+     * What rang under a series before one of its occurrences was changed goes to that occurrence's
+     * own event ([handOverReminders]), or it would ring there again.
      *
      * A kept pending row takes its time recomputed from occurrence and offset (an all-day
      * reminder moves with a time-zone change). Kept pending and snoozed rows are re-read before
@@ -728,17 +882,30 @@ class ReminderScheduler @Inject constructor(
      * window scan re-arms pending ones.
      */
     suspend fun reconcileRemindersForEvent(event: Event) {
+        val seriesId = event.originalEventId
+        val seriesSlot = event.originalInstanceTime
+        if (seriesId != null && seriesSlot != null) {
+            handOverReminders(seriesId, event.id) { it == seriesSlot }
+            cancelReminderForOccurrence(seriesId, seriesSlot)
+        }
+
         val rows = scheduledRemindersDao.getAllForEvent(event.id)
         if (rows.isEmpty()) return
 
-        val liveStarts = if (event.isException) {
+        val live = if (event.isException) {
             listOfNotNull(occurrencesDao.getByExceptionEventId(event.id))
         } else {
-            occurrencesDao.getForEvent(event.id).filter { it.exceptionEventId == null }
-        }.filterNot { it.isCancelled }.map { it.startTs }.toSet()
+            occurrencesDao.getForEvent(event.id)
+        }.filterNot { it.isCancelled }
+        val liveStarts = live.filter { event.isException || it.exceptionEventId == null }.map { it.startTs }.toSet()
+        // The series' changed occurrences by start; their rows are their own events'
+        val changedIds = if (event.isException) emptyMap() else live.associate { it.startTs to it.exceptionEventId }
         val master = event.originalEventId?.let { eventReader.getEventById(it) }
-        val offsets = reminderOffsetsFor(event).toSet() +
-            master?.let { reminderOffsetsFor(it) }.orEmpty()
+        val ownOffsets = reminderOffsetsFor(event).toSet()
+        val offsets = ownOffsets + master?.let { reminderOffsetsFor(it) }.orEmpty()
+        // One still waiting needs an offset the occurrence rings by now; one that rang under the
+        // series keeps the series' offset
+        val waitingValues = (if (event.ringsBySeries) offsets else ownOffsets).mapNotNull { parseReminderOffset(it) }.toSet()
         // The event form and the pull spell some offsets differently (-PT24H and -P1D, PT0M
         // and PT0S), so a row matches by value; the event's own spelling wins over its master's.
         val offsetByValue = offsets.reversed().mapNotNull { offset ->
@@ -750,13 +917,23 @@ class ReminderScheduler @Inject constructor(
 
         var dropped = 0
         for (row in rows) {
+            val changedId = changedIds[row.occurrenceTime]
+            if (changedId != null && row.status != ReminderStatus.PENDING &&
+                scheduledRemindersDao.updateEventId(row.id, changedId) > 0
+            ) continue
+
             val spelling = if (row.reminderOffset in offsets) {
                 row.reminderOffset
             } else {
                 parseReminderOffset(row.reminderOffset)?.let { offsetByValue[it] }
             }
+            // One that rang at the start in place of the event's own ([PassedReminder]) stays on screen
+            val rangAtStart = row.status == ReminderStatus.FIRED &&
+                row.reminderOffset == PassedReminder.atStart(event.isAllDay)
+            val applies = spelling != null &&
+                (row.status != ReminderStatus.PENDING || parseReminderOffset(row.reminderOffset) in waitingValues)
             val keep = row.occurrenceTime in liveStarts &&
-                (row.status == ReminderStatus.SNOOZED || spelling != null)
+                (row.status == ReminderStatus.SNOOZED || applies || rangAtStart)
             // A respelled row that collides with a row already under the new spelling is a
             // second copy of the same reminder.
             val duplicate = keep && spelling != null && spelling != row.reminderOffset &&
@@ -805,6 +982,36 @@ class ReminderScheduler @Inject constructor(
     }
 
     /**
+     * Gives the reminders of [fromEventId]'s occurrences whose start [isTaken] to [toEventId], the
+     * event an edit put in their place (one changed occurrence, or the series from a split on), so
+     * one that rang or was dismissed doesn't ring again and a snooze stays. Pending ones are left
+     * for the caller to cancel: [scheduleRemindersForEvent] writes them anew from the new event's
+     * own reminders. Follow it with [reconcileRemindersForEvent], which drops those of an
+     * occurrence that moved.
+     */
+    suspend fun handOverReminders(fromEventId: Long, toEventId: Long, isTaken: (Long) -> Boolean) {
+        scheduledRemindersDao.getAllForEvent(fromEventId)
+            .filter { it.status != ReminderStatus.PENDING && isTaken(it.occurrenceTime) }
+            .forEach { scheduledRemindersDao.updateEventId(it.id, toEventId) }
+    }
+
+    /**
+     * Gives [newSeriesId] what rang or is snoozed in [seriesId] when "this and following" on another
+     * device split the series: the old one now ends before the new one, which has a UID of its own,
+     * begins. Does nothing when the two are unrelated. A snooze then rings under the new title.
+     */
+    suspend fun handOverSplitSeries(seriesId: Long, newSeriesId: Long) {
+        val newStarts = occurrencesDao.getForEvent(newSeriesId).filterNot { it.isCancelled }.map { it.startTs }.toSet()
+        val firstNew = newStarts.minOrNull() ?: return
+        // Dates changed before the split may stay behind in the old series
+        val goesOn = occurrencesDao.getForEvent(seriesId)
+            .any { it.exceptionEventId == null && !it.isCancelled && it.startTs >= firstNew }
+        if (goesOn) return
+        handOverReminders(seriesId, newSeriesId) { it in newStarts }
+        eventReader.getEventById(newSeriesId)?.let { reconcileRemindersForEvent(it) }
+    }
+
+    /**
      * Cancels [reminder]'s alarm if it may have one (pending or snoozed) and its notification if
      * it posted one that may still show (fired); its row is left alone.
      */
@@ -833,14 +1040,19 @@ class ReminderScheduler @Inject constructor(
     /**
      * Re-arms [calendarId]'s kept pending and snoozed reminders whose time is still ahead and in
      * the window. Called when the calendar is unmuted, before the window scan creates the rows it
-     * never had. A row whose time has passed is left alone, so nothing posts late: it may still
-     * have an alarm on its way, if a quick mute and unmute meant the calendar was never silenced,
-     * and its time passing while muted is the sweep's to dismiss ([sweepMutedCalendars]).
+     * never had. A row whose time passed while muted is dismissed, as the sweep does
+     * ([sweepMutedCalendars]), so nothing posts late ([MissedReminders]); one due within the last
+     * [ALARM_UNDER_WAY_MS] is left alone: it may still have an alarm on its way, if a quick mute and
+     * unmute meant the calendar was never silenced.
      */
     suspend fun restoreRemindersForCalendar(calendarId: Long) {
         rearmMutex.withLock {
             val now = System.currentTimeMillis()
             for (reminder in scheduledRemindersDao.getPendingForCalendar(calendarId)) {
+                if (reminder.triggerTime < now - ALARM_UNDER_WAY_MS) {
+                    scheduledRemindersDao.updateStatus(reminder.id, ReminderStatus.DISMISSED)
+                    continue
+                }
                 if (reminder.triggerTime <= now || reminder.triggerTime > windowEnd(now)) continue
                 if (!scheduleAlarm(reminder.id, reminder.triggerTime)) {
                     Log.w(TAG, "Could not re-arm kept reminder ${reminder.id} on unmute")
@@ -902,9 +1114,10 @@ class ReminderScheduler @Inject constructor(
         Log.d(TAG, "Snoozed reminder $reminderId for $snoozeDurationMinutes minutes")
     }
 
-    /** Marks [reminderId] FIRED. */
+    /** Marks [reminderId] FIRED and cancels its late alarm, if any ([scheduleAlarm]). */
     suspend fun markAsFired(reminderId: Long) {
         scheduledRemindersDao.updateStatus(reminderId, ReminderStatus.FIRED)
+        cancelAlarm(reminderId, late = true)
     }
 
     /** Marks [reminderId] DISMISSED and cancels its notification. */
@@ -931,8 +1144,8 @@ class ReminderScheduler @Inject constructor(
         Log.d(TAG, "Rescheduling ${pendingReminders.size} pending reminders (tz: ${localZone.id})")
 
         for (reminder in pendingReminders) {
-            val effectiveTriggerTime = if (reminder.isAllDay) {
-                // Recompute in the current zone
+            val effectiveTriggerTime = if (reminder.isAllDay && reminder.status != ReminderStatus.SNOOZED) {
+                // Recompute in the current zone; a snooze is an instant of its own
                 val offsetMs = parseReminderOffset(reminder.reminderOffset)
                 if (offsetMs != null) {
                     calculateAllDayTriggerTime(reminder.occurrenceTime, offsetMs, localZone)
@@ -940,7 +1153,7 @@ class ReminderScheduler @Inject constructor(
                     reminder.triggerTime
                 }
             } else {
-                reminder.triggerTime  // Timed events: same UTC instant
+                reminder.triggerTime  // Timed events and snoozes: same UTC instant
             }
 
             // Store the moved time
@@ -992,8 +1205,8 @@ class ReminderScheduler @Inject constructor(
 
     /**
      * Returns whether a reminder for [eventId] should still fire: false if the event no longer
-     * exists, is awaiting deletion, or is CANCELLED and was created or cancelled by an ICS
-     * import ([Event.importSource]); a cancelled event no import touched still fires.
+     * exists, is awaiting deletion, is cancelled, or was declined by the user, and for a changed
+     * occurrence that rings by its series' reminders ([ringsBySeries]) also if the series was.
      *
      * Reminder rows carry their own copy of the event's display data, so an armed alarm fires
      * even after its whole event is deleted (row gone) or soft-deleted (awaiting server
@@ -1010,15 +1223,14 @@ class ReminderScheduler @Inject constructor(
      */
     suspend fun shouldFireReminder(eventId: Long): Boolean {
         val event = eventReader.getEventById(eventId) ?: return false
-        if (event.isPendingDelete) return false
-        // An ICS import created or cancelled it: its CANCEL stops the reminders.
-        return !(event.status == "CANCELLED" && event.importSource != null)
+        if (event.isPendingDelete || isCalledOff(event)) return false
+        val series = event.originalEventId?.takeIf { event.ringsBySeries }?.let { eventReader.getEventById(it) }
+        return series == null || !isCalledOff(series)
     }
 
     /**
      * Returns whether a non-cancelled occurrence backs [reminder]: false if the occurrence was
-     * cancelled, its row is gone, the event is missing, or it is a CANCELLED changed occurrence
-     * that an ICS import created or cancelled, or whose series one created.
+     * cancelled, its row is gone, the event is missing, or it is a CANCELLED changed occurrence.
      *
      * The occurrence-level companion to [shouldFireReminder]. When an organizer cancels one
      * occurrence of a series through a background CalDAV pull, the master stays live, so
@@ -1039,11 +1251,7 @@ class ReminderScheduler @Inject constructor(
      */
     suspend fun hasLiveOccurrenceForReminder(reminder: ScheduledReminder): Boolean {
         val event = eventReader.getEventById(reminder.eventId) ?: return false
-        if (event.isException && event.status == "CANCELLED") {
-            // A changed occurrence an ICS import created or cancelled, or under an imported series.
-            val masterImported = event.originalEventId?.let { eventReader.getEventById(it) }?.importSource != null
-            if (event.importSource != null || masterImported) return false
-        }
+        if (event.isException && event.status == "CANCELLED") return false
         val occurrence = if (event.isException) {
             occurrencesDao.getByExceptionEventId(reminder.eventId)
         } else {
@@ -1089,12 +1297,14 @@ class ReminderScheduler @Inject constructor(
 
     /**
      * Creates the explicit broadcast PendingIntent for [reminderId]'s alarm. The request code
-     * is derived from the id, so arming a row again replaces its alarm.
+     * is derived from the id, so arming a row again replaces its alarm. The data keeps the [late]
+     * one apart: extras don't count when two intents are compared.
      */
-    private fun createAlarmPendingIntent(reminderId: Long): PendingIntent {
+    private fun createAlarmPendingIntent(reminderId: Long, late: Boolean): PendingIntent {
         val intent = Intent(context, ReminderAlarmReceiver::class.java).apply {
             action = ACTION_REMINDER_ALARM
             putExtra(EXTRA_REMINDER_ID, reminderId)
+            if (late) data = Uri.fromParts("late", reminderId.toString(), null)
         }
 
         return PendingIntent.getBroadcast(

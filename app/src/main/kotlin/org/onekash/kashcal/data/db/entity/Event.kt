@@ -198,8 +198,9 @@ data class Event(
      * count the reminders they store. An import onto an existing event, a changed occurrence
      * (which takes the series row's count) and the event form's saves don't recount it, and a
      * create leaves 0.
-     * ReminderScheduler re-reads the stored ICS when this exceeds 3, except for a file's copy
-     * ([holdsFileCopy]), and the event form reports the alarms beyond 5.
+     * ReminderScheduler re-reads the stored ICS when this exceeds 5, except for a file's copy
+     * ([holdsFileCopy]), and the event form reports the alarms beyond 5. [REMINDERS_REMOVED] on a
+     * changed occurrence whose reminders the user removed.
      */
     @ColumnInfo(name = "alarm_count", defaultValue = "0")
     val alarmCount: Int = 0,

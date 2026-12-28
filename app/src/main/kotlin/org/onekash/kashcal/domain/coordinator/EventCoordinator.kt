@@ -36,6 +36,7 @@ import org.onekash.kashcal.data.db.entity.Event
 import org.onekash.kashcal.data.db.entity.IcsSubscription
 import org.onekash.kashcal.data.db.entity.Occurrence
 import org.onekash.kashcal.data.db.entity.SyncStatus
+import org.onekash.kashcal.data.db.entity.alarmCountOfOwn
 import org.onekash.kashcal.data.ics.IcsSubscriptionRepository
 import org.onekash.kashcal.data.preferences.DefaultCalendar
 import org.onekash.kashcal.data.preferences.KashCalDataStore
@@ -497,9 +498,11 @@ class EventCoordinator @Inject constructor(
         )
         triggerImmediatePushIfNeeded(isLocal)
 
-        // The exception replaces this occurrence. Cancel its reminders before arming the
-        // exception's, or both fire. An occurrence changed before keeps its alarms under its
-        // own id at its earlier start, which the reconcile drops when it moved.
+        // The exception replaces this occurrence and takes over what rang or is snoozed, so it
+        // doesn't ring again. Cancel the rest before arming the exception's, or both fire. An
+        // occurrence changed before keeps its alarms under its own id at its earlier start, which
+        // the reconcile drops when it moved.
+        reminderScheduler.handOverReminders(masterEventId, result.id) { it == occurrenceTimeMs }
         reminderScheduler.cancelReminderForOccurrence(masterEventId, occurrenceTimeMs)
 
         rescheduleRemindersForEvent(result)
@@ -543,14 +546,18 @@ class EventCoordinator @Inject constructor(
         )
         triggerImmediatePushIfNeeded(isLocal)
 
-        // The master's reminders at or after splitTimeMs belong to the new series now.
-        // Cancel them only after splitSeries succeeds: it runs in one transaction, so a
-        // failure rolls back and the master's reminders must still fire. deleteThisAndFuture
-        // cancels before its write, which is safe because deletion is the user's intent.
-        reminderScheduler.cancelRemindersForOccurrencesAfter(masterEventId, splitTimeMs)
+        // The master's reminders at or after splitTimeMs belong to the new series now, which takes
+        // over what rang or is snoozed. Cancel the rest only after splitSeries succeeds: it runs in
+        // one transaction, so a failure rolls back and the master's reminders must still fire.
+        // deleteThisAndFuture cancels before its write, which is safe because deletion is the
+        // user's intent. An in-place edit returns the master, which keeps its own.
+        if (result.id != masterEventId) {
+            reminderScheduler.handOverReminders(masterEventId, result.id) { it >= splitTimeMs }
+            reminderScheduler.cancelRemindersForOccurrencesAfter(masterEventId, splitTimeMs)
+        }
 
-        scheduleRemindersForEvent(result)
-        // An in-place edit returns the master, whose changed occurrences may have moved.
+        rescheduleRemindersForEvent(result)
+        // An in-place edit may have moved the master's changed occurrences.
         if (result.id == masterEventId) rescheduleMovedExceptionReminders(result)
 
         triggerWidgetUpdate()
@@ -1541,7 +1548,7 @@ class EventCoordinator @Inject constructor(
         val isoStrings = reminders.map(ContactEventUtils::minutesToIsoDuration)
         eventWriter.saveAttendeeReminders(eventId, isoStrings)
 
-        val updated = event.copy(reminders = isoStrings, alarmCount = isoStrings.size)
+        val updated = event.copy(reminders = isoStrings, alarmCount = alarmCountOfOwn(event, isoStrings))
         rescheduleRemindersForEvent(updated)
         triggerWidgetUpdate()
         return Result.success(updated)

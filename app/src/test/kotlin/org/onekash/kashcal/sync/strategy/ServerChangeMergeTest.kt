@@ -315,6 +315,46 @@ class ServerChangeMergeTest {
     }
 
     @Test
+    fun `an alarm added on another device stays beside the reminder only this phone had`() {
+        // The phone's default isn't in the stored copy, so it counts as the user's change; the
+        // upload must not delete the day-before alarm set elsewhere meanwhile.
+        val base = baseline()
+        val dayBefore = "BEGIN:VALARM\r\nACTION:DISPLAY\r\nTRIGGER:-P1D\r\nEND:VALARM\r\n"
+        val server = base.replaceFirst("END:VEVENT", dayBefore + "END:VEVENT")
+        val local = pull(base)
+        val saved = local.series.copy(title = "Review renamed", reminders = listOf("-PT15M"), alarmCount = 0)
+
+        val merged = seriesOf(merge(base, local, server, series = saved)!!.body)
+
+        assertEquals("Review renamed", prop(merged, "SUMMARY"))
+        assertTrue("set elsewhere: $merged", "TRIGGER:-P1D" in merged)
+        assertTrue("the phone's: $merged", "TRIGGER:-PT15M" in merged)
+    }
+
+    @Test
+    fun `alarms a row can't hold don't come back when the user removed them all`() {
+        // Seven alarms, five of them stored; with one gone on the server, the sixth is stored.
+        fun alarms(from: Int) = (from..7).flatMap { listOf("BEGIN:VALARM", "ACTION:DISPLAY", "TRIGGER:-PT${it}0M", "END:VALARM") }
+        val base = baseline(extraSeries = alarms(from = 1))
+        val local = pull(base)
+
+        val merged = seriesOf(merge(base, local, baseline(extraSeries = alarms(from = 2)), series = local.series.copy(reminders = null))!!.body)
+
+        assertFalse("removed here: $merged", "BEGIN:VALARM" in merged)
+    }
+
+    @Test
+    fun `reminders the user removed stay removed when the server changed something else`() {
+        val base = baseline(extraSeries = listOf("BEGIN:VALARM", "ACTION:DISPLAY", "TRIGGER:-PT15M", "END:VALARM"))
+        val server = base.replace("SUMMARY:Review", "SUMMARY:Review (server)")
+        val local = pull(base)
+
+        val merged = seriesOf(merge(base, local, server, series = local.series.copy(reminders = null))!!.body)
+
+        assertFalse("removed here: $merged", "BEGIN:VALARM" in merged)
+    }
+
+    @Test
     fun `occurrences deleted on both sides stay deleted`() {
         val base = baseline()
         val server = baseline(exdate = "EXDATE:20261203T100000Z")

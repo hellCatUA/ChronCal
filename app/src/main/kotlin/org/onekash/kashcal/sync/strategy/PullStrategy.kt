@@ -803,7 +803,8 @@ class PullStrategy @Inject constructor(
 
         // Marks the changes as initial-sync, so CalDavSyncWorker adds no default reminders: on a
         // first sync they would land on every event, and a forced sync re-lists events the user
-        // already has.
+        // already has. A new event of a later sync got its default as it was stored
+        // (PhoneReminders).
         val skipDefaultReminders = (calendar.syncToken == null) || forceFullSync
         val processResult = processEvents(calendar, serverEvents, sessionBuilder, recentlyPushedEventIds, refetchEventIds, skipDefaultReminders)
 
@@ -1171,6 +1172,8 @@ class PullStrategy @Inject constructor(
                 masterDtStart = masterDtStartFor(parsed.uid, resolvedMaster),
             )?.timestamp
 
+        val phoneReminders = PhoneReminders(icsSource, dataStore, isFirstPull = !calendar.initialPullDone)
+
         for (meta in masterEvents) {
             // UID first: it is stable across server hostname changes (p180 vs p181). The
             // caldavUrl fallback is a global query, and a row moved to another calendar keeps
@@ -1270,6 +1273,7 @@ class PullStrategy @Inject constructor(
                         organizerScheduleStatus = receiptAfterPull(existingEvent, event.organizerScheduleStatus)
                     )
                 }
+                event = phoneReminders.forSeries(existingEvent, event)
 
                 // The hasPendingChanges() check above read an in-memory row. A user edit since
                 // then sets PENDING_UPDATE, and without this re-read the upsert would silently
@@ -1601,6 +1605,7 @@ class PullStrategy @Inject constructor(
                         organizerScheduleStatus = receiptAfterPull(existingException, event.organizerScheduleStatus)
                     )
                 }
+                event = phoneReminders.forOccurrence(existingException, masterEvent, event)
 
                 // Re-read the sync status, as in the master pass.
                 if (existingException != null) {

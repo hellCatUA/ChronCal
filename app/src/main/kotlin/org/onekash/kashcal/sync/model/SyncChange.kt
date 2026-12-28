@@ -15,8 +15,8 @@ data class SyncChange(
     val isRecurring: Boolean,
     /**
      * Set on the event changes (not the deletions) of a full-listing pull of a calendar with no
-     * stored sync-token, or of a forced full sync; new events from such a pull get no default
-     * reminder.
+     * stored sync-token, or of a forced full sync; CalDavSyncWorker adds no default reminder to
+     * new events from such a pull (PhoneReminders does, except on the calendar's first pull).
      */
     val isFromInitialSync: Boolean = false,
     val calendarId: Long,

@@ -47,6 +47,9 @@ class ReminderNotificationManager @Inject constructor(
 
         const val DEFAULT_SNOOZE_MINUTES = 15
 
+        // How long after the start a reminder may still say "Starting now"
+        private const val STARTING_NOW_MS = 5 * 60_000L
+
         // One range of 700M request codes per action; the ids wrap within it, so the highest
         // code stays below Int.MAX_VALUE.
         private const val REQUEST_CODE_OPEN = 0
@@ -153,8 +156,8 @@ class ReminderNotificationManager @Inject constructor(
      *
      * A timed event shows its start time ("10:30 AM"), with a date qualifier when it isn't today
      * ("Tomorrow, 10:30 AM", "Wed Jan 15, 10:30 AM"), or "Starting now" when the reminder is due
-     * at or after the start. The header's countdown adds how long until then. An all-day event
-     * shows [formatAllDayRelative].
+     * at or after the start and the start isn't over [STARTING_NOW_MS] ago. The header's countdown
+     * adds how long until then. An all-day event shows [formatAllDayRelative].
      */
     private suspend fun formatNotificationContent(reminder: ScheduledReminder): String {
         val diffMs = reminder.occurrenceTime - reminder.triggerTime
@@ -163,7 +166,8 @@ class ReminderNotificationManager @Inject constructor(
             reminder.isAllDay -> {
                 formatAllDayRelative(reminder.occurrenceTime, reminder.triggerTime)
             }
-            diffMs <= 0 -> context.getString(R.string.notification_starting_now)
+            diffMs <= 0 && System.currentTimeMillis() <= reminder.occurrenceTime + STARTING_NOW_MS ->
+                context.getString(R.string.notification_starting_now)
             else -> {
                 // The 12/24-hour preference; its "system" value follows the device setting.
                 val timeFormatPref = dataStore.getTimeFormat()

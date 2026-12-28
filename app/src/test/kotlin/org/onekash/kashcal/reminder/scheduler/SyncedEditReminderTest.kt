@@ -433,16 +433,109 @@ class SyncedEditReminderTest {
     @Test
     fun `a master's row for an occurrence now changed by an exception is dropped`() = runTest {
         // The changed occurrence's reminders live under the exception's id.
-        val start = now + 10 * MINUTE
-        val master = fixture.insertEvent("Series", start, listOf("-PT15M"))
-        val rowId = fixture.insertReminderRow(master, start, "-PT15M", start - 15 * MINUTE, ReminderStatus.FIRED)
-        val exception = master.copy(id = 0, originalEventId = master.id, originalInstanceTime = start)
-            .let { it.copy(id = fixture.database.eventsDao().insert(it)) }
-        linkException(master, exception, start)
+        val start = now + 2 * HOUR
+        val (master, exception) = seriesWithException(start, listOf("-PT15M"), emptyList())
+        val rowId = fixture.insertReminderRow(master, start, "-PT15M", start - 15 * MINUTE)
 
         syncModified(master.copy(title = "Series renamed"))
 
         assertNull(fixture.reminderRow(rowId))
+        // With no reminders of its own the exception rings by the master's, under its own id.
+        assertEquals(listOf(exception.id), fixture.reminderAlarms().map { fixture.reminderRow(it.first)?.eventId })
+    }
+
+    @Test
+    fun `a series split elsewhere passes on what rang and what is snoozed`() = runTest {
+        // "This and all future" on another device: the old series now ends before today, and the
+        // new one, with a UID of its own, begins today.
+        val start = now + 10 * MINUTE
+        for (status in listOf(ReminderStatus.DISMISSED, ReminderStatus.SNOOZED)) {
+            val old = fixture.insertEvent("Series $status", start - 7 * DAY, listOf("-PT15M"))
+            val rowId = fixture.insertReminderRow(old, start, "-PT15M", start - 15 * MINUTE, status)
+            val waiting = fixture.insertReminderRow(old, start + 7 * DAY, "-PT15M", start + 7 * DAY - 15 * MINUTE)
+            // A date changed before the split, which the other device moved to the new series.
+            val leftBehind = old.copy(id = 0, originalEventId = old.id, originalInstanceTime = start + 14 * DAY)
+                .let { it.copy(id = fixture.database.eventsDao().insert(it)) }
+            fixture.insertOccurrence(old, start + 14 * DAY, exceptionEventId = leftBehind.id)
+            val split = fixture.insertEvent("Split $status", start, listOf("-PT15M"))
+
+            fixture.scheduler.handOverSplitSeries(old.id, split.id)
+
+            assertEquals(status.name, split.id, fixture.reminderRow(rowId)?.eventId)
+            assertEquals("Split $status", fixture.reminderRow(rowId)?.eventTitle)
+            assertEquals("written anew by the new series", old.id, fixture.reminderRow(waiting)?.eventId)
+        }
+    }
+
+    @Test
+    fun `a series that goes on passes nothing to another one`() = runTest {
+        // Moved to a later hour today, while another series was added in its old place.
+        val start = now + 10 * MINUTE
+        val moved = fixture.insertEvent("Moved", start + 2 * HOUR, listOf("-PT15M"))
+        val rowId = fixture.insertReminderRow(moved, start, "-PT15M", start - 15 * MINUTE, ReminderStatus.FIRED)
+        val other = fixture.insertEvent("Other", start, listOf("-PT15M"))
+
+        fixture.scheduler.handOverSplitSeries(moved.id, other.id)
+
+        assertEquals(moved.id, fixture.reminderRow(rowId)?.eventId)
+    }
+
+    @Test
+    fun `an occurrence renamed elsewhere before its reminder rings once, with the new title`() = runTest {
+        // Only the exception is new to the phone; its series still holds the alarm of the old title.
+        val start = now + 2 * HOUR
+        val master = fixture.insertEvent("Series", start, listOf("-PT15M"))
+        syncModified(master)
+        val exception = master.copy(id = 0, title = "Renamed", originalEventId = master.id, originalInstanceTime = start)
+            .let { it.copy(id = fixture.database.eventsDao().insert(it)) }
+        linkException(master, exception, start)
+
+        fixture.scheduler.reconcileRemindersForEvent(exception)
+        fixture.scheduler.scheduleRemindersForEvent(
+            exception, listOf(fixture.eventReader.getOccurrenceByExceptionEventId(exception.id)!!), calendarColor = -1
+        )
+
+        assertEquals(listOf("Renamed"), fixture.reminderAlarms().map { fixture.reminderRow(it.first)?.eventTitle })
+        assertEquals(1, fixture.reminderRowCount())
+    }
+
+    @Test
+    fun `a series doesn't ring an exception that has a reminder of its own`() = runTest {
+        val start = now + 2 * HOUR
+        val (master, _) = seriesWithException(start, listOf("-PT15M"), listOf("-PT1H"))
+
+        syncModified(master.copy(title = "Series renamed"))
+
+        assertEquals(emptyMap<Long, Long>(), fixture.armedReminders())
+    }
+
+    @Test
+    fun `an exception that rings by its series keeps its alarm when it is renamed`() = runTest {
+        // It has no reminders, so nothing but the next scan would set the alarm again.
+        val start = now + 2 * HOUR
+        val (_, exception) = seriesWithException(start, listOf("-PT15M"), emptyList())
+        val rowId = fixture.insertReminderRow(exception, start, "-PT15M", start - 15 * MINUTE)
+
+        syncModified(exception.copy(title = "Renamed"))
+
+        assertEquals(mapOf(rowId to start - 15 * MINUTE), fixture.armedReminders())
+        assertEquals("Renamed", fixture.reminderRow(rowId)?.eventTitle)
+    }
+
+    @Test
+    fun `a master's row that rang goes to the exception that changes its occurrence`() = runTest {
+        // Dropped, it would leave the changed occurrence looking as if it had never rung.
+        val start = now + 10 * MINUTE
+        val (master, exception) = seriesWithException(start, listOf("-PT15M"), listOf("-PT15M"))
+        for (status in listOf(ReminderStatus.FIRED, ReminderStatus.DISMISSED, ReminderStatus.SNOOZED)) {
+            val rowId = fixture.insertReminderRow(master, start, "-PT15M", start - 15 * MINUTE, status)
+
+            syncModified(master.copy(title = "Series renamed"))
+
+            assertEquals(status.name, exception.id, fixture.reminderRow(rowId)?.eventId)
+            assertEquals(status, fixture.reminderRow(rowId)?.status)
+            fixture.database.scheduledRemindersDao().deleteById(rowId)
+        }
     }
 
     @Test

@@ -97,6 +97,7 @@ class ReminderSchedulerAlarmCapTest {
         coEvery { scheduledRemindersDao.insertIfAbsent(any()) } returns insertedReminderId
         coEvery { scheduledRemindersDao.deleteById(any()) } just runs
         coEvery { scheduledRemindersDao.getMutedCalendarIdsWithPendingReminders() } returns emptyList()
+        coEvery { scheduledRemindersDao.getPendingInRange(any(), any()) } returns emptyList()
 
         val calendarsDao = mockk<CalendarsDao>()
         coEvery { calendarsDao.getById(event.calendarId) } returns Calendar(

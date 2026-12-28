@@ -307,6 +307,7 @@ class CalDavSyncWorker @AssistedInject constructor(
                 scheduleRemindersForSyncedEvents(changes)
                 recordRecentChanges(changes, trigger, syncStartedAt)
             }
+            armMissedReminders()
 
             // Delete sync logs past the 7-day retention; a cleanup failure doesn't fail the sync.
             try {
@@ -835,8 +836,10 @@ class CalDavSyncWorker @AssistedInject constructor(
     /**
      * Schedules reminders for events the sync added or modified.
      *
-     * - NEW: schedules every occurrence in the schedule window. A new event with no reminders and
-     *   no alarms gets the user's default reminder unless it is off, except on initial sync.
+     * - NEW: schedules every occurrence in the schedule window. The pull stores a new event with the
+     *   user's default reminder (PhoneReminders); one that still has none gets it here, except on
+     *   initial sync and a changed occurrence, which the pull left to its series' reminders. A
+     *   changed occurrence first takes over the reminders its series holds for it.
      * - MODIFIED: keeps the reminders the edit left valid, drops the rest
      *   ([ReminderScheduler.reconcileRemindersForEvent]), then schedules the missing ones.
      *   AlarmManager triggers are absolute times, so a changed time must not keep its old alarm.
@@ -852,6 +855,8 @@ class CalDavSyncWorker @AssistedInject constructor(
         // Read the default reminder settings once, before the loop.
         val defaultTimedMinutes = dataStore.defaultReminderMinutes.first()
         val defaultAllDayMinutes = dataStore.defaultAllDayReminder.first()
+
+        handOverSplitSeries(changes)
 
         for (change in changes) {
             if (change.type == ChangeType.DELETED || change.eventId == null) {
@@ -869,11 +874,11 @@ class CalDavSyncWorker @AssistedInject constructor(
 
                 // Reconcile before the empty-reminders check, so an edit that removed every
                 // reminder still drops its rows and alarms; a snooze stays.
-                if (change.type == ChangeType.MODIFIED) {
+                if (change.type == ChangeType.MODIFIED || event.originalEventId != null) {
                     reminderScheduler.reconcileRemindersForEvent(event)
                 }
 
-                if (change.type == ChangeType.NEW && !change.isFromInitialSync) {
+                if (change.type == ChangeType.NEW && !change.isFromInitialSync && event.originalEventId == null) {
                     val defaultMinutes = if (event.isAllDay) defaultAllDayMinutes else defaultTimedMinutes
                     val shouldApplyDefaults = event.reminders.isNullOrEmpty() &&
                         event.alarmCount == 0 &&
@@ -924,6 +929,11 @@ class CalDavSyncWorker @AssistedInject constructor(
                     continue
                 }
 
+                // New or moved, so its time is news to the user. Not what a first sync finds, which
+                // could be many at once.
+                if (!change.isFirstPull && (change.type == ChangeType.NEW || change.previousStartTs != null)) {
+                    reminderScheduler.ringPassedReminders(event, occurrences, calendar.color)
+                }
                 reminderScheduler.scheduleRemindersForEvent(
                     event = event,
                     occurrences = occurrences,
@@ -940,6 +950,42 @@ class CalDavSyncWorker @AssistedInject constructor(
             Log.i(TAG, "Reminder scheduling complete: $scheduled scheduled, $skipped skipped, $defaultsApplied defaults applied")
         } else {
             Log.i(TAG, "Reminder scheduling complete: $scheduled scheduled, $skipped skipped")
+        }
+    }
+
+    /**
+     * Pairs each new series with the changed ones of its calendar, before their reminders are
+     * reconciled: another device may have split it off ([ReminderScheduler.handOverSplitSeries]).
+     * Best effort: a failure costs one repeated ring.
+     */
+    private suspend fun handOverSplitSeries(changes: List<SyncChange>) {
+        val changed = changes.filter { it.type == ChangeType.MODIFIED && it.isRecurring }
+        for (new in changes.filter { it.type == ChangeType.NEW && it.isRecurring && !it.isFirstPull }) {
+            for (old in changed.filter { it.calendarId == new.calendarId }) {
+                try {
+                    reminderScheduler.handOverSplitSeries(old.eventId ?: continue, new.eventId ?: continue)
+                } catch (e: kotlinx.coroutines.CancellationException) {
+                    throw e
+                } catch (e: Exception) {
+                    Log.w(TAG, "Could not hand over the reminders of a split series", e)
+                }
+            }
+        }
+    }
+
+    /**
+     * Arms the reminders an earlier run stored and never got to: one stopped after its events were
+     * saved (the network went, a newer request replaced it) or ended by another account's error
+     * loses its changes, and the next run sees nothing new. The daily refresh would arm them up to
+     * a day later. A failure is logged; it never fails the sync.
+     */
+    private suspend fun armMissedReminders() {
+        try {
+            reminderScheduler.scheduleUpcomingReminders()
+        } catch (e: kotlinx.coroutines.CancellationException) {
+            throw e
+        } catch (e: Exception) {
+            Log.w(TAG, "Could not arm missed reminders, ReminderRefreshWorker will", e)
         }
     }
 

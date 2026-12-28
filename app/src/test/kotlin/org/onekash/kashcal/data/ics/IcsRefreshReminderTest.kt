@@ -186,7 +186,7 @@ class IcsRefreshReminderTest {
 
         refreshUnchanged(sub)
 
-        assertEquals(mapOf(rowId to trigger), fixture.armedReminders())
+        assertEquals(trigger, fixture.armedReminders()[rowId])
     }
 
     @Test
@@ -194,8 +194,9 @@ class IcsRefreshReminderTest {
         val trigger = DateTimeUtils.allDayReminderTriggerTime(todayUtc, 9 * HOUR)
         assumeTrue("9 AM still ahead at UTC-12", trigger > now + MINUTE)
 
-        subscribe()
+        val meeting = subscribe().second.getValue("Meeting")
 
-        assertEquals(listOf(trigger), fixture.armedReminders().values.toList())
+        // The meeting's 15 minutes have passed, so it rings at its start (PassedReminder).
+        assertEquals(setOf(trigger, meeting.startTs), fixture.armedReminders().values.toSet())
     }
 }

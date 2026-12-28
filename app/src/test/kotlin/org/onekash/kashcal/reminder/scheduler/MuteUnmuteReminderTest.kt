@@ -125,7 +125,20 @@ class MuteUnmuteReminderTest {
         fixture.coordinator().setCalendarMuted(fixture.calendarId, false)
 
         assertFalse(rowId in fixture.armedReminders())
-        // Restore leaves it alone (an alarm may be on its way if the calendar was never silenced).
+        // Left pending, the next start of the app would ring it as missed.
+        assertEquals(ReminderStatus.DISMISSED, fixture.reminderRow(rowId)?.status)
+    }
+
+    @Test
+    fun `a reminder due this very minute is left alone on unmute`() = runTest {
+        // Its alarm may be on its way if the calendar was never silenced.
+        val start = now + 15 * MINUTE - 5_000
+        val event = fixture.insertEvent("Due now", start, listOf("-PT15M"))
+        val rowId = fixture.insertReminderRow(event, start, "-PT15M", start - 15 * MINUTE)
+
+        muteAndUnmute()
+
+        assertFalse(rowId in fixture.armedReminders())
         assertEquals(ReminderStatus.PENDING, fixture.reminderRow(rowId)?.status)
     }
 

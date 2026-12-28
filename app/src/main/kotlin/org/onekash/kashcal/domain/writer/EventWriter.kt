@@ -10,6 +10,8 @@ import org.onekash.kashcal.data.db.entity.Attendee
 import org.onekash.kashcal.data.db.entity.Event
 import org.onekash.kashcal.data.db.entity.PendingOperation
 import org.onekash.kashcal.data.db.entity.SyncStatus
+import org.onekash.kashcal.data.db.entity.alarmCountAfterEdit
+import org.onekash.kashcal.data.db.entity.alarmCountOfOwn
 import org.onekash.kashcal.domain.generator.OccurrenceGenerator
 import org.onekash.kashcal.domain.identity.matchesAttendee
 import org.onekash.kashcal.domain.initializer.LocalCalendarInitializer
@@ -713,7 +715,7 @@ class EventWriter @Inject constructor(
         eventsDao.updateRemindersAndAlarmCount(
             id = eventId,
             remindersJson = remindersJson,
-            alarmCount = reminders.size,
+            alarmCount = alarmCountOfOwn(eventsDao.getById(eventId), reminders),
             now = now
         )
     }
@@ -804,6 +806,7 @@ class EventWriter @Inject constructor(
                     id = existingException.id,
                     uid = existingException.uid, // Should equal the master's UID
                     importId = ownCopy?.importId ?: modifiedEvent.importId,
+                    alarmCount = alarmCountAfterEdit(existingException, modifiedEvent),
                     calendarId = masterEvent.calendarId,
                     originalEventId = masterEventId,
                     originalInstanceTime = occurrenceTimeMs,
@@ -832,6 +835,7 @@ class EventWriter @Inject constructor(
                 val exceptionEvent = modifiedEvent.copy(
                     id = 0,
                     uid = masterEvent.uid, // RFC 5545: same UID as the master
+                    alarmCount = alarmCountAfterEdit(pristineOccurrence, modifiedEvent),
                     calendarId = masterEvent.calendarId,
                     originalEventId = masterEventId,
                     originalInstanceTime = occurrenceTimeMs,

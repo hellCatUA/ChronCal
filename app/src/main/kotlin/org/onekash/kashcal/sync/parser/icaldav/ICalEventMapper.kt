@@ -110,7 +110,7 @@ object ICalEventMapper {
             .takeIf { it.isNotEmpty() }
 
         // Counts every alarm, not only the 5 stored: ReminderScheduler re-reads the stored ICS when
-        // this exceeds 3, and the event form reports the alarms beyond 5.
+        // this exceeds 5, and the event form reports the alarms beyond 5.
         val alarmCount = alarmDurations.size
 
         // Flatten EXDATE/RDATE to comma-separated epoch ms, first normalizing a value-type

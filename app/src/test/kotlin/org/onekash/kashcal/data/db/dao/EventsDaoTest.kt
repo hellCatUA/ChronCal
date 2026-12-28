@@ -19,6 +19,7 @@ import org.onekash.kashcal.data.db.entity.Account
 import org.onekash.kashcal.data.db.entity.Calendar
 import org.onekash.kashcal.data.db.entity.Event
 import org.onekash.kashcal.data.db.entity.Occurrence
+import org.onekash.kashcal.data.db.entity.REMINDERS_REMOVED
 import org.onekash.kashcal.data.db.entity.SyncStatus
 import org.onekash.kashcal.domain.model.AccountProvider
 import org.onekash.kashcal.domain.search.SearchQuery
@@ -1099,10 +1100,26 @@ class EventsDaoTest {
         }
 
     @Test
-    fun `getEventsWithRemindersInRange keeps a cancelled series no import touched`() = runTest {
-        val (masterId, exceptionId) = seedSeriesWithException(masterStatus = "CANCELLED", exceptionStatus = "CANCELLED")
+    fun `getEventsWithRemindersInRange leaves out a series cancelled on the server`() = runTest {
+        seedSeriesWithException(masterStatus = "CANCELLED", exceptionStatus = "CANCELLED")
 
-        assertEquals(listOf(masterId, exceptionId), remindersFor15th16th().map { it.targetEventId })
+        assertEquals(emptyList<Long>(), remindersFor15th16th().map { it.targetEventId })
+    }
+
+    @Test
+    fun `getEventsWithRemindersInRange leaves out a cancelled exception and keeps the rest of its series`() = runTest {
+        val (masterId, _) = seedSeriesWithException(exceptionStatus = "CANCELLED", exceptionReminders = listOf("-PT5M"))
+
+        assertEquals(listOf(masterId), remindersFor15th16th().map { it.targetEventId })
+    }
+
+    @Test
+    fun `getEventsWithRemindersInRange keeps a confirmed exception of a cancelled series by its own reminders only`() = runTest {
+        val (_, exceptionId) = seedSeriesWithException(masterStatus = "CANCELLED", exceptionReminders = listOf("-PT5M"))
+        assertEquals(listOf(exceptionId), remindersFor15th16th().map { it.targetEventId })
+
+        eventsDao.updateReminders(exceptionId, null, 1L)
+        assertEquals(emptyList<Long>(), remindersFor15th16th().map { it.targetEventId })
     }
 
     @Test
@@ -1294,6 +1311,13 @@ class EventsDaoTest {
 
         assertEquals(1, results.size)
         assertEquals(listOf("-PT15M"), results[0].event.reminders)
+
+        // Unless the user removed its reminders.
+        eventsDao.update(eventsDao.getById(exceptionId)!!.copy(alarmCount = REMINDERS_REMOVED))
+        assertEquals(
+            emptyList<Any>(),
+            eventsDao.getEventsWithRemindersInRange(parseDate("2025-01-16 00:00"), parseDate("2025-01-16 23:59"))
+        )
     }
 
     @Test

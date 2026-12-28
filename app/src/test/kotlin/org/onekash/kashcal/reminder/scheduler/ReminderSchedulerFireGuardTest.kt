@@ -15,10 +15,13 @@ import org.onekash.kashcal.data.db.dao.AttendeesDao
 import org.onekash.kashcal.data.db.dao.CalendarsDao
 import org.onekash.kashcal.data.db.dao.OccurrencesDao
 import org.onekash.kashcal.data.db.dao.ScheduledRemindersDao
+import org.onekash.kashcal.data.db.entity.Account
+import org.onekash.kashcal.data.db.entity.Attendee
 import org.onekash.kashcal.data.db.entity.Event
 import org.onekash.kashcal.data.db.entity.Occurrence
 import org.onekash.kashcal.data.db.entity.ScheduledReminder
 import org.onekash.kashcal.data.db.entity.SyncStatus
+import org.onekash.kashcal.domain.model.AccountProvider
 import org.onekash.kashcal.domain.reader.EventReader
 import org.onekash.kashcal.reminder.notification.ReminderNotificationChannels
 import org.robolectric.RobolectricTestRunner
@@ -139,11 +142,37 @@ class ReminderSchedulerFireGuardTest {
     }
 
     @Test
-    fun `shouldFireReminder keeps firing for a cancelled event no import touched`() = runTest {
+    fun `shouldFireReminder returns false for an event cancelled on the server`() = runTest {
         eventReader = mockk()
         coEvery { eventReader.getEventById(100L) } returns event(100L, status = "CANCELLED")
 
+        assertFalse(newScheduler().shouldFireReminder(100L))
+    }
+
+    @Test
+    fun `shouldFireReminder returns false for an event the user declined, true for one a guest declined`() = runTest {
+        coEvery { eventReader.getEventById(100L) } returns event(100L)
+        coEvery { calendarsDao.getAllOnce() } returns listOf(calendar(muted = false))
+        coEvery { accountsDao.getAllOnce() } returns
+            listOf(Account(id = 1L, provider = AccountProvider.CALDAV, email = "self@example.test"))
+        fun declined(address: String) = listOf(Attendee(eventId = 100L, address = address, partstat = "DECLINED"))
+
+        coEvery { attendeesDao.getDeclinedAttendeesForEvents(listOf(100L)) } returns declined("mailto:self@example.test")
+        assertFalse(newScheduler().shouldFireReminder(100L))
+
+        coEvery { attendeesDao.getDeclinedAttendeesForEvents(listOf(100L)) } returns declined("mailto:guest@example.test")
         assertTrue(newScheduler().shouldFireReminder(100L))
+    }
+
+    @Test
+    fun `shouldFireReminder is false for a changed occurrence that rings by a cancelled series`() = runTest {
+        eventReader = mockk()
+        coEvery { eventReader.getEventById(1L) } returns event(1L, status = "CANCELLED")
+        coEvery { eventReader.getEventById(2L) } returns event(2L, originalEventId = 1L)
+        coEvery { eventReader.getEventById(3L) } returns event(3L, originalEventId = 1L).copy(reminders = listOf("-PT15M"))
+
+        assertFalse("rings by its series", newScheduler().shouldFireReminder(2L))
+        assertTrue("has a reminder of its own", newScheduler().shouldFireReminder(3L))
     }
 
     @Test
@@ -177,7 +206,7 @@ class ReminderSchedulerFireGuardTest {
     }
 
     @Test
-    fun `hasLiveOccurrenceForReminder reads the occurrence for a cancelled exception no import touched`() = runTest {
+    fun `hasLiveOccurrenceForReminder is false for an exception cancelled on the server`() = runTest {
         eventReader = mockk()
         occurrencesDao = mockk()
         coEvery { eventReader.getEventById(1L) } returns event(1L)
@@ -187,7 +216,7 @@ class ReminderSchedulerFireGuardTest {
             startDay = 0, endDay = 0, exceptionEventId = 2L,
         )
 
-        assertTrue(newScheduler().hasLiveOccurrenceForReminder(reminderFor(2L)))
+        assertFalse(newScheduler().hasLiveOccurrenceForReminder(reminderFor(2L)))
     }
 
     // ==================== isCalendarMutedForReminder ====================

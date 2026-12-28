@@ -26,6 +26,7 @@ import org.onekash.kashcal.domain.initializer.UtcSeriesZoneRepair
 import org.onekash.kashcal.network.NetworkMonitor
 import org.onekash.kashcal.reminder.notification.InviteNotificationChannels
 import org.onekash.kashcal.reminder.notification.ReminderNotificationChannels
+import org.onekash.kashcal.reminder.scheduler.ReminderAlarmReconciler
 import org.onekash.kashcal.reminder.worker.ReminderRefreshWorker
 import org.onekash.kashcal.sync.adapter.SystemAccountRegistrar
 import org.onekash.kashcal.sync.notification.ChangeNotificationChannels
@@ -134,6 +135,9 @@ class KashCalApplication : Application(), Configuration.Provider {
 
     @Inject
     lateinit var occurrenceHorizonInitializer: OccurrenceHorizonInitializer
+
+    @Inject
+    lateinit var reminderAlarmReconciler: ReminderAlarmReconciler
 
     @Inject
     lateinit var calendarBackupReconciler: CalendarBackupReconciler
@@ -245,6 +249,13 @@ class KashCalApplication : Application(), Configuration.Provider {
             // catches and logs.
             applicationScope.launch {
                 occurrenceHorizonInitializer.run()
+            }
+
+            // Set the reminder alarms again: a force stop clears them, and before Android 15
+            // nothing else tells the app (ReminderAlarmReconciler). No try/catch: the
+            // reconciler catches and logs.
+            applicationScope.launch {
+                reminderAlarmReconciler.reconcile()
             }
 
             // Re-arm automatic calendar backup from its settings: a periodic job lost to a

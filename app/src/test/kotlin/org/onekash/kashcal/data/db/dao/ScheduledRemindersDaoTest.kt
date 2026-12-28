@@ -405,6 +405,24 @@ class ScheduledRemindersDaoTest {
         assertTrue(count >= 1)
     }
 
+    @Test
+    fun `deleteOldReminders keeps a fired reminder while its occurrence is ahead`() = runTest {
+        // "Two weeks before" rang eight days ago; the row tells that it did.
+        val now = System.currentTimeMillis()
+        val week = 7 * 86400000L
+        val ahead = remindersDao.insert(createReminder(
+            triggerTime = now - week - 86400000, occurrenceTime = now + 6 * 86400000L, status = ReminderStatus.FIRED
+        ))
+        val over = remindersDao.insert(createReminder(
+            triggerTime = now - week - 86400000, occurrenceTime = now - week - 80000000, status = ReminderStatus.FIRED
+        ))
+
+        remindersDao.deleteOldReminders(now - week)
+
+        assertNotNull(remindersDao.getById(ahead))
+        assertNull(remindersDao.getById(over))
+    }
+
     // ==================== Count Tests ====================
 
     @Test

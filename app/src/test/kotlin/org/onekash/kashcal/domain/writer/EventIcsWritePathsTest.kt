@@ -82,7 +82,7 @@ class EventIcsWritePathsTest {
 
     @Test
     fun `an event whose stored pieces can't be read still gets its reminders and the scan goes on`() = runBlocking {
-        val broken = writer.createEvent(event(reminders = listOf("-PT15M"), alarmCount = 5), isLocal = true)
+        val broken = writer.createEvent(event(reminders = listOf("-PT15M"), alarmCount = 6), isLocal = true)
         db.eventIcsDao().insertAll(listOf(EventIcsPart(broken.id, 0, "BEGIN"), EventIcsPart(broken.id, 2, "END")))
         val fine = writer.createEvent(event(reminders = listOf("-PT30M")), isLocal = true)
         val reader = EventReader(db, store)
