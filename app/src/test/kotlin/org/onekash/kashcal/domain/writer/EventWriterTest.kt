@@ -215,7 +215,7 @@ class EventWriterTest {
         val created = eventWriter.createEvent(event)
 
         assertTrue(created.uid.isNotBlank())
-        assertTrue(created.uid.endsWith("@com.hellcatua.chroncal"))
+        assertTrue(created.uid.endsWith("@chroncal"))
     }
 
     @Test

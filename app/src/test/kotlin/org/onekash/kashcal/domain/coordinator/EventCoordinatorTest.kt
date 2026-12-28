@@ -1410,7 +1410,7 @@ class EventCoordinatorTest {
         coVerify(exactly = 0) { eventWriter.createImportedSeries(any(), any(), any(), any(), any()) }
         coVerify(exactly = 2) { eventWriter.createEvent(any(), any(), any()) }
         assertEquals("two distinct fresh UIDs", 2, uidsSeen.toSet().size)
-        uidsSeen.forEach { assertTrue("$it is a ChronCal UID", it.endsWith("@com.hellcatua.chroncal")) }
+        uidsSeen.forEach { assertTrue("$it is a ChronCal UID", it.endsWith("@chroncal")) }
         assertFalse("source UID never reused", uidsSeen.contains(uid))
     }
 

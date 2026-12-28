@@ -343,11 +343,11 @@ class EventWriterTransactionTest {
             isLocal = false
         )
 
-        // The writer generates `<uuid>@com.hellcatua.chroncal`; this checks the two-part shape.
+        // The writer generates `<uuid>@chroncal`; this checks the two-part shape.
         assertTrue("UID should contain @", event.uid.contains("@"))
         val parts = event.uid.split("@")
         assertEquals("UID should have two parts", 2, parts.size)
-        assertEquals("com.hellcatua.chroncal", parts[1])
+        assertEquals("chroncal", parts[1])
     }
 
     // ==================== Helper Methods ====================

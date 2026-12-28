@@ -3790,7 +3790,7 @@ class HomeViewModel(
                 } else {
                     val now = System.currentTimeMillis()
                     val newEvent = org.onekash.kashcal.data.db.entity.Event(
-                        // Blank: EventWriter mints the @com.hellcatua.chroncal UID, so the form
+                        // Blank: EventWriter mints the @chroncal UID, so the form
                         // isn't a second minting authority.
                         uid = "",
                         calendarId = calendarId,

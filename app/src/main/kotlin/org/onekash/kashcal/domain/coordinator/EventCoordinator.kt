@@ -1258,7 +1258,7 @@ class EventCoordinator @Inject constructor(
             }
 
         if (linked) {
-            val uid = if (action.freshUid) "${UUID.randomUUID()}@com.hellcatua.chroncal" else group.uid
+            val uid = if (action.freshUid) "${UUID.randomUUID()}@chroncal" else group.uid
             // The group's copy names the file's UID; a fresh UID is written into it too, so the
             // copy's changed occurrences still match the series.
             val copy = master.ics?.let { if (action.freshUid) ImportedCopy.withUid(it, group.uid, uid) else it }
@@ -1299,7 +1299,7 @@ class EventCoordinator @Inject constructor(
         var result = IcsImportResult()
         for (component in group.components.filterNot { it.isCancelled }) {
             val reminders = remindersFor(component)
-            val event = component.event.asImported(calendarId, "${UUID.randomUUID()}@com.hellcatua.chroncal", reminders)
+            val event = component.event.asImported(calendarId, "${UUID.randomUUID()}@chroncal", reminders)
                 .copy(importSource = Event.IMPORT_SOURCE_ICS_FILE, alarmCount = reminders?.size ?: 0)
             val created = eventWriter.createEvent(event, context.isLocal, attendeeRows(context, component))
             effects.armed += created

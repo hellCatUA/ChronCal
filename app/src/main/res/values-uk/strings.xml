@@ -883,7 +883,7 @@
     <string name="drawer_calendars">Календарі</string>
     <string name="drawer_contacts">Контакти</string>
     <string name="drawer_device_calendars">Календарі пристрою</string>
-    <string name="drawer_account_offline">Немає мережі</string>
+    <string name="drawer_account_offline">Лише на пристрої</string>
     <string name="calendar_local">Локальний</string>
     <string name="drawer_share_feedback">Довідка та документи</string>
     <string name="event_title_fallback">Подія</string>
