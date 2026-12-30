@@ -17,6 +17,7 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.KeyboardArrowRight
 import androidx.compose.material.icons.filled.Favorite
+import androidx.compose.material.icons.filled.Menu
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Icon
@@ -56,7 +57,7 @@ internal const val WHATS_NEW_SIZER_TAG = "whats_new_sizer"
  *
  * The last page's Done calls [onDismiss] too. A page shows the parts its [ReleaseNote] sets:
  * illustration, body, bullets, caption, a button that opens a URL, and the "Find it in" path,
- * which starts at the avatar showing [userInitials]. Illustrations ([WhatsNewHeroArt]) word their
+ * which starts at the menu button and the avatar showing [userInitials]. Illustrations ([WhatsNewHeroArt]) word their
  * sample times with [timePattern] and play only on the page the pager has settled on.
  */
 @Composable
@@ -161,8 +162,9 @@ private fun HeroFrame(content: @Composable () -> Unit) {
 }
 
 /**
- * The menu path to the announced option: the avatar that opens the hub, then each label joined by
- * a chevron, wrapping onto more lines when it doesn't fit. Read by TalkBack as one sentence.
+ * The menu path to the announced option: the menu button, the avatar in the drawer that opens the
+ * hub, then each label, joined by chevrons and wrapping onto more lines when it doesn't fit. Read
+ * by TalkBack as one sentence.
  */
 @Composable
 private fun FindItIn(labels: List<String>, userInitials: String) {
@@ -184,26 +186,40 @@ private fun FindItIn(labels: List<String>, userInitials: String) {
             verticalArrangement = Arrangement.spacedBy(6.dp),
             itemVerticalAlignment = Alignment.CenterVertically,
         ) {
-            AccountAvatar(
-                initials = userInitials,
-                size = 26.dp,
-                fontSize = 10.sp,
-                modifier = Modifier.semantics { contentDescription = avatarLabel },
+            Icon(
+                imageVector = Icons.Filled.Menu,
+                contentDescription = stringResource(R.string.cd_open_drawer),
+                tint = MaterialTheme.colorScheme.onSurfaceVariant,
+                modifier = Modifier.size(24.dp),
             )
+            // The chevron travels with what follows it, so no line ends on a chevron.
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                PathChevron()
+                AccountAvatar(
+                    initials = userInitials,
+                    size = 26.dp,
+                    fontSize = 10.sp,
+                    modifier = Modifier.semantics { contentDescription = avatarLabel },
+                )
+            }
             labels.forEachIndexed { index, label ->
-                // The chevron travels with the chip after it, so no line ends on a chevron.
                 Row(verticalAlignment = Alignment.CenterVertically) {
-                    Icon(
-                        imageVector = Icons.AutoMirrored.Filled.KeyboardArrowRight,
-                        contentDescription = null,
-                        tint = MaterialTheme.colorScheme.onSurfaceVariant,
-                        modifier = Modifier.size(18.dp),
-                    )
+                    PathChevron()
                     PathChip(label = label, current = index == labels.lastIndex)
                 }
             }
         }
     }
+}
+
+@Composable
+private fun PathChevron() {
+    Icon(
+        imageVector = Icons.AutoMirrored.Filled.KeyboardArrowRight,
+        contentDescription = null,
+        tint = MaterialTheme.colorScheme.onSurfaceVariant,
+        modifier = Modifier.size(18.dp),
+    )
 }
 
 @Composable

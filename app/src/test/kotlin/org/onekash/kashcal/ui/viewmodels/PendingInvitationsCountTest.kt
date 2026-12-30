@@ -13,7 +13,7 @@ import org.onekash.kashcal.domain.reader.PendingInvitation
  * Pins the count chain behind [HomeViewModel.pendingInvitationsCount], `map { it.size }` then
  * `distinctUntilChanged()`, run inline over a [MutableStateFlow] without building the view model.
  *
- * The top-bar avatar badge and the account hub's Invites row both read that one count, so they
+ * The badges on the menu button and the avatar and the account hub's Invites row all read it, so they
  * never disagree, and a sync re-emitting a same-size list doesn't re-emit the count.
  */
 class PendingInvitationsCountTest {

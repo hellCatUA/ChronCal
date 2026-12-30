@@ -38,6 +38,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import org.onekash.kashcal.domain.scheduling.ReplyReceipt
+import org.onekash.kashcal.ui.theme.bandFill
 import org.onekash.kashcal.R
 
 /**
@@ -178,7 +179,6 @@ private fun ExpandedBlock(
         modifier = modifier
             .fillMaxWidth()
             .clip(RoundedCornerShape(14.dp))
-            .background(MaterialTheme.colorScheme.surface)
             .padding(2.dp),
     ) {
         SummaryRow(
@@ -224,28 +224,19 @@ private fun SummaryOnlyBlock(
     onClick: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
-    val (background, foreground, leadingIcon) = if (!isCurrentUserOnList) {
-        // Off-list: a Group icon and muted text on the plain surface. A tinted fill would read
+    val (foreground, leadingIcon) = if (!isCurrentUserOnList) {
+        // Off-list: a Group icon and muted text on what lies behind. A tinted fill would read
         // as "selected" on this full-width row; the icon carries the "you aren't invited" cue,
         // like the fill-free day-card attendee badge.
-        Triple(
-            MaterialTheme.colorScheme.surface,
-            MaterialTheme.colorScheme.onSurfaceVariant,
-            true,
-        )
+        MaterialTheme.colorScheme.onSurfaceVariant to true
     } else {
-        Triple(
-            MaterialTheme.colorScheme.surface,
-            MaterialTheme.colorScheme.onSurface,
-            false,
-        )
+        MaterialTheme.colorScheme.onSurface to false
     }
     val showAllAction = stringResource(R.string.attendee_show_all)
     Box(
         modifier = modifier
             .fillMaxWidth()
             .clip(RoundedCornerShape(14.dp))
-            .background(background)
             .clickable(onClick = onClick)
             .semantics {
                 role = Role.Button
@@ -275,19 +266,19 @@ private fun CollapsedStateBand(
 ) {
     val colors = when (partstat) {
         AttendeeStatus.Accepted -> RsvpStateColors(
-            background = MaterialTheme.colorScheme.primaryContainer.copy(alpha = 0.55f),
+            background = MaterialTheme.colorScheme.run { bandFill(primary, primaryContainer) },
             foreground = MaterialTheme.colorScheme.primary,
             border = MaterialTheme.colorScheme.primary.copy(alpha = 0.25f),
             stateRes = R.string.rsvp_state_going,
         )
         AttendeeStatus.Tentative -> RsvpStateColors(
-            background = MaterialTheme.colorScheme.tertiaryContainer.copy(alpha = 0.55f),
+            background = MaterialTheme.colorScheme.run { bandFill(tertiary, tertiaryContainer) },
             foreground = MaterialTheme.colorScheme.tertiary,
             border = MaterialTheme.colorScheme.tertiary.copy(alpha = 0.25f),
             stateRes = R.string.rsvp_state_maybe,
         )
         AttendeeStatus.Declined -> RsvpStateColors(
-            background = MaterialTheme.colorScheme.errorContainer.copy(alpha = 0.55f),
+            background = MaterialTheme.colorScheme.run { bandFill(error, errorContainer) },
             foreground = MaterialTheme.colorScheme.error,
             border = MaterialTheme.colorScheme.error.copy(alpha = 0.25f),
             stateRes = R.string.rsvp_state_not_going,

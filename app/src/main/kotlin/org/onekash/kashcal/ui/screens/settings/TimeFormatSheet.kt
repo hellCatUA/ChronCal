@@ -30,6 +30,7 @@ import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.unit.dp
 import org.onekash.kashcal.R
 import org.onekash.kashcal.data.preferences.KashCalDataStore
+import org.onekash.kashcal.ui.theme.secondLine
 import java.time.LocalTime
 import java.time.format.DateTimeFormatter
 import java.util.Locale
@@ -157,7 +158,7 @@ private fun TimeFormatOptionRow(
             Text(
                 text = option.description,
                 style = MaterialTheme.typography.bodyMedium,
-                color = MaterialTheme.colorScheme.onSurfaceVariant
+                color = MaterialTheme.colorScheme.secondLine(isSelected)
             )
         }
         if (isSelected) {

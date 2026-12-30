@@ -46,6 +46,7 @@ import kotlin.math.ceil
 import org.onekash.kashcal.domain.EmojiMatcher
 import org.onekash.kashcal.domain.meeting.meetingDisplay
 import org.onekash.kashcal.domain.model.DisplayEvent
+import org.onekash.kashcal.ui.components.GRIDS_FADE_PAST
 import org.onekash.kashcal.ui.components.declinedCardAlpha
 import org.onekash.kashcal.ui.components.declinedTitleDecoration
 import org.onekash.kashcal.ui.components.eventStateDescription
@@ -61,9 +62,10 @@ import org.onekash.kashcal.ui.shared.contrastForegroundOn
  * sets above the event drawn over this one. The title starts at the top edge, with no vertical
  * padding. [compact] is the 7-day style: labelSmall titles and 3dp side padding. [outlined] rings
  * a busy block in the surface colour, so an event drawn over another of the same colour stays
- * distinct; a free block keeps its own border instead. A past, declined or cancelled block fades
- * halfway toward the surface but stays opaque, so an event under it doesn't show through. The
- * block is one screen-reader item whose click action calls [onClick].
+ * distinct; a free block keeps its own border instead. A declined or cancelled block, and a past
+ * one where [GRIDS_FADE_PAST] says so, fades halfway toward the surface but stays opaque, so an
+ * event under it doesn't show through. The block is one screen-reader item whose click action
+ * calls [onClick].
  */
 @Composable
 fun EventBlock(
@@ -137,7 +139,7 @@ fun EventBlock(
     }
 
     val stateLabel = eventStateDescription(isPast = isPast, isDeclined = displayEvent.isDeclinedByMe, isCancelled = displayEvent.isCancelled)
-    val fadeAlpha = declinedCardAlpha(isPast = isPast, isDeclined = displayEvent.isDeclinedByMe, isCancelled = displayEvent.isCancelled)
+    val fadeAlpha = declinedCardAlpha(isPast = GRIDS_FADE_PAST && isPast, isDeclined = displayEvent.isDeclinedByMe, isCancelled = displayEvent.isCancelled)
     val shape = RoundedCornerShape(4.dp)
     BoxWithConstraints(
         modifier = modifier
@@ -324,7 +326,8 @@ fun CompactEventBlock(
     val isFree = displayEvent.isFree
     val color = displayEvent.eventColor ?: displayEvent.calendarColor
     val calColor = Color(color)
-    val surfaceColor = MaterialTheme.colorScheme.surface
+    // The overlap sheet's own color, which these rows lie on.
+    val surfaceColor = MaterialTheme.colorScheme.surfaceContainerLow
     val onSurfaceColor = MaterialTheme.colorScheme.onSurface
     val (backgroundColor, textColor) = remember(color, isFree, surfaceColor) {
         if (isFree) {

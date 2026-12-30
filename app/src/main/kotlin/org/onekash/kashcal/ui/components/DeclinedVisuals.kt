@@ -7,8 +7,9 @@ import androidx.compose.ui.text.style.TextDecoration
 import org.onekash.kashcal.R
 
 /**
- * Alpha for de-emphasized content: past, declined and cancelled events, and past
- * date numbers. The one dim level, so every view fades alike.
+ * Alpha for de-emphasized content: declined and cancelled events, and past ones
+ * where the view dims them ([GRIDS_FADE_PAST]). The one dim level, so every view
+ * fades alike.
  *
  * 0.65 keeps dimmed onSurface text at WCAG AA (4.5:1) on the M3 default surfaces
  * in both themes: 5.2:1 light, 6.6:1 dark. 0.5 fell to 3.3:1 and 4.4:1 (#426).

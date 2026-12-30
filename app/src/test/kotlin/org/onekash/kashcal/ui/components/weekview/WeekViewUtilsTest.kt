@@ -724,18 +724,6 @@ class WeekViewUtilsTest {
         assertEquals("Mar 8 - 14, 2026", sundayResult)
     }
 
-    // ==================== formatMonthYear Tests ====================
-
-    @Test
-    fun `formatMonthYear produces abbreviated month name and year`() {
-        val date = LocalDate.of(2026, 4, 15)
-        val result = WeekViewUtils.formatMonthYear(date)
-        assertTrue("Should match abbrev-month yyyy format, got: $result", result.matches(Regex("\\w+ \\d{4}")))
-        assertFalse("Should not contain week number", result.contains("(W"))
-        assertTrue("Should contain abbreviated month Apr for en-US, got: $result", result.contains("Apr"))
-        assertFalse("Should not contain full month name April, got: $result", result.contains("April"))
-    }
-
     // ==================== formatWeekLabel Tests ====================
 
     @Test

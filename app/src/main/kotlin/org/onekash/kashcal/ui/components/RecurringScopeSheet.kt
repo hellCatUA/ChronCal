@@ -32,6 +32,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import org.onekash.kashcal.R
+import org.onekash.kashcal.ui.theme.raisedCard
 import org.onekash.kashcal.ui.viewmodels.EditScope
 
 /**
@@ -179,7 +180,7 @@ private fun ScopeOptionCard(
             .fillMaxWidth()
             .let { if (option.enabled) it.clickable { onSelect() } else it },
         colors = CardDefaults.outlinedCardColors(
-            containerColor = if (option.enabled) MaterialTheme.colorScheme.surface
+            containerColor = if (option.enabled) MaterialTheme.colorScheme.raisedCard
             else MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.3f),
         ),
         border = androidx.compose.foundation.BorderStroke(1.dp, borderColor),

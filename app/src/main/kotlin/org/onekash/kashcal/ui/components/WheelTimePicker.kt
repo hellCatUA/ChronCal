@@ -32,7 +32,6 @@ import androidx.compose.runtime.setValue
 import androidx.compose.runtime.snapshotFlow
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.platform.LocalHapticFeedback
@@ -78,7 +77,7 @@ internal fun actualToNearestVirtualIndex(
 
 /**
  * Sets how a wheel fades the rows away from its center: [nearAlpha] for the rows next to it,
- * [farAlpha] for the rest, under a fade to the surface [edgeRows] rows deep at each edge.
+ * [farAlpha] for the rest, under a fade to what lies behind, [edgeRows] rows deep at each edge.
  */
 data class WheelFade(val edgeRows: Float, val nearAlpha: Float, val farAlpha: Float) {
     companion object {
@@ -260,7 +259,7 @@ private fun <T> WheelPickerBody(
             flingBehavior = flingBehavior,
             contentPadding = if (effectiveCircular) PaddingValues(0.dp)
                 else PaddingValues(vertical = itemHeight * (visibleItems / 2)),
-            modifier = Modifier.fillMaxSize()
+            modifier = Modifier.fillMaxSize().fadeVerticalEdges(itemHeight * fade.edgeRows)
         ) {
             items(
                 count = virtualCount,
@@ -299,36 +298,6 @@ private fun <T> WheelPickerBody(
                 .background(
                     MaterialTheme.colorScheme.primaryContainer.copy(alpha = 0.3f),
                     RoundedCornerShape(8.dp)
-                )
-        )
-
-        Box(
-            modifier = Modifier
-                .align(Alignment.TopCenter)
-                .fillMaxWidth()
-                .height(itemHeight * fade.edgeRows)
-                .background(
-                    Brush.verticalGradient(
-                        colors = listOf(
-                            MaterialTheme.colorScheme.surface,
-                            MaterialTheme.colorScheme.surface.copy(alpha = 0f)
-                        )
-                    )
-                )
-        )
-
-        Box(
-            modifier = Modifier
-                .align(Alignment.BottomCenter)
-                .fillMaxWidth()
-                .height(itemHeight * fade.edgeRows)
-                .background(
-                    Brush.verticalGradient(
-                        colors = listOf(
-                            MaterialTheme.colorScheme.surface.copy(alpha = 0f),
-                            MaterialTheme.colorScheme.surface
-                        )
-                    )
                 )
         )
     }

@@ -54,6 +54,7 @@ import org.onekash.kashcal.R
 import org.onekash.kashcal.sync.session.SyncSession
 import org.onekash.kashcal.sync.session.SyncSessionStore
 import org.onekash.kashcal.sync.session.SyncStatus
+import org.onekash.kashcal.ui.theme.raisedCard
 
 /**
  * Shows the sync session history as a bottom sheet: a summary line, then one expandable card per
@@ -211,7 +212,7 @@ private fun SyncSessionCard(session: SyncSession) {
     val statusColor = when (session.status) {
         SyncStatus.SUCCESS -> Color(0xFF4CAF50)
         SyncStatus.PARTIAL -> Color(0xFFFFA000)
-        SyncStatus.FAILED -> Color(0xFFE53935)
+        SyncStatus.FAILED -> MaterialTheme.colorScheme.error
     }
 
     Card(
@@ -220,7 +221,7 @@ private fun SyncSessionCard(session: SyncSession) {
             .clickable { expanded = !expanded },
         shape = RoundedCornerShape(12.dp),
         colors = CardDefaults.cardColors(
-            containerColor = MaterialTheme.colorScheme.surface
+            containerColor = MaterialTheme.colorScheme.raisedCard
         ),
         elevation = CardDefaults.cardElevation(defaultElevation = 1.dp)
     ) {
@@ -347,7 +348,7 @@ private fun SyncSessionCard(session: SyncSession) {
                         Text(
                             text = stringResource(R.string.status_error),
                             style = MaterialTheme.typography.labelSmall,
-                            color = Color(0xFFE53935)
+                            color = MaterialTheme.colorScheme.error
                         )
                         Text(
                             text = session.errorMessage,

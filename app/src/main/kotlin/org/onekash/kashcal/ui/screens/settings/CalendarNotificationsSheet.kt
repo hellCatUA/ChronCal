@@ -49,6 +49,7 @@ import androidx.compose.ui.unit.dp
 import org.onekash.kashcal.R
 import org.onekash.kashcal.ui.components.InlineNote
 import org.onekash.kashcal.ui.permission.ChangeNotificationsStep
+import org.onekash.kashcal.ui.theme.OnSheetSurface
 
 /**
  * Opens the Calendar notifications sheet at full height: one switch per calendar KashCal shows,
@@ -302,6 +303,6 @@ private fun CalendarNotificationRowItem(
             }
         }
         // The row handles the tap; a null callback keeps the switch from being a second target.
-        Switch(checked = row.notifies, onCheckedChange = null, enabled = enabled)
+        OnSheetSurface { Switch(checked = row.notifies, onCheckedChange = null, enabled = enabled) }
     }
 }

@@ -51,6 +51,7 @@ import kotlinx.collections.immutable.ImmutableMap
 import org.onekash.kashcal.R
 import org.onekash.kashcal.domain.model.DisplayEvent
 import org.onekash.kashcal.domain.monthfull.clampMonthFullZoom
+import org.onekash.kashcal.ui.components.GRIDS_FADE_PAST
 import org.onekash.kashcal.ui.components.declinedCardAlpha
 import org.onekash.kashcal.ui.components.AgendaWeekBarLogic
 import org.onekash.kashcal.ui.components.declinedTitleDecoration
@@ -74,6 +75,7 @@ import org.onekash.kashcal.ui.screens.monthfull.spanStyleFor
 import org.onekash.kashcal.ui.shared.ClippedTitle
 import org.onekash.kashcal.ui.shared.Zoomed
 import org.onekash.kashcal.ui.shared.pinchZoom
+import org.onekash.kashcal.ui.theme.weekNumber
 import org.onekash.kashcal.ui.util.DayPagerUtils
 import org.onekash.kashcal.ui.util.SelectedDay
 import org.onekash.kashcal.util.DateTimeUtils
@@ -142,8 +144,7 @@ internal fun MonthFullPage(
  * Each day cell is one tap target under everything drawn, so a tap anywhere in it, on a bar
  * included, opens that day, and one screen-reader item ([monthFullDayDescription]). The drawn
  * rows take no taps and are hidden from screen readers. A week row too short for even one slot
- * cuts the slot at its edge. Past events fade, and so do past date numbers other than the
- * selected day's.
+ * cuts the slot at its edge. Past days and events look like the rest ([GRIDS_FADE_PAST]).
  *
  * @param monthEventsMap events keyed by dayCode (YYYYMMDD), from HomeViewModel.monthEvents.
  * @param onDayTap called when any part of a cell is tapped, with the cell's day code (the day to
@@ -195,7 +196,7 @@ internal fun FullHeightMonthGrid(
                         Text(
                             text = row.first().weekNumber.toString(),
                             style = MaterialTheme.typography.labelSmall,
-                            color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.4f),
+                            color = MaterialTheme.colorScheme.weekNumber,
                             modifier = Modifier.padding(top = 4.dp)
                         )
                     }
@@ -314,7 +315,7 @@ private fun WeekRow(
                                 isToday = isToday(col),
                                 isSelected = isSelected(col),
                                 isInOutDate = !isInMonth(col),
-                                isPastDay = isInMonth(col) && weekDayCodes[col] < todayDayCode,
+                                isPastDay = GRIDS_FADE_PAST && isInMonth(col) && weekDayCodes[col] < todayDayCode,
                                 modifier = Modifier.weight(1f).fillMaxHeight(),
                             )
                         }
@@ -328,7 +329,7 @@ private fun WeekRow(
                                 hiddenCounts = if (slotIndex == render.slots.lastIndex) render.hiddenCounts else null,
                                 height = slotHeight,
                                 showEventEmojis = showEventEmojis,
-                                isPast = { e -> DateTimeUtils.isEventPast(e.endTs, e.endDay, e.isAllDay, nowMs, todayDayCode) },
+                                isPast = { e -> GRIDS_FADE_PAST && DateTimeUtils.isEventPast(e.endTs, e.endDay, e.isAllDay, nowMs, todayDayCode) },
                             )
                         }
                     }
@@ -590,7 +591,6 @@ private fun DayHeaderCell(
         isSelected -> MaterialTheme.colorScheme.onPrimary
         isToday -> MaterialTheme.colorScheme.onPrimaryContainer
         isInOutDate -> MaterialTheme.colorScheme.onSurface.copy(alpha = 0.3f)
-        cell.isWeekend -> MaterialTheme.colorScheme.error.copy(alpha = 0.8f)
         else -> MaterialTheme.colorScheme.onSurface
     }
     Box(
@@ -611,6 +611,7 @@ private fun DayHeaderCell(
         Text(
             text = cell.dayOfMonth.toString(),
             style = MaterialTheme.typography.labelMedium,
+            fontWeight = FontWeight.SemiBold,
             color = numberColor,
             maxLines = 1,
             softWrap = false,

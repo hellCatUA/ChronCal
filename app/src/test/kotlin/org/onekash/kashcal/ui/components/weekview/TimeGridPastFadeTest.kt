@@ -31,11 +31,11 @@ import java.time.LocalDate
 import java.time.LocalTime
 
 /**
- * Drives the real [WeekViewContent] with a hand-set clock to check the past fade in Day, 3-day and
+ * Drives the real [WeekViewContent] with a hand-set clock to check past events in Day, 3-day and
  * Week: a block, an all-day chip, a strip bar and an overlap-sheet row read "past event" once the
- * event has ended, a block the minute it ends without anything else changing; a faded block is
- * opaque, so an event under it doesn't show through; a multi-day event fades only when it ends.
- * mdpi, so 1dp is 1px.
+ * event has ended, a block the minute it ends without anything else changing, and a multi-day
+ * event only when it ends, while all of them look like the rest. A declined or cancelled block
+ * fades, and is opaque, so an event under it doesn't show through. mdpi, so 1dp is 1px.
  */
 @RunWith(RobolectricTestRunner::class)
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
@@ -101,7 +101,7 @@ class TimeGridPastFadeTest {
     private fun bounds(title: String): Rect = rule.onAllNodes(hasText(title, substring = true)).fetchSemanticsNodes()
         .map { it.boundsInRoot }.single { it.width > 0f && it.left >= 0f }
 
-    private fun assertFadesAtTheMinute(visibleDays: Int) {
+    private fun assertPastAtTheMinute(visibleDays: Int) {
         val clock = MutableTestClock.at(today, LocalTime.of(10, 59, 30))
         show(clock, timed = listOf(roomDisplayEvent(id = 1, title = "Standup", date = today, hour = 10)), visibleDays = visibleDays)
         assertNull("running at 10:59:30 ($visibleDays days)", stateOf("Standup") { it.left >= 0f })
@@ -112,13 +112,13 @@ class TimeGridPastFadeTest {
     }
 
     @Test
-    fun `a block fades the minute it ends in the week view`() = assertFadesAtTheMinute(visibleDays = 7)
+    fun `a block is past the minute it ends in the week view`() = assertPastAtTheMinute(visibleDays = 7)
 
     @Test
-    fun `a block fades the minute it ends in the 3-day view`() = assertFadesAtTheMinute(visibleDays = 3)
+    fun `a block is past the minute it ends in the 3-day view`() = assertPastAtTheMinute(visibleDays = 3)
 
     @Test
-    fun `a block fades the minute it ends in the day view`() = assertFadesAtTheMinute(visibleDays = 1)
+    fun `a block is past the minute it ends in the day view`() = assertPastAtTheMinute(visibleDays = 1)
 
     private val red = 0xFFF44336.toInt()
     private val blue = Color(0xFF2196F3)
@@ -145,14 +145,16 @@ class TimeGridPastFadeTest {
     private fun under() = roomDisplayEvent(id = 1, title = "Workshop", date = today, hour = 9, durationMinutes = 120, color = red)
 
     @Test
-    fun `a past block drawn over another is opaque`() {
+    fun `a past block keeps its plain fill`() {
         show(
             MutableTestClock.at(today, LocalTime.of(10, 30)),
             timed = listOf(under(), roomDisplayEvent(id = 2, title = "Bravo", date = today, hour = 9, minute = 30, durationMinutes = 30)),
             visibleDays = 3,
         )
         assertEquals("past event", stateOf("Bravo") { it.left >= 0f })
-        assertOpaqueOverRed("Bravo")
+        val pixel = fillPixel("Bravo")
+        assertEquals("red of $pixel", blue.red, pixel.red, 0.04f)
+        assertEquals("green of $pixel", blue.green, pixel.green, 0.04f)
     }
 
     @Test
@@ -183,7 +185,7 @@ class TimeGridPastFadeTest {
     }
 
     @Test
-    fun `an ended all-day chip and an ended strip bar fade, today's chip doesn't`() {
+    fun `an ended all-day chip and an ended strip bar are past and look like today's chip`() {
         show(
             MutableTestClock.at(today, LocalTime.NOON),
             allDay = listOf(
@@ -197,12 +199,11 @@ class TimeGridPastFadeTest {
         // found by its start time.
         assertEquals("past event", stateOf("9:15am"))
         assertNull(stateOf("Holiday"))
-        // Same colour, so the faded chip's fill is the lighter one.
-        assertTrue("faded chip lighter", fillPixel("Day off").green > fillPixel("Holiday").green + 0.1f)
+        assertEquals("same fill", fillPixel("Holiday").green, fillPixel("Day off").green, 0.02f)
     }
 
     @Test
-    fun `a multi-day event fades only when it ends`() {
+    fun `a multi-day event is past only when it ends`() {
         // Yesterday 14:15 to today 14:00, at today 12:00: both days' parts are running.
         show(
             MutableTestClock.at(today, LocalTime.NOON),

@@ -1,7 +1,6 @@
 package org.onekash.kashcal.ui.components.weekview
 
 import androidx.compose.foundation.background
-import androidx.compose.foundation.border
 import androidx.compose.foundation.gestures.detectTapGestures
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
@@ -17,7 +16,6 @@ import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.geometry.Offset
-import androidx.compose.ui.graphics.RectangleShape
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.layout.layout
 import androidx.compose.ui.platform.LocalDensity
@@ -31,6 +29,7 @@ import androidx.compose.ui.text.rememberTextMeasurer
 import org.onekash.kashcal.R
 import org.onekash.kashcal.domain.model.DisplayEvent
 import org.onekash.kashcal.ui.components.AgendaWeekBarLogic
+import org.onekash.kashcal.ui.theme.hasBlackPage
 import org.onekash.kashcal.util.DateTimeUtils
 import java.time.LocalDate
 import org.onekash.kashcal.ui.util.LocalDisplayZone
@@ -46,7 +45,7 @@ import org.onekash.kashcal.ui.util.LocalDisplayZone
  *
  * @param now returns the grid's current time in epoch ms ([rememberGridMinuteClock]), read here
  *   so a minute tick recomposes the column, not the page that gave it [date]; events that have
- *   ended by then fade, and the column is today's when [date] is that time's date
+ *   ended by then are announced as past, and the column is today's when [date] is that time's date
  * @param compact draws the 7-day view's compact [EventBlock].
  * @param maxVisibleOverlap side-by-side slots shown before the badge
  * @param onOverflowClick called with the group's hidden events when the badge is tapped
@@ -123,8 +122,8 @@ fun DayColumn(
     }
     val createLabel = stringResource(R.string.cd_create_event)
 
-    val todayBorderColor = MaterialTheme.colorScheme.primary
-    val dropTargetColor = MaterialTheme.colorScheme.primary.copy(alpha = 0.08f)
+    // Twice as strong on the black page, where the same tint can hardly be told from it.
+    val dropTargetColor = MaterialTheme.colorScheme.run { primary.copy(alpha = if (hasBlackPage) 0.16f else 0.08f) }
     val dividerColor = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.5f)
     val hourHeightPx = with(density) { hourHeight.toPx() }
 
@@ -134,17 +133,6 @@ fun DayColumn(
             .then(
                 if (isDropTarget) {
                     Modifier.background(dropTargetColor)
-                } else {
-                    Modifier
-                }
-            )
-            .then(
-                if (isToday) {
-                    Modifier.border(
-                        width = 2.dp,
-                        color = todayBorderColor,
-                        shape = RectangleShape
-                    )
                 } else {
                     Modifier
                 }

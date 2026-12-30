@@ -2,6 +2,7 @@ package org.onekash.kashcal.ui.components.hub
 
 import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.background
+import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -105,7 +106,7 @@ import org.onekash.kashcal.widget.WidgetColorSource
 import org.onekash.kashcal.widget.WidgetThemeSource
 
 /**
- * Shows the full-screen account hub opened from the top bar's avatar.
+ * Shows the full-screen account hub opened from the calendar drawer's avatar.
  *
  * It has its own untitled top bar with a back arrow, and a [BackHandler] so system back
  * dismisses it through the same [onBack] as the arrow. A hero avatar edits the user's initials
@@ -293,7 +294,9 @@ private fun ColorSwatch(argb: Int) {
         modifier = Modifier
             .size(20.dp)
             .clip(CircleShape)
-            .background(Color(argb)),
+            .background(Color(argb))
+            // The black accent has no edge of its own on the black page.
+            .border(1.dp, MaterialTheme.colorScheme.outline, CircleShape),
     )
 }
 

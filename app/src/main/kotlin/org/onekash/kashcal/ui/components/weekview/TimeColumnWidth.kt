@@ -21,8 +21,7 @@ internal val WEEK_LABEL_PADDING = 2.dp
  * given (the 7-day view's header corner), the widest week label it can produce if that is wider.
  * Both are measured in labelSmall at the current density and font scale and rounded up to whole
  * pixels. The week label is measured with week 53, so the width stays the same on every page.
- * The day headers and the all-day strip line up on it; the Day view's week strip uses the Week
- * view's ([rememberWeekTimeColumnWidth]) to sit over its headers.
+ * The day headers and the all-day strip line up on it ([rememberWeekTimeColumnWidth]).
  */
 @Composable
 fun rememberTimeColumnWidth(is24Hour: Boolean, weekLabelPrefix: String?): Dp {
@@ -44,8 +43,8 @@ fun rememberTimeColumnWidth(is24Hour: Boolean, weekLabelPrefix: String?): Dp {
 
 /**
  * Returns the Week view's hour column width for [timePattern] (24-hour when it starts with "H")
- * and its corner's [weekLabelPrefix] (blank for none). The 7-day grid and the Day view's week
- * strip both use it, so the strip's dates sit over the Week view's headers.
+ * and its corner's [weekLabelPrefix] (blank for none). Every time grid and the Day view's week
+ * strip use it, so days and dates don't move between the views.
  */
 @Composable
 fun rememberWeekTimeColumnWidth(timePattern: String, weekLabelPrefix: String): Dp =

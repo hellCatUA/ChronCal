@@ -2,16 +2,11 @@ package org.onekash.kashcal.ui.components.pickers
 
 import androidx.compose.ui.unit.LayoutDirection
 import org.junit.Assert.assertEquals
-import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNull
-import org.junit.Assert.assertTrue
 import org.junit.Test
-import java.time.DayOfWeek
-import java.util.Calendar
 
 /**
- * Tests the date and time sheet grid's look helpers: [sheetDayLook], [sheetWeekdays] and
- * [bandSpan].
+ * Tests the date and time sheet grid's look helpers: [sheetDayLook] and [bandSpan].
  */
 class DateTimeSheetGridLookTest {
 
@@ -39,35 +34,6 @@ class DateTimeSheetGridLookTest {
     fun `days inside the range and plain days`() {
         assertEquals(SheetDayLook.IN_RANGE, sheetDayLook(isSelected = false, isToday = false, part = RangePart.MIDDLE))
         assertEquals(SheetDayLook.PLAIN, sheetDayLook(isSelected = false, isToday = false, part = RangePart.NONE))
-    }
-
-    @Test
-    fun `weekend red shows only on plain days and days inside the range`() {
-        assertTrue(sheetDayTextIsWeekend(SheetDayLook.PLAIN, isWeekend = true))
-        assertTrue(sheetDayTextIsWeekend(SheetDayLook.IN_RANGE, isWeekend = true))
-        assertFalse(sheetDayTextIsWeekend(SheetDayLook.SELECTED, isWeekend = true))
-        assertFalse(sheetDayTextIsWeekend(SheetDayLook.RANGE_END, isWeekend = true))
-        assertFalse(sheetDayTextIsWeekend(SheetDayLook.TODAY, isWeekend = true))
-        assertFalse(sheetDayTextIsWeekend(SheetDayLook.PLAIN, isWeekend = false))
-    }
-
-    // ---- sheetWeekdays: weekend follows the day, not the column ----
-
-    @Test
-    fun `a Sunday-first week has the weekend at both ends`() {
-        val days = sheetWeekdays(Calendar.SUNDAY)
-
-        assertEquals(DayOfWeek.SUNDAY, days.first().first)
-        assertEquals(listOf(true, false, false, false, false, false, true), days.map { it.second })
-    }
-
-    @Test
-    fun `a Monday-first week has the weekend in the last two columns`() {
-        val days = sheetWeekdays(Calendar.MONDAY)
-
-        assertEquals(DayOfWeek.MONDAY, days.first().first)
-        assertEquals(DayOfWeek.SUNDAY, days.last().first)
-        assertEquals(listOf(false, false, false, false, false, true, true), days.map { it.second })
     }
 
     // ---- bandSpan: each end carries the band on its half toward the rest of the range ----

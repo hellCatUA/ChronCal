@@ -46,7 +46,7 @@ fun KashCalTheme(
         }
         darkTheme -> DarkColorScheme
         else -> LightColorScheme
-    }
+    }.let { if (darkTheme) it.withBlackPage() else it }
 
     // Set the status and navigation bar icon colors from the app's face, not the OS setting:
     // forcing Light on a dark-mode phone, or Dark on a light one, would leave the icons nearly

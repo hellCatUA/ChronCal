@@ -25,9 +25,10 @@ import java.util.Calendar as JavaCalendar
  * back call `onViewSelect` with `uiState.previousNonInsightsMode` (Month, Agenda or Week),
  * including when the persisted default view seeded that field rather than a view-mode tap.
  *
- * The bar test expects the app name as title and no "More menu", but HomeScreen's Insights bar
- * shows `R.string.insights_title` and the avatar "More menu" action, so those assertions don't
- * match the screen as built.
+ * The bar test expects the app name as title, but HomeScreen's Insights bar shows
+ * `R.string.insights_title`, and "More menu" is the avatar's in the closed drawer, so those
+ * assertions don't match the screen as built. None of the tests gets that far: the Insights branch
+ * calls hiltViewModel(), which this rule's plain activity can't serve.
  */
 @RunWith(AndroidJUnit4::class)
 class InsightsBackStackComposeTest {

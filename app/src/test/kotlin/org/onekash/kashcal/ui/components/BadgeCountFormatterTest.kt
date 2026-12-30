@@ -5,8 +5,8 @@ import org.junit.Assert.assertNull
 import org.junit.Test
 
 /**
- * Tests [formatBadgeCount], which sets the badge text on both the top-bar
- * account button and the account hub's Invites row: non-positive counts
+ * Tests [formatBadgeCount], which sets the badge text on the menu button, the
+ * drawer's avatar and the account hub's Invites row: non-positive counts
  * give null (no badge), 1..99 render verbatim, anything larger renders
  * "99+".
  */

@@ -168,12 +168,12 @@ private fun SectionHeader(status: AttendeeStatus, count: Int) {
         AttendeeStatus.Declined -> stringResource(R.string.attendee_section_declined)
         AttendeeStatus.Delegated -> stringResource(R.string.attendee_section_delegated)
     }
-    // A sticky header floats over the rows, so it needs a solid background or it reads as
-    // translucent over them.
+    // A sticky header floats over the rows, so it needs a solid background, the sheet's own, or
+    // it reads as translucent over them.
     Row(
         modifier = Modifier
             .fillMaxWidth()
-            .background(MaterialTheme.colorScheme.surface)
+            .background(MaterialTheme.colorScheme.surfaceContainerLow)
             .padding(horizontal = 20.dp, vertical = 12.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {

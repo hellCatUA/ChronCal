@@ -5,6 +5,7 @@ import org.junit.Assert.assertTrue
 import org.junit.Test
 import org.onekash.kashcal.ui.util.CalendarSpan
 import java.time.LocalDate
+import java.util.Locale
 
 /**
  * Unit tests for the [MonthYearWheelPicker] helpers [getLocalizedMonthNames], [monthIndexToName]
@@ -36,6 +37,18 @@ class MonthYearWheelPickerTest {
         // Assumes an English default locale.
         assertEquals("January", names.first())
         assertEquals("December", names.last())
+    }
+
+    @Test
+    fun `month names are the ones a month has on its own`() {
+        val original = Locale.getDefault()
+        try {
+            Locale.setDefault(Locale.forLanguageTag("uk"))
+            // Not "грудня", the form inside a date.
+            assertEquals("грудень", getLocalizedMonthNames().last())
+        } finally {
+            Locale.setDefault(original)
+        }
     }
 
     // ==================== monthIndexToName ====================

@@ -14,15 +14,17 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.TextUnit
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.em
 import androidx.compose.ui.unit.sp
 
 /**
- * Shows the circular avatar in the top bar and the account hub's hero.
+ * Shows the circular avatar in the calendar drawer and the account hub's hero.
  *
  * The user's monogram of up to two letters sits on the accent container color. When [initials]
  * normalize to empty (never set, or cleared) it shows a person glyph on the same circle, so
@@ -57,9 +59,13 @@ fun AccountAvatar(
             Text(
                 text = monogram,
                 color = MaterialTheme.colorScheme.onPrimaryContainer,
-                fontSize = fontSize,
+                // The circle doesn't grow with the font, so the letters don't either.
+                fontSize = with(LocalDensity.current) { fontSize.value.dp.toSp() },
+                lineHeight = 1.2.em,
                 fontWeight = FontWeight.SemiBold,
-                // Decorative: each caller (top-bar trigger, hub hero) labels its own clickable,
+                maxLines = 1,
+                softWrap = false,
+                // Decorative: each caller (drawer button, hub hero) labels its own clickable,
                 // so the letters stay out of the a11y tree instead of also announcing "KC".
                 modifier = Modifier.clearAndSetSemantics {},
             )

@@ -11,6 +11,7 @@ import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.getBoundsInRoot
 import androidx.compose.ui.test.hasAnyAncestor
 import androidx.compose.ui.test.hasClickAction
+import androidx.compose.ui.test.hasContentDescription
 import androidx.compose.ui.test.hasTestTag
 import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.junit4.createComposeRule
@@ -129,6 +130,8 @@ class WhatsNewBannerTest {
     /** Matches [label] on the shown page, not on the invisible copies that size the pager. */
     private fun shown(label: String) = hasText(label) and !hasAnyAncestor(hasTestTag(WHATS_NEW_SIZER_TAG))
 
+    private fun shownIcon(label: String) = hasContentDescription(label) and !hasAnyAncestor(hasTestTag(WHATS_NEW_SIZER_TAG))
+
     private fun next() = composeTestRule.onNodeWithText("Next").performClick().also { composeTestRule.waitForIdle() }
 
     private fun systemBack() {
@@ -233,6 +236,10 @@ class WhatsNewBannerTest {
     fun `feature page shows the menu path to its option`() {
         render()
         composeTestRule.onNode(shown("Find it in"), useUnmergedTree = true).assertIsDisplayed()
+        // The avatar that opens the hub is in the drawer.
+        val menu = composeTestRule.onNode(shownIcon("Open drawer"), useUnmergedTree = true).assertIsDisplayed()
+        val avatar = composeTestRule.onNode(shownIcon("More menu"), useUnmergedTree = true).assertIsDisplayed()
+        assertTrue(menu.fetchSemanticsNode().boundsInRoot.right <= avatar.fetchSemanticsNode().boundsInRoot.left)
         composeTestRule.onNode(shown("Make it yours"), useUnmergedTree = true).assertIsDisplayed()
         composeTestRule.onNode(shown("App Icon"), useUnmergedTree = true).assertIsDisplayed()
     }

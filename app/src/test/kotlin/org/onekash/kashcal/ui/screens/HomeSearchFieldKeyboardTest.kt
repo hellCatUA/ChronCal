@@ -1,5 +1,7 @@
 package org.onekash.kashcal.ui.screens
 
+import androidx.compose.material3.DrawerValue
+import androidx.compose.material3.rememberDrawerState
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.ui.platform.LocalSoftwareKeyboardController
 import androidx.compose.ui.platform.SoftwareKeyboardController
@@ -91,6 +93,7 @@ class HomeSearchFieldKeyboardTest {
                         onClearNavigateToToday = {},
                         onClearNavigateToMonth = {},
                         onSearchQueryChange = { q -> state.value = state.value.copy(searchQuery = q) },
+                        drawerState = rememberDrawerState(DrawerValue.Closed),
                         hubMakeItYours = {},
                     )
                 }
@@ -149,6 +152,7 @@ class HomeSearchFieldKeyboardTest {
     fun `a search opened while the account hub is up closes the hub`() {
         val state = androidx.compose.runtime.mutableStateOf(HomeUiState())
         showSearch(state, Keyboard())
+        rule.onNode(hasContentDescription("Open drawer")).performClick()
         rule.onNode(hasContentDescription("More menu", substring = true)).performClick()
         rule.waitForIdle()
         rule.onNodeWithText("Go to date").assertIsDisplayed()

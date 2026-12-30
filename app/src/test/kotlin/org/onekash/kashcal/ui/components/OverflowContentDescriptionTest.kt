@@ -4,7 +4,7 @@ import org.junit.Assert.assertEquals
 import org.junit.Test
 
 /**
- * Pins [overflowContentDescription], the top-bar avatar trigger's content description: the
+ * Pins [overflowContentDescription], the drawer avatar's content description: the
  * base label at a count of 0 or less, else the with-count label. The helper takes
  * already-resolved strings, so the test runs without Robolectric.
  */

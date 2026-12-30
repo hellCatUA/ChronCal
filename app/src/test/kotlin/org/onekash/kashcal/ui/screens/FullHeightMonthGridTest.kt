@@ -398,7 +398,7 @@ class FullHeightMonthGridTest {
         assertEquals(emptyList<String>(), shown)
     }
 
-    // -------- Past fade --------
+    // -------- Past days and weekends look like the rest --------
 
     /**
      * Returns the colour at the inside start edge of the chip titled [title], clear of its text.
@@ -410,24 +410,46 @@ class FullHeightMonthGridTest {
     }
 
     @Test
-    fun `a past event fades and a coming one doesn't`() {
+    fun `a past event is as bright as a coming one, a declined one fades`() {
         val red = 0xFFFF0000.toInt()
         show(
             listOf(
                 allDay(1, LocalDate.of(2026, 10, 13), days = 1, title = "Past", color = red),
                 allDay(2, LocalDate.of(2026, 10, 20), days = 1, title = "Coming", color = red),
+                allDay(3, LocalDate.of(2026, 10, 21), days = 1, title = "Declined", color = red).copy(isDeclinedByMe = true),
             )
         )
-        val past = chipEdgeColor("Past")
-        val coming = chipEdgeColor("Coming")
-        assertTrue("coming chip is full red: $coming", coming.red > 0.9f && coming.green < 0.1f)
+        for (title in listOf("Past", "Coming")) {
+            val chip = chipEdgeColor(title)
+            assertTrue("$title chip is full red: $chip", chip.red > 0.9f && chip.green < 0.1f)
+        }
+        val declined = chipEdgeColor("Declined")
         // Red at DEEMPHASIZED_ALPHA over the white surface: green and blue are
         // 1 - DEEMPHASIZED_ALPHA.
         val wantGreen = 1 - DEEMPHASIZED_ALPHA
         assertTrue(
-            "past chip is red at DEEMPHASIZED_ALPHA on the surface: $past",
-            past.red > 0.9f && past.green in (wantGreen - 0.05f)..(wantGreen + 0.05f),
+            "declined chip is red at DEEMPHASIZED_ALPHA on the surface: $declined",
+            declined.red > 0.9f && declined.green in (wantGreen - 0.05f)..(wantGreen + 0.05f),
         )
+    }
+
+    /** The darkest pixel of [date]'s number, which is black at full strength on the white surface. */
+    private fun numberDarkness(date: LocalDate, pixels: androidx.compose.ui.graphics.PixelMap): Float {
+        val b = textsIn(date).single { textOf(it) == date.dayOfMonth.toString() }.boundsInRoot
+        return (b.top.toInt() until b.bottom.toInt()).minOf { y ->
+            (b.left.toInt() until b.right.toInt()).minOf { x -> pixels[x, y].run { maxOf(red, green, blue) } }
+        }
+    }
+
+    @Test
+    fun `past dates and weekends are numbered like any other day`() {
+        show()
+        val pixels = rule.onRoot().captureToImage().toPixelMap()
+        val coming = numberDarkness(LocalDate.of(2026, 10, 22), pixels)
+        // Thursday the 8th is past, Saturday the 24th and Sunday the 25th are a weekend to come.
+        for (day in listOf(8, 24, 25)) {
+            assertEquals("the ${day}th", coming, numberDarkness(LocalDate.of(2026, 10, day), pixels), 0.06f)
+        }
     }
 
     // -------- Nothing outside its week row --------

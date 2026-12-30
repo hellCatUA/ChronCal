@@ -27,6 +27,7 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Add
 import androidx.compose.material.icons.filled.Remove
 import androidx.compose.material3.Button
+import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.FilledTonalButton
 import androidx.compose.material3.HorizontalDivider
@@ -81,6 +82,7 @@ import org.onekash.kashcal.ui.components.InlineConfirm
 import org.onekash.kashcal.ui.components.pickers.BackupIntervalPicker
 import org.onekash.kashcal.ui.components.pickers.rememberBackupIntervalPickerState
 import org.onekash.kashcal.ui.shared.formatBackupInterval
+import org.onekash.kashcal.ui.theme.accentOn
 import org.onekash.kashcal.ui.viewmodels.CalendarBackupViewModel
 import org.onekash.kashcal.ui.viewmodels.KeepAsk
 
@@ -356,9 +358,12 @@ private fun NotificationsHint(hint: BackupNotificationState, onOpenSettings: () 
                 color = MaterialTheme.colorScheme.onSecondaryContainer,
                 modifier = Modifier.padding(end = 8.dp),
             )
+            val colors = ButtonDefaults.textButtonColors(
+                contentColor = MaterialTheme.colorScheme.run { accentOn(secondaryContainer, onSecondaryContainer) }
+            )
             FlowRow(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.End) {
-                TextButton(onClick = onNotNow) { Text(stringResource(R.string.calendar_backup_not_now)) }
-                TextButton(onClick = onOpenSettings) { Text(stringResource(R.string.calendar_backup_open_settings)) }
+                TextButton(onClick = onNotNow, colors = colors) { Text(stringResource(R.string.calendar_backup_not_now)) }
+                TextButton(onClick = onOpenSettings, colors = colors) { Text(stringResource(R.string.calendar_backup_open_settings)) }
             }
         }
     }

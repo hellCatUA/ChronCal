@@ -13,11 +13,15 @@ import androidx.compose.ui.semantics.SemanticsActions
 import androidx.compose.ui.test.DeviceConfigurationOverride
 import androidx.compose.ui.test.FontScale
 import androidx.compose.ui.test.SemanticsMatcher
+import androidx.compose.ui.test.assertCountEquals
 import androidx.compose.ui.test.captureToImage
 import androidx.compose.ui.test.junit4.createComposeRule
+import androidx.compose.ui.test.onAllNodesWithText
+import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onRoot
 import androidx.compose.ui.text.TextLayoutResult
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import org.junit.Assert.assertEquals
@@ -29,6 +33,7 @@ import org.onekash.kashcal.ui.components.pickers.DayCellStyle
 import org.robolectric.RobolectricTestRunner
 import org.robolectric.annotation.Config
 import org.robolectric.annotation.GraphicsMode
+import java.time.DayOfWeek
 import java.time.LocalDate
 import kotlin.math.cos
 import kotlin.math.sin
@@ -151,7 +156,7 @@ class WeekStripCellTest {
     }
 
     @Test
-    fun `weekday letters are grey and weekend letters and numbers red`() {
+    fun `a weekend's letters and numbers look like any other day's`() {
         rule.setContent {
             MaterialTheme {
                 colors = MaterialTheme.colorScheme
@@ -167,11 +172,27 @@ class WeekStripCellTest {
         val styles = nodes.map { n ->
             val layouts = mutableListOf<TextLayoutResult>()
             n.config[SemanticsActions.GetTextLayoutResult].action!!.invoke(layouts)
-            layouts.single().layoutInput.style.color
+            layouts.single().layoutInput.style
         }
-        assertEquals("Wednesday", colors!!.onSurfaceVariant, styles[0])
-        assertEquals("Saturday", colors!!.error, styles[1])
-        assertEquals("Sunday's number", colors!!.error, styles[2])
+        assertEquals("Wednesday", colors!!.onSurface, styles[0].color)
+        assertEquals("Saturday", colors!!.onSurface, styles[1].color)
+        assertEquals("Sunday's number", colors!!.onSurface, styles[2].color)
+        assertEquals("letters", listOf(FontWeight.SemiBold, FontWeight.SemiBold), styles.take(2).map { it.fontWeight })
+    }
+
+    @Test
+    fun `a letter shared by two days is read as the full name`() {
+        rule.setContent {
+            MaterialTheme {
+                androidx.compose.foundation.layout.Row {
+                    WeekdayLetter(DayOfWeek.SATURDAY)
+                    WeekdayLetter(DayOfWeek.SUNDAY)
+                }
+            }
+        }
+        rule.onAllNodesWithText("S").assertCountEquals(2)
+        rule.onNodeWithContentDescription("Saturday").assertExists()
+        rule.onNodeWithContentDescription("Sunday").assertExists()
     }
 
     @Test

@@ -105,8 +105,9 @@ import kotlinx.coroutines.flow.filter
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.map
 import org.onekash.kashcal.ui.components.AgendaWeekBarLogic
+import org.onekash.kashcal.ui.components.GRIDS_FADE_PAST
 import org.onekash.kashcal.ui.components.WEEK_STRIP_LETTER_GAP
-import org.onekash.kashcal.ui.components.WEEK_STRIP_VERTICAL_PADDING
+import org.onekash.kashcal.ui.components.WEEK_STRIP_BOTTOM_PADDING
 import org.onekash.kashcal.ui.components.WeekStripDayCircle
 import org.onekash.kashcal.ui.components.WeekStripLetter
 import org.onekash.kashcal.ui.components.pickers.dayCellStyle
@@ -183,7 +184,7 @@ fun WeekViewContent(
     /** Called with the date of a tapped day header. */
     onDayHeaderClick: (LocalDate) -> Unit = {},
     /**
-     * The time the grid's now line, today, past fade and screen-reader Create event time follow;
+     * The time the grid's now line, today, past events and screen-reader Create event time follow;
      * tests pass a set clock.
      */
     clock: Clock = Clock.systemDefaultZone(),
@@ -409,11 +410,9 @@ private fun UnifiedTimeGrid(
 ) {
     val is24Hour = timePattern.startsWith("H")
     val totalHeight = hourHeight * totalHours
-    val timeColumnWidth = if (visibleDays == 7) {
-        rememberWeekTimeColumnWidth(timePattern, weekLabelPrefix)
-    } else {
-        rememberTimeColumnWidth(is24Hour = is24Hour, weekLabelPrefix = null)
-    }
+    // The Week view's in every view, as in the week strip above the Day grid; without the week
+    // label's room the hours would touch the edge of the screen.
+    val timeColumnWidth = rememberWeekTimeColumnWidth(timePattern, weekLabelPrefix)
 
     var dragState by remember { mutableStateOf(WeekViewUtils.DragState.Idle) }
     val isDragging by remember { derivedStateOf { dragState.isDragging } }
@@ -572,7 +571,6 @@ private fun UnifiedTimeGrid(
                         DayHeaderCell(
                             date = date,
                             now = now,
-                            isWeekend = WeekViewUtils.isWeekend(date),
                             compact = visibleDays == 7,
                             onClick = { onDayHeaderClick(date) },
                             modifier = Modifier.weight(1f)
@@ -1031,7 +1029,6 @@ private fun UnifiedTimeGrid(
 private fun DayHeaderCell(
     date: LocalDate,
     now: () -> Long,
-    isWeekend: Boolean,
     compact: Boolean = false,
     onClick: () -> Unit = {},
     modifier: Modifier = Modifier
@@ -1052,7 +1049,7 @@ private fun DayHeaderCell(
             modifier = modifier
                 .clickable(onClickLabel = goToDateLabel, onClick = onClick)
                 .semantics(mergeDescendants = true) { contentDescription = description }
-                .padding(vertical = WEEK_STRIP_VERTICAL_PADDING),
+                .padding(bottom = WEEK_STRIP_BOTTOM_PADDING),
             horizontalAlignment = Alignment.CenterHorizontally
         ) {
             WeekStripLetter(date = date)
@@ -1066,7 +1063,7 @@ private fun DayHeaderCell(
         // 3-day view: "Wed 11" on one line.
         val dayName = remember(date) { date.format(DateTimeFormatter.ofPattern("EEE", Locale.getDefault())) }
         val dayNumber = date.dayOfMonth.toString()
-        val textColor = if (isWeekend) MaterialTheme.colorScheme.error else MaterialTheme.colorScheme.onSurface
+        val textColor = MaterialTheme.colorScheme.onSurface
         Row(
             modifier = modifier
                 // 48dp minimum tap target (WCAG and Material).
@@ -1079,6 +1076,7 @@ private fun DayHeaderCell(
             Text(
                 text = dayName,
                 style = MaterialTheme.typography.bodyMedium,
+                fontWeight = FontWeight.SemiBold,
                 color = textColor,
                 textAlign = TextAlign.Center
             )
@@ -1101,7 +1099,7 @@ private fun DayHeaderCell(
                 Text(
                     text = dayNumber,
                     style = MaterialTheme.typography.bodyMedium,
-                    fontWeight = if (isToday) FontWeight.Bold else FontWeight.Normal,
+                    fontWeight = FontWeight.SemiBold,
                     color = if (isToday) MaterialTheme.colorScheme.inverseOnSurface else textColor,
                     textAlign = TextAlign.Center
                 )
@@ -1189,7 +1187,6 @@ private fun AllDayEventsPagerRow(
         modifier = modifier
             .testTag(TEST_TAG_ALL_DAY_STRIP)
             .fillMaxWidth()
-            .background(MaterialTheme.colorScheme.surfaceContainerLow)
             // Same 300ms tween as the chevron, so the resize and the rotation end together.
             .animateContentSize(animationSpec = tween(300))
             .then(if (canToggle) Modifier else Modifier.semantics { contentDescription = allDayLabel })
@@ -1413,7 +1410,7 @@ private fun CompactEventChip(
         modifier = modifier
             .fillMaxWidth()
             .padding(vertical = 1.dp)
-            .alpha(declinedCardAlpha(isPast = isPast, isDeclined = displayEvent.isDeclinedByMe, isCancelled = displayEvent.isCancelled))
+            .alpha(declinedCardAlpha(isPast = GRIDS_FADE_PAST && isPast, isDeclined = displayEvent.isDeclinedByMe, isCancelled = displayEvent.isCancelled))
             .then(if (stateLabel != null) Modifier.semantics { stateDescription = stateLabel } else Modifier)
             .clip(shape)
             .then(

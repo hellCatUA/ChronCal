@@ -47,6 +47,7 @@ import org.onekash.kashcal.data.preferences.KashCalDataStore
 import org.onekash.kashcal.domain.quickadd.QuickAddResult
 import org.onekash.kashcal.ui.theme.WarningAmberDark
 import org.onekash.kashcal.ui.theme.WarningAmberLight
+import org.onekash.kashcal.ui.theme.raisedCard
 
 /**
  * Enforces the field's two invariants on every edit, typed or pasted: strips newlines so the
@@ -186,7 +187,7 @@ internal fun QuickAddDialogContent(
                 indication = null
             ) { /* consume clicks so they don't dismiss */ },
         colors = CardDefaults.cardColors(
-            containerColor = MaterialTheme.colorScheme.surface
+            containerColor = MaterialTheme.colorScheme.raisedCard
         ),
         elevation = CardDefaults.cardElevation(defaultElevation = 6.dp)
     ) {

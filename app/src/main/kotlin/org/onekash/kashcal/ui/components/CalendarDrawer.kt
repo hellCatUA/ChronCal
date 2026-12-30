@@ -53,6 +53,7 @@ import kotlinx.collections.immutable.PersistentSet
 import org.onekash.kashcal.R
 import org.onekash.kashcal.data.calendar_provider.DeviceCalendar
 import org.onekash.kashcal.domain.model.AccountProvider
+import org.onekash.kashcal.ui.components.hub.AccountButton
 import org.onekash.kashcal.ui.model.CalendarGroup
 import org.onekash.kashcal.ui.model.toDisplaySections
 import org.onekash.kashcal.ui.screens.settings.NewBadge
@@ -65,8 +66,9 @@ import org.onekash.kashcal.util.ExternalLinks
  * Shows the navigation drawer: view-mode switching and calendar visibility.
  *
  * From the top:
- * - the app name as a header, then Insights, the year recap row when [yearRecapRow] is set,
- *   and a compact row per view mode, each showing its selected state
+ * - the app name as a fixed header with the avatar that opens the account hub, then Insights, the
+ *   year recap row when [yearRecapRow] is set, and a compact row per view mode, each showing its
+ *   selected state
  * - Room calendars grouped by account, with leading checkboxes, except the Offline account
  * - birthday and anniversary calendars under one "Contacts" header
  * - device calendars grouped by account, only when the feature is enabled and at least one
@@ -91,6 +93,9 @@ fun CalendarDrawer(
     modifier: Modifier = Modifier,
     yearRecapRow: YearRecapRow? = null,
     onYearRecapClick: () -> Unit = {},
+    pendingInvitesCount: Int = 0,
+    userInitials: String = "",
+    onAccountClick: () -> Unit = {},
 ) {
     val (regularGroups, contactsGroups, offlineGroups) = remember(calendarGroups) {
         calendarGroups.toDisplaySections()
@@ -101,19 +106,20 @@ fun CalendarDrawer(
     }
 
     ModalDrawerSheet(modifier = modifier.widthIn(max = 300.dp)) {
+        // Above the list, so the way to the account hub is there however far the list is scrolled.
+        Row(
+            modifier = Modifier.padding(start = 28.dp, end = 16.dp, top = 8.dp, bottom = 8.dp),
+            verticalAlignment = Alignment.CenterVertically
+        ) {
+            Text(
+                text = stringResource(R.string.app_name),
+                style = MaterialTheme.typography.titleLarge,
+                fontWeight = FontWeight.Bold,
+                modifier = Modifier.weight(1f).semantics { heading() }
+            )
+            AccountButton(pendingInvitesCount, userInitials, onAccountClick)
+        }
         LazyColumn {
-            // ===== Branding Header =====
-            item(key = "header") {
-                Text(
-                    text = stringResource(R.string.app_name),
-                    style = MaterialTheme.typography.titleLarge,
-                    fontWeight = FontWeight.Bold,
-                    modifier = Modifier
-                        .padding(horizontal = 28.dp, vertical = 16.dp)
-                        .semantics { heading() }
-                )
-            }
-
             // ===== Insights =====
             item(key = "insights") {
                 val isSelected = currentViewMode == ViewMode.INSIGHTS

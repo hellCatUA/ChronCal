@@ -56,6 +56,7 @@ import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.material3.TimeInput
+import androidx.compose.material3.TimeInputDefaults
 import androidx.compose.material3.rememberModalBottomSheetState
 import androidx.compose.material3.rememberTimePickerState
 import androidx.compose.runtime.Composable
@@ -110,6 +111,7 @@ import org.onekash.kashcal.ui.shared.TIMED_LENGTH_CHIPS_MINUTES
 import org.onekash.kashcal.ui.shared.formatDuration
 import org.onekash.kashcal.ui.shared.formatDurationShort
 import org.onekash.kashcal.ui.shared.stepSwipe
+import org.onekash.kashcal.ui.theme.hasBlackPage
 import org.onekash.kashcal.ui.util.CalendarSpan
 import org.onekash.kashcal.ui.util.SelectedDay
 import org.onekash.kashcal.util.DateTimeUtils
@@ -1115,7 +1117,14 @@ fun ExactTimeDialog(
         title = { Text(stringResource(R.string.time_entry_dialog_title)) },
         text = {
             Box(modifier = Modifier.fillMaxWidth(), contentAlignment = Alignment.Center) {
-                TimeInput(state = timeState)
+                // On the black page the unselected half of AM/PM takes the time fields' grey; its
+                // own default is the page's color.
+                TimeInput(
+                    state = timeState,
+                    colors = TimeInputDefaults.colors(
+                        periodSelectorContainerColor = MaterialTheme.colorScheme.run { if (hasBlackPage) surfaceContainerHighest else Color.Unspecified }
+                    )
+                )
             }
         }
     )

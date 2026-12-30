@@ -43,6 +43,8 @@ import androidx.compose.ui.unit.dp
 import kotlinx.coroutines.delay
 import org.onekash.kashcal.R
 import org.onekash.kashcal.domain.model.AccountProvider
+import org.onekash.kashcal.ui.theme.fullSheet
+import org.onekash.kashcal.ui.theme.hasBlackPage
 import org.onekash.kashcal.ui.util.asString
 
 /**
@@ -75,11 +77,15 @@ fun AccountDetailSheet(
     onSignOut: () -> Unit,
     onDismiss: () -> Unit
 ) {
+    // The light theme's sheet has the page's own color, with cards a step darker. On a black page
+    // both sit a step higher.
+    val sheetColor = MaterialTheme.colorScheme.fullSheet
+    val cardColor = MaterialTheme.colorScheme.run { if (hasBlackPage) surfaceContainerHigh else surfaceContainerLow }
     ModalBottomSheet(
         onDismissRequest = onDismiss,
         sheetState = sheetState,
         modifier = Modifier.fillMaxHeight(),
-        containerColor = MaterialTheme.colorScheme.surface
+        containerColor = sheetColor
     ) {
         Column(
             modifier = Modifier
@@ -129,7 +135,7 @@ fun AccountDetailSheet(
 
             // ==================== Sync ====================
             SectionHeader(stringResource(R.string.account_detail_section_sync))
-            SettingsCard {
+            SettingsCard(containerColor = cardColor) {
                 SyncStatusRow(
                     lastSuccessfulSyncAt = account.lastSuccessfulSyncAt,
                     consecutiveSyncFailures = account.consecutiveSyncFailures,
@@ -225,7 +231,7 @@ fun AccountDetailSheet(
 
             // ==================== Calendars ====================
             SectionHeader(stringResource(R.string.account_detail_section_calendars))
-            SettingsCard {
+            SettingsCard(containerColor = cardColor) {
                 val calendarText = when (discoverStatus) {
                     is AccountDetailDiscoverStatus.Discovering ->
                         stringResource(R.string.account_detail_discovering)
@@ -299,7 +305,7 @@ fun AccountDetailSheet(
 
             // ==================== Account ====================
             SectionHeader(stringResource(R.string.account_detail_section_account))
-            SettingsCard {
+            SettingsCard(containerColor = cardColor) {
                 if (account.needsSignIn) {
                     SettingsRow(
                         label = stringResource(R.string.account_detail_sign_in_again),

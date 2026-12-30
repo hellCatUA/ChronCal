@@ -22,7 +22,6 @@ import org.junit.Assert.assertTrue
 import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
-import java.text.DateFormatSymbols
 import java.time.Instant
 import java.time.YearMonth
 import java.time.ZoneId
@@ -43,7 +42,7 @@ class MonthYearWheelPickerComposeTest {
     @get:Rule
     val composeTestRule = createComposeRule()
 
-    private val monthNames = DateFormatSymbols.getInstance().months.filter { it.isNotBlank() }
+    private val monthNames = getLocalizedMonthNames()
 
     /** Renders [InlineDatePickerContent] holding its selected date and displayed month. */
     private fun setUpDatePicker(

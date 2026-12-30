@@ -135,6 +135,7 @@ import org.onekash.kashcal.ui.shared.MAX_REMINDERS
 import org.onekash.kashcal.ui.shared.REMINDER_OFF
 import org.onekash.kashcal.ui.shared.contrastForegroundOn
 import org.onekash.kashcal.ui.shared.deduplicateAndSortReminders
+import org.onekash.kashcal.ui.theme.edgeOnPage
 import org.onekash.kashcal.util.CalendarIntentData
 import org.onekash.kashcal.util.DateTimeUtils
 import org.onekash.kashcal.util.RruleUtils
@@ -1947,6 +1948,7 @@ fun EventFormContent(
                     containerColor = calColor,
                     contentColor = contrastColor
                 ),
+                border = MaterialTheme.colorScheme.edgeOnPage(calColor),
                 shape = RoundedCornerShape(20.dp)
             ) {
                 if (state.isSaving) {
@@ -2996,7 +2998,8 @@ fun EventFormContent(
                     colors = ButtonDefaults.buttonColors(
                         containerColor = stickyCalColor,
                         contentColor = stickyContrastColor
-                    )
+                    ),
+                    border = MaterialTheme.colorScheme.edgeOnPage(stickyCalColor)
                 ) {
                     if (state.isSaving) {
                         CircularProgressIndicator(

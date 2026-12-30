@@ -282,16 +282,6 @@ object WeekViewUtils {
     }
 
     /**
-     * Formats [date] as the locale's abbreviated month and year ("Apr 2026"), for the top-bar
-     * title in the month, agenda, week and 3-day views. The abbreviation keeps the label short
-     * enough to fit alongside the logo and navigation controls.
-     */
-    fun formatMonthYear(date: LocalDate): String {
-        return DateTimeFormatter.ofPattern(DateTimeUtils.localizedPattern("yMMM"), Locale.getDefault())
-            .format(date)
-    }
-
-    /**
      * Formats [prefix] followed by the locale-aware week-of-year of [date]. The caller passes a
      * localized string resource as [prefix], which keeps this Composable-free. No space is added,
      * so en-US reads "W21"; a locale whose prefix needs trailing whitespace must include it in the

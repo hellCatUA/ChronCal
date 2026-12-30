@@ -1,12 +1,16 @@
 package org.onekash.kashcal.ui.screens
 
+import androidx.compose.material3.DrawerValue
+import androidx.compose.material3.rememberDrawerState
 import androidx.compose.ui.test.assertIsDisplayed
+import androidx.compose.ui.test.assertIsNotDisplayed
 import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
+import androidx.compose.ui.test.performScrollTo
 import androidx.test.espresso.Espresso
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import kotlinx.collections.immutable.persistentListOf
@@ -20,10 +24,11 @@ import org.onekash.kashcal.data.db.entity.Event
 import org.onekash.kashcal.data.db.entity.Occurrence
 import org.onekash.kashcal.domain.model.DisplayEvent
 import org.onekash.kashcal.ui.components.SyncBannerState
+import org.onekash.kashcal.ui.components.monthTitle
 import org.onekash.kashcal.ui.viewmodels.AgendaUiState
 import org.onekash.kashcal.ui.viewmodels.HomeUiState
 import org.onekash.kashcal.ui.viewmodels.ViewMode
-import java.text.SimpleDateFormat
+import java.time.LocalDate
 import java.util.Locale
 import java.util.Calendar as JavaCalendar
 import org.onekash.kashcal.ui.viewmodels.SearchResultsState
@@ -136,11 +141,13 @@ class HomeScreenComposeTest {
                 onGoToToday = {},
                 onSetViewingMonth = { _, _ -> },
                 onClearNavigateToToday = {},
-                onClearNavigateToMonth = {}
+                onClearNavigateToMonth = {},
+                drawerState = rememberDrawerState(DrawerValue.Closed),
+                hubMakeItYours = {}
             )
         }
 
-        composeTestRule.onNodeWithContentDescription("More menu").performClick()
+        openHub()
         composeTestRule.onNodeWithText("Accounts & Settings").assertIsDisplayed()
     }
 
@@ -158,7 +165,7 @@ class HomeScreenComposeTest {
             )
         }
 
-        composeTestRule.onNodeWithContentDescription("Today").assertIsDisplayed()
+        composeTestRule.onNodeWithContentDescription("Go to today").assertIsDisplayed()
     }
 
     @Test
@@ -275,9 +282,9 @@ class HomeScreenComposeTest {
 
     @Test
     fun homeScreen_displaysCurrentMonthHeader() {
-        val today = JavaCalendar.getInstance()
-        val monthOnly = SimpleDateFormat("MMMM", Locale.getDefault()).format(today.time)
-        val yearOnly = SimpleDateFormat("y", Locale.getDefault()).format(today.time)
+        // The full month on its own, with no year in the current one.
+        val today = LocalDate.now()
+        val month = monthTitle(today, today)
 
         composeTestRule.setContent {
             HomeScreen(
@@ -291,8 +298,7 @@ class HomeScreenComposeTest {
             )
         }
 
-        composeTestRule.onNodeWithText(monthOnly).assertIsDisplayed()
-        composeTestRule.onNodeWithText(yearOnly).assertIsDisplayed()
+        composeTestRule.onNodeWithText(month).assertIsDisplayed()
     }
 
     @Test
@@ -329,12 +335,12 @@ class HomeScreenComposeTest {
             )
         }
 
-        // Short day names in the device locale, as DayOfWeekHeaders renders them.
+        // The headers draw one letter; the day's name in the device locale is what they say.
         val daysOfWeek = java.time.DayOfWeek.values().map {
-            it.getDisplayName(java.time.format.TextStyle.SHORT, Locale.getDefault())
+            it.getDisplayName(java.time.format.TextStyle.FULL_STANDALONE, Locale.getDefault())
         }
         daysOfWeek.forEach { dayName ->
-            composeTestRule.onNodeWithText(dayName).assertIsDisplayed()
+            composeTestRule.onNodeWithContentDescription(dayName).assertIsDisplayed()
         }
     }
 
@@ -640,11 +646,13 @@ class HomeScreenComposeTest {
                 onSetViewingMonth = { _, _ -> },
                 onClearNavigateToToday = {},
                 onClearNavigateToMonth = {},
+                drawerState = rememberDrawerState(DrawerValue.Closed),
+                hubMakeItYours = {},
                 onSettingsClick = { settingsClicked = true }
             )
         }
 
-        composeTestRule.onNodeWithContentDescription("More menu").performClick()
+        openHub()
         composeTestRule.onNodeWithText("Accounts & Settings").performClick()
         assert(settingsClicked)
     }
@@ -665,7 +673,7 @@ class HomeScreenComposeTest {
             )
         }
 
-        composeTestRule.onNodeWithContentDescription("Today").performClick()
+        composeTestRule.onNodeWithContentDescription("Go to today").performClick()
         assert(todayClicked)
     }
 
@@ -756,8 +764,14 @@ class HomeScreenComposeTest {
 
     // ==================== Account Hub Tests ====================
 
+    /** Opens the account hub the way a user does: the menu button, then the avatar in the drawer. */
+    private fun openHub() {
+        composeTestRule.onNodeWithContentDescription("Open drawer").performClick()
+        composeTestRule.onNodeWithContentDescription("More menu").performClick()
+    }
+
     @Test
-    fun homeScreen_topBarShowsAvatarTrigger() {
+    fun homeScreen_drawerShowsAvatarTrigger() {
         composeTestRule.setContent {
             HomeScreen(
                 uiState = createDefaultUiState(),
@@ -766,10 +780,14 @@ class HomeScreenComposeTest {
                 onGoToToday = {},
                 onSetViewingMonth = { _, _ -> },
                 onClearNavigateToToday = {},
-                onClearNavigateToMonth = {}
+                onClearNavigateToMonth = {},
+                drawerState = rememberDrawerState(DrawerValue.Closed),
+                hubMakeItYours = {}
             )
         }
 
+        composeTestRule.onNodeWithContentDescription("More menu").assertIsNotDisplayed()
+        composeTestRule.onNodeWithContentDescription("Open drawer").performClick()
         composeTestRule.onNodeWithContentDescription("More menu").assertIsDisplayed()
         composeTestRule.onNodeWithContentDescription("More options").assertDoesNotExist()
     }
@@ -785,10 +803,13 @@ class HomeScreenComposeTest {
                 onSetViewingMonth = { _, _ -> },
                 onClearNavigateToToday = {},
                 onClearNavigateToMonth = {},
+                drawerState = rememberDrawerState(DrawerValue.Closed),
+                hubMakeItYours = {},
                 pendingInvitesCount = 3
             )
         }
 
+        composeTestRule.onNodeWithContentDescription("Open drawer, Invites: 3").performClick()
         composeTestRule.onNodeWithContentDescription("More menu, 3 invites pending").assertIsDisplayed()
     }
 
@@ -802,19 +823,21 @@ class HomeScreenComposeTest {
                 onGoToToday = {},
                 onSetViewingMonth = { _, _ -> },
                 onClearNavigateToToday = {},
-                onClearNavigateToMonth = {}
+                onClearNavigateToMonth = {},
+                drawerState = rememberDrawerState(DrawerValue.Closed),
+                hubMakeItYours = {}
             )
         }
 
-        composeTestRule.onNodeWithContentDescription("More menu").performClick()
+        openHub()
         composeTestRule.onNodeWithText("Invites").assertIsDisplayed()
         composeTestRule.onNodeWithText("Go to date").assertIsDisplayed()
         composeTestRule.onNodeWithText("Share availability").assertIsDisplayed()
         composeTestRule.onNodeWithText("Manage tags").assertIsDisplayed()
         composeTestRule.onNodeWithText("Accounts & Settings").assertIsDisplayed()
-        composeTestRule.onNodeWithText("About").assertIsDisplayed()
-        // Privacy & Security appears at the bottom of the hub.
-        composeTestRule.onNodeWithText("Privacy & Security").assertIsDisplayed()
+        // The last rows are below the edge of a small screen.
+        composeTestRule.onNodeWithText("About").performScrollTo().assertIsDisplayed()
+        composeTestRule.onNodeWithText("Privacy & Security").performScrollTo().assertIsDisplayed()
     }
 
     @Test
@@ -830,11 +853,13 @@ class HomeScreenComposeTest {
                 onSetViewingMonth = { _, _ -> },
                 onClearNavigateToToday = {},
                 onClearNavigateToMonth = {},
+                drawerState = rememberDrawerState(DrawerValue.Closed),
+                hubMakeItYours = {},
                 onOpenInvitationInbox = { invitesClicked = true }
             )
         }
 
-        composeTestRule.onNodeWithContentDescription("More menu").performClick()
+        openHub()
         composeTestRule.onNodeWithText("Invites").performClick()
         assert(invitesClicked)
     }
@@ -852,11 +877,13 @@ class HomeScreenComposeTest {
                 onSetViewingMonth = { _, _ -> },
                 onClearNavigateToToday = {},
                 onClearNavigateToMonth = {},
+                drawerState = rememberDrawerState(DrawerValue.Closed),
+                hubMakeItYours = {},
                 onTagsClick = { tagsClicked = true }
             )
         }
 
-        composeTestRule.onNodeWithContentDescription("More menu").performClick()
+        openHub()
         composeTestRule.onNodeWithText("Manage tags").performClick()
         assert(tagsClicked)
     }
@@ -874,11 +901,13 @@ class HomeScreenComposeTest {
                 onSetViewingMonth = { _, _ -> },
                 onClearNavigateToToday = {},
                 onClearNavigateToMonth = {},
+                drawerState = rememberDrawerState(DrawerValue.Closed),
+                hubMakeItYours = {},
                 onSettingsClick = { settingsClicked = true }
             )
         }
 
-        composeTestRule.onNodeWithContentDescription("More menu").performClick()
+        openHub()
         composeTestRule.onNodeWithText("Accounts & Settings").performClick()
         assert(settingsClicked)
     }
@@ -894,11 +923,13 @@ class HomeScreenComposeTest {
                 onSetViewingMonth = { _, _ -> },
                 onClearNavigateToToday = {},
                 onClearNavigateToMonth = {},
+                drawerState = rememberDrawerState(DrawerValue.Closed),
+                hubMakeItYours = {},
                 pendingInvitesCount = 0
             )
         }
 
-        composeTestRule.onNodeWithContentDescription("More menu").performClick()
+        openHub()
         composeTestRule.onNodeWithText("Invites").assertIsDisplayed()
         composeTestRule.onNodeWithText("0").assertDoesNotExist()
     }
@@ -913,10 +944,13 @@ class HomeScreenComposeTest {
                 onGoToToday = {},
                 onSetViewingMonth = { _, _ -> },
                 onClearNavigateToToday = {},
-                onClearNavigateToMonth = {}
+                onClearNavigateToMonth = {},
+                drawerState = rememberDrawerState(DrawerValue.Closed),
+                hubMakeItYours = {}
             )
         }
 
+        composeTestRule.onNodeWithContentDescription("Open drawer").performClick()
         composeTestRule.onNodeWithContentDescription("More menu").assertIsDisplayed()
     }
 
@@ -930,11 +964,13 @@ class HomeScreenComposeTest {
                 onGoToToday = {},
                 onSetViewingMonth = { _, _ -> },
                 onClearNavigateToToday = {},
-                onClearNavigateToMonth = {}
+                onClearNavigateToMonth = {},
+                drawerState = rememberDrawerState(DrawerValue.Closed),
+                hubMakeItYours = {}
             )
         }
 
-        composeTestRule.onNodeWithContentDescription("More menu").performClick()
+        openHub()
         composeTestRule.onNodeWithText("Accounts & Settings").assertIsDisplayed()
         Espresso.pressBack()
         composeTestRule.waitForIdle()

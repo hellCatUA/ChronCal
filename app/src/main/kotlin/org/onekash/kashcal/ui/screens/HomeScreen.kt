@@ -30,6 +30,7 @@ import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
@@ -54,11 +55,8 @@ import androidx.compose.material.icons.filled.CloudOff
 import androidx.compose.material.icons.filled.KeyboardArrowDown
 import androidx.compose.material.icons.filled.Menu
 import androidx.compose.material.icons.filled.Search
-import androidx.compose.material3.Badge
-import androidx.compose.material3.BadgedBox
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
-import androidx.compose.material3.CenterAlignedTopAppBar
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.DrawerState
 import androidx.compose.material3.DrawerValue
@@ -108,11 +106,9 @@ import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalLayoutDirection
-import androidx.compose.ui.platform.LocalLocale
 import androidx.compose.ui.platform.LocalResources
 import androidx.compose.ui.platform.LocalSoftwareKeyboardController
 import androidx.compose.ui.platform.testTag
-import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.LiveRegionMode
 import androidx.compose.ui.semantics.contentDescription
@@ -143,17 +139,19 @@ import org.onekash.kashcal.data.db.entity.Occurrence
 import org.onekash.kashcal.domain.meeting.meetingDisplay
 import org.onekash.kashcal.domain.model.DisplayEvent
 import org.onekash.kashcal.ui.components.CalendarDrawer
+import org.onekash.kashcal.ui.components.CalendarTopBar
+import org.onekash.kashcal.ui.components.CalendarTopBarTitle
 import org.onekash.kashcal.ui.components.DayEventsSheet
+import org.onekash.kashcal.ui.components.DrawerBackHandler
 import org.onekash.kashcal.ui.components.EventCard
 import org.onekash.kashcal.ui.components.HomeStopEffect
 import org.onekash.kashcal.ui.components.InvitationInboxSheet
 import org.onekash.kashcal.ui.components.MeetingJoinChip
 import org.onekash.kashcal.ui.components.MeetingLocationLines
 import org.onekash.kashcal.ui.components.PendingSnackbarEffect
-import org.onekash.kashcal.ui.components.hub.AccountAvatar
 import org.onekash.kashcal.ui.components.hub.AccountHubScreen
-import org.onekash.kashcal.ui.components.formatBadgeCount
-import org.onekash.kashcal.ui.components.overflowContentDescription
+import org.onekash.kashcal.ui.components.hub.InvitesBadge
+import org.onekash.kashcal.ui.components.hub.labelWithInvites
 import org.onekash.kashcal.ui.components.SyncBanner
 import org.onekash.kashcal.ui.components.showsRemindersOffBanner
 import org.onekash.kashcal.ui.components.RemindersOffBanner
@@ -169,6 +167,7 @@ import org.onekash.kashcal.ui.components.buildAgendaListModel
 import org.onekash.kashcal.ui.components.resolveScrollTargetIndex
 import org.onekash.kashcal.ui.components.TopBarTitleAction
 import org.onekash.kashcal.ui.components.TopBarTitleFormatter
+import org.onekash.kashcal.ui.components.WeekdayLetter
 import org.onekash.kashcal.ui.components.YearOverlay
 import org.onekash.kashcal.ui.components.calculateCurrentDayForEvent
 import org.onekash.kashcal.ui.components.cardFillAlpha
@@ -183,6 +182,7 @@ import org.onekash.kashcal.ui.components.weekview.rememberGridMinuteClock
 import org.onekash.kashcal.ui.permission.AppPermissionKind
 import org.onekash.kashcal.ui.permission.AppPermissionsScreen
 import org.onekash.kashcal.ui.model.MonthGrid
+import org.onekash.kashcal.ui.theme.weekNumber
 import org.onekash.kashcal.domain.planner.PlannerWeekState
 import org.onekash.kashcal.ui.print.printAnchorDate
 import org.onekash.kashcal.ui.screens.insights.InsightsScreen
@@ -400,8 +400,8 @@ fun HomeScreen(
     val todayYear = todayCal.get(JavaCalendar.YEAR)
     val todayMonth = todayCal.get(JavaCalendar.MONTH)
 
-    // Wall-clock snapshot for past-event dimming in the day-events pager, the Planner and the
-    // full-height month view. Re-read on resume so an event that ended while the app was in the
+    // Wall-clock snapshot for past-event dimming in the day-events pager and the Planner (in the
+    // full-height month view too if GRIDS_FADE_PAST were on). Re-read on resume so an event that ended while the app was in the
     // background dims when the user returns, without a sync write or a swipe.
     val (nowMs, todayDayCode) = remember(refreshKey, zone) {
         val now = System.currentTimeMillis()
@@ -575,6 +575,12 @@ fun HomeScreen(
     var preJumpViewMode by rememberSaveable { mutableStateOf<ViewMode?>(null) }
     var preJumpDayCode by rememberSaveable { mutableStateOf(0) }
 
+    // Whatever lies over the calendar takes back first. The shown view's own handler is newer than
+    // the search's, and after the activity is rebuilt than the drawer's and the hub's too, so it
+    // stands aside for them.
+    val calendarCovered = uiState.isSearchActive || showHub || drawerState?.targetValue == DrawerValue.Open
+    DrawerBackHandler(drawerState)
+
     ModalNavigationDrawer(
         drawerState = drawerState ?: rememberDrawerState(DrawerValue.Closed),
         // No edge-swipe while the hub overlay is up or still sliding out, so a swipe can't pull
@@ -591,6 +597,11 @@ fun HomeScreen(
                 deviceRemindersEnabled = uiState.deviceRemindersEnabled,
                 onViewSelect = { mode ->
                     drawerScope.launch { drawerState?.close() }
+                    // A search over the calendar would hide the picked view.
+                    if (uiState.isSearchActive) onSearchClose()
+                    // The picked view is where back stays, not the one a date was opened from.
+                    preJumpViewMode = null
+                    preJumpDayCode = 0
                     onViewSelect(mode)
                 },
                 onToggleCalendar = onDrawerToggleCalendar,
@@ -603,6 +614,14 @@ fun HomeScreen(
                 onYearRecapClick = {
                     drawerScope.launch { drawerState?.close() }
                     onYearRecapClick()
+                },
+                pendingInvitesCount = pendingInvitesCount,
+                userInitials = uiState.userInitials,
+                onAccountClick = {
+                    drawerScope.launch { drawerState?.close() }
+                    // What the hub opens (a date, a tag's events) would stay hidden under a search.
+                    if (uiState.isSearchActive) onSearchClose()
+                    showHub = true
                 },
             )
         }
@@ -635,7 +654,6 @@ fun HomeScreen(
                     }
                 },
                 onGoToToday = onGoToToday,
-                onOverflowClick = { showHub = true },
                 pendingInvitesCount = pendingInvitesCount,
                 onTitleClick = {
                     when (TopBarTitleAction.forViewMode(uiState.viewMode)) {
@@ -721,7 +739,7 @@ fun HomeScreen(
                             )
                         }
                         uiState.viewMode == ViewMode.INSIGHTS -> {
-                            BackHandler { onViewSelect(uiState.previousNonInsightsMode) }
+                            BackHandler(enabled = !calendarCovered) { onViewSelect(uiState.previousNonInsightsMode) }
 
                             val insightsVm: InsightsViewModel = hiltViewModel()
                             LaunchedEffect(Unit) {
@@ -752,7 +770,8 @@ fun HomeScreen(
                                     onViewSelect(ViewMode.MONTH)
                                 },
                                 onYearChanged = onEnsureDotsForYear,
-                                onBackToMonth = { onViewSelect(ViewMode.MONTH) }
+                                onBackToMonth = { onViewSelect(ViewMode.MONTH) },
+                                backEnabled = !calendarCovered,
                             )
                         }
                         uiState.viewMode == ViewMode.AGENDA || uiState.viewMode.isTimeGrid -> {
@@ -1066,18 +1085,8 @@ fun HomeScreen(
                                         val (pageYear, pageMonth) = MonthPagerUtils.pageToYearMonth(page, todayYear, todayMonth)
                                         monthPagerContent(pageYear, pageMonth)
                                     }
-                                    // Day events sheet, set off from the grid by tone and corner
-                                    // radius
-                                    Surface(
-                                        modifier = Modifier.weight(0.55f).fillMaxHeight(),
-                                        color = MaterialTheme.colorScheme.surfaceContainerLow,
-                                        shape = RoundedCornerShape(
-                                            topStart = 24.dp,
-                                            bottomStart = 24.dp,
-                                            topEnd = 0.dp,
-                                            bottomEnd = 0.dp,
-                                        ),
-                                    ) {
+                                    // Day events list, on the page's own color
+                                    Surface(modifier = Modifier.weight(0.55f).fillMaxHeight()) {
                                         Column(modifier = Modifier.fillMaxSize()) {
                                             DayEventsPager(
                                                 uiState = uiState,
@@ -1116,18 +1125,8 @@ fun HomeScreen(
                                         val (pageYear, pageMonth) = MonthPagerUtils.pageToYearMonth(page, todayYear, todayMonth)
                                         monthPagerContent(pageYear, pageMonth)
                                     }
-                                    // Day events sheet, set off from the grid by tone and corner
-                                    // radius
-                                    Surface(
-                                        modifier = Modifier.fillMaxWidth().weight(1f),
-                                        color = MaterialTheme.colorScheme.surfaceContainerLow,
-                                        shape = RoundedCornerShape(
-                                            topStart = 24.dp,
-                                            topEnd = 24.dp,
-                                            bottomStart = 0.dp,
-                                            bottomEnd = 0.dp,
-                                        ),
-                                    ) {
+                                    // Day events list, on the page's own color
+                                    Surface(modifier = Modifier.fillMaxWidth().weight(1f)) {
                                         Column(modifier = Modifier.fillMaxSize()) {
                                             DayEventsPager(
                                                 uiState = uiState,
@@ -1186,8 +1185,8 @@ fun HomeScreen(
         )
     }
 
-    // Jump to date uses the 3-day and week views' sheet, so one tap navigates. It switches to DAY
-    // before navigating so the pager page is computed for day pages, not week pages.
+    // Jump to date uses the 3-day and week views' sheet, so one tap navigates. It opens the day the
+    // way a tap on a week's date does, which doesn't change the view the app starts in.
     if (showJumpToDatePicker) {
         WeekViewDatePickerSheet(
             currentWeekStartMs = plannerWeekStartMs
@@ -1196,8 +1195,7 @@ fun HomeScreen(
                 preJumpViewMode = uiState.viewMode
                 preJumpDayCode = (plannerWeekStartMs ?: uiState.selectedDate)
                     .let { if (it == 0L) 0 else DayPagerUtils.msToDayCode(it) }
-                onViewSelect(ViewMode.DAY)
-                onWeekDateSelected(dateMs)
+                onWeekDayHeaderClick(WeekViewUtils.epochMsToDate(dateMs))
                 showJumpToDatePicker = false
                 // Picking a date moves the calendar, so the hub, still mounted behind the
                 // picker, closes to show the result.
@@ -1211,7 +1209,7 @@ fun HomeScreen(
     // Back after a Jump to date or a day-header drill-in restores the view and date from before
     // it. Single-shot: it clears the snapshot, so a second back press falls through.
     val pending = preJumpViewMode
-    BackHandler(enabled = pending != null && !showJumpToDatePicker && !showHub) {
+    BackHandler(enabled = pending != null && !showJumpToDatePicker && !calendarCovered) {
         onViewSelect(pending!!)
         if (preJumpDayCode != 0) {
             onWeekDateSelected(DayPagerUtils.dayCodeToMs(preJumpDayCode))
@@ -1226,11 +1224,10 @@ fun HomeScreen(
     // It must stay a Surface, not a bare Box: its pointer-input barrier stops taps reaching
     // the FAB behind it, while gesturesEnabled = hubFullyHidden above stops the drawer
     // edge-swipe. Keep both in a refactor.
-    // AnimatedVisibility slides the hub in from the trailing edge (the avatar sits in the
-    // trailing corner, so this reads as drilling in) and reverses on back; the Surface stays
-    // mounted through the exit slide, so the FAB stays covered. It's driven by visibleState so
-    // hubFullyHidden can see the exit finish. The offset is negated in RTL so the hub still
-    // enters from the trailing edge.
+    // AnimatedVisibility slides the hub in from the trailing edge, as the drawer it was opened
+    // from closes to the leading one, and reverses on back; the Surface stays mounted through the
+    // exit slide, so the FAB stays covered. It's driven by visibleState so hubFullyHidden can see
+    // the exit finish. The offset is negated in RTL so the hub still enters from the trailing edge.
     val hubSlideSign = if (LocalLayoutDirection.current == LayoutDirection.Rtl) -1 else 1
     AnimatedVisibility(
         visibleState = hubTransition,
@@ -1413,7 +1410,6 @@ private fun HomeTopAppBar(
     onSearchQueryChange: (String) -> Unit,
     onMenuClick: () -> Unit,
     onGoToToday: () -> Unit,
-    onOverflowClick: () -> Unit,
     onTitleClick: () -> Unit,
     onViewSelect: (ViewMode) -> Unit
 ) {
@@ -1500,34 +1496,15 @@ private fun HomeTopAppBar(
             )
         }
         uiState.viewMode == ViewMode.INSIGHTS -> {
-            CenterAlignedTopAppBar(
-                title = {
-                    Text(
-                        text = stringResource(R.string.insights_title),
-                        style = MaterialTheme.typography.titleLarge.copy(fontSize = 20.sp),
-                    )
-                },
+            CalendarTopBar(
+                title = { CalendarTopBarTitle(stringResource(R.string.insights_title)) },
                 navigationIcon = {
-                    Row(verticalAlignment = Alignment.CenterVertically) {
-                        IconButton(onClick = { onViewSelect(uiState.previousNonInsightsMode) }) {
-                            Icon(
-                                Icons.AutoMirrored.Filled.ArrowBack,
-                                contentDescription = stringResource(R.string.cd_back)
-                            )
-                        }
-                        Spacer(modifier = Modifier.width(8.dp))
-                        TopBarLogoButton(
-                            onClick = onGoToToday,
-                            today = today,
+                    IconButton(onClick = { onViewSelect(uiState.previousNonInsightsMode) }) {
+                        Icon(
+                            Icons.AutoMirrored.Filled.ArrowBack,
+                            contentDescription = stringResource(R.string.cd_back)
                         )
                     }
-                },
-                actions = {
-                    AvatarTrigger(
-                        pendingInvitesCount = pendingInvitesCount,
-                        userInitials = uiState.userInitials,
-                        onClick = onOverflowClick
-                    )
                 }
             )
         }
@@ -1559,8 +1536,7 @@ private fun HomeTopAppBar(
             } else {
                 uiState.agendaWeekBarExpanded
             }
-            val titleFontSize = 20.sp
-            CenterAlignedTopAppBar(
+            CalendarTopBar(
                 title = {
                     if (showWeekBarChevron) {
                         // The chevron points up when the week bar is expanded (tap to collapse)
@@ -1581,9 +1557,12 @@ private fun HomeTopAppBar(
                             verticalAlignment = Alignment.CenterVertically,
                             modifier = Modifier.clickable(onClickLabel = toggleLabel, onClick = onTitleClick)
                         ) {
-                            Text(
-                                text = titleText,
-                                style = MaterialTheme.typography.titleLarge.copy(fontSize = titleFontSize),
+                            // A date is wide enough for the letters to change size from day to
+                            // day at a month's size, so DAY's are smaller.
+                            CalendarTopBarTitle(
+                                titleText,
+                                Modifier.weight(1f, fill = false),
+                                fontSize = if (uiState.viewMode == ViewMode.DAY) 20.sp else 24.sp
                             )
                             Icon(
                                 Icons.Default.KeyboardArrowDown,
@@ -1602,29 +1581,24 @@ private fun HomeTopAppBar(
                         } else {
                             Modifier
                         }
-                        Text(
-                            text = titleText,
-                            style = MaterialTheme.typography.titleLarge.copy(fontSize = titleFontSize),
-                            modifier = titleModifier,
-                        )
+                        CalendarTopBarTitle(titleText, titleModifier)
                     }
                 },
                 navigationIcon = {
-                    Row(verticalAlignment = Alignment.CenterVertically) {
+                    // The invitations wait in the account hub, whose avatar is in the drawer.
+                    InvitesBadge(pendingInvitesCount, iconSize = 24.dp) {
                         IconButton(onClick = onMenuClick) {
                             Icon(
                                 Icons.Default.Menu,
-                                contentDescription = if (isDrawerOpen) stringResource(R.string.cd_close_drawer) else stringResource(R.string.cd_open_drawer),
+                                contentDescription = labelWithInvites(
+                                    if (isDrawerOpen) stringResource(R.string.cd_close_drawer) else stringResource(R.string.cd_open_drawer),
+                                    pendingInvitesCount
+                                ),
                                 modifier = Modifier
-                                    .size(26.dp)
+                                    .size(24.dp)
                                     .graphicsLayer { rotationZ = menuRotation }
                             )
                         }
-                        Spacer(modifier = Modifier.width(8.dp))
-                        TopBarLogoButton(
-                            onClick = onGoToToday,
-                            today = today,
-                        )
                     }
                 },
                 actions = {
@@ -1639,17 +1613,18 @@ private fun HomeTopAppBar(
                                 .semantics { liveRegion = LiveRegionMode.Polite }
                         )
                     }
-                    IconButton(onClick = onSearchClick) {
+                    // Closer to the today button, as far as their touch areas allow.
+                    IconButton(onClick = onSearchClick, modifier = Modifier.offset(x = 6.dp)) {
                         Icon(
                             Icons.Default.Search,
                             contentDescription = stringResource(R.string.cd_search),
-                            modifier = Modifier.size(26.dp)
+                            modifier = Modifier.size(24.dp)
                         )
                     }
-                    AvatarTrigger(
-                        pendingInvitesCount = pendingInvitesCount,
-                        userInitials = uiState.userInitials,
-                        onClick = onOverflowClick
+                    TopBarLogoButton(
+                        onClick = onGoToToday,
+                        modifier = Modifier.padding(horizontal = 2.dp),
+                        today = today,
                     )
                 }
             )
@@ -1657,71 +1632,16 @@ private fun HomeTopAppBar(
     }
 }
 
-/**
- * Shows the top-bar avatar that opens the account hub: the user's initials, or a neutral glyph
- * when unset, with a count badge when [pendingInvitesCount] > 0. Tapping calls [onClick]. The
- * accessibility label comes from [overflowContentDescription], so the announcement and badge
- * never disagree on the count, and TalkBack still announces it as "More menu".
- */
-@Composable
-private fun AvatarTrigger(
-    pendingInvitesCount: Int,
-    userInitials: String,
-    onClick: () -> Unit
-) {
-    val baseLabel = stringResource(R.string.menu_more)
-    val withInvitesLabel = pluralStringResource(
-        R.plurals.menu_more_with_invites,
-        pendingInvitesCount,
-        pendingInvitesCount
-    )
-    val triggerDescription = overflowContentDescription(
-        count = pendingInvitesCount,
-        baseLabel = baseLabel,
-        withInvitesLabel = withInvitesLabel
-    )
-
-    IconButton(
-        onClick = onClick,
-        modifier = Modifier.semantics { contentDescription = triggerDescription }
-    ) {
-        BadgedBox(
-            badge = {
-                val badgeText = formatBadgeCount(pendingInvitesCount)
-                if (badgeText != null) {
-                    Badge { Text(badgeText) }
-                }
-            }
-        ) {
-            // Sized against the 26.dp Menu and Search glyphs: the disc is slightly larger, but
-            // its glyph or monogram is inset, so it reads at about the same visual weight.
-            AccountAvatar(initials = userInitials, size = 30.dp, fontSize = 13.sp)
-        }
-    }
-}
-
 @Composable
 internal fun DayOfWeekHeaders(firstDayOfWeek: Int, showWeekNumbers: Boolean = false) {
-    Row(modifier = Modifier.fillMaxWidth().padding(horizontal = 8.dp)) {
+    Row(modifier = Modifier.fillMaxWidth().padding(start = 8.dp, end = 8.dp, bottom = 8.dp)) {
         if (showWeekNumbers) {
             Spacer(modifier = Modifier.width(24.dp))
         }
         val daysOfWeek = remember(firstDayOfWeek) {
             DateTimeUtils.getOrderedDaysOfWeek(firstDayOfWeek)
         }
-        val locale = LocalLocale.current.platformLocale
-        daysOfWeek.forEach { day ->
-            val isWeekend = day == java.time.DayOfWeek.SUNDAY || day == java.time.DayOfWeek.SATURDAY
-            Text(
-                text = day.getDisplayName(java.time.format.TextStyle.SHORT, locale),
-                modifier = Modifier.weight(1f),
-                textAlign = TextAlign.Center,
-                style = MaterialTheme.typography.labelSmall,
-                fontWeight = FontWeight.Medium,
-                color = if (isWeekend) MaterialTheme.colorScheme.error.copy(alpha = 0.7f)
-                else MaterialTheme.colorScheme.onSurface.copy(alpha = 0.7f)
-            )
-        }
+        daysOfWeek.forEach { day -> WeekdayLetter(day, Modifier.weight(1f)) }
     }
 }
 
@@ -1765,7 +1685,7 @@ internal fun CalendarGrid(
                         Text(
                             text = row.first().weekNumber.toString(),
                             style = MaterialTheme.typography.labelSmall,
-                            color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.4f)
+                            color = MaterialTheme.colorScheme.weekNumber
                         )
                     }
                 }
@@ -1785,6 +1705,7 @@ internal fun CalendarGrid(
                             ) {
                                 Text(
                                     text = cell.dayOfMonth.toString(),
+                                    fontWeight = FontWeight.SemiBold,
                                     style = if (isCompact) MaterialTheme.typography.bodySmall
                                             else LocalTextStyle.current,
                                     color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.3f)
@@ -1831,12 +1752,12 @@ internal fun CalendarGrid(
                                 Column(horizontalAlignment = Alignment.CenterHorizontally) {
                                     Text(
                                         text = day.toString(),
+                                        fontWeight = FontWeight.SemiBold,
                                         style = if (isCompact) MaterialTheme.typography.bodySmall
                                                 else LocalTextStyle.current,
                                         color = when {
                                             isSelected -> MaterialTheme.colorScheme.inverseOnSurface
                                             isToday -> MaterialTheme.colorScheme.onPrimaryContainer
-                                            cell.isWeekend -> MaterialTheme.colorScheme.error.copy(alpha = 0.8f)
                                             else -> MaterialTheme.colorScheme.onSurface
                                         }
                                     )

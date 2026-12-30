@@ -18,7 +18,7 @@ class TopBarTitleFormatterTest {
     private val yearLabel = "Year"
 
     @Test
-    fun `format MONTH returns abbreviated month and year`() {
+    fun `format MONTH returns the full month, with the year only outside today's`() {
         val result = TopBarTitleFormatter.format(
             viewMode = ViewMode.MONTH,
             viewingYear = 2026,
@@ -27,9 +27,13 @@ class TopBarTitleFormatterTest {
             firstDayOfWeek = Calendar.SUNDAY,
             yearLabel = yearLabel,
             locale = Locale.US,
+            today = LocalDate.of(2026, 12, 29),
         )
-        assertTrue("Should contain abbreviated May, got: $result", result.contains("May"))
-        assertTrue("Should contain year 2026, got: $result", result.contains("2026"))
+        assertEquals("May", result)
+        val afterNewYear = TopBarTitleFormatter.format(
+            ViewMode.MONTH, 2026, 4, 0, Calendar.SUNDAY, yearLabel, Locale.US, today = LocalDate.of(2027, 1, 1),
+        )
+        assertEquals("May 2026", afterNewYear)
     }
 
     @Test
@@ -44,15 +48,11 @@ class TopBarTitleFormatterTest {
     }
 
     @Test
-    fun `format AGENDA returns abbreviated month and year of the viewing month`() {
+    fun `format AGENDA returns the viewing month, not the view's name`() {
         val result = TopBarTitleFormatter.format(
-            ViewMode.AGENDA, 2026, 6, 0, Calendar.SUNDAY, yearLabel, Locale.US,
+            ViewMode.AGENDA, 2026, 6, 0, Calendar.SUNDAY, yearLabel, Locale.US, today = LocalDate.of(2026, 12, 29),
         )
-        // July 2026 (viewingMonth 6, 0-indexed), abbreviated, matching the month/week/3-day format
-        assertTrue("Should contain abbreviated Jul, got: $result", result.contains("Jul"))
-        assertFalse("Should not contain full July, got: $result", result.contains("July"))
-        assertTrue("Should contain year 2026, got: $result", result.contains("2026"))
-        assertFalse("Should not be the static 'Agenda' label, got: $result", result.contains("Agenda"))
+        assertEquals("July", result)
     }
 
     @Test
@@ -75,8 +75,9 @@ class TopBarTitleFormatterTest {
     }
 
     @Test
-    fun `format WEEK returns center-date month-year with no week suffix`() {
+    fun `format WEEK returns the month of the week's start with no week suffix`() {
         val centerPage = WeekViewUtils.CENTER_WEEK_PAGE
+        val weekStart = WeekViewUtils.weekPageToStartDate(centerPage, Calendar.MONDAY)
         val result = TopBarTitleFormatter.format(
             viewMode = ViewMode.WEEK,
             viewingYear = 2026,
@@ -85,21 +86,36 @@ class TopBarTitleFormatterTest {
             firstDayOfWeek = Calendar.MONDAY,
             yearLabel = yearLabel,
             locale = Locale.US,
+            today = weekStart,
         )
-        // Month and year only; the week number is in the week grid's header.
-        assertTrue("Should match 'Mmm yyyy', got: $result", result.matches(Regex("\\w+ \\d{4}")))
-        assertFalse("Should not contain a 'W##' week suffix, got: $result", result.contains("W"))
+        // The month only; the week number is in the week grid's header.
+        assertEquals(monthTitle(weekStart, weekStart, Locale.US), result)
+        assertTrue("Should be one word, got: $result", result.matches(Regex("[A-Z][a-z]+")))
     }
 
     @Test
-    fun `format WEEK matches THREE_DAYS format for the same week`() {
+    fun `format WEEK names the year of a week that starts in another year`() {
         val centerPage = WeekViewUtils.CENTER_WEEK_PAGE
+        val weekStart = WeekViewUtils.weekPageToStartDate(centerPage, Calendar.MONDAY)
         val week = TopBarTitleFormatter.format(
-            ViewMode.WEEK, 2026, 0, centerPage, Calendar.MONDAY, yearLabel, Locale.US,
+            ViewMode.WEEK, 2026, 0, centerPage, Calendar.MONDAY, yearLabel, Locale.US, today = weekStart.plusYears(1),
         )
-        // WEEK labels by its start date's month and year, THREE_DAYS by its middle day's.
-        // Only the week title's "Mmm yyyy" shape is asserted; no 3-day title is built.
-        assertTrue("Should match 'Mmm yyyy', got: $week", week.matches(Regex("\\w+ \\d{4}")))
+        assertTrue("Should match 'Month yyyy', got: $week", week.matches(Regex("[A-Z][a-z]+ ${weekStart.year}")))
+    }
+
+    @Test
+    fun `a page left over from the other pager, or none yet, stands for today`() {
+        // The week and the day pager share one position, on scales billions of pages apart.
+        val today = LocalDate.now()
+        fun title(viewMode: ViewMode, position: Int) =
+            TopBarTitleFormatter.format(viewMode, 2026, 0, position, Calendar.MONDAY, yearLabel, Locale.US, today = today)
+
+        for (position in listOf(WeekViewUtils.CENTER_DAY_PAGE, 0)) {
+            assertEquals("week at $position", title(ViewMode.WEEK, WeekViewUtils.CENTER_WEEK_PAGE), title(ViewMode.WEEK, position))
+        }
+        for (viewMode in listOf(ViewMode.DAY, ViewMode.THREE_DAYS)) for (position in listOf(WeekViewUtils.CENTER_WEEK_PAGE, 0)) {
+            assertEquals("$viewMode at $position", title(viewMode, WeekViewUtils.CENTER_DAY_PAGE), title(viewMode, position))
+        }
     }
 
     @Test
@@ -158,22 +174,26 @@ class TopBarTitleFormatterTest {
     }
 
     @Test
-    fun `format THREE_DAYS returns center-date month-year`() {
-        val centerPage = WeekViewUtils.CENTER_DAY_PAGE
+    fun `format THREE_DAYS returns the middle day's month`() {
+        // The last day of this month and the first two of the next.
+        val now = LocalDate.now()
+        val lastDay = now.withDayOfMonth(now.lengthOfMonth())
+        val middle = lastDay.plusDays(1)
         val result = TopBarTitleFormatter.format(
             viewMode = ViewMode.THREE_DAYS,
             viewingYear = 2026,
             viewingMonth = 0,
-            weekViewPagerPosition = centerPage,
+            weekViewPagerPosition = WeekViewUtils.CENTER_DAY_PAGE + (lastDay.dayOfMonth - now.dayOfMonth),
             firstDayOfWeek = Calendar.SUNDAY,
             yearLabel = yearLabel,
             locale = Locale.US,
+            today = middle,
         )
-        assertTrue("Should match 'Mmm yyyy', got: $result", result.matches(Regex("\\w+ \\d{4}")))
+        assertEquals(monthTitle(middle, middle, Locale.US), result)
     }
 
     @Test
-    fun `format PLANNER returns the month and year of the planner week start`() {
+    fun `format PLANNER returns the month of the planner week start`() {
         // A Monday-first week from 28 Sep to 4 Oct is labelled by its start, like WEEK.
         val result = TopBarTitleFormatter.format(
             viewMode = ViewMode.PLANNER,
@@ -186,12 +206,26 @@ class TopBarTitleFormatterTest {
             today = LocalDate.of(2026, 10, 15),
             plannerWeekStart = LocalDate.of(2026, 9, 28),
         )
-        assertEquals(WeekViewUtils.formatMonthYear(LocalDate.of(2026, 9, 28)), result)
-        assertTrue("Should contain Sep, got: $result", result.contains("Sep"))
+        assertEquals("September", result)
     }
 
     @Test
-    fun `format PLANNER without a week start uses this week's start`() {
+    fun `the week that holds today is named after today's month, the others after their first day's`() {
+        // The Monday-first week from 28 December 2026 to 3 January 2027.
+        val start = LocalDate.of(2026, 12, 28)
+        fun title(today: LocalDate, weekStart: LocalDate) = TopBarTitleFormatter.format(
+            ViewMode.PLANNER, 2026, 0, 0, Calendar.MONDAY, yearLabel, Locale.US, today = today, plannerWeekStart = weekStart,
+        )
+
+        assertEquals("December", title(LocalDate.of(2026, 12, 31), start))
+        assertEquals("January", title(LocalDate.of(2027, 1, 1), start))
+        assertEquals("January", title(LocalDate.of(2027, 1, 3), start))
+        assertEquals("December 2026", title(LocalDate.of(2027, 1, 4), start))
+        assertEquals("December 2026", title(LocalDate.of(2027, 1, 1), start.minusWeeks(1)))
+    }
+
+    @Test
+    fun `format PLANNER without a week start uses this week`() {
         // 15 Oct 2026 is a Thursday; the Sunday-first week starts on 11 Oct.
         val result = TopBarTitleFormatter.format(
             viewMode = ViewMode.PLANNER,
@@ -203,7 +237,7 @@ class TopBarTitleFormatterTest {
             locale = Locale.US,
             today = LocalDate.of(2026, 10, 15),
         )
-        assertEquals(WeekViewUtils.formatMonthYear(LocalDate.of(2026, 10, 11)), result)
+        assertEquals("October", result)
     }
 
     @Test
@@ -212,15 +246,5 @@ class TopBarTitleFormatterTest {
             ViewMode.INSIGHTS, 2026, 4, 0, Calendar.SUNDAY, yearLabel, Locale.US,
         )
         assertEquals("", result)
-    }
-
-    @Test
-    fun `format MONTH abbreviates month not full name`() {
-        val result = TopBarTitleFormatter.format(
-            ViewMode.MONTH, 2026, 3, 0, Calendar.SUNDAY, yearLabel, Locale.US,
-        )
-        // April → Apr (abbreviated)
-        assertTrue("Should contain Apr, got: $result", result.contains("Apr"))
-        assertFalse("Should not contain full April, got: $result", result.contains("April"))
     }
 }

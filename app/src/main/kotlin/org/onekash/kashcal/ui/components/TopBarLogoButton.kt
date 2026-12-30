@@ -43,9 +43,8 @@ fun TopBarLogoButton(
 ) {
     val description = stringResource(R.string.shortcut_today_long)
     val scheme = MaterialTheme.colorScheme
-    // The page is dimmed so it sits below the toolbar title; the numeral stays at full
-    // on-surface so the date is the focal point.
-    val pageColor = scheme.onSurface.copy(alpha = 0.7f)
+    // As bright as the search icon beside it.
+    val pageColor = scheme.onSurface
     val numeralColor = scheme.onSurface.toArgb()
     Canvas(
         modifier = modifier
@@ -60,7 +59,7 @@ fun TopBarLogoButton(
         val scale = this.size.width / 88f
 
         // One calendar page around the center (44,44), with two binding rings through its top edge.
-        // A single path: drawn one by one, the see-through lines would show darker where they cross.
+        // A single path: drawn one by one, lines in a see-through color would show darker where they cross.
         val page = Path().apply {
             addRoundRect(
                 RoundRect(

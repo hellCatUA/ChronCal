@@ -26,7 +26,9 @@ import androidx.compose.ui.unit.sp
 import org.onekash.kashcal.R
 import org.onekash.kashcal.ui.components.VerticalWheelPicker
 import org.onekash.kashcal.ui.util.CalendarSpan
-import java.text.DateFormatSymbols
+import java.time.Month
+import java.time.format.DateTimeFormatter
+import java.util.Locale
 
 /**
  * Shows side-by-side circular month and year wheels. [InlineDatePickerContent] swaps it in for
@@ -124,11 +126,11 @@ fun MonthYearWheelPicker(
 }
 
 /**
- * Returns the default locale's month names, dropping the empty 13th entry that
- * [DateFormatSymbols.getMonths] can include.
+ * Returns the default locale's month names as they stand on their own (Ukrainian "грудень"), not
+ * the form used inside a date ("грудня").
  */
 internal fun getLocalizedMonthNames(): List<String> =
-    DateFormatSymbols.getInstance().months.filter { it.isNotBlank() }
+    Month.entries.map { DateTimeFormatter.ofPattern("LLLL", Locale.getDefault()).format(it) }
 
 /** Returns the name for a 0-based month index, clamping an out-of-range index into [names]. */
 internal fun monthIndexToName(index: Int, names: List<String>): String =

@@ -1,7 +1,7 @@
 package org.onekash.kashcal.ui.components
 
 /**
- * Returns the top-bar hub trigger's content description for a pending-invitation [count].
+ * Returns the hub trigger's content description for a pending-invitation [count].
  *
  * At zero or below it is [baseLabel], the announcement with no mention of invitations;
  * otherwise [withInvitesLabel], a plural the caller resolves with the count in it. Taking both

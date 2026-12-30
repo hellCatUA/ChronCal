@@ -76,7 +76,8 @@ fun YearViewContent(
     onMonthClick: (year: Int, month: Int) -> Unit,
     onYearChanged: (year: Int) -> Unit,
     onBackToMonth: () -> Unit,
-    modifier: Modifier = Modifier
+    modifier: Modifier = Modifier,
+    backEnabled: Boolean = true,
 ) {
     val today = remember { Calendar.getInstance() }
     val currentYear = remember { today.get(Calendar.YEAR) }
@@ -109,7 +110,7 @@ fun YearViewContent(
     }
 
     // Back returns to the month view.
-    BackHandler { onBackToMonth() }
+    BackHandler(enabled = backEnabled) { onBackToMonth() }
 
     Column(modifier = modifier.fillMaxSize()) {
         YearHeaderStrip(

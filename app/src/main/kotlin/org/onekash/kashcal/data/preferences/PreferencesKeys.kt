@@ -380,7 +380,7 @@ object PreferencesKeys {
     // ========== Profile ==========
 
     /**
-     * User's initials, up to 2 letters, shown in the top-bar avatar and account hub; empty shows
+     * User's initials, up to 2 letters, shown in the drawer's avatar and account hub; empty shows
      * the generic glyph.
      */
     val USER_INITIALS = stringPreferencesKey("user_initials")

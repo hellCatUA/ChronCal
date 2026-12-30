@@ -274,7 +274,7 @@ private fun EmptyState() {
         Text(
             stringResource(R.string.timezone_no_match_hint),
             style = MaterialTheme.typography.bodySmall,
-            color = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.7f),
+            color = MaterialTheme.colorScheme.onSurfaceVariant,
         )
     }
 }

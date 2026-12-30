@@ -57,7 +57,6 @@ import org.onekash.kashcal.R
 import org.onekash.kashcal.ui.shared.stepSwipe
 import org.onekash.kashcal.ui.util.CalendarSpan
 import org.onekash.kashcal.util.DateTimeUtils
-import java.time.DayOfWeek
 import java.time.LocalDate
 import java.time.YearMonth
 import java.time.format.DateTimeFormatter
@@ -101,19 +100,6 @@ internal fun sheetDayLook(isSelected: Boolean, isToday: Boolean, part: RangePart
     else -> SheetDayLook.PLAIN
 }
 
-/** Returns whether a weekend day's number takes the weekend red: only on unfilled days. */
-internal fun sheetDayTextIsWeekend(look: SheetDayLook, isWeekend: Boolean): Boolean =
-    isWeekend && (look == SheetDayLook.PLAIN || look == SheetDayLook.IN_RANGE)
-
-/**
- * Returns the week's days in display order from [firstDayOfWeek] (a `Calendar` day constant),
- * each with whether it is a weekend day: Saturday or Sunday, as the month view decides it.
- */
-internal fun sheetWeekdays(firstDayOfWeek: Int): List<Pair<DayOfWeek, Boolean>> =
-    DateTimeUtils.getOrderedDaysOfWeek(firstDayOfWeek).map { day ->
-        day to (day == DayOfWeek.SATURDAY || day == DayOfWeek.SUNDAY)
-    }
-
 /**
  * Returns the range band's start and width as fractions of a day cell's width, or null outside a
  * range. An end day carries the band on its half toward the rest of the range, which is the
@@ -135,8 +121,8 @@ private const val SHEET_TODAY_FILL_ALPHA = 0.35f
 
 /**
  * Shows the date and time sheet's month grid in the month view's style: the month name and
- * chevron as a button that opens the month and year wheel, short weekday names with the weekend in
- * red, and rounded-square days. The edited day takes the inverse fill; an all-day event's [range]
+ * chevron as a button that opens the month and year wheel, short weekday names, and rounded-square
+ * days, weekends like the rest. The edited day takes the inverse fill; an all-day event's [range]
  * is shaded with its other end outlined; today, when it is neither the edited day nor a range end,
  * has a faint fill ([sheetDayLook] holds the precedence). Every day is a 48dp target and six week
  * rows are always reserved, so the grid is header + [weekdayRowHeight] + 6 x 48dp tall whatever
@@ -314,8 +300,7 @@ private fun SheetDays(
     onSelectDate: (LocalDate) -> Unit,
 ) {
     val locale = LocalLocale.current.platformLocale
-    val weekdays = remember(firstDayOfWeek) { sheetWeekdays(firstDayOfWeek) }
-    val weekendRed = MaterialTheme.colorScheme.error
+    val weekdays = remember(firstDayOfWeek) { DateTimeUtils.getOrderedDaysOfWeek(firstDayOfWeek) }
     Column {
         Row(
             modifier = Modifier
@@ -324,21 +309,20 @@ private fun SheetDays(
                 .padding(bottom = 4.dp),
             verticalAlignment = Alignment.Bottom
         ) {
-            weekdays.forEach { (day, isWeekend) ->
+            weekdays.forEach { day ->
                 Text(
                     text = day.getDisplayName(TextStyle.SHORT, locale),
                     modifier = Modifier.weight(1f),
                     textAlign = TextAlign.Center,
                     style = MaterialTheme.typography.labelSmall,
                     fontWeight = FontWeight.Medium,
-                    color = if (isWeekend) weekendRed.copy(alpha = 0.7f)
-                    else MaterialTheme.colorScheme.onSurface.copy(alpha = 0.7f),
+                    color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.7f),
                     maxLines = 1
                 )
             }
         }
         val first = displayedMonth.atDay(1)
-        val offset = weekdays.indexOfFirst { it.first == first.dayOfWeek }
+        val offset = weekdays.indexOf(first.dayOfWeek)
         val daysInMonth = displayedMonth.lengthOfMonth()
         val bandColor = MaterialTheme.colorScheme.primaryContainer.copy(alpha = SHEET_BAND_ALPHA)
         val direction = LocalLayoutDirection.current
@@ -355,7 +339,6 @@ private fun SheetDays(
                     val date = displayedMonth.atDay(dayNumber)
                     val part = rangePart(date, range)
                     val look = sheetDayLook(isSelected = date == editedDate, isToday = date == today, part = part)
-                    val weekendText = sheetDayTextIsWeekend(look, weekdays[column].second)
                     val span = bandSpan(part, direction)
                     // The whole 48dp cell takes the tap; the 2dp padding and the rounded square
                     // are only drawn inside it.
@@ -384,7 +367,7 @@ private fun SheetDays(
                             .clickable { onSelectDate(date) },
                         contentAlignment = Alignment.Center
                     ) {
-                        SheetDaySquare(dayNumber = dayNumber, look = look, weekendText = weekendText)
+                        SheetDaySquare(dayNumber = dayNumber, look = look)
                     }
                 }
             }
@@ -394,7 +377,7 @@ private fun SheetDays(
 
 /** Draws one day's rounded square and number for its [look]. */
 @Composable
-private fun SheetDaySquare(dayNumber: Int, look: SheetDayLook, weekendText: Boolean) {
+private fun SheetDaySquare(dayNumber: Int, look: SheetDayLook) {
     val colors = MaterialTheme.colorScheme
     val fill = when (look) {
         SheetDayLook.SELECTED -> colors.inverseSurface
@@ -407,10 +390,9 @@ private fun SheetDaySquare(dayNumber: Int, look: SheetDayLook, weekendText: Bool
         SheetDayLook.TODAY -> Modifier.border(1.dp, colors.outlineVariant, SheetCellShape)
         else -> Modifier
     }
-    val textColor = when {
-        look == SheetDayLook.SELECTED -> colors.inverseOnSurface
-        look == SheetDayLook.RANGE_END -> colors.onPrimaryContainer
-        weekendText -> colors.error.copy(alpha = 0.8f)
+    val textColor = when (look) {
+        SheetDayLook.SELECTED -> colors.inverseOnSurface
+        SheetDayLook.RANGE_END -> colors.onPrimaryContainer
         else -> colors.onSurface
     }
     Box(

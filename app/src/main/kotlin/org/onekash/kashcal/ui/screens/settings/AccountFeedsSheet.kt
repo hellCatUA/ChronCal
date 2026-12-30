@@ -33,6 +33,7 @@ import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import org.onekash.kashcal.R
+import org.onekash.kashcal.ui.theme.OnSheetSurface
 
 /**
  * Shows Calendar Feeds' "Add from account" sheet: a title whose ⓘ opens an explanation inline,
@@ -193,7 +194,7 @@ private fun AccountFeedRowView(row: AccountFeedRow, onSwitch: (url: String, on: 
         if (row.isBusy) {
             CircularProgressIndicator(modifier = Modifier.size(18.dp), strokeWidth = 2.dp)
         }
-        Switch(checked = row.isOn, onCheckedChange = null, enabled = !row.isBusy)
+        OnSheetSurface { Switch(checked = row.isOn, onCheckedChange = null, enabled = !row.isBusy) }
     }
 }
 

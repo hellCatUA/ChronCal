@@ -35,14 +35,13 @@ import androidx.compose.ui.unit.dp
 import org.onekash.kashcal.R
 import org.onekash.kashcal.ui.components.pickers.DayCellStyle
 import org.onekash.kashcal.ui.components.pickers.dayCellStyle
-import org.onekash.kashcal.ui.components.weekview.WeekViewUtils
 import org.onekash.kashcal.ui.components.weekview.rememberWeekTimeColumnWidth
 import org.onekash.kashcal.ui.util.DayPagerUtils
 import java.time.LocalDate
 
 /**
  * Shows a pinned week strip, the Agenda's and the Day view's ([DayViewWeekStrip]): a row of
- * [WeekStripLetter]s above a row of that week's [WeekStripDayCircle]s, the same pieces as the
+ * [WeekdayLetter]s above a row of that week's [WeekStripDayCircle]s, the same pieces as the
  * Week view's day headers. Column order follows [weekDates], which the caller builds with
  * [AgendaWeekBarLogic.weekDates] from the first-day-of-week setting. The selected day is the
  * day you're on and wins over today ([dayCellStyle]). [horizontalPadding] is the Agenda's 8dp by
@@ -61,12 +60,12 @@ internal fun AgendaWeekBar(
     modifier: Modifier = Modifier,
     horizontalPadding: Dp = 8.dp,
 ) {
-    Column(modifier = modifier.padding(horizontal = horizontalPadding, vertical = WEEK_STRIP_VERTICAL_PADDING)) {
+    Column(modifier = modifier.padding(start = horizontalPadding, end = horizontalPadding, bottom = WEEK_STRIP_BOTTOM_PADDING)) {
         // Derived from each shown date so the letters line up with the numbers below them in
         // any order.
         Row(modifier = Modifier) {
             weekDates.forEach { date ->
-                WeekStripLetter(date = date, modifier = Modifier.weight(1f))
+                WeekdayLetter(date.dayOfWeek, Modifier.weight(1f))
             }
         }
         // Date numbers. Fades and slides when the shown week changes, so a scroll
@@ -135,22 +134,10 @@ private fun DateCell(
     }
 }
 
-/** Shows the weekday letter above a week strip's or the Week header's day number. */
+/** Shows the weekday letter above the Week header's day number; the header itself says the date. */
 @Composable
-internal fun WeekStripLetter(date: LocalDate, modifier: Modifier = Modifier) {
-    val letter = remember(date) { AgendaWeekBarLogic.narrowWeekdayLetter(date.dayOfWeek) }
-    Text(
-        text = letter,
-        style = MaterialTheme.typography.labelSmall,
-        color = if (WeekViewUtils.isWeekend(date)) {
-            MaterialTheme.colorScheme.error
-        } else {
-            MaterialTheme.colorScheme.onSurfaceVariant
-        },
-        textAlign = TextAlign.Center,
-        modifier = modifier,
-    )
-}
+internal fun WeekStripLetter(date: LocalDate, modifier: Modifier = Modifier) =
+    WeekdayLetter(date.dayOfWeek, modifier, spoken = false)
 
 /**
  * Draws [date]'s day number in its circle, filled by [style] ([dayCellStyle]): the high-contrast
@@ -174,11 +161,7 @@ internal fun WeekStripDayCircle(
     val numberColor = when (style) {
         DayCellStyle.SELECTED -> MaterialTheme.colorScheme.inverseOnSurface
         DayCellStyle.TODAY -> MaterialTheme.colorScheme.onPrimaryContainer
-        DayCellStyle.PLAIN -> if (WeekViewUtils.isWeekend(date)) {
-            MaterialTheme.colorScheme.error
-        } else {
-            MaterialTheme.colorScheme.onSurface
-        }
+        DayCellStyle.PLAIN -> MaterialTheme.colorScheme.onSurface
     }
     Box(
         modifier = modifier
@@ -201,7 +184,7 @@ internal fun WeekStripDayCircle(
         Text(
             text = date.dayOfMonth.toString(),
             style = MaterialTheme.typography.bodyMedium,
-            fontWeight = if (style != DayCellStyle.PLAIN) FontWeight.Bold else FontWeight.Normal,
+            fontWeight = FontWeight.SemiBold,
             color = numberColor,
             textAlign = TextAlign.Center
         )
@@ -230,8 +213,11 @@ private val WEEK_STRIP_CIRCLE_PADDING = 4.dp
 /** Space between a week strip's letters and its day numbers. */
 internal val WEEK_STRIP_LETTER_GAP = 2.dp
 
-/** Space above and below a week strip, and above and below a Week header cell. */
-internal val WEEK_STRIP_VERTICAL_PADDING = 4.dp
+/**
+ * Space below a week strip and below a Week header cell. Above them there is none, so the weekday
+ * letters keep their place under the top bar in every view.
+ */
+internal val WEEK_STRIP_BOTTOM_PADDING = 4.dp
 
 /**
  * Shows the Day view's week strip: [shownDate]'s week, the shown day selected. It sits where the

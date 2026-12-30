@@ -349,13 +349,7 @@ private fun PlannerDayBox(
                     text = formats.dayLabel(date),
                     style = MaterialTheme.typography.labelMedium,
                     fontWeight = FontWeight.SemiBold,
-                    // Weekend days in the weekend colour, as the agenda week bar shows them;
-                    // today's fill wins: error has no contrast pairing with primaryContainer.
-                    color = when {
-                        isToday -> colors.onPrimaryContainer
-                        WeekViewUtils.isWeekend(date) -> colors.error
-                        else -> colors.onSurfaceVariant
-                    },
+                    color = if (isToday) colors.onPrimaryContainer else colors.onSurfaceVariant,
                     textAlign = TextAlign.Center,
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis,

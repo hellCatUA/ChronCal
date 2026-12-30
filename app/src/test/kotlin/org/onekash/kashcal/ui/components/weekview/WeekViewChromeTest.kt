@@ -108,7 +108,7 @@ class WeekViewChromeTest {
                     Column {
                         aboveGrid?.invoke()
                         if (probeWidth != null) {
-                            probeWidth(rememberTimeColumnWidth(is24Hour = false, weekLabelPrefix = if (visibleDays == 7) weekLabelPrefix else null))
+                            probeWidth(rememberTimeColumnWidth(is24Hour = false, weekLabelPrefix = weekLabelPrefix))
                         }
                         WeekViewContent(
                             timedEvents = timed.toImmutableList(),
@@ -207,6 +207,15 @@ class WeekViewChromeTest {
         val header = rule.onAllNodes(SemanticsMatcher.keyIsDefined(SemanticsActions.OnClick))
             .fetchSemanticsNodes().first { it.boundsInRoot.bottom <= gridTop && it.boundsInRoot.left > label.right }.boundsInRoot
         assertEquals(header.center.y, label.center.y, 1f)
+    }
+
+    @Test
+    fun `the strip lies on the page's own color`() {
+        show(allDay = listOf(allDayDisplayEvent(id = 1, title = "Holiday", date = today)))
+        val pixels = rule.onRoot().captureToImage().toPixelMap()
+        val top = strip().top.toInt()
+        // At the left edge, in the day headers' row and in the strip, clear of labels and chips.
+        assertEquals(pixels[1, top - 2], pixels[1, top + 2])
     }
 
     private fun assertChevronCentred(expanded: Boolean) {
@@ -334,7 +343,7 @@ class WeekViewChromeTest {
     private fun linePixelsAt(hours: Float): Pair<Int, Int> {
         val hour0 = rule.onNodeWithTag(TEST_TAG_FIRST_TIME_LABEL).fetchSemanticsNode().boundsInRoot
         val pixels = rule.onRoot().captureToImage().toPixelMap()
-        // An event-free stretch of the single Day column, clear of the today border.
+        // An event-free stretch of the single Day column.
         val xs = (hour0.right.toInt() + 12) until (pixels.width - 12)
         val row = (hour0.top + hour0.height * hours).toInt()
         val line = xs.count { x ->

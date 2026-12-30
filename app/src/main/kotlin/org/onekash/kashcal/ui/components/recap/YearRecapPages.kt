@@ -424,9 +424,9 @@ private fun InlineRow(
     }
 }
 
-/** Returns [color] mixed into the theme's surface at [amount]. */
+/** Returns [color] mixed into the recap sheet's color at [amount]. */
 @Composable
-private fun tinted(color: Color, amount: Float): Color = lerp(MaterialTheme.colorScheme.surface, color, amount)
+private fun tinted(color: Color, amount: Float): Color = lerp(MaterialTheme.colorScheme.surfaceContainerLow, color, amount)
 
 @Composable
 private fun dayMonth(date: LocalDate): String = skeleton(date, "MMMMd")

@@ -292,11 +292,11 @@ class PlannerViewTest {
     }
 
     @Test
-    fun `weekend headers use the weekend colour`() {
+    fun `weekend headers look like the other days`() {
         show(stateOf())
         val colors = scheme!!
-        assertEquals(colors.error, headerColor(mon.plusDays(5)))
-        assertEquals(colors.error, headerColor(mon.plusDays(6)))
+        assertEquals(colors.onSurfaceVariant, headerColor(mon.plusDays(5)))
+        assertEquals(colors.onSurfaceVariant, headerColor(mon.plusDays(6)))
         assertEquals(colors.onSurfaceVariant, headerColor(mon))
         assertEquals(colors.onPrimaryContainer, headerColor(thu))
     }
@@ -306,7 +306,7 @@ class PlannerViewTest {
         val sat = mon.plusDays(5)
         show(stateOf(), todayCode = PlannerTestEvents.dayCode(sat))
         assertEquals(scheme!!.onPrimaryContainer, headerColor(sat))
-        assertEquals(scheme!!.error, headerColor(mon.plusDays(6)))
+        assertEquals(scheme!!.onSurfaceVariant, headerColor(mon.plusDays(6)))
     }
 
     @Test

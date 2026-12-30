@@ -13,7 +13,7 @@ import java.time.Clock
 
 /**
  * Returns [clock]'s time in epoch ms, updated just after each minute starts: the one "now" the
- * time grid's now line, today, past fade and screen-reader Create event time read, and the
+ * time grid's now line, today, past events and screen-reader Create event time read, and the
  * meeting Join in the event sheets and on the agenda, month-list and day-sheet cards
  * ([org.onekash.kashcal.domain.meeting.JoinWindow]).
  *

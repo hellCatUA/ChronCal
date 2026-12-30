@@ -4,12 +4,16 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.ui.semantics.SemanticsProperties
 import androidx.compose.ui.test.SemanticsMatcher
 import androidx.compose.ui.test.assert
+import androidx.compose.ui.test.assertIsDisplayed
+import androidx.compose.ui.test.hasScrollToNodeAction
 import androidx.compose.ui.test.hasTestTag
 import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.junit4.createComposeRule
+import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
+import androidx.compose.ui.test.performScrollToNode
 import kotlinx.collections.immutable.persistentSetOf
 import kotlinx.collections.immutable.toImmutableList
 import kotlinx.collections.immutable.toPersistentSet
@@ -34,8 +38,9 @@ import org.robolectric.annotation.Config
 /**
  * Tests the order of [CalendarDrawer]'s calendar sections: Room accounts under "Calendars", then
  * "Contacts", then "Device calendars", then the Offline account (KashCal's own calendars) under a
- * heading of its own, before Settings; and the notifications-off mark, which every device calendar
- * carries while device reminders are off. The screen is tall so every LazyColumn item is composed.
+ * heading of its own, before Settings; the notifications-off mark, which every device calendar
+ * carries while device reminders are off; and the avatar in the fixed header. The screen is tall so
+ * every LazyColumn item is composed.
  *
  * Runs under Robolectric; run in isolation given the repo's multi-class native-crash flake.
  */
@@ -59,6 +64,7 @@ class CalendarDrawerTest {
     )
 
     private val toggled = mutableListOf<Long>()
+    private var accountOpened = 0
 
     private fun show(
         calendars: List<Calendar>,
@@ -82,6 +88,8 @@ class CalendarDrawerTest {
                     onToggleCalendar = { toggled += it },
                     onToggleDeviceCalendarVisibility = {},
                     onSettingsClick = {},
+                    pendingInvitesCount = 3,
+                    onAccountClick = { accountOpened++ },
                 )
             }
         }
@@ -95,6 +103,20 @@ class CalendarDrawerTest {
         ),
         accounts = listOf(local, icloud, birthdays),
     )
+
+    @Test
+    @Config(qualifiers = "w360dp-h640dp-mdpi")
+    fun `the avatar beside the app name opens the account hub and stays put while the list scrolls`() {
+        show(calendars = (20L..60L).map { calendar(it, icloud.id, "Calendar $it") }, accounts = listOf(icloud))
+        val avatar = composeTestRule.onNodeWithContentDescription("More menu, 3 invites pending")
+
+        composeTestRule.onNode(hasScrollToNodeAction()).performScrollToNode(hasText("Settings"))
+
+        composeTestRule.onNodeWithText("Insights").assertDoesNotExist()
+        composeTestRule.onNodeWithText("ChronCal").assertIsDisplayed()
+        avatar.assertIsDisplayed().performClick()
+        assertEquals(1, accountOpened)
+    }
 
     private fun top(text: String) = composeTestRule.onNodeWithText(text).fetchSemanticsNode().positionInRoot.y
 
