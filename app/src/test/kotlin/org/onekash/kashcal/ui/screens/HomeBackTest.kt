@@ -132,6 +132,24 @@ class HomeBackTest {
     }
 
     @Test
+    fun `after a rebuild with the account hub open, back closes the hub before the Year view`() {
+        show(ViewMode.YEAR)
+        rule.onNodeWithContentDescription("Open drawer").performClick()
+        rule.onNodeWithContentDescription("More menu").performClick()
+        rule.waitForIdle()
+        rule.onNodeWithText("Go to date").assertExists()
+
+        rule.activityRule.scenario.recreate()
+        rule.activityRule.scenario.onActivity(::fill)
+        rule.waitForIdle()
+        rule.onNodeWithText("Go to date").assertExists()
+
+        back()
+        rule.onNodeWithText("Go to date").assertDoesNotExist()
+        assertEquals(ViewMode.YEAR, state.viewMode)
+    }
+
+    @Test
     fun `back closes a search opened in the Year view and leaves the view`() {
         show(ViewMode.YEAR)
         search("")

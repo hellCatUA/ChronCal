@@ -48,17 +48,21 @@ class PageColorGuardTest {
     private fun withoutComments(source: String): String =
         source.replace(Regex("""/\*.*?\*/""", RegexOption.DOT_MATCHES_ALL), "").replace(Regex("""//[^\n]*"""), "")
 
-    /** Returns the call's arguments when an opening parenthesis is at [start], or "" for a bare lambda. */
+    /**
+     * Returns the call's arguments without what is nested in them, a text's own color for one, when
+     * an opening parenthesis is at [start], or "" for a bare lambda.
+     */
     private fun argumentsAt(source: String, start: Int): String {
-        if (source[start] != '(') return ""
+        val own = StringBuilder()
         var depth = 0
-        for (i in start until source.length) {
+        if (source[start] == '(') for (i in start until source.length) {
             when (source[i]) {
-                '(' -> depth++
-                ')' -> if (--depth == 0) return source.substring(start, i + 1)
+                '(', '{' -> depth++
+                ')', '}' -> if (--depth == 0) break
+                else -> if (depth == 1) own.append(source[i])
             }
         }
-        return source.substring(start)
+        return own.toString()
     }
 
     private fun pageColorUses(source: String): Int {
@@ -91,5 +95,7 @@ class PageColorGuardTest {
         assertEquals(1, pageColorUses("OutlinedCard(modifier = Modifier.fillMaxWidth()) { Text(\"a\") }"))
         assertEquals(0, pageColorUses("ListItem(headlineContent = { Text(\"a\") }, colors = ListItemDefaults.colors(containerColor = Color.Transparent))"))
         assertEquals(0, pageColorUses("// Surface(\n/* colorScheme.surface */"))
+        assertEquals(1, pageColorUses("ListItem(headlineContent = { Text(\"a\", color = Color.Red) }, modifier = Modifier)"))
+        assertEquals(1, pageColorUses("OutlinedCard(border = BorderStroke(1.dp, color = Color.Red)) { }"))
     }
 }

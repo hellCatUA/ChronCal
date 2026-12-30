@@ -549,9 +549,10 @@ class HomeViewModel(
     /**
      * Count of pending CalDAV invitations: the single source of truth for it.
      *
-     * The app-bar badge and the Invites overflow menu item both read it, so a re-emission during
-     * sync can't drift them apart. `distinctUntilChanged` collapses repeated same-size lists,
-     * common when sync writes attendees but the NEEDS-ACTION set is unchanged.
+     * The badges on the menu button and the drawer's avatar and the account hub's Invites row all
+     * read it, so a re-emission during sync can't drift them apart. `distinctUntilChanged`
+     * collapses repeated same-size lists, common when sync writes attendees but the NEEDS-ACTION
+     * set is unchanged.
      */
     val pendingInvitationsCount: StateFlow<Int> = pendingInvitations
         .map { it.size }
