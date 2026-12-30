@@ -15,6 +15,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.requiredSize
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material3.LocalTextStyle
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
@@ -30,6 +31,7 @@ import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
@@ -77,7 +79,12 @@ private val MUTED = Color(0xFF44474E)
 @Composable
 fun YearRecapCard(recap: YearRecap, timePattern: String, modifier: Modifier = Modifier) {
     val density = LocalDensity.current
-    CompositionLocalProvider(LocalDensity provides Density(density.density, fontScale = 1f)) {
+    CompositionLocalProvider(
+        LocalDensity provides Density(density.density, fontScale = 1f),
+        // The default font and Material's letter spacing: Samsung's letters are taller, and the
+        // card's size is fixed.
+        LocalTextStyle provides LocalTextStyle.current.copy(fontFamily = FontFamily.Default, letterSpacing = 0.5.sp),
+    ) {
         Box(
             modifier = modifier
                 .requiredSize(SHARE_CARD_SIZE)

@@ -24,6 +24,7 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import org.onekash.kashcal.R
+import org.onekash.kashcal.ui.theme.samsungTypeface
 import java.time.LocalDate
 
 /**
@@ -87,10 +88,7 @@ fun TopBarLogoButton(
                     color = numeralColor
                     textSize = 26f * scale
                     textAlign = android.graphics.Paint.Align.CENTER
-                    typeface = android.graphics.Typeface.create(
-                        android.graphics.Typeface.DEFAULT,
-                        android.graphics.Typeface.BOLD,
-                    )
+                    typeface = samsungTypeface(weight = 700)
                 }
                 // Baseline that centers the glyphs vertically in the part of the page below the
                 // rings, whose middle is 2 below (0,0).

@@ -65,7 +65,7 @@ fun KashCalTheme(
 
     MaterialTheme(
         colorScheme = colorScheme,
-        typography = Typography,
+        typography = SamsungTypography,
         content = content
     )
 }
