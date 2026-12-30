@@ -243,8 +243,11 @@ class MissedRemindersTest {
 
     @Test
     fun `an all-day reminder rings once when the phone moved east past its time`() = runTest {
-        // 9 AM the day before: set for 9 AM in the old zone, already past 9 AM in the new one.
-        val zone = TimeZone.getDefault()
+        // 9 AM the day before: set for 9 AM in the old zone, already past 9 AM in the new one, 16
+        // hours east. Zones end at +18, so it starts from an evening no further east than +2.
+        val utcHour = ((now % DAY) / HOUR).toInt()
+        val offset = (2 downTo -18).first { Math.floorMod(utcHour + it, 24) >= 18 }
+        TimeZone.setDefault(TimeZone.getTimeZone(ZoneOffset.ofHours(offset)))
         val day = LocalDate.now(ZoneId.systemDefault()).plusDays(2)
         val start = day.atStartOfDay(ZoneOffset.UTC).toInstant().toEpochMilli()
         val event = event("Delivery", start, start + DAY - 1, true, "-PT15H")
@@ -253,7 +256,7 @@ class MissedRemindersTest {
         fixture.scheduler.scheduleAlarm(id, due)
         assertTrue("still ahead here", due - now in HOUR..23 * HOUR)
 
-        TimeZone.setDefault(TimeZone.getTimeZone(ZoneOffset.ofTotalSeconds(zone.rawOffset / 1000 + 16 * 3600)))
+        TimeZone.setDefault(TimeZone.getTimeZone(ZoneOffset.ofHours(offset + 16)))
         fixture.scheduler.rescheduleAllPending()
         missed.ring()
 
