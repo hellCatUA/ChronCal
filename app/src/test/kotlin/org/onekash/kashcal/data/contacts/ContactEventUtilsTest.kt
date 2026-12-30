@@ -181,7 +181,7 @@ class ContactEventUtilsTest {
 
     @Test
     fun `formatBirthdayTitle - age 149 is valid`() {
-        val cal = Calendar.getInstance(TimeZone.getDefault())
+        val cal = Calendar.getInstance(TimeZone.getTimeZone("UTC"))
         cal.clear()
         cal.set(2049, Calendar.JANUARY, 1)
         val title = ContactEventUtils.formatBirthdayTitle("Old", 1900, cal.timeInMillis)
