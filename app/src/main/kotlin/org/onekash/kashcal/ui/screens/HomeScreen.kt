@@ -132,6 +132,8 @@ import kotlinx.collections.immutable.ImmutableList
 import kotlinx.collections.immutable.ImmutableMap
 import kotlinx.collections.immutable.persistentListOf
 import kotlinx.collections.immutable.persistentMapOf
+import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.emptyFlow
 import kotlinx.coroutines.launch
 import org.onekash.kashcal.R
 import org.onekash.kashcal.data.db.entity.Event
@@ -358,6 +360,8 @@ fun HomeScreen(
     // The drawer's year recap row; null hides it
     yearRecapRow: YearRecapRow? = null,
     onYearRecapClick: () -> Unit = {},
+    // Emits for a date tapped in a widget or another app, which the calendar is about to show
+    outsideDates: Flow<Unit> = emptyFlow(),
 ) {
     // Month pager, covering the CalendarSpan
     val initialPage = MonthPagerUtils.INITIAL_PAGE
@@ -400,9 +404,10 @@ fun HomeScreen(
     val todayYear = todayCal.get(JavaCalendar.YEAR)
     val todayMonth = todayCal.get(JavaCalendar.MONTH)
 
-    // Wall-clock snapshot for past-event dimming in the day-events pager and the Planner (in the
-    // full-height month view too if GRIDS_FADE_PAST were on). Re-read on resume so an event that ended while the app was in the
+    // Wall-clock snapshot for past-event dimming in the day-events pager, the Planner and the
+    // full-height month view. Re-read on resume so an event that ended while the app was in the
     // background dims when the user returns, without a sync write or a swipe.
+    // (The month view dims only with GRIDS_FADE_PAST.)
     val (nowMs, todayDayCode) = remember(refreshKey, zone) {
         val now = System.currentTimeMillis()
         now to DateTimeUtils.eventTsToDayCode(now, isAllDay = false)
@@ -580,6 +585,19 @@ fun HomeScreen(
     // stands aside for them.
     val calendarCovered = uiState.isSearchActive || showHub || drawerState?.targetValue == DrawerValue.Open
     DrawerBackHandler(drawerState)
+
+    // A date from outside: whatever this screen opened over the calendar closes, and back no longer
+    // leads to the view a day was opened from.
+    LaunchedEffect(outsideDates) {
+        outsideDates.collect {
+            showHub = false
+            showAppPermissions = false
+            showJumpToDatePicker = false
+            preJumpViewMode = null
+            preJumpDayCode = 0
+            drawerScope.launch { drawerState?.close() }
+        }
+    }
 
     ModalNavigationDrawer(
         drawerState = drawerState ?: rememberDrawerState(DrawerValue.Closed),
@@ -871,7 +889,7 @@ fun HomeScreen(
                                             // redone on unrelated recompositions (event loads,
                                             // scroll). A plain remember: unlike the agenda bar's
                                             // anchor, it doesn't depend on layout.
-                                            val shownDate = remember(uiState.weekViewPagerPosition, zone) {
+                                            val shownDate = remember(uiState.weekViewPagerPosition, zone, todayDayCode) {
                                                 WeekViewUtils.pageToDate(uiState.weekViewPagerPosition)
                                             }
                                             DayViewWeekStrip(

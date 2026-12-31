@@ -35,6 +35,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.runtime.snapshotFlow
+import androidx.compose.runtime.withFrameNanos
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalHapticFeedback
@@ -43,6 +44,7 @@ import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import dagger.hilt.android.AndroidEntryPoint
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.flow.MutableSharedFlow
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.runBlocking
@@ -110,6 +112,7 @@ import org.onekash.kashcal.ui.viewmodels.PrintWeekViewModel
 import org.onekash.kashcal.ui.viewmodels.YearRecapViewModel
 import org.onekash.kashcal.ui.viewmodels.QuickAddViewModel
 import org.onekash.kashcal.ui.viewmodels.ShareAvailabilityViewModel
+import org.onekash.kashcal.ui.viewmodels.showOutsideDate
 import org.onekash.kashcal.util.CalendarContractAction
 import org.onekash.kashcal.util.CalendarIntentData
 import org.onekash.kashcal.util.CalendarIntentParser
@@ -122,6 +125,7 @@ import org.onekash.kashcal.util.ShareChooser
 import org.onekash.kashcal.util.ShareIntentRouter
 import org.onekash.kashcal.util.IcsFileReader
 import org.onekash.kashcal.util.buildShareAvailabilityChooserIntent
+import org.onekash.kashcal.util.forgetUsedDate
 import org.onekash.kashcal.util.location.LocationSuggestionService
 import org.onekash.kashcal.ui.util.LocalDisplayZone
 import java.time.LocalTime
@@ -149,6 +153,10 @@ class MainActivity : FragmentActivity() {
     // permission settings screens, so the next onStart skips the re-lock and onResume the sync.
     // Share and export choosers leave the app, so a sync on return from them is wanted.
     private var returningFromInternalActivity = false
+
+    // Clears the way for a date tapped outside the app: HomeScreen and the event cards listen.
+    // Replayed, because in an activity that was just built again they don't listen yet.
+    private val outsideDates = MutableSharedFlow<Unit>(replay = 1)
 
     @Inject
     lateinit var eventCoordinator: EventCoordinator
@@ -193,6 +201,8 @@ class MainActivity : FragmentActivity() {
         )
         val initialAccentSeed = runBlocking { userPreferencesRepository.accentSeed.first() }
 
+        // Only a new tap moves the calendar to a date.
+        intent.forgetUsedDate(rebuilt = savedInstanceState != null)
         handleIncomingIntent(intent)
 
         // Only a fresh launcher open may open the year recap; every create still loads it, so
@@ -490,8 +500,7 @@ class MainActivity : FragmentActivity() {
                                     homeViewModel.goToToday()
                                 }
                                 is PendingAction.GoToDate -> {
-                                    val date = org.onekash.kashcal.ui.util.DayPagerUtils.dayCodeToLocalDate(action.dayCode)
-                                    homeViewModel.navigateToDate(date)
+                                    showOutsideDate(action.dayCode)
                                 }
                                 is PendingAction.ImportIcsFile -> {
                                     Log.d(TAG, "Processing ICS file import: ${action.uri}")
@@ -583,6 +592,21 @@ class MainActivity : FragmentActivity() {
                     }
                 }
 
+                // An event's card would cover a date from outside. An open form stays: it may hold
+                // unsaved text.
+                LaunchedEffect(Unit) {
+                    outsideDates.collect {
+                        showQuickViewSheet = false
+                        quickViewEvent = null
+                        quickViewOccurrenceTs = null
+                        showDeviceQuickViewSheet = false
+                        deviceQuickViewEvent = null
+                        showShareCardSheet = false
+                        shareCardEvent = null
+                        shareCardOccurrenceTs = null
+                    }
+                }
+
                 LaunchedEffect(uiState.isConfigured) {
                     if (uiState.isConfigured) {
                         homeViewModel.triggerStartupSync()
@@ -606,6 +630,7 @@ class MainActivity : FragmentActivity() {
                 ) {
 
                 HomeScreen(
+                    outsideDates = outsideDates,
                     yearRecapRow = yearRecapState.drawerRow,
                     onYearRecapClick = { yearRecapViewModel.openFromDrawer() },
                     uiState = uiState,
@@ -2396,12 +2421,22 @@ class MainActivity : FragmentActivity() {
         val dayCode = homeViewModel.getDeviceEventDayCode(eventId)
         if (dayCode != null) {
             Log.d(TAG, "Navigating to device event $eventId on $dayCode")
-            homeViewModel.navigateToDate(
-                org.onekash.kashcal.ui.util.DayPagerUtils.dayCodeToLocalDate(dayCode)
-            )
+            showOutsideDate(dayCode)
         } else {
             Log.w(TAG, "Device event $eventId not found")
             homeViewModel.showSnackbar(getString(R.string.error_device_event_not_found))
+        }
+    }
+
+    /** Shows a day tapped outside the app, and closes what lies over the calendar and only shows something. */
+    private suspend fun showOutsideDate(dayCode: Int) {
+        outsideDates.tryEmit(Unit)
+        cancelPendingPrint()
+        printViewModel.dismiss()
+        yearRecapViewModel.dismiss()
+        homeViewModel.showOutsideDate(org.onekash.kashcal.ui.util.DayPagerUtils.dayCodeToLocalDate(dayCode)) {
+            // In the first frame the pages stop turning, and by the second they have said where they stand.
+            repeat(2) { withFrameNanos { } }
         }
     }
 

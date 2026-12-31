@@ -987,6 +987,10 @@ class HomeViewModel(
     // the day differs.
     private var lastResumeDayCode: Int? = null
 
+    /** The startup work, which ends on today in the startup view; [showOutsideDate] waits for it. */
+    internal lateinit var startup: Job
+        private set
+
     init {
         Log.d(TAG, "ViewModel init")
 
@@ -999,7 +1003,7 @@ class HomeViewModel(
             )
         }
 
-        viewModelScope.launch {
+        startup = viewModelScope.launch {
             initializeAsync()
         }
 
@@ -2047,6 +2051,8 @@ class HomeViewModel(
                 }
 
                 Log.d(TAG, "Built event dots for ${dots.size} months, loaded ${loadedMonthsSet.size} months: $startYear-${startMonth + 1} to $endYear-${endMonth + 1}")
+                // The calendar may have moved far away meanwhile, and that month's dots are gone now.
+                ensureDotsForMonth(_uiState.value.viewingYear, _uiState.value.viewingMonth)
             } catch (e: CancellationException) {
                 throw e
             } catch (e: Exception) {
@@ -2176,9 +2182,8 @@ class HomeViewModel(
     }
 
     /**
-     * Moves the month pager to [date]'s month and selects [date]. MainActivity calls it for a
-     * GoToDate pending action (a widget's go-to-date), after a Quick Add save, and to land on a
-     * device event's start date when its occurrence doesn't resolve. A date outside the
+     * Moves the month pager to [date]'s month and selects [date]. MainActivity calls it after a
+     * Quick Add save, and [showOutsideDate] for a date from outside the app. A date outside the
      * [CalendarSpan] lands on its nearest end, a day the month pager can show.
      */
     fun navigateToDate(requested: LocalDate) {
@@ -2190,6 +2195,8 @@ class HomeViewModel(
                 pendingNavigateToMonth = date.year to (date.monthValue - 1)
             )
         }
+        // The pager reports only a month it wasn't sent to, so this one is loaded here.
+        setViewingMonth(date.year, date.monthValue - 1)
 
         val dateMs = date.atStartOfDay(ZoneId.systemDefault())
             .toInstant()
@@ -2203,8 +2210,8 @@ class HomeViewModel(
     }
 
     /**
-     * Moves the month pager to a month (0-based), closes the year overlay and loads its dots if
-     * needed. A month outside the [CalendarSpan] lands on its nearest end month.
+     * Moves the month pager to a month (0-based), closes the year overlay and loads what that month
+     * needs. A month outside the [CalendarSpan] lands on its nearest end month.
      */
     fun navigateToMonth(requestedYear: Int, requestedMonth: Int) {
         val target = CalendarSpan.clamp(YearMonth.of(requestedYear, requestedMonth + 1))
@@ -2219,8 +2226,8 @@ class HomeViewModel(
             )
         }
 
-        // Loads only an uncached month, not a full rebuild.
-        ensureDotsForMonth(year, month)
+        // The pager reports only a month it wasn't sent to, so this one is loaded here.
+        setViewingMonth(year, month)
     }
 
     /** Clears the navigate-to-month flag once the UI has consumed it. */
@@ -3441,7 +3448,9 @@ class HomeViewModel(
         buildEventDots(_uiState.value.viewingYear, _uiState.value.viewingMonth)
         // The month grid (monthEvents), the agenda and the time grid follow the data themselves.
         if (_uiState.value.viewMode != ViewMode.MONTH_FULL && _uiState.value.cacheRangeCenter != 0L) {
-            loadEventsForDayPagerRange(_uiState.value.cacheRangeCenter)
+            // Around the selected day: until its first events are read, the cache's center is still
+            // the day selected before, and a reload around that one would leave the new day unread.
+            loadEventsForDayPagerRange(_uiState.value.run { if (selectedDate != 0L) selectedDate else cacheRangeCenter })
         }
         if (_uiState.value.viewMode == ViewMode.YEAR) {
             loadYearDots(_uiState.value.viewingYear)

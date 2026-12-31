@@ -9,14 +9,17 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
+import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.onAllNodesWithContentDescription
 import androidx.compose.ui.test.onFirst
 import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.onRoot
 import androidx.compose.ui.test.performClick
+import androidx.compose.ui.test.performScrollTo
 import androidx.compose.ui.test.performTouchInput
 import androidx.compose.ui.test.swipeRight
+import kotlinx.coroutines.flow.MutableSharedFlow
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNotSame
@@ -54,6 +57,7 @@ class HomeBackTest {
     private var state by mutableStateOf(HomeUiState())
     private lateinit var drawer: DrawerState
     private val selectedViews = mutableListOf<ViewMode>()
+    private val outsideDates = MutableSharedFlow<Unit>(extraBufferCapacity = 1)
 
     private fun stateOf(mode: ViewMode) = HomeUiState(
         viewMode = mode,
@@ -83,6 +87,7 @@ class HomeBackTest {
                 onSearchClose = { state = state.copy(isSearchActive = false, searchQuery = "") },
                 onWeekDayHeaderClick = { state = stateOf(ViewMode.DAY) },
                 hubMakeItYours = {},
+                outsideDates = outsideDates,
             )
         }
     }
@@ -236,5 +241,64 @@ class HomeBackTest {
         rule.waitForIdle()
 
         assertEquals(false to ViewMode.WEEK, state.isSearchActive to state.viewMode)
+    }
+
+    @Test
+    fun `a date from outside closes the account hub and what was opened from it`() {
+        show(ViewMode.WEEK)
+        rule.onNodeWithContentDescription("Open drawer").performClick()
+        rule.onNodeWithContentDescription("More menu").performClick()
+        rule.waitForIdle()
+        rule.onNodeWithText("App permissions").performScrollTo().performClick()
+        rule.waitForIdle()
+        rule.onNodeWithText("Contacts").assertExists()
+
+        outsideDates.tryEmit(Unit)
+        rule.waitForIdle()
+
+        rule.onNodeWithText("Contacts").assertDoesNotExist()
+        rule.onNodeWithText("App permissions").assertDoesNotExist()
+        rule.onNodeWithContentDescription("Open drawer").assertIsDisplayed()
+    }
+
+    @Test
+    fun `a date from outside closes the Go to date picker`() {
+        show(ViewMode.AGENDA)
+        state = state.copy(agendaWeekBarExpanded = false)
+        rule.onNodeWithContentDescription("Open drawer").performClick()
+        rule.onNodeWithContentDescription("More menu").performClick()
+        rule.waitForIdle()
+        rule.onNodeWithText("Go to date").performClick()
+        rule.waitForIdle()
+        rule.onNodeWithText("15").assertExists()
+
+        outsideDates.tryEmit(Unit)
+        rule.waitForIdle()
+
+        rule.onNodeWithText("15").assertDoesNotExist()
+    }
+
+    @Test
+    fun `a date from outside closes an open drawer`() {
+        show(ViewMode.MONTH)
+        rule.onNodeWithContentDescription("Open drawer").performClick()
+        rule.waitForIdle()
+
+        outsideDates.tryEmit(Unit)
+        rule.waitForIdle()
+
+        assertEquals(DrawerValue.Closed, drawer.currentValue)
+    }
+
+    @Test
+    fun `after a date from outside back doesn't return to the week a day was opened from`() {
+        openDayFromWeek()
+
+        outsideDates.tryEmit(Unit)
+        rule.waitForIdle()
+        back()
+
+        assertEquals(ViewMode.DAY, state.viewMode)
+        assertEquals(emptyList<ViewMode>(), selectedViews)
     }
 }

@@ -302,6 +302,8 @@ fun WeekViewContent(
 
     // Events of the tapped "+N" badge; non-null shows OverlapListSheet.
     var overflowEvents by remember { mutableStateOf<List<DisplayEvent>?>(null) }
+    // It belongs to the page it was opened on.
+    LaunchedEffect(pendingNavigateToPage) { if (pendingNavigateToPage != null) overflowEvents = null }
 
     // Render the grid at once, while loading too, so time labels, grid lines and headers
     // appear without a spinner flash; events fill in when the Flow emits.
@@ -516,8 +518,9 @@ private fun UnifiedTimeGrid(
 
     // The current page's dates, shared by the headers, the week label, the all-day strip and
     // drag targeting.
-    // Pages count from today, so the zone is a key: a zone change can move today.
-    val visibleDates by remember(visibleDays, firstDayOfWeek, LocalDisplayZone.current) {
+    // Pages count from today, so the zone is a key: a zone change can move today. So is the date:
+    // the app may be left open overnight.
+    val visibleDates by remember(visibleDays, firstDayOfWeek, LocalDisplayZone.current, LocalDate.now()) {
         derivedStateOf {
             if (visibleDays == 7) {
                 val weekStart = WeekViewUtils.weekPageToStartDate(pagerState.currentPage, firstDayOfWeek)
