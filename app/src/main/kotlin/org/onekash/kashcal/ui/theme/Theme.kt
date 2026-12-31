@@ -10,6 +10,7 @@ import androidx.compose.material3.dynamicLightColorScheme
 import androidx.compose.material3.lightColorScheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalView
 import androidx.core.view.WindowCompat
@@ -52,15 +53,18 @@ fun KashCalTheme(
     // forcing Light on a dark-mode phone, or Dark on a light one, would leave the icons nearly
     // invisible against the app's bars. Keyed on darkTheme, so it writes when the face flips (or
     // the view or activity changes), not on every recomposition.
+    // Keyed on the configuration too: when the phone is turned, enableEdgeToEdge sets the icons
+    // for the OS setting again.
     val view = LocalView.current
     val activity = LocalActivity.current
     if (!view.isInEditMode && activity != null) {
-        LaunchedEffect(darkTheme, view, activity) {
+        LaunchedEffect(darkTheme, view, activity, LocalConfiguration.current) {
             WindowCompat.getInsetsController(activity.window, view).apply {
                 isAppearanceLightStatusBars = !darkTheme
                 isAppearanceLightNavigationBars = !darkTheme
             }
         }
+        LaunchedEffect(themeMode, activity) { activity.setLaunchTheme(themeMode) }
     }
 
     MaterialTheme(

@@ -3,8 +3,19 @@
     <!--
         What the window itself shows at launch, behind the back gesture and in Recents: Material's
         light background here, the dark theme's black page (BlackScheme.kt) in values-night.
-        A color resource, because Android takes the launch screen's color by resource id and skips
-        a value written in the style.
+        A color resource, because at launch Android takes a window's background by resource id and
+        skips a value written in the style.
     -->
     <color name="window_page">#FEF7FF</color>
+
+    <!--
+        The launch screen while Light or Dark is chosen in the app, whatever the phone's theme is
+        (LaunchTheme.kt). The same two colors, but as values: window_page would follow the phone.
+    -->
+    <style name="Theme.KashCal.LaunchLight" parent="Theme.Material3.Light.NoActionBar">
+        <item name="android:windowSplashScreenBackground">#FEF7FF</item>
+    </style>
+    <style name="Theme.KashCal.LaunchDark" parent="Theme.Material3.Dark.NoActionBar">
+        <item name="android:windowSplashScreenBackground">#010101</item>
+    </style>
 </resources>
