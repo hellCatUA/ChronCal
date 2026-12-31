@@ -55,6 +55,7 @@ import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.LifecycleResumeEffect
 import org.onekash.kashcal.R
 import org.onekash.kashcal.ui.shared.stepSwipe
+import org.onekash.kashcal.ui.theme.accentTint
 import org.onekash.kashcal.ui.util.CalendarSpan
 import org.onekash.kashcal.util.DateTimeUtils
 import java.time.LocalDate
@@ -324,7 +325,7 @@ private fun SheetDays(
         val first = displayedMonth.atDay(1)
         val offset = weekdays.indexOf(first.dayOfWeek)
         val daysInMonth = displayedMonth.lengthOfMonth()
-        val bandColor = MaterialTheme.colorScheme.primaryContainer.copy(alpha = SHEET_BAND_ALPHA)
+        val bandColor = MaterialTheme.colorScheme.accentTint(SHEET_BAND_ALPHA)
         val direction = LocalLayoutDirection.current
         val labelStarts = stringResource(R.string.label_starts)
         val labelEnds = stringResource(R.string.label_ends)
@@ -382,7 +383,7 @@ private fun SheetDaySquare(dayNumber: Int, look: SheetDayLook) {
     val fill = when (look) {
         SheetDayLook.SELECTED -> colors.inverseSurface
         SheetDayLook.RANGE_END -> colors.primaryContainer
-        SheetDayLook.TODAY -> colors.primaryContainer.copy(alpha = SHEET_TODAY_FILL_ALPHA)
+        SheetDayLook.TODAY -> colors.accentTint(SHEET_TODAY_FILL_ALPHA)
         SheetDayLook.IN_RANGE, SheetDayLook.PLAIN -> Color.Transparent
     }
     val edge = when (look) {

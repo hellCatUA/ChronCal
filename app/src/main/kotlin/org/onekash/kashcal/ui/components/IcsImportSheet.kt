@@ -73,6 +73,7 @@ import org.onekash.kashcal.domain.ics.GroupPlan
 import org.onekash.kashcal.ui.model.CalendarGroup
 import org.onekash.kashcal.ui.model.PickerCalendar
 import org.onekash.kashcal.ui.model.localizedDisplayName
+import org.onekash.kashcal.ui.theme.accentTint
 import org.onekash.kashcal.ui.theme.raisedCard
 import org.onekash.kashcal.util.DateTimeUtils
 
@@ -573,7 +574,7 @@ private fun ImportCalendarItem(
             .clickable { onClick() }
             .background(
                 if (isSelected)
-                    MaterialTheme.colorScheme.primaryContainer.copy(alpha = 0.5f)
+                    MaterialTheme.colorScheme.accentTint(0.5f)
                 else Color.Transparent
             )
             .padding(horizontal = 12.dp, vertical = 12.dp),

@@ -39,6 +39,7 @@ import org.onekash.kashcal.R
 import org.onekash.kashcal.data.preferences.DefaultCalendar
 import org.onekash.kashcal.ui.model.CalendarGroup
 import org.onekash.kashcal.ui.model.toPickerSections
+import org.onekash.kashcal.ui.theme.accentTint
 
 /**
  * Shows the calendars to pick the default from, grouped by account in
@@ -251,7 +252,7 @@ private fun DefaultCalendarItem(
             .clickable { onClick() }
             .background(
                 if (isSelected)
-                    MaterialTheme.colorScheme.primaryContainer.copy(alpha = 0.3f)
+                    MaterialTheme.colorScheme.accentTint(0.3f)
                 else Color.Transparent
             )
             .padding(horizontal = 16.dp, vertical = 12.dp)

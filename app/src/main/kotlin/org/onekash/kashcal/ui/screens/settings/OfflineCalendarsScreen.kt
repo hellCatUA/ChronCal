@@ -63,6 +63,7 @@ import org.onekash.kashcal.ui.components.SettingsTopAppBar
 import org.onekash.kashcal.ui.components.SwipeRevealRow
 import org.onekash.kashcal.ui.model.isBuiltInLocal
 import org.onekash.kashcal.ui.model.localizedDisplayName
+import org.onekash.kashcal.ui.theme.accentTint
 
 /**
  * Lists the offline calendars, KashCal's own calendars that stay on the phone: a short line with
@@ -308,7 +309,7 @@ private fun OfflineCalendarRowContent(
         modifier = Modifier
             .fillMaxWidth()
             .background(
-                if (isDefault) MaterialTheme.colorScheme.primaryContainer.copy(alpha = 0.3f)
+                if (isDefault) MaterialTheme.colorScheme.accentTint(0.3f)
                 else Color.Transparent
             )
             .heightIn(min = 56.dp)

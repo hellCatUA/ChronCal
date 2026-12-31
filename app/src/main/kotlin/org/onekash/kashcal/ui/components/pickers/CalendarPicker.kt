@@ -37,6 +37,7 @@ import org.onekash.kashcal.data.db.entity.Calendar
 import org.onekash.kashcal.ui.model.CalendarGroup
 import org.onekash.kashcal.ui.model.PickerCalendar
 import org.onekash.kashcal.ui.model.toPickerSections
+import org.onekash.kashcal.ui.theme.accentTint
 
 /** Tags the divider above the picker's device calendars section. */
 internal const val TAG_PICKER_DEVICE_DIVIDER = "calendar_picker_device_divider"
@@ -253,7 +254,7 @@ private fun CalendarItem(
             .clickable { onClick() }
             .background(
                 if (isSelected)
-                    MaterialTheme.colorScheme.primaryContainer.copy(alpha = 0.5f)
+                    MaterialTheme.colorScheme.accentTint(0.5f)
                 else Color.Transparent
             )
             .padding(horizontal = 12.dp, vertical = 12.dp)
@@ -301,7 +302,7 @@ private fun PickerCalendarItem(
             .clickable { onClick() }
             .background(
                 if (isSelected)
-                    MaterialTheme.colorScheme.primaryContainer.copy(alpha = 0.5f)
+                    MaterialTheme.colorScheme.accentTint(0.5f)
                 else Color.Transparent
             )
             .padding(horizontal = 12.dp, vertical = 12.dp)

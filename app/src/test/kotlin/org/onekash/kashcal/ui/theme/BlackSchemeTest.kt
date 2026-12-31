@@ -156,12 +156,29 @@ class BlackSchemeTest {
     }
 
     @Test
-    fun `the second line of the selected row is as bright as the first on black only`() {
-        val dark = darkSchemes.getValue("baseline").withBlackPage()
-        val light = lightColorScheme()
+    fun `texts can be read on what is chosen, on a sheet and on the page, with any accent`() {
+        val weak = mutableListOf<String>()
+        for ((name, scheme) in darkSchemes) {
+            val s = scheme.withBlackPage()
+            for ((where, surface) in mapOf("page" to s.surface, "sheet" to s.surfaceContainerLow, "dialog" to s.surfaceContainerHigh)) {
+                val fill = s.accentTint(0.5f).compositeOver(surface)
+                val texts = mutableMapOf("name" to s.onSurface, "tick" to s.primary)
+                // No dialog has a second line under a chosen name.
+                if (where != "dialog") texts["second line"] = s.onSurfaceVariant
+                for ((what, text) in texts) {
+                    val ratio = contrastRatio(text, fill)
+                    if (ratio < 4.5) weak += "$name: $what on the $where %.2f".format(ratio)
+                }
+                if (contrastRatio(fill, surface) < 1.15) weak += "$name: the fill on the $where can't be told from it"
+            }
+        }
+        assertTrue(weak.joinToString("\n"), weak.isEmpty())
+    }
 
-        assertEquals(listOf(dark.onSurface, dark.onSurfaceVariant), listOf(true, false).map(dark::secondLine))
-        assertEquals(listOf(light.onSurfaceVariant, light.onSurfaceVariant), listOf(true, false).map(light::secondLine))
+    @Test
+    fun `in the light theme what is chosen keeps its color`() {
+        val light = lightColorScheme()
+        for (alpha in listOf(0.3f, 0.5f)) assertEquals(light.primaryContainer.copy(alpha = alpha), light.accentTint(alpha))
     }
 
     @Test

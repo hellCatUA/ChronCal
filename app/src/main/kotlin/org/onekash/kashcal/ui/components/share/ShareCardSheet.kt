@@ -47,6 +47,7 @@ import org.onekash.kashcal.domain.share.DateChipText
 import org.onekash.kashcal.domain.share.ShareCardRenderer
 import org.onekash.kashcal.domain.share.ShareCardStyle
 import org.onekash.kashcal.domain.share.StripePosition
+import org.onekash.kashcal.ui.theme.accentTint
 
 /**
  * Shows a bottom sheet that previews an event as a card image and shares it.
@@ -218,7 +219,7 @@ private fun StyleChip(
     modifier: Modifier = Modifier,
 ) {
     val bg = if (selected) {
-        MaterialTheme.colorScheme.primaryContainer.copy(alpha = 0.3f)
+        MaterialTheme.colorScheme.accentTint(0.3f)
     } else {
         Color.Transparent
     }

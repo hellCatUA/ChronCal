@@ -89,6 +89,19 @@ class PageColorGuardTest {
     }
 
     @Test
+    fun `nothing new lies under text in a faint accent container`() {
+        val container = Regex("""\b(primary|secondary|tertiary)Container\s*\.\s*copy\s*\(""")
+        val root = File("src/main/kotlin/org/onekash/kashcal")
+        val found = root.walkTopDown()
+            .filter { it.extension == "kt" && !it.path.contains("/widget/") && !it.path.contains("/ui/theme/") }
+            .filter { container.containsMatchIn(withoutComments(it.readText())) }
+            .map { it.relativeTo(root).path }.toList()
+
+        // With a white or yellow accent white text can't be read on it in the dark theme.
+        assertEquals("use accentTint", emptyList<String>(), found)
+    }
+
+    @Test
     fun `the search sees roles, default fills and comments apart`() {
         assertEquals(1, pageColorUses("Box(Modifier.background(MaterialTheme.colorScheme.surface))"))
         assertEquals(0, pageColorUses("Box(Modifier.background(MaterialTheme.colorScheme.surfaceContainerLow))"))

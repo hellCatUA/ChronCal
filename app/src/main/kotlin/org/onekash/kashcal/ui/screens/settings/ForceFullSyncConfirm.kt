@@ -25,6 +25,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.unit.dp
 import org.onekash.kashcal.R
+import org.onekash.kashcal.ui.theme.accentTint
 
 /**
  * Shows the inline confirm in place of the Force full sync row: one checkbox line naming what
@@ -44,7 +45,7 @@ fun ForceFullSyncConfirm(
     Column(
         modifier = Modifier
             .fillMaxWidth()
-            .background(MaterialTheme.colorScheme.primaryContainer.copy(alpha = 0.35f))
+            .background(MaterialTheme.colorScheme.accentTint(0.35f))
             .padding(horizontal = 24.dp, vertical = 12.dp)
     ) {
         Row(

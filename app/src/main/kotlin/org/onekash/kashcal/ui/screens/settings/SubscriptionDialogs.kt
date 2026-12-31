@@ -62,6 +62,7 @@ import org.onekash.kashcal.ui.components.pickers.ColorPalettePanel
 import org.onekash.kashcal.ui.components.pickers.InlineColorField
 import org.onekash.kashcal.ui.permission.LocalNetworkPermissionState
 import org.onekash.kashcal.ui.shared.EventColorPalette
+import org.onekash.kashcal.ui.theme.accentTint
 import org.onekash.kashcal.ui.util.asString
 
 /**
@@ -520,7 +521,7 @@ private fun SyncIntervalPicker(
                             .clickable { onIntervalSelected(option.hours) }
                             .background(
                                 if (isSelected)
-                                    MaterialTheme.colorScheme.primaryContainer.copy(alpha = 0.5f)
+                                    MaterialTheme.colorScheme.accentTint(0.5f)
                                 else Color.Transparent
                             )
                             .padding(horizontal = 16.dp, vertical = 10.dp),

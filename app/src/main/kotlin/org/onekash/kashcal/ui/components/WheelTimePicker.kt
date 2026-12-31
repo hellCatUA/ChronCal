@@ -49,6 +49,7 @@ import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
 import org.onekash.kashcal.R
+import org.onekash.kashcal.ui.theme.accentTint
 import kotlin.math.abs
 
 private const val CIRCULAR_MULTIPLIER = 1000
@@ -296,7 +297,7 @@ private fun <T> WheelPickerBody(
                 .fillMaxWidth()
                 .height(itemHeight)
                 .background(
-                    MaterialTheme.colorScheme.primaryContainer.copy(alpha = 0.3f),
+                    MaterialTheme.colorScheme.accentTint(0.3f),
                     RoundedCornerShape(8.dp)
                 )
         )

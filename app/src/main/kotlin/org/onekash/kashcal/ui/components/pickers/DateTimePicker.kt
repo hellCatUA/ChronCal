@@ -579,7 +579,7 @@ internal fun SheetSwitch(
                     Text(
                         label,
                         style = MaterialTheme.typography.labelSmall,
-                        color = textColor.copy(alpha = 0.8f),
+                        color = if (selected && MaterialTheme.colorScheme.hasBlackPage) textColor else textColor.copy(alpha = 0.8f),
                         maxLines = 1,
                         softWrap = false
                     )

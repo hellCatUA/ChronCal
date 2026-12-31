@@ -41,6 +41,7 @@ import org.onekash.kashcal.ui.shared.componentsToMinutes
 import org.onekash.kashcal.ui.shared.formatReminderDuration
 import org.onekash.kashcal.ui.shared.minutesToComponents
 import org.onekash.kashcal.ui.shared.roundToWheelStep
+import org.onekash.kashcal.ui.theme.accentTint
 
 /**
  * Seeds the custom wheel with "keep the current setting". The wheel only produces
@@ -302,7 +303,7 @@ private fun ReminderOptionRow(
             .selectable(selected = isSelected, role = Role.RadioButton, onClick = onSelect)
             .background(
                 if (isSelected)
-                    MaterialTheme.colorScheme.primaryContainer.copy(alpha = 0.3f)
+                    MaterialTheme.colorScheme.accentTint(0.3f)
                 else Color.Transparent
             )
             .padding(horizontal = 16.dp, vertical = 12.dp),

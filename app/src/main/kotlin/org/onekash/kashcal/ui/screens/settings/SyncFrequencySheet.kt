@@ -29,6 +29,7 @@ import androidx.compose.ui.unit.dp
 import org.onekash.kashcal.R
 import org.onekash.kashcal.ui.shared.SyncOption
 import org.onekash.kashcal.ui.shared.getSyncOptions
+import org.onekash.kashcal.ui.theme.accentTint
 
 /**
  * Shows a bottom sheet for choosing how often background calendar sync runs.
@@ -95,7 +96,7 @@ private fun SyncFrequencyOptionRow(
             .fillMaxWidth()
             .selectable(selected = isSelected, role = Role.RadioButton, onClick = onSelect)
             .background(
-                if (isSelected) MaterialTheme.colorScheme.primaryContainer.copy(alpha = 0.3f)
+                if (isSelected) MaterialTheme.colorScheme.accentTint(0.3f)
                 else Color.Transparent
             )
             .padding(horizontal = 24.dp, vertical = 16.dp),

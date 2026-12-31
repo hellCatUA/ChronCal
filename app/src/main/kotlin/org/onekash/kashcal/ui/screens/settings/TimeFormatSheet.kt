@@ -30,7 +30,7 @@ import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.unit.dp
 import org.onekash.kashcal.R
 import org.onekash.kashcal.data.preferences.KashCalDataStore
-import org.onekash.kashcal.ui.theme.secondLine
+import org.onekash.kashcal.ui.theme.accentTint
 import java.time.LocalTime
 import java.time.format.DateTimeFormatter
 import java.util.Locale
@@ -143,7 +143,7 @@ private fun TimeFormatOptionRow(
             .fillMaxWidth()
             .selectable(selected = isSelected, role = Role.RadioButton, onClick = onSelect)
             .background(
-                if (isSelected) MaterialTheme.colorScheme.primaryContainer.copy(alpha = 0.3f)
+                if (isSelected) MaterialTheme.colorScheme.accentTint(0.3f)
                 else Color.Transparent
             )
             .padding(horizontal = 24.dp, vertical = 16.dp),
@@ -158,7 +158,7 @@ private fun TimeFormatOptionRow(
             Text(
                 text = option.description,
                 style = MaterialTheme.typography.bodyMedium,
-                color = MaterialTheme.colorScheme.secondLine(isSelected)
+                color = MaterialTheme.colorScheme.onSurfaceVariant
             )
         }
         if (isSelected) {

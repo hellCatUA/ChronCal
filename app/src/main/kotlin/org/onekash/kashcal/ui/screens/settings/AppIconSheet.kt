@@ -39,6 +39,7 @@ import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.unit.dp
 import org.onekash.kashcal.R
 import org.onekash.kashcal.ui.appicon.AppIconPreset
+import org.onekash.kashcal.ui.theme.accentTint
 import java.time.LocalDate
 
 /**
@@ -134,7 +135,7 @@ private fun AppIconOptionRow(
             // group position, not just the label (the checkmark alone is a sighted-only cue).
             .selectable(selected = isSelected, role = Role.RadioButton, onClick = onSelect)
             .background(
-                if (isSelected) MaterialTheme.colorScheme.primaryContainer.copy(alpha = 0.3f)
+                if (isSelected) MaterialTheme.colorScheme.accentTint(0.3f)
                 else Color.Transparent,
             )
             .padding(horizontal = 24.dp, vertical = 12.dp),

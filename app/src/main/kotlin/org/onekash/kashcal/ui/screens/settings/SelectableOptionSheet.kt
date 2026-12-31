@@ -26,7 +26,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.unit.dp
-import org.onekash.kashcal.ui.theme.secondLine
+import org.onekash.kashcal.ui.theme.accentTint
 
 /**
  * Describes one row in a [SelectableOptionSheet]: a label, a description and whether it is the
@@ -88,7 +88,7 @@ private fun SelectableOptionRow(option: SelectableOption) {
             // group position; the checkmark alone is a sighted-only cue.
             .selectable(selected = option.isSelected, role = Role.RadioButton, onClick = option.onSelect)
             .background(
-                if (option.isSelected) MaterialTheme.colorScheme.primaryContainer.copy(alpha = 0.3f)
+                if (option.isSelected) MaterialTheme.colorScheme.accentTint(0.3f)
                 else Color.Transparent,
             )
             .padding(horizontal = 24.dp, vertical = 16.dp),
@@ -103,7 +103,7 @@ private fun SelectableOptionRow(option: SelectableOption) {
             Text(
                 text = stringResource(option.descriptionRes),
                 style = MaterialTheme.typography.bodyMedium,
-                color = MaterialTheme.colorScheme.secondLine(option.isSelected),
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
         }
         if (option.isSelected) {

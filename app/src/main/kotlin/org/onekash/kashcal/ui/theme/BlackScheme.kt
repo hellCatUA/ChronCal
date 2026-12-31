@@ -52,9 +52,6 @@ internal val ColorScheme.raisedCard: Color get() = if (hasBlackPage) surfaceCont
 /** The color of a sheet as tall as the screen: the page's own in the light theme, a sheet's on the black page. */
 internal val ColorScheme.fullSheet: Color get() = if (hasBlackPage) surfaceContainerLow else surface
 
-/** The color of the second line of a row in a sheet; the fill of the [selected] row takes contrast from it. */
-internal fun ColorScheme.secondLine(selected: Boolean): Color = if (selected && hasBlackPage) onSurface else onSurfaceVariant
-
 /** The edge of something that is filled with [color] and lies on the page, or null where the fill shows by itself. */
 internal fun ColorScheme.edgeOnPage(color: Color): BorderStroke? =
     if (hasBlackPage && contrastRatio(color, surface) < 1.5) BorderStroke(1.dp, outline) else null
@@ -71,12 +68,20 @@ internal val ColorScheme.weekNumber: Color
     get() = if (hasBlackPage) Color(0xFFBABABA) else onSurface.copy(alpha = 0.4f)
 
 /**
+ * Returns the faint accent fill of what is chosen, such as a row in a list of options: the accent's
+ * container at [lightAlpha] in the light theme, a tint of the accent itself on the black page. A
+ * white or yellow accent has a container as light as itself, too light there under white text.
+ */
+internal fun ColorScheme.accentTint(lightAlpha: Float): Color =
+    if (hasBlackPage) primary.copy(alpha = BLACK_PAGE_TINT) else primaryContainer.copy(alpha = lightAlpha)
+
+/**
  * Returns the fill of a band that carries text in [role], the color [container] belongs to. On the
  * black page it is a faint tint of [role]: the containers of some palettes are too light there for
  * the band's text.
  */
 internal fun ColorScheme.bandFill(role: Color, container: Color): Color =
-    if (hasBlackPage) role.copy(alpha = 0.16f) else container.copy(alpha = 0.55f)
+    if (hasBlackPage) role.copy(alpha = BLACK_PAGE_TINT) else container.copy(alpha = 0.55f)
 
 /**
  * Shows [content] with the sheet's color in place of the page's. Material mixes the colors of a
@@ -90,6 +95,9 @@ internal fun OnSheetSurface(content: @Composable () -> Unit) {
 }
 
 private fun Color.unlessBlack(): Color = if (this == Color.Black) Highest else this
+
+/** Strong enough to be seen on a sheet, faint enough for white and grey text with any accent. */
+private const val BLACK_PAGE_TINT = 0.15f
 
 private val BlackPage = Color(0xFF010101)
 private val Highest = Color(0xFF3A3A3C)
